@@ -2463,10 +2463,17 @@
 
       if (themeChartInstance) themeChartInstance.destroy();
 
+      const wrappedLabels = labels.map(function (l) {
+        if (typeof l === 'string' && l.length > 22 && l.indexOf(' & ') !== -1) {
+          const parts = l.split(' & ');
+          return [parts[0] + ' &', parts.slice(1).join(' & ')];
+        }
+        return l;
+      });
       themeChartInstance = new Chart(canvas, {
         type: `bar`,
         data: {
-          labels: labels,
+          labels: wrappedLabels,
           datasets: [{
             label: `Tagged Verses`,
             data: counts,
@@ -2478,6 +2485,9 @@
           indexAxis: `y`,
           responsive: true,
           maintainAspectRatio: false,
+          layout: {
+            padding: { left: 8, right: 12 }
+          },
           plugins: {
             legend: { display: false }
           },

@@ -926,7 +926,27 @@
       .search-pill { flex: 1 1 100%; width: 100%; min-width: 0; }
       .chip-divider { display: none; }
       .pill-btn { padding: 0 0.85rem; font-size: 0.82rem; }
-      .notebook-table th:nth-child(2), .notebook-table td:nth-child(2) { display: none; }
+      .remember-inline { text-align: left; align-items: flex-start; max-width: 340px; gap: 0.55rem; }
+      .remember-inline input { margin-top: 0.22rem; flex-shrink: 0; }
+      .footer-brand { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+      .footer-middot { display: none; }
+      .notebook-list-wrap { overflow-x: visible; }
+      .notebook-table, .notebook-table tbody, .notebook-table tr, .notebook-table td { display: block; width: 100%; }
+      .notebook-table thead { display: none; }
+      .notebook-table tbody tr {
+        padding: 0.9rem 0.95rem;
+        border-bottom: 1px solid var(--border);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem;
+      }
+      .notebook-table tbody tr:last-child { border-bottom: none; }
+      .notebook-table td { padding: 0; border: none; text-align: left !important; }
+      .notebook-table td:nth-child(1) { flex: 1 1 100%; }
+      .notebook-table td:nth-child(2) { display: inline-flex; width: auto; }
+      .notebook-table td:nth-child(3) { width: auto; }
+      .notebook-table td:nth-child(4) { width: auto; margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; }
+      .list-title-sub {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
       .reader-bar {
         height: auto; min-height: 52px; padding: 0.45rem 0.75rem;
         flex-wrap: wrap; row-gap: 0.35rem;
@@ -945,6 +965,9 @@
       .sec-tab { height: 32px; padding: 0 0.5rem; font-size: 0.72rem; gap: 0.24rem; }
       .sec-tab .icon-sm { width: 12px; height: 12px; }
       .sec-count-badge { font-size: 0.65rem; padding: 0.05rem 0.34rem; }
+      .sample-actions { width: 100%; }
+      #btn-free-sample { width: 100%; }
+      #btn-sample-card-reel, .sample-actions > button:last-child { flex: 1 1 auto; }
     }
     @media (max-width: 390px) {
       .brand-link { gap: 0.34rem; }
@@ -1371,7 +1394,8 @@
   <footer class="site-footer">
     <div class="footer-brand">
       <img src="logo-muslims-invite.png" alt="Muslims Invite" class="brand-logo-img footer-logo-img" width="606" height="116" loading="lazy">
-      <span>&middot; Interactive Islamic Knowledge &amp; Dawah Hub</span>
+      <span class="footer-middot" aria-hidden="true">&middot;</span>
+      <span>Interactive Islamic Knowledge &amp; Dawah Hub</span>
     </div>
     <div class="footer-links">
       <button type="button" class="footer-link-btn" onclick="openAboutModal()">About &amp; Sources</button>
@@ -1630,7 +1654,7 @@
       biography: {
         badge: 'Upcoming Seerah',
         title: 'The Sealed Nectar (Ar-Raheeq Al-Makhtum)',
-        subtitle: 'Original interactive chapter-by-chapter study companion to the biography of Prophet Muhammad (ﷺ) by Safi-ur-Rahman al-Mubarakpuri.',
+        subtitle: 'Original interactive chapter-by-chapter study companion to the biography of Prophet Muhammad (<span style="font-family:var(--font-arabic); font-size:1.15em;">ﷺ</span>) by Safi-ur-Rahman al-Mubarakpuri.',
         items: [
           { head: 'The Makkan Period', desc: 'From Al-Amin and the first revelation in Hira to patience under persecution and Al-Isra.' },
           { head: 'The Madinan Transformation', desc: 'The Hijrah, the Constitution of Madinah, Badr, Uhud, and the Treaty of Hudaybiyyah.' },
@@ -1852,8 +1876,11 @@
       if (!m) return;
       lastFocusedBeforeModal = document.activeElement;
       m.style.display = 'flex';
+      const closeBtn = m.querySelector('.install-sheet-head button');
       const sheet = m.querySelector('.install-sheet');
-      if (sheet) {
+      if (closeBtn && typeof closeBtn.focus === 'function') {
+        try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
+      } else if (sheet) {
         if (!sheet.hasAttribute('tabindex')) sheet.setAttribute('tabindex', '-1');
         try { sheet.focus({ preventScroll: true }); } catch (e) {}
       }
@@ -2113,13 +2140,32 @@
         );
       }).join('');
 
+      const suggestCard =
+        '<article class="roadmap-card" id="roadmap-suggest">' +
+          '<div>' +
+            '<span class="upcoming-pill">' +
+              '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+              '<span>Open to Suggestions</span>' +
+            '</span>' +
+            '<h2>Community Collection Requests</h2>' +
+            '<p>Have a classical text, Seerah chapter, or modern objection you want turned into an interactive study companion next?</p>' +
+            '<ul class="roadmap-bullets">' +
+              '<li><strong>Vote on Upcoming Drops:</strong> Help prioritize which books and refutation topics ship first.</li>' +
+              '<li><strong>Submit Topics in Discord:</strong> Share book ideas or Dawah questions directly in <code>#feedback</code>.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="pill-btn pill-tonal" style="height:38px;"><span>Suggest a Topic in Discord</span>' + SVG_EXT + '</a>' +
+          '</div>' +
+        '</article>';
+
       stage.innerHTML =
         '<div class="hub-welcome">' +
           '<div class="hero-kicker" style="margin-bottom:0.85rem;"><span>Knowledge Hub Roadmap</span></div>' +
           '<h1 class="hub-title">Upcoming Interactive Collections</h1>' +
           '<p class="hub-subtitle">While all 114 Quran study companions and ' + getCatalog().length + ' Dawah playbooks are live today, these five interactive libraries are actively in production.</p>' +
         '</div>' +
-        '<div class="roadmap-grid">' + cardsHtml + '</div>' +
+        '<div class="roadmap-grid">' + cardsHtml + suggestCard + '</div>' +
         '<div class="hub-support-banner">' +
           '<div class="hub-support-text">' +
             '<h3>Explore What’s Live Today</h3>' +
@@ -2666,11 +2712,15 @@
         'function postScrollProgress(){if(miScrollRaf)return;miScrollRaf=requestAnimationFrame(function(){miScrollRaf=0;var doc=document.documentElement;var max=Math.max(1,doc.scrollHeight-window.innerHeight);var pct=Math.min(1,Math.max(0,(window.scrollY||doc.scrollTop||0)/max));try{if(window.parent&&window.parent!==window){window.parent.postMessage({type:"mi-scroll-progress",pct:pct},"*");}}catch(err){}});}' +
         'window.addEventListener("scroll",function(){pingParentActivity();postScrollProgress();},{passive:true});' +
         'document.addEventListener("keydown",function(e){if(e.key==="Escape"){try{if(window.parent&&typeof window.parent.miHandleChildEscape==="function"){window.parent.miHandleChildEscape();}}catch(err){}}});' +
+        'window.addEventListener("error",function(ev){if(ev&&ev.message&&ev.message.indexOf("ResizeObserver loop")!==-1){ev.stopImmediatePropagation();ev.preventDefault();}},true);' +
+        'function syncChartsTheme(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue("--on-surface")||"#231F20").trim();var cMuted=(cs.getPropertyValue("--on-surface-variant")||cText).trim();var cGrid=(cs.getPropertyValue("--outline-variant")||"#DFCEB4").trim();var pal=[(cs.getPropertyValue("--data-1")||"#754D19").trim(),(cs.getPropertyValue("--data-2")||"#182642").trim(),(cs.getPropertyValue("--data-3")||"#335439").trim(),(cs.getPropertyValue("--data-4")||"#5C4B72").trim(),(cs.getPropertyValue("--data-5")||"#6A4D3B").trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==="string"){ds.backgroundColor=pal[di%pal.length];}});}ch.update("none");});}catch(err){}}' +
+        'window.addEventListener("load",function(){setTimeout(syncChartsTheme,280);});' +
         'window.addEventListener("message",function(e){' +
           'if(e&&e.data&&e.data.type==="mi-theme"){' +
             'var nt=e.data.theme==="dark"?"dark":"light";' +
             'document.documentElement.setAttribute("data-mi-theme",nt);' +
             'document.documentElement.setAttribute("data-theme",nt);' +
+            'requestAnimationFrame(syncChartsTheme);' +
           '}' +
         '});' +
         'window.notebookAppApi={' +
@@ -2857,7 +2907,7 @@
           : (vaultUnlocked ? document.getElementById('hub-search') : null);
         if (targetSearch) {
           e.preventDefault();
-          targetSearch.focus();
+          setTimeout(function() { targetSearch.focus(); }, 0);
         }
       }
     });
