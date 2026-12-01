@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Muslims Invite — Interactive Islamic Knowledge &amp; Dawah Notebook</title>
   <meta name="description" content="Explore free interactive Quran study companions for all 114 Surahs and try a free Inner Circle Dawah playbook grounded in the Quran, authentic Sunnah, and historical evidence.">
   <link rel="canonical" href="https://muslimsinvite.com/">
@@ -57,7 +59,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" crossorigin="anonymous"></script>
   <script src="catalog.js"></script>
   <script src="quran-catalog.js"></script>
   <style>
@@ -938,7 +939,7 @@
             </div>
             <label class="remember-inline">
               <input type="checkbox" id="remember-pass" checked>
-              <span>Keep vault unlocked on this device</span>
+              <span>Keep vault unlocked on this device (7 days &middot; secure browser key)</span>
             </label>
           </form>
 
@@ -1285,8 +1286,8 @@
         </button>
       </div>
       <div class="modal-prose">
-        <h4>Local-First Privacy</h4>
-        <p>Muslims Invite uses zero tracking cookies or behavioral ad networks. Bookmarks, mastery quizzes, theme preference, and study notes stay inside your browser&rsquo;s <code>localStorage</code> on your own device.</p>
+        <h4>Local-First Privacy &amp; Vault Encryption</h4>
+        <p>Muslims Invite uses zero tracking cookies or behavioral ad networks. Bookmarks, mastery quizzes, theme preference, and study notes stay inside your browser&rsquo;s <code>localStorage</code> on your own device. Inner Circle passcodes are never saved in <code>localStorage</code>&mdash;unlocking uses native Web Crypto (<code>PBKDF2-SHA256</code> + <code>AES-256-GCM</code>) with a non-extractable browser key (7-day expiry) when &ldquo;Keep unlocked&rdquo; is checked, or RAM-only with a 30-minute idle lock when unchecked.</p>
         <h4>External Platforms</h4>
         <p>Community discussions and Inner Circle membership are hosted externally on Discord, BuyMeACoffee, and Instagram, subject to those platforms&rsquo; respective privacy policies.</p>
         <h4>Educational Use</h4>
@@ -1370,15 +1371,27 @@
   </div>
 
   <script>
-    const PASS_STORAGE_KEY = 'mi_inner_circle_pass_v1';
+    const LEGACY_PASS_KEY = 'mi_inner_circle_pass_v1';
+    const VAULT_IDB_NAME = 'mi_vault_keys_v2';
+    const VAULT_IDB_STORE = 'keys';
+    const VAULT_KEY_RECORD_ID = 'active_vmk';
+    const VAULT_KEY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    const IDLE_LOCK_MS = 30 * 60 * 1000;
+    const VAULT_KEY_URL = 'guides/vault-key.json';
+    const MAGIC_HEADER_V2 = 'MUSLIMS_INVITE_VAULT_V2';
     const THEME_STORAGE_KEY = 'mi_vault_theme_v1';
     const VIEW_STORAGE_KEY = 'mi_vault_view_v1';
     const BOOKMARKS_STORAGE_KEY = 'mi_bookmarks_v1';
     const INSTALL_DISMISSED_KEY = 'mi_install_dismissed_v1';
-    const MAGIC_HEADER = 'MUSLIMS_INVITE_VAULT_V1';
 
     let activeSection = 'home';
-    let activePassword = '';
+    let activeVaultKey = null; // Non-extractable Web Crypto AES-256-GCM CryptoKey
+    let activeVaultId = '';
+    let vaultKeyEnvelopeCache = null;
+    let vaultSessionPersistent = false;
+    let idleLockTimer = null;
+    let failedUnlockAttempts = 0;
+    let unlockCooldownUntil = 0;
     let vaultUnlocked = false;
     let activeTrack = 'invite';
     let vaultSubFilter = 'all'; // 'all' | 'bookmarked' | 'progress'
@@ -2389,11 +2402,14 @@
         '(function(){' +
         'var K=' + safeId + ';' +
         'var miUserInteracted=false;' +
+        'var miLastActPing=0;' +
         'document.documentElement.classList.add("in-iframe");' +
         'document.documentElement.setAttribute("data-mi-theme",' + JSON.stringify(currentTheme) + ');' +
         'if(' + JSON.stringify(currentTheme) + '==="dark"){document.documentElement.setAttribute("data-theme","dark");}' +
-        'function markInteracted(){miUserInteracted=true;}' +
+        'function pingParentActivity(){var now=Date.now();if(now-miLastActPing>15000){miLastActPing=now;try{if(window.parent&&typeof window.parent.miNotifyChildActivity==="function"){window.parent.miNotifyChildActivity();}}catch(err){}}}' +
+        'function markInteracted(){miUserInteracted=true;pingParentActivity();}' +
         '["pointerdown","keydown","input","change","click"].forEach(function(ev){document.addEventListener(ev,markInteracted,true);});' +
+        'window.addEventListener("scroll",pingParentActivity,{passive:true});' +
         'document.addEventListener("keydown",function(e){if(e.key==="Escape"){try{if(window.parent&&typeof window.parent.miHandleChildEscape==="function"){window.parent.miHandleChildEscape();}}catch(err){}}});' +
         'window.addEventListener("message",function(e){' +
           'if(e&&e.data&&e.data.type==="mi-theme"){' +
@@ -2816,24 +2832,183 @@
       return guide.guideFile || guide.file || '';
     }
 
-    async function fetchAndDecryptGuide(guide, password) {
+    function b64ToBytes(b64) {
+      const bin = atob(String(b64 || '').trim());
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function openVaultKeyDb() {
+      return new Promise(function(resolve, reject) {
+        if (!window.indexedDB) return reject(new Error('IDB_UNAVAILABLE'));
+        const req = indexedDB.open(VAULT_IDB_NAME, 1);
+        req.onupgradeneeded = function() {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(VAULT_IDB_STORE)) {
+            db.createObjectStore(VAULT_IDB_STORE);
+          }
+        };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { reject(req.error || new Error('IDB_OPEN_FAILED')); };
+      });
+    }
+
+    async function idbSaveVaultKey(cryptoKey, vaultId, expiresAt) {
+      try {
+        const db = await openVaultKeyDb();
+        await new Promise(function(resolve, reject) {
+          const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
+          tx.objectStore(VAULT_IDB_STORE).put({ key: cryptoKey, vaultId: vaultId, expiresAt: expiresAt }, VAULT_KEY_RECORD_ID);
+          tx.oncomplete = function() { db.close(); resolve(); };
+          tx.onerror = function() { db.close(); reject(tx.error); };
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function idbLoadVaultKey() {
+      try {
+        const db = await openVaultKeyDb();
+        return await new Promise(function(resolve) {
+          const tx = db.transaction(VAULT_IDB_STORE, 'readonly');
+          const req = tx.objectStore(VAULT_IDB_STORE).get(VAULT_KEY_RECORD_ID);
+          req.onsuccess = function() { db.close(); resolve(req.result || null); };
+          req.onerror = function() { db.close(); resolve(null); };
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function idbClearVaultKey() {
+      try {
+        const db = await openVaultKeyDb();
+        await new Promise(function(resolve) {
+          const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
+          tx.objectStore(VAULT_IDB_STORE).delete(VAULT_KEY_RECORD_ID);
+          tx.oncomplete = function() { db.close(); resolve(); };
+          tx.onerror = function() { db.close(); resolve(); };
+        });
+      } catch (e) {}
+    }
+
+    function clearIdleLockTimer() {
+      if (idleLockTimer) {
+        clearTimeout(idleLockTimer);
+        idleLockTimer = null;
+      }
+    }
+
+    function resetIdleLockTimer() {
+      clearIdleLockTimer();
+      if (vaultUnlocked && !vaultSessionPersistent) {
+        idleLockTimer = setTimeout(function() {
+          if (vaultUnlocked && !vaultSessionPersistent) {
+            lockVault('Vault auto-locked after 30 minutes of inactivity');
+          }
+        }, IDLE_LOCK_MS);
+      }
+    }
+
+    window.miNotifyChildActivity = function() {
+      resetIdleLockTimer();
+    };
+
+    async function fetchVaultKeyEnvelope(forceFresh) {
+      if (vaultKeyEnvelopeCache && !forceFresh) return vaultKeyEnvelopeCache;
+      const res = await fetch(VAULT_KEY_URL + '?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Could not load vault key envelope.');
+      const env = await res.json();
+      if (!env || env.v !== 2 || env.kdf !== 'PBKDF2-SHA256' || typeof env.iter !== 'number' || env.iter < 100000) {
+        throw new Error('Unsupported vault key format.');
+      }
+      vaultKeyEnvelopeCache = env;
+      return env;
+    }
+
+    async function unwrapVaultKey(password, env) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('SECURE_CONTEXT_REQUIRED');
+      }
+      const enc = new TextEncoder();
+      const passKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const kek = await crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: b64ToBytes(env.salt),
+          iterations: env.iter,
+          hash: 'SHA-256'
+        },
+        passKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['unwrapKey']
+      );
+      try {
+        return await crypto.subtle.unwrapKey(
+          'raw',
+          b64ToBytes(env.wrappedKey),
+          kek,
+          {
+            name: 'AES-GCM',
+            iv: b64ToBytes(env.iv),
+            additionalData: enc.encode('mi-vault-key-v2:' + env.vaultId)
+          },
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+      } catch (e) {
+        throw new Error('INVALID_PASSWORD');
+      }
+    }
+
+    async function fetchAndDecryptGuide(guide, overrideKey) {
       if (decryptedCache[guide.id]) return decryptedCache[guide.id];
 
-      const filePath = getGuideFile(guide);
-      const res = await fetch(filePath + '?v=' + Date.now());
-      if (!res.ok) throw new Error('Could not find encrypted file: ' + filePath);
-      const cipherText = (await res.text()).trim();
+      const key = overrideKey || activeVaultKey;
+      if (!key) throw new Error('VAULT_LOCKED');
+      if (!window.crypto || !window.crypto.subtle) throw new Error('SECURE_CONTEXT_REQUIRED');
 
-      const bytes = CryptoJS.AES.decrypt(cipherText, password);
-      let plainText = '';
-      try { plainText = bytes.toString(CryptoJS.enc.Utf8); }
+      const filePath = getGuideFile(guide);
+      const res = await fetch(filePath + '?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Could not find encrypted file: ' + filePath);
+
+      let env;
+      try { env = JSON.parse((await res.text()).trim()); }
       catch (e) { throw new Error('INVALID_PASSWORD'); }
-      if (!plainText) throw new Error('INVALID_PASSWORD');
+      if (!env || env.v !== 2 || env.id !== guide.id || !env.iv || !env.ct) {
+        throw new Error('INVALID_PASSWORD');
+      }
+
+      let plainBuf;
+      try {
+        plainBuf = await crypto.subtle.decrypt(
+          {
+            name: 'AES-GCM',
+            iv: b64ToBytes(env.iv),
+            additionalData: new TextEncoder().encode('mi-guide-v2:' + guide.id)
+          },
+          key,
+          b64ToBytes(env.ct)
+        );
+      } catch (e) {
+        throw new Error('INVALID_PASSWORD');
+      }
 
       let parsed;
-      try { parsed = JSON.parse(plainText); }
+      try { parsed = JSON.parse(new TextDecoder().decode(plainBuf)); }
       catch (e) { throw new Error('INVALID_PASSWORD'); }
-      if (!parsed || parsed.ok !== MAGIC_HEADER || typeof parsed.html !== 'string') {
+      if (!parsed || parsed.ok !== MAGIC_HEADER_V2 || parsed.id !== guide.id || typeof parsed.html !== 'string') {
         throw new Error('INVALID_PASSWORD');
       }
 
@@ -2852,6 +3027,14 @@
       errBox.style.display = 'none';
       if (!password) return;
 
+      const now = Date.now();
+      if (now < unlockCooldownUntil) {
+        const waitSec = Math.max(1, Math.ceil((unlockCooldownUntil - now) / 1000));
+        errBox.textContent = 'Too many incorrect attempts. Please wait ' + waitSec + 's before trying again.';
+        errBox.style.display = 'block';
+        return;
+      }
+
       const catalog = getCatalog();
       if (catalog.length === 0) {
         errBox.textContent = 'No guides found in catalog.js yet.';
@@ -2863,24 +3046,47 @@
       btn.textContent = 'Unlocking...';
 
       try {
-        await fetchAndDecryptGuide(catalog[0], password);
-        activePassword = password;
+        const env = await fetchVaultKeyEnvelope(true);
+        const vmkKey = await unwrapVaultKey(password, env);
+        await fetchAndDecryptGuide(catalog[0], vmkKey);
+
+        failedUnlockAttempts = 0;
+        unlockCooldownUntil = 0;
+        activeVaultKey = vmkKey;
+        activeVaultId = env.vaultId;
+        vaultSessionPersistent = Boolean(remember);
+
+        try {
+          localStorage.removeItem(LEGACY_PASS_KEY);
+          sessionStorage.removeItem(LEGACY_PASS_KEY);
+        } catch (err) {}
 
         if (remember) {
-          localStorage.setItem(PASS_STORAGE_KEY, password);
+          clearIdleLockTimer();
+          await idbSaveVaultKey(vmkKey, env.vaultId, Date.now() + VAULT_KEY_TTL_MS);
         } else {
-          // Keep passcode in memory only when "Keep unlocked" is unchecked
-          localStorage.removeItem(PASS_STORAGE_KEY);
-          sessionStorage.removeItem(PASS_STORAGE_KEY);
+          await idbClearVaultKey();
         }
         input.value = '';
         setPassVisibility(false);
 
         openHub();
+        if (!remember) resetIdleLockTimer();
       } catch (err) {
-        errBox.textContent = err.message === 'INVALID_PASSWORD'
-          ? 'Incorrect passcode. Please check #interactive-web-vault in Discord for the current Inner Circle passcode.'
-          : 'Setup note: ' + err.message;
+        if (err.message === 'INVALID_PASSWORD') {
+          failedUnlockAttempts++;
+          let msg = 'Incorrect passcode. Please check #interactive-web-vault in Discord for the current Inner Circle passcode.';
+          if (failedUnlockAttempts >= 3) {
+            const backoffSec = Math.min(30, Math.pow(2, failedUnlockAttempts - 2));
+            unlockCooldownUntil = Date.now() + backoffSec * 1000;
+            msg += ' (Cooldown: ' + backoffSec + 's)';
+          }
+          errBox.textContent = msg;
+        } else if (err.message === 'SECURE_CONTEXT_REQUIRED') {
+          errBox.textContent = 'Secure HTTPS connection required for Web Crypto vault decryption. Please visit https://muslimsinvite.com/.';
+        } else {
+          errBox.textContent = 'Setup note: ' + err.message;
+        }
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
@@ -2908,13 +3114,23 @@
       renderGuides();
     }
 
-    function lockVault() {
+    function lockVault(customToastMsg) {
       vaultUnlocked = false;
-      activePassword = '';
+      activeVaultKey = null;
+      activeVaultId = '';
+      vaultSessionPersistent = false;
       vaultSubFilter = 'all';
-      localStorage.removeItem(PASS_STORAGE_KEY);
-      sessionStorage.removeItem(PASS_STORAGE_KEY);
+      clearIdleLockTimer();
+      idbClearVaultKey();
+      try {
+        localStorage.removeItem(LEGACY_PASS_KEY);
+        sessionStorage.removeItem(LEGACY_PASS_KEY);
+      } catch (e) {}
       for (const k in decryptedCache) delete decryptedCache[k];
+
+      if (readerIsOpen) {
+        closeReader(true);
+      }
 
       const input = document.getElementById('vault-pass');
       if (input) input.value = '';
@@ -2933,7 +3149,7 @@
       document.getElementById('tab-lock-open').style.display = 'none';
       syncVaultSubFilterButtons();
       switchSection('home');
-      showToast('Vault locked');
+      showToast(customToastMsg || 'Vault locked');
     }
 
     function syncVaultSubFilterButtons() {
@@ -3148,15 +3364,19 @@
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Opening...'; }
 
       try {
-        const rawHtml = await fetchAndDecryptGuide(guide, activePassword);
+        const rawHtml = await fetchAndDecryptGuide(guide);
         const fullTitle = '#' + guide.number + ' · ' + guide.title;
-        openInReader(rawHtml, guide.id, fullTitle, fullTitle, 'Encrypted Session', null, {
+        openInReader(rawHtml, guide.id, fullTitle, fullTitle, 'AES-256-GCM Session', null, {
           scope: 'vault',
           id: guide.id,
           label: fullTitle
         }, false);
       } catch (err) {
-        alert('Could not decrypt this guide. Please check that ' + getGuideFile(guide) + ' was encrypted with the current passcode.');
+        if (err && err.message === 'VAULT_LOCKED') {
+          lockVault('Session expired — please unlock again');
+        } else {
+          alert('Could not decrypt this guide. If the vault passcode was rotated, please lock and unlock with the latest passcode from Discord.');
+        }
       } finally {
         if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
       }
@@ -3165,6 +3385,16 @@
     /* ---------- INIT & URL ROUTING ---------- */
     window.addEventListener('DOMContentLoaded', async function() {
       applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+
+      // Scrub any legacy plaintext passcodes from older versions immediately
+      try {
+        localStorage.removeItem(LEGACY_PASS_KEY);
+        sessionStorage.removeItem(LEGACY_PASS_KEY);
+      } catch (e) {}
+
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
+        window.addEventListener(ev, resetIdleLockTimer, { passive: true });
+      });
 
       const ua = navigator.userAgent || '';
       const isInApp = /Instagram|FBAN|FBAV|TikTok|Snapchat/i.test(ua);
@@ -3190,17 +3420,23 @@
       const liveSurahs = getSurahs().filter(function(s) { return isSurahLive(s[0]); }).length;
       setQuranFilter(liveSurahs >= 114 ? 'all' : 'live');
 
-      const savedPass = localStorage.getItem(PASS_STORAGE_KEY);
-      if (savedPass && catalog.length > 0) {
+      const storedRec = await idbLoadVaultKey();
+      if (storedRec && storedRec.key && catalog.length > 0) {
         try {
-          await fetchAndDecryptGuide(catalog[0], savedPass);
-          activePassword = savedPass;
+          const validKey = storedRec.key.extractable === false &&
+            typeof storedRec.expiresAt === 'number' &&
+            storedRec.expiresAt > Date.now();
+          if (!validKey) throw new Error('EXPIRED_KEY');
+          const env = await fetchVaultKeyEnvelope(true);
+          if (storedRec.vaultId !== env.vaultId) throw new Error('ROTATED_VAULT');
+          await fetchAndDecryptGuide(catalog[0], storedRec.key);
+          activeVaultKey = storedRec.key;
+          activeVaultId = env.vaultId;
+          vaultSessionPersistent = true;
           openHub();
         } catch (e) {
-          localStorage.removeItem(PASS_STORAGE_KEY);
+          await idbClearVaultKey();
         }
-      } else {
-        sessionStorage.removeItem(PASS_STORAGE_KEY);
       }
 
       const params = new URLSearchParams(window.location.search);
