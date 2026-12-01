@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v5';
+const CACHE_NAME = 'muslims-invite-pwa-v6';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -32,6 +32,11 @@ self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never cache encrypted Inner Circle vault files or wrapped key envelopes in SW cache
+  if (url.pathname.startsWith('/guides/') && (url.pathname.endsWith('.enc') || url.pathname.endsWith('vault-key.json'))) {
+    return;
+  }
 
   // Network-first so new Surahs & Vault drops appear immediately, falling back to cache if offline
   event.respondWith(
