@@ -971,16 +971,16 @@
                 <circle cx="180" cy="180" r="88" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
 
                 <!-- Subtle starlight ticks -->
-                <line x1="180" y1="18" x2="180" y2="34" stroke="var(--outline)" stroke-width="1.5" />
-                <line x1="342" y1="180" x2="326" y2="180" stroke="var(--outline)" stroke-width="1.5" />
-                <line x1="180" y1="342" x2="180" y2="326" stroke="var(--outline)" stroke-width="1.5" />
-                <line x1="18" y1="180" x2="34" y2="180" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="180" y1="36" x2="180" y2="43" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="324" y1="180" x2="317" y2="180" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="180" y1="324" x2="180" y2="317" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="36" y1="180" x2="43" y2="180" stroke="var(--outline)" stroke-width="1.5" />
 
-                <!-- Labels on compass -->
-                <text x="180" y="50" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">NIGHTFALL</text>
-                <text x="315" y="184" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">MIDNIGHT</text>
-                <text x="180" y="318" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">DAWN</text>
-                <text x="45" y="184" text-anchor="start" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">DAYTIME</text>
+                <!-- Labels on compass (cleanly outside r=133 outer ring) -->
+                <text x="180" y="22" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">NIGHTFALL</text>
+                <text x="342" y="180" text-anchor="middle" dominant-baseline="central" transform="rotate(90 342 180)" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">MIDNIGHT</text>
+                <text x="180" y="346" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">DAWN</text>
+                <text x="18" y="180" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18 180)" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">DAYTIME</text>
 
                 <!-- Base inactive track (circumference for r=126 is ~791.68) -->
                 <circle cx="180" cy="180" r="126" fill="none" stroke="var(--surface-container-high)" stroke-width="14" />
@@ -1657,7 +1657,11 @@
       if (window.scrollama) {
         const sc = scrollama();
         sc.setup({ step: '#scrolly-steps .step', offset: 0.55 }).onStepEnter(({ index }) => activateStep(index));
-        window.addEventListener('resize', sc.resize);
+        let scResizeRaf = 0;
+        window.addEventListener('resize', () => {
+          if (scResizeRaf) return;
+          scResizeRaf = requestAnimationFrame(() => { scResizeRaf = 0; sc.resize(); });
+        }, { passive: true });
       } else {
         const io = new IntersectionObserver(
           (entries) => {
