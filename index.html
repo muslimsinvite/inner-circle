@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-title" content="Muslims Invite">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182642'/%3E%3Cpath d='M9 22.5v-11A2.5 2.5 0 0 1 11.5 9H23v14H11.5a2.5 2.5 0 0 1 0-5H23' fill='none' stroke='%23FAF5EC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 13h6M13 16h4' fill='none' stroke='%23F0C165' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +61,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <script src="catalog.js"></script>
   <script src="quran-catalog.js"></script>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('mi_vault_theme_v1');
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', '#182442');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       /* Animations3: Parchment Editorial (Light Mode — Never #FFFFFF or #000000) */
@@ -106,6 +118,7 @@
       --radius-pill: 9999px;
       --radius-card: 20px;
       --radius-lg: 24px;
+      --ease-kinetic: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
@@ -144,7 +157,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 90%; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
@@ -153,6 +166,16 @@
       -webkit-font-smoothing: antialiased;
       transition: background 180ms ease, color 180ms ease;
     }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: fixed; left: -9999px; top: 0.75rem; z-index: 10099;
+      background: var(--btn-dark-bg); color: var(--btn-dark-ink);
+      padding: 0.55rem 1.05rem; border-radius: var(--radius-pill);
+      font-family: var(--font-display); font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+    }
+    .skip-link:focus { left: 0.75rem; }
 
     /* Accessible Focus Ring Globally */
     :focus-visible {
@@ -169,23 +192,49 @@
       position: sticky; top: 0; z-index: 100;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
-      transition: background 180ms ease;
+      transition: background 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(246, 239, 228, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 24px rgba(35, 31, 32, 0.06);
+    }
+    html[data-theme="dark"] .site-header.is-scrolled {
+      background: rgba(24, 36, 66, 0.86);
+      box-shadow: 0 8px 28px rgba(6, 11, 24, 0.42);
     }
     .top-nav {
-      height: 60px; max-width: 1320px; margin: 0 auto; padding: 0 1.5rem;
+      height: 58px; max-width: 1320px; margin: 0 auto; padding: 0 1.5rem;
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
     .brand-link {
-      display: inline-flex; align-items: center; gap: 0.55rem;
+      display: inline-flex; align-items: center; gap: 0.6rem;
       text-decoration: none; color: var(--ink);
-      font-family: var(--font-serif); font-size: 1.42rem; font-weight: 700;
-      letter-spacing: -0.015em; cursor: pointer;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .brand-logo-img {
+      height: 27px; width: auto; display: block; opacity: 0.92;
+      transition: opacity 180ms ease, filter 180ms ease, transform 200ms var(--ease-kinetic);
+    }
+    .brand-link:hover .brand-logo-img {
+      opacity: 1; transform: translateY(-1px);
+    }
+    html[data-theme="dark"] .brand-logo-img {
+      filter: brightness(0) invert(1) sepia(14%) saturate(220%) hue-rotate(350deg) brightness(98%);
+      opacity: 0.95;
+    }
+    .footer-brand {
+      display: inline-flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+    }
+    .footer-logo-img {
+      height: 19px; opacity: 0.82;
     }
     .brand-badge {
-      font-family: var(--font-body); font-size: 0.68rem; font-weight: 600;
+      font-family: var(--font-body); font-size: 0.74rem; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--ink-muted); background: var(--surface-variant);
-      padding: 0.18rem 0.55rem; border-radius: var(--radius-pill); margin-left: 0.15rem;
+      padding: 0.2rem 0.58rem; border-radius: var(--radius-pill); margin-left: 0.1rem;
     }
     .nav-actions { display: flex; align-items: center; gap: 0.45rem; }
 
@@ -215,8 +264,8 @@
     html[data-theme="dark"] .sec-tab.active .sec-live-dot { background: #144D2E; }
     .sec-tab.active #tab-lock-open { color: var(--chip-active-ink) !important; }
     .sec-count-badge {
-      font-size: 0.72rem; font-weight: 600;
-      padding: 0.08rem 0.45rem; border-radius: var(--radius-pill);
+      font-size: 0.76rem; font-weight: 600;
+      padding: 0.08rem 0.48rem; border-radius: var(--radius-pill);
       background: var(--surface-variant); color: var(--ink-muted);
     }
     .sec-tab.active .sec-count-badge {
@@ -266,40 +315,67 @@
     .page-view.is-visible { display: block; }
 
     /* ---------- HOME: LOCK SCREEN HERO ---------- */
+    #lock-screen { position: relative; overflow: hidden; }
     .landing-main {
+      position: relative; z-index: 1;
       max-width: 1120px; width: 100%; margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 2.85rem 1.5rem 4rem;
       display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    #lock-screen::before {
+      content: '';
+      position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: min(980px, 130vw); height: 520px;
+      pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 48% 58% at 28% 36%, rgba(213, 155, 45, 0.14), transparent 70%),
+        radial-gradient(ellipse 46% 54% at 72% 44%, rgba(24, 38, 66, 0.08), transparent 72%);
+      animation: miAmbientDrift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    html[data-theme="dark"] #lock-screen::before {
+      background:
+        radial-gradient(ellipse 50% 60% at 28% 36%, rgba(240, 193, 101, 0.13), transparent 70%),
+        radial-gradient(ellipse 48% 56% at 74% 46%, rgba(114, 154, 232, 0.12), transparent 72%);
     }
     .hero-kicker {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-display); font-size: 0.72rem; font-weight: 600;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.12em;
       color: var(--ink-secondary); background: var(--surface-variant);
       border: 1px solid var(--border);
-      padding: 0.36rem 0.95rem; border-radius: var(--radius-pill); margin-bottom: 1.25rem;
+      padding: 0.36rem 0.95rem; border-radius: var(--radius-pill); margin-bottom: 1.2rem;
+      animation: miFadeUp 520ms var(--ease-kinetic) 0ms both;
     }
     .hero-h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.75rem, 1.8rem + 4.4vw, 5.1rem);
-      font-weight: 600; line-height: 1.02; letter-spacing: -0.025em;
+      font-size: clamp(2.55rem, 1.7rem + 4vw, 4.7rem);
+      font-weight: 600; line-height: 1.03; letter-spacing: -0.025em;
       margin: 0 0 0.75rem 0; max-width: 14ch; color: var(--ink);
+      animation: miFadeUp 540ms var(--ease-kinetic) 65ms both;
     }
     .hero-star-rule {
       display: flex; align-items: center; justify-content: center; gap: 12px;
       width: 240px; max-width: 70%; margin: 0.2rem auto 1rem;
+      animation: miFadeUp 520ms var(--ease-kinetic) 120ms both;
     }
     .hero-star-rule span { flex: 1; height: 1px; background: var(--border-strong); opacity: 0.7; }
     .hero-grad-word {
       background: var(--hero-grad);
+      background-size: 200% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: miGradFlow 9s ease-in-out infinite;
     }
     .hero-sub {
-      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
-      color: var(--ink-muted); max-width: 54ch; margin: 0 0 1.75rem 0;
+      font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.12rem);
+      color: var(--ink-muted); max-width: 54ch; margin: 0 0 1.65rem 0;
+      animation: miFadeUp 520ms var(--ease-kinetic) 170ms both;
     }
 
-    .unlock-capsule-wrap { width: 100%; max-width: 500px; margin-bottom: 0.65rem; }
+    .unlock-capsule-wrap {
+      width: 100%; max-width: 500px; margin-bottom: 0.65rem;
+      animation: miFadeUp 520ms var(--ease-kinetic) 225ms both;
+    }
     .unlock-capsule {
       display: flex; align-items: center; gap: 0.4rem;
       background: var(--surface); border: 1.5px solid var(--border-strong);
@@ -337,24 +413,35 @@
     .lock-error {
       display: none; max-width: 500px; width: 100%; margin-top: 0.85rem;
       padding: 0.8rem 1.1rem; background: var(--error-bg); color: var(--error);
-      border-radius: 14px; font-size: 0.875rem; text-align: left;
+      border-radius: 14px; font-size: 0.88rem; text-align: left;
+      border: 1px solid transparent;
+    }
+    .lock-error.is-info {
+      background: var(--surface-variant);
+      color: var(--ink);
+      border-color: var(--border-strong);
     }
 
     /* Above-the-fold Free Sample Playbook & Quick Entry */
     .sample-callout {
-      width: 100%; max-width: 780px; margin-top: 1.5rem;
+      width: 100%; max-width: 780px; margin-top: 1.45rem;
       background: var(--card-tint-0); border: 1px solid var(--border);
       border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 1rem; text-align: left;
+      animation: miFadeUp 540ms var(--ease-kinetic) 280ms both;
+      transition: transform 240ms var(--ease-kinetic), box-shadow 240ms var(--ease-kinetic), border-color 200ms ease;
+    }
+    .sample-callout:hover {
+      transform: translateY(-2px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
     }
     .sample-callout-meta { flex: 1; min-width: 240px; }
     .sample-pill {
       display: inline-flex; align-items: center; gap: 0.35rem;
       background: var(--accent-green-soft); color: var(--accent-green);
-      font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      padding: 0.22rem 0.7rem; border-radius: var(--radius-pill); margin-bottom: 0.45rem;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0.24rem 0.72rem; border-radius: var(--radius-pill); margin-bottom: 0.45rem;
     }
     .sample-callout h2 {
       font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600;
@@ -370,6 +457,7 @@
     .hero-cta-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
       gap: 0.7rem; margin-top: 1.25rem;
+      animation: miFadeUp 540ms var(--ease-kinetic) 335ms both;
     }
     .hero-cta-row .pill-btn { height: 42px; padding: 0 1.25rem; font-size: 0.88rem; }
 
@@ -397,6 +485,10 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); padding: 1.45rem;
       display: flex; flex-direction: column; gap: 0.8rem;
+      transition: transform 240ms var(--ease-kinetic), box-shadow 240ms var(--ease-kinetic), border-color 200ms ease;
+    }
+    .overview-card:hover {
+      transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
     }
     .overview-icon-box {
       width: 44px; height: 44px; border-radius: 14px;
@@ -498,10 +590,16 @@
       border-radius: var(--radius-card); padding: 1.35rem; min-height: 220px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
       border: 1px solid var(--border); cursor: pointer;
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      transition: transform 240ms var(--ease-kinetic), box-shadow 240ms var(--ease-kinetic), border-color 200ms ease;
     }
     .notebook-card:hover:not(.is-upcoming) {
-      transform: translateY(-2px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
+      transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
+    }
+    .notebook-card:hover:not(.is-upcoming) .nb-icon-circle {
+      transform: scale(1.06);
+    }
+    .notebook-card:hover:not(.is-upcoming) .nb-open-text svg {
+      transform: translateX(3px);
     }
     .notebook-card.is-upcoming {
       background: var(--surface); border: 1px solid var(--border);
@@ -525,6 +623,7 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
       font-variant-numeric: tabular-nums;
+      transition: transform 220ms var(--ease-kinetic);
     }
     .nb-arabic-title {
       font-family: var(--font-arabic); font-size: 1.45rem; line-height: 1.4;
@@ -532,9 +631,9 @@
     }
     .nb-reel-pill {
       display: inline-flex; align-items: center; gap: 0.3rem; height: 30px;
-      padding: 0 0.7rem; border-radius: var(--radius-pill);
+      padding: 0 0.72rem; border-radius: var(--radius-pill);
       background: var(--card-icon-bg); color: var(--ink-secondary);
-      font-size: 0.76rem; font-weight: 500; text-decoration: none;
+      font-size: 0.8rem; font-weight: 500; text-decoration: none;
     }
     .nb-reel-pill:hover { background: var(--bg); color: var(--ink); }
 
@@ -565,7 +664,7 @@
     }
     .nb-footer {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.5rem; padding-top: 0.7rem; font-size: 0.78rem; color: var(--ink-muted);
+      gap: 0.5rem; padding-top: 0.7rem; font-size: 0.8rem; color: var(--ink-muted);
     }
     .nb-meta-left { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .nb-saved-pill {
@@ -574,12 +673,13 @@
     }
     .nb-open-text {
       display: inline-flex; align-items: center; gap: 0.25rem;
-      font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; color: var(--ink);
+      font-family: var(--font-display); font-weight: 600; font-size: 0.84rem; color: var(--ink);
     }
+    .nb-open-text svg { transition: transform 200ms var(--ease-kinetic); }
     .upcoming-badge {
-      font-family: var(--font-display); font-size: 0.72rem; font-weight: 500;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 500;
       color: var(--ink-muted); background: var(--surface-variant);
-      padding: 0.22rem 0.6rem; border-radius: var(--radius-pill);
+      padding: 0.22rem 0.62rem; border-radius: var(--radius-pill);
     }
 
     /* List Table View */
@@ -619,7 +719,10 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); padding: 1.6rem;
       display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
+      transition: transform 240ms var(--ease-kinetic), border-color 180ms ease, box-shadow 220ms var(--ease-kinetic);
+    }
+    .roadmap-card:hover {
+      transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
     }
     .roadmap-card.is-highlighted {
       border-color: var(--accent-blue);
@@ -632,8 +735,8 @@
       display: inline-flex; align-items: center; gap: 0.45rem; width: fit-content;
       background: var(--surface-variant); color: var(--ink-secondary);
       border: 1px solid var(--border);
-      font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
       padding: 0.26rem 0.78rem; border-radius: var(--radius-pill); margin-bottom: 0.75rem;
     }
     .roadmap-card h2 {
@@ -683,12 +786,17 @@
     /* ---------- FLOATING BACK TO TOP & TOAST ---------- */
     #back-to-top {
       position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90;
-      display: none; height: 42px; padding: 0 1rem;
+      display: inline-flex; height: 42px; padding: 0 1rem;
       border-radius: var(--radius-pill);
       background: var(--btn-dark-bg); color: var(--btn-dark-ink);
-      border: none; font-family: var(--font-display); font-size: 0.82rem; font-weight: 500;
+      border: none; font-family: var(--font-display); font-size: 0.84rem; font-weight: 500;
       cursor: pointer; align-items: center; gap: 0.35rem;
       box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 220ms var(--ease-kinetic), transform 220ms var(--ease-kinetic);
+    }
+    #back-to-top.is-shown {
+      opacity: 1; transform: translateY(0); pointer-events: auto;
     }
     .mi-toast {
       position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(16px);
@@ -714,6 +822,7 @@
       background: var(--bg); color: var(--ink);
       border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 1.75rem; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      animation: miModalIn 240ms var(--ease-kinetic) both;
     }
     .install-sheet-head {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 0.75rem;
@@ -753,6 +862,16 @@
     #reader-overlay {
       display: none; position: fixed; inset: 0; background: var(--bg);
       z-index: 9999; flex-direction: column;
+      animation: miReaderIn 240ms var(--ease-kinetic) both;
+    }
+    .reader-progress-track {
+      height: 2.5px; width: 100%; background: var(--border);
+      flex-shrink: 0; overflow: hidden;
+    }
+    .reader-progress-fill {
+      height: 100%; width: 100%; background: var(--radiant-gold);
+      transform-origin: left center; transform: scaleX(0);
+      transition: transform 90ms linear;
     }
     .reader-bar {
       height: 58px; background: var(--surface); color: var(--ink);
@@ -787,8 +906,10 @@
       .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .top-nav { padding: 0 0.85rem; gap: 0.45rem; }
-      .brand-link { font-size: 1.24rem; gap: 0.42rem; white-space: nowrap; }
+      html { font-size: 91%; }
+      .top-nav { padding: 0 0.85rem; gap: 0.45rem; height: 54px; }
+      .brand-link { gap: 0.42rem; white-space: nowrap; }
+      .brand-logo-img { height: 23px; }
       .nav-actions { gap: 0.3rem; }
       #nav-join-btn { height: 34px; padding: 0 0.78rem; font-size: 0.78rem; white-space: nowrap; }
       #btn-install-app { height: 34px; padding: 0 0.65rem; font-size: 0.76rem; }
@@ -824,22 +945,66 @@
       .sec-count-badge { font-size: 0.65rem; padding: 0.05rem 0.34rem; }
     }
     @media (max-width: 390px) {
-      .brand-link { font-size: 1.12rem; gap: 0.34rem; }
-      #nav-join-btn { padding: 0 0.68rem; font-size: 0.75rem; }
+      .brand-link { gap: 0.34rem; }
+      .brand-logo-img { height: 20px; }
+      #nav-join-btn { padding: 0 0.68rem; font-size: 0.78rem; }
+    }
+
+    /* ---------- KINETIC MOTION (GEMINI / NOTEBOOKLM EDITORIAL) ---------- */
+    @keyframes miFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes miAmbientDrift {
+      0% { transform: translateX(-50%) translate3d(-18px, 0, 0) scale(1); }
+      50% { transform: translateX(-50%) translate3d(18px, 14px, 0) scale(1.04); }
+      100% { transform: translateX(-50%) translate3d(-8px, -10px, 0) scale(0.98); }
+    }
+    @keyframes miGradFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes miModalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes miReaderIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mi-reveal {
+      opacity: 0;
+      transform: translateY(16px) scale(0.988);
+      transition: opacity 460ms var(--ease-kinetic), transform 460ms var(--ease-kinetic);
+      will-change: opacity, transform;
+    }
+    .mi-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .mi-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- PERSISTENT GLOBAL HEADER + SECTION NAVIGATION RAIL -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="top-nav">
-      <a href="/" class="brand-link" onclick="event.preventDefault(); switchSection('home');">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          <path d="M8 7h8"/><path d="M8 11h6"/>
-        </svg>
-        <span>Muslims Invite</span>
+      <a href="/" class="brand-link" aria-label="Muslims Invite — Home" onclick="event.preventDefault(); switchSection('home');">
+        <img src="logo-muslims-invite.png" alt="Muslims Invite" class="brand-logo-img" width="606" height="116" decoding="async">
         <span class="brand-badge">Knowledge Hub</span>
       </a>
 
@@ -928,7 +1093,7 @@
           <form id="unlock-form" class="unlock-capsule-wrap" autocomplete="off" onsubmit="handleUnlock(event)">
             <div class="unlock-capsule">
               <svg class="icon" style="color:var(--ink-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-              <input id="vault-pass" class="capsule-input" type="password" placeholder="Enter passcode..." aria-label="Inner Circle passcode" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" required>
+              <input id="vault-pass" class="capsule-input" type="password" placeholder="Enter passcode..." aria-label="Inner Circle passcode" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" required>
               <button type="button" class="eye-toggle-btn" id="pass-eye-btn" onclick="togglePassVisibility()" aria-label="Show or hide passcode" title="Show passcode">
                 <svg class="icon-sm" id="eye-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg class="icon-sm" id="eye-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
@@ -966,7 +1131,7 @@
           <div class="hero-cta-row">
             <a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="pill-btn pill-accent">
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-              <span>Get Full 24-Playbook Passcode</span>
+              <span id="hero-cta-playbook-count">Get Full 24-Playbook Passcode</span>
             </a>
             <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="pill-btn pill-outline">
               <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -1198,7 +1363,10 @@
 
   <!-- SHARED SITE FOOTER -->
   <footer class="site-footer">
-    <span>Muslims Invite &middot; Interactive Islamic Knowledge &amp; Dawah Hub</span>
+    <div class="footer-brand">
+      <img src="logo-muslims-invite.png" alt="Muslims Invite" class="brand-logo-img footer-logo-img" width="606" height="116" loading="lazy">
+      <span>&middot; Interactive Islamic Knowledge &amp; Dawah Hub</span>
+    </div>
     <div class="footer-links">
       <button type="button" class="footer-link-btn" onclick="openAboutModal()">About &amp; Sources</button>
       <button type="button" class="footer-link-btn" onclick="openBackupModal()">Backup Progress</button>
@@ -1361,12 +1529,13 @@
         </button>
 
         <a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="pill-btn pill-primary" id="btn-sample-unlock" style="display:none; height:34px; padding:0 0.85rem; font-size:0.78rem;">
-          <span>Unlock All 24</span>
+          <span id="btn-sample-unlock-label">Unlock All 24</span>
         </a>
 
         <span class="reader-status-pill hide-xs" id="reader-mode-pill">Encrypted Session</span>
       </div>
     </div>
+    <div class="reader-progress-track" aria-hidden="true"><div class="reader-progress-fill" id="reader-progress-fill"></div></div>
     <div id="reader-mount"></div>
   </div>
 
@@ -1377,6 +1546,9 @@
     const VAULT_KEY_RECORD_ID = 'active_vmk';
     const VAULT_KEY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
     const IDLE_LOCK_MS = 30 * 60 * 1000;
+    const VAULT_SYNC_KEY = 'mi_vault_sync_event_v1';
+    const VAULT_CHECK_MIN_INTERVAL_MS = 20000;
+    const VAULT_HEARTBEAT_MS = 45000;
     const VAULT_KEY_URL = 'guides/vault-key.json';
     const MAGIC_HEADER_V2 = 'MUSLIMS_INVITE_VAULT_V2';
     const THEME_STORAGE_KEY = 'mi_vault_theme_v1';
@@ -1390,6 +1562,11 @@
     let vaultKeyEnvelopeCache = null;
     let vaultSessionPersistent = false;
     let idleLockTimer = null;
+    let lastVaultCheckAt = 0;
+    let vaultCheckInFlight = null;
+    let vaultHeartbeatTimer = null;
+    let vaultChannel = null;
+    let kineticObserver = null;
     let failedUnlockAttempts = 0;
     let unlockCooldownUntil = 0;
     let vaultUnlocked = false;
@@ -1915,7 +2092,7 @@
         '<div class="hub-welcome">' +
           '<div class="hero-kicker" style="margin-bottom:0.85rem;"><span>Knowledge Hub Roadmap</span></div>' +
           '<h1 class="hub-title">Upcoming Interactive Collections</h1>' +
-          '<p class="hub-subtitle">While all 114 Quran study companions and 24 Dawah playbooks are live today, these five interactive libraries are actively in production.</p>' +
+          '<p class="hub-subtitle">While all 114 Quran study companions and ' + getCatalog().length + ' Dawah playbooks are live today, these five interactive libraries are actively in production.</p>' +
         '</div>' +
         '<div class="roadmap-grid">' + cardsHtml + '</div>' +
         '<div class="hub-support-banner">' +
@@ -1929,6 +2106,8 @@
           '</div>' +
         '</div>';
 
+      initKineticReveals(stage);
+
       if (highlightKey) {
         const target = document.getElementById('roadmap-' + highlightKey);
         if (target && target.scrollIntoView) {
@@ -1937,10 +2116,57 @@
       }
     }
 
+    /* ---------- KINETIC SCROLL REVEAL & HEADER GLASS ELEVATION ---------- */
+    function initKineticReveals(rootEl) {
+      const scope = rootEl || document;
+      const targets = scope.querySelectorAll('.overview-card, .home-quran-strip, .notebook-card, .roadmap-card, .hub-support-banner');
+      if (!targets.length) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || typeof window.IntersectionObserver !== 'function') {
+        targets.forEach(function(el) {
+          el.classList.add('mi-reveal', 'is-revealed');
+          el.style.transitionDelay = '0ms';
+        });
+        return;
+      }
+
+      if (!kineticObserver) {
+        kineticObserver = new IntersectionObserver(function(entries) {
+          let batchIdx = 0;
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.style.transitionDelay = (Math.min(batchIdx, 5) * 40) + 'ms';
+            batchIdx++;
+            el.classList.add('is-revealed');
+            kineticObserver.unobserve(el);
+          });
+        }, { rootMargin: '0px 0px -24px 0px', threshold: 0.03 });
+      }
+
+      const vh = window.innerHeight || 800;
+      let initIdx = 0;
+      targets.forEach(function(el) {
+        if (el.classList.contains('is-revealed')) return;
+        el.classList.add('mi-reveal');
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          el.style.transitionDelay = (Math.min(initIdx, 5) * 40) + 'ms';
+          initIdx++;
+          requestAnimationFrame(function() { el.classList.add('is-revealed'); });
+        } else {
+          kineticObserver.observe(el);
+        }
+      });
+    }
+
     window.addEventListener('scroll', function() {
+      const y = window.scrollY || 0;
+      const hdr = document.getElementById('site-header');
+      if (hdr) hdr.classList.toggle('is-scrolled', y > 10);
       const btn = document.getElementById('back-to-top');
-      if (!btn) return;
-      btn.style.display = window.scrollY > 420 ? 'inline-flex' : 'none';
+      if (btn) btn.classList.toggle('is-shown', y > 420);
     }, { passive: true });
 
     /* ---------- SHARED READER BRIDGE SHIM & ANIMATIONS3 THEME PROPAGATION ---------- */
@@ -2367,6 +2593,8 @@
           '--font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif !important;' +
           '--font-arabic: "Amiri", "Noto Naskh Arabic", serif !important;' +
         '}' +
+        'html { scroll-behavior: smooth; font-size: 90%; }' +
+        '@media (max-width: 640px) { html { font-size: 92%; } }' +
         'body { background-color: var(--background) !important; color: var(--on-surface) !important; font-family: var(--font-body); }' +
         'h1, h2, .hero-title, .display-title { font-family: var(--font-headline); }' +
         'html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]), html[data-mi-theme="dark"] input:not([type="checkbox"]):not([type="radio"]), html[data-theme="dark"] textarea, html[data-mi-theme="dark"] textarea, html[data-theme="dark"] select, html[data-mi-theme="dark"] select {' +
@@ -2409,7 +2637,9 @@
         'function pingParentActivity(){var now=Date.now();if(now-miLastActPing>15000){miLastActPing=now;try{if(window.parent&&typeof window.parent.miNotifyChildActivity==="function"){window.parent.miNotifyChildActivity();}}catch(err){}}}' +
         'function markInteracted(){miUserInteracted=true;pingParentActivity();}' +
         '["pointerdown","keydown","input","change","click"].forEach(function(ev){document.addEventListener(ev,markInteracted,true);});' +
-        'window.addEventListener("scroll",pingParentActivity,{passive:true});' +
+        'var miScrollRaf=0;' +
+        'function postScrollProgress(){if(miScrollRaf)return;miScrollRaf=requestAnimationFrame(function(){miScrollRaf=0;var doc=document.documentElement;var max=Math.max(1,doc.scrollHeight-window.innerHeight);var pct=Math.min(1,Math.max(0,(window.scrollY||doc.scrollTop||0)/max));try{if(window.parent&&window.parent!==window){window.parent.postMessage({type:"mi-scroll-progress",pct:pct},"*");}}catch(err){}});}' +
+        'window.addEventListener("scroll",function(){pingParentActivity();postScrollProgress();},{passive:true});' +
         'document.addEventListener("keydown",function(e){if(e.key==="Escape"){try{if(window.parent&&typeof window.parent.miHandleChildEscape==="function"){window.parent.miHandleChildEscape();}}catch(err){}}});' +
         'window.addEventListener("message",function(e){' +
           'if(e&&e.data&&e.data.type==="mi-theme"){' +
@@ -2493,6 +2723,8 @@
       mount.appendChild(frame);
 
       const overlay = document.getElementById('reader-overlay');
+      const prog = document.getElementById('reader-progress-fill');
+      if (prog) prog.style.transform = 'scaleX(0)';
       overlay.style.display = 'flex';
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -2502,6 +2734,8 @@
     function closeReader(skipHistoryPush) {
       if (!readerIsOpen) return;
       const overlay = document.getElementById('reader-overlay');
+      const prog = document.getElementById('reader-progress-fill');
+      if (prog) prog.style.transform = 'scaleX(0)';
       overlay.style.display = 'none';
       overlay.setAttribute('aria-hidden', 'true');
       document.getElementById('reader-mount').innerHTML = '';
@@ -2550,6 +2784,16 @@
       if (readerIsOpen) closeReader();
     };
 
+    window.addEventListener('message', function(e) {
+      if (e && e.data && e.data.type === 'mi-scroll-progress' && readerIsOpen) {
+        const fill = document.getElementById('reader-progress-fill');
+        if (fill) {
+          const pct = Math.min(1, Math.max(0, Number(e.data.pct) || 0));
+          fill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+        }
+      }
+    });
+
     window.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         const anyModalOpen = ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal'].some(function(id) {
@@ -2560,6 +2804,18 @@
           closeAllModals();
         } else if (readerIsOpen) {
           closeReader();
+        }
+        return;
+      }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !readerIsOpen) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const targetSearch = activeSection === 'quran'
+          ? document.getElementById('quran-search')
+          : (vaultUnlocked ? document.getElementById('hub-search') : null);
+        if (targetSearch) {
+          e.preventDefault();
+          targetSearch.focus();
         }
       }
     });
@@ -2755,6 +3011,7 @@
       }).join('');
 
       stage.innerHTML = '<div class="notebook-grid">' + cards + '</div>';
+      initKineticReveals(stage);
     }
 
     async function launchSurah(num, btnEl, skipHistoryPush) {
@@ -2784,7 +3041,7 @@
           label: desktopTitle
         }, false);
       } catch (err) {
-        alert(err.message);
+        showToast(err && err.message ? err.message : 'Could not load Surah study guide');
       } finally {
         if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
       }
@@ -2818,7 +3075,7 @@
           true
         );
       } catch (err) {
-        alert(err.message);
+        showToast(err && err.message ? err.message : 'Could not load free sample playbook');
       } finally {
         if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
       }
@@ -2919,7 +3176,7 @@
 
     async function fetchVaultKeyEnvelope(forceFresh) {
       if (vaultKeyEnvelopeCache && !forceFresh) return vaultKeyEnvelopeCache;
-      const res = await fetch(VAULT_KEY_URL + '?v=' + Date.now(), { cache: 'no-store' });
+      const res = await fetch(VAULT_KEY_URL + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('Could not load vault key envelope.');
       const env = await res.json();
       if (!env || env.v !== 2 || env.kdf !== 'PBKDF2-SHA256' || typeof env.iter !== 'number' || env.iter < 100000) {
@@ -2927,6 +3184,95 @@
       }
       vaultKeyEnvelopeCache = env;
       return env;
+    }
+
+    function stopVaultHeartbeat() {
+      if (vaultHeartbeatTimer) {
+        clearInterval(vaultHeartbeatTimer);
+        vaultHeartbeatTimer = null;
+      }
+    }
+
+    function startVaultHeartbeat() {
+      stopVaultHeartbeat();
+      vaultHeartbeatTimer = setInterval(function() {
+        if (vaultUnlocked && document.visibilityState === 'visible') {
+          verifyActiveVaultSession(false);
+        }
+      }, VAULT_HEARTBEAT_MS);
+    }
+
+    function broadcastVaultLock(noticeMsg) {
+      const payload = { type: 'lock', ts: Date.now(), notice: noticeMsg || '' };
+      try {
+        if (vaultChannel) vaultChannel.postMessage(payload);
+      } catch (e) {}
+      try {
+        localStorage.setItem(VAULT_SYNC_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function setupCrossTabVaultSync() {
+      if (typeof window.BroadcastChannel === 'function') {
+        try {
+          vaultChannel = new BroadcastChannel('mi_vault_sync_v2');
+          vaultChannel.onmessage = function(ev) {
+            if (ev && ev.data && ev.data.type === 'lock' && vaultUnlocked) {
+              lockVault(ev.data.notice ? 'Passcode updated — vault locked' : 'Vault locked in another tab', {
+                broadcast: false,
+                lockNotice: ev.data.notice || ''
+              });
+            }
+          };
+        } catch (e) {}
+      }
+      window.addEventListener('storage', function(ev) {
+        if (ev && ev.key === VAULT_SYNC_KEY && ev.newValue && vaultUnlocked) {
+          try {
+            const data = JSON.parse(ev.newValue);
+            if (data && data.type === 'lock') {
+              lockVault(data.notice ? 'Passcode updated — vault locked' : 'Vault locked in another tab', {
+                broadcast: false,
+                lockNotice: data.notice || ''
+              });
+            }
+          } catch (e) {}
+        }
+      });
+    }
+
+    function showLockNotice(msg, isInfo) {
+      const errBox = document.getElementById('lock-error');
+      if (!errBox) return;
+      errBox.classList.toggle('is-info', Boolean(isInfo));
+      errBox.textContent = msg;
+      errBox.style.display = 'block';
+    }
+
+    async function verifyActiveVaultSession(forceNow) {
+      if (!vaultUnlocked || !activeVaultId) return true;
+      const now = Date.now();
+      if (!forceNow && (now - lastVaultCheckAt) < VAULT_CHECK_MIN_INTERVAL_MS) return true;
+      if (vaultCheckInFlight) return vaultCheckInFlight;
+
+      vaultCheckInFlight = (async function() {
+        try {
+          const remoteEnv = await fetchVaultKeyEnvelope(true);
+          lastVaultCheckAt = Date.now();
+          if (remoteEnv && remoteEnv.vaultId && remoteEnv.vaultId !== activeVaultId) {
+            const notice = 'The Inner Circle passcode was updated. Please enter the latest passcode from #interactive-web-vault in Discord.';
+            lockVault('Passcode updated — please re-unlock', { broadcast: true, lockNotice: notice });
+            return false;
+          }
+          return true;
+        } catch (e) {
+          // Transient offline/network hiccup: do not falsely lock an active reader
+          return true;
+        } finally {
+          vaultCheckInFlight = null;
+        }
+      })();
+      return vaultCheckInFlight;
     }
 
     async function unwrapVaultKey(password, env) {
@@ -3024,6 +3370,7 @@
       const remember = document.getElementById('remember-pass').checked;
       const password = input.value.trim();
 
+      errBox.classList.remove('is-info');
       errBox.style.display = 'none';
       if (!password) return;
 
@@ -3096,6 +3443,8 @@
 
     function openHub() {
       vaultUnlocked = true;
+      lastVaultCheckAt = Date.now();
+      startVaultHeartbeat();
       const lockScreen = document.getElementById('lock-screen');
       const vaultHub = document.getElementById('vault-hub');
       lockScreen.style.display = 'none';
@@ -3114,19 +3463,26 @@
       renderGuides();
     }
 
-    function lockVault(customToastMsg) {
+    function lockVault(customToastMsg, opts) {
+      const options = opts || {};
+      const shouldBroadcast = options.broadcast !== false;
       vaultUnlocked = false;
       activeVaultKey = null;
       activeVaultId = '';
       vaultSessionPersistent = false;
       vaultSubFilter = 'all';
       clearIdleLockTimer();
+      stopVaultHeartbeat();
       idbClearVaultKey();
       try {
         localStorage.removeItem(LEGACY_PASS_KEY);
         sessionStorage.removeItem(LEGACY_PASS_KEY);
       } catch (e) {}
       for (const k in decryptedCache) delete decryptedCache[k];
+
+      if (shouldBroadcast) {
+        broadcastVaultLock(options.lockNotice || '');
+      }
 
       if (readerIsOpen) {
         closeReader(true);
@@ -3142,6 +3498,10 @@
       vaultHub.hidden = true;
       lockScreen.style.display = 'block';
       lockScreen.hidden = false;
+
+      if (options.lockNotice) {
+        showLockNotice(options.lockNotice, true);
+      }
 
       document.getElementById('nav-join-btn').style.display = 'inline-flex';
       document.getElementById('nav-lock-btn').style.display = 'none';
@@ -3354,6 +3714,7 @@
       }).join('');
 
       stage.innerHTML = '<div class="notebook-grid">' + cards + '</div>';
+      initKineticReveals(stage);
     }
 
     async function launchGuide(guideId, btnEl) {
@@ -3364,6 +3725,9 @@
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Opening...'; }
 
       try {
+        const stillValid = await verifyActiveVaultSession(true);
+        if (!stillValid) return;
+
         const rawHtml = await fetchAndDecryptGuide(guide);
         const fullTitle = '#' + guide.number + ' · ' + guide.title;
         openInReader(rawHtml, guide.id, fullTitle, fullTitle, 'AES-256-GCM Session', null, {
@@ -3375,7 +3739,10 @@
         if (err && err.message === 'VAULT_LOCKED') {
           lockVault('Session expired — please unlock again');
         } else {
-          alert('Could not decrypt this guide. If the vault passcode was rotated, please lock and unlock with the latest passcode from Discord.');
+          const stillValid = await verifyActiveVaultSession(true);
+          if (stillValid) {
+            showToast('Could not decrypt this guide — try re-unlocking with the latest Discord passcode');
+          }
         }
       } finally {
         if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
@@ -3385,6 +3752,7 @@
     /* ---------- INIT & URL ROUTING ---------- */
     window.addEventListener('DOMContentLoaded', async function() {
       applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+      setupCrossTabVaultSync();
 
       // Scrub any legacy plaintext passcodes from older versions immediately
       try {
@@ -3394,6 +3762,15 @@
 
       ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
         window.addEventListener(ev, resetIdleLockTimer, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible' && vaultUnlocked) {
+          verifyActiveVaultSession(false);
+        }
+      });
+      window.addEventListener('focus', function() {
+        if (vaultUnlocked) verifyActiveVaultSession(false);
       });
 
       const ua = navigator.userAgent || '';
@@ -3412,9 +3789,13 @@
       document.getElementById('view-list-btn').setAttribute('aria-pressed', activeView === 'list' ? 'true' : 'false');
 
       const catalog = getCatalog();
-      const lockBadge = document.getElementById('lock-guide-count');
-      if (lockBadge && catalog.length > 0) {
-        lockBadge.textContent = catalog.length + ' Interactive Playbooks · 1 Free Sample';
+      if (catalog.length > 0) {
+        const lockBadge = document.getElementById('lock-guide-count');
+        if (lockBadge) lockBadge.textContent = catalog.length + ' Interactive Playbooks · 1 Free Sample';
+        const heroCtaLabel = document.getElementById('hero-cta-playbook-count');
+        if (heroCtaLabel) heroCtaLabel.textContent = 'Get Full ' + catalog.length + '-Playbook Passcode';
+        const sampleUnlockLabel = document.getElementById('btn-sample-unlock-label');
+        if (sampleUnlockLabel) sampleUnlockLabel.textContent = 'Unlock All ' + catalog.length;
       }
 
       const liveSurahs = getSurahs().filter(function(s) { return isSurahLive(s[0]); }).length;
@@ -3435,9 +3816,20 @@
           vaultSessionPersistent = true;
           openHub();
         } catch (e) {
-          await idbClearVaultKey();
+          const code = e && e.message ? e.message : '';
+          if (code === 'EXPIRED_KEY' || code === 'ROTATED_VAULT' || code === 'INVALID_PASSWORD') {
+            await idbClearVaultKey();
+            if (code === 'ROTATED_VAULT') {
+              showLockNotice('The Inner Circle passcode was updated. Please enter the latest passcode from #interactive-web-vault in Discord.', true);
+            }
+          } else {
+            // Preserve valid 7-day key during brief offline / network hiccups
+            showToast('Offline — reconnect to verify Inner Circle session');
+          }
         }
       }
+
+      initKineticReveals(document);
 
       const params = new URLSearchParams(window.location.search);
       const urlSection = params.get('section');

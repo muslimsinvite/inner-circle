@@ -1,8 +1,9 @@
-const CACHE_NAME = 'muslims-invite-pwa-v6';
+const CACHE_NAME = 'muslims-invite-pwa-v7';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/logo-muslims-invite.png',
   '/quran-editorial.css',
   '/catalog.js',
   '/quran-catalog.js'
