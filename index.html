@@ -997,15 +997,21 @@
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes miStageIn {
+      from { opacity: 0.78; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mi-stage-in {
+      animation: miStageIn 200ms var(--ease-kinetic) both;
+    }
     .mi-reveal {
-      opacity: 0;
-      transform: translateY(16px) scale(0.988);
-      transition: opacity 460ms var(--ease-kinetic), transform 460ms var(--ease-kinetic);
-      will-change: opacity, transform;
+      opacity: 0.18;
+      transform: translateY(12px);
+      transition: opacity 280ms var(--ease-kinetic), transform 280ms var(--ease-kinetic);
     }
     .mi-reveal.is-revealed {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1014,6 +1020,9 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+      }
+      .mi-stage-in {
+        animation: none !important;
       }
       .mi-reveal {
         opacity: 1 !important;
@@ -1411,7 +1420,7 @@
   </footer>
 
   <!-- FLOATING BACK TO TOP & TOAST -->
-  <button type="button" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top">
+  <button type="button" id="back-to-top" onclick="smoothScrollToTop()" aria-label="Scroll to top">
     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
     <span>Top</span>
   </button>
@@ -2068,6 +2077,8 @@
         }
       });
 
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
       const vHome = document.getElementById('view-home');
       const vQuran = document.getElementById('view-quran');
       const vRoad = document.getElementById('view-upcoming');
@@ -2083,14 +2094,16 @@
         try { history.pushState({ section: targetSec }, '', nextUrl); } catch (e) {}
       }
 
+      const animateSwitch = targetSec !== prevSection;
       if (targetSec === 'quran') {
-        renderQuran();
+        renderQuran(animateSwitch);
+        initKineticReveals(vQuran);
       } else if (targetSec === 'roadmap') {
         renderRoadmapSection(legacyHighlight);
-      } else if (vaultUnlocked) {
-        renderGuides();
+      } else {
+        if (vaultUnlocked) renderGuides(animateSwitch);
+        initKineticReveals(vHome);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     window.addEventListener('popstate', function(e) {
@@ -2190,7 +2203,7 @@
     /* ---------- KINETIC SCROLL REVEAL & HEADER GLASS ELEVATION ---------- */
     function initKineticReveals(rootEl) {
       const scope = rootEl || document;
-      const targets = scope.querySelectorAll('.overview-card, .home-quran-strip, .notebook-card, .roadmap-card, .hub-support-banner');
+      const targets = scope.querySelectorAll('.overview-card, .home-quran-strip, .roadmap-card, .hub-support-banner');
       if (!targets.length) return;
 
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2208,28 +2221,71 @@
           entries.forEach(function(entry) {
             if (!entry.isIntersecting) return;
             const el = entry.target;
-            el.style.transitionDelay = (Math.min(batchIdx, 5) * 40) + 'ms';
+            el.style.transitionDelay = (Math.min(batchIdx, 3) * 28) + 'ms';
             batchIdx++;
             el.classList.add('is-revealed');
             kineticObserver.unobserve(el);
           });
-        }, { rootMargin: '0px 0px -24px 0px', threshold: 0.03 });
+        }, { rootMargin: '220px 0px 220px 0px', threshold: 0.01 });
       }
 
       const vh = window.innerHeight || 800;
       let initIdx = 0;
       targets.forEach(function(el) {
-        if (el.classList.contains('is-revealed')) return;
+        if (el.classList.contains('is-revealed') || el.offsetParent === null) return;
         el.classList.add('mi-reveal');
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.96 && rect.bottom > 0) {
-          el.style.transitionDelay = (Math.min(initIdx, 5) * 40) + 'ms';
+        if (rect.top < vh + 200 && rect.bottom > -40) {
+          el.style.transitionDelay = (Math.min(initIdx, 3) * 28) + 'ms';
           initIdx++;
           requestAnimationFrame(function() { el.classList.add('is-revealed'); });
         } else {
           kineticObserver.observe(el);
         }
       });
+    }
+
+    let scrollTopAnimId = 0;
+    function smoothScrollToTop() {
+      if (scrollTopAnimId) {
+        cancelAnimationFrame(scrollTopAnimId);
+        scrollTopAnimId = 0;
+      }
+      const startY = window.scrollY || document.documentElement.scrollTop || 0;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || startY <= 4) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        return;
+      }
+      const duration = 420;
+      const startTime = performance.now();
+      let cancelled = false;
+      function cancelAnim() {
+        cancelled = true;
+        if (scrollTopAnimId) {
+          cancelAnimationFrame(scrollTopAnimId);
+          scrollTopAnimId = 0;
+        }
+      }
+      window.addEventListener('wheel', cancelAnim, { once: true, passive: true });
+      window.addEventListener('touchstart', cancelAnim, { once: true, passive: true });
+      window.addEventListener('pointerdown', cancelAnim, { once: true, passive: true });
+      function step(now) {
+        if (cancelled) return;
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const nextY = Math.round(startY * (1 - eased));
+        window.scrollTo({ top: nextY, left: 0, behavior: 'instant' });
+        if (t < 1) {
+          scrollTopAnimId = requestAnimationFrame(step);
+        } else {
+          scrollTopAnimId = 0;
+          window.removeEventListener('wheel', cancelAnim);
+          window.removeEventListener('touchstart', cancelAnim);
+          window.removeEventListener('pointerdown', cancelAnim);
+        }
+      }
+      scrollTopAnimId = requestAnimationFrame(step);
     }
 
     window.addEventListener('scroll', function() {
@@ -2691,6 +2747,11 @@
         'svg text[fill="var(--outline-variant)"], svg text[fill="var(--outline)"] { fill: var(--on-surface-variant) !important; }' +
         'svg rect[fill="var(--data-2)"] ~ text[fill="var(--on-primary-container)"] { fill: var(--on-secondary) !important; }' +
         '.seg-short { color: var(--on-primary) !important; }' +
+        'section[id], [id] { scroll-margin-top: 24px; }' +
+        '.btn--active, .btn--active:hover, .btn.active, .btn.active:hover { background: var(--primary) !important; color: var(--on-primary) !important; border-color: var(--primary) !important; font-weight: 600 !important; }' +
+        '.btn--active .label, .btn.active .label { color: var(--on-primary) !important; opacity: 0.9; }' +
+        '.scenario-tab.is-selected { border-color: var(--primary) !important; box-shadow: inset 0 0 0 1px var(--primary), var(--soft-shadow) !important; }' +
+        '#svg-horizontal-group, #svg-vertical-group { transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1); }' +
         '.btn-danger-armed, .btn--danger-armed, button[data-armed="true"], .btn.btn-ghost[data-armed="true"], .btn-ghost.btn-danger-armed {' +
           'background: #b42318 !important; color: #ffffff !important; border-color: #b42318 !important; opacity: 1 !important;' +
         '}' +
@@ -2808,6 +2869,17 @@
       frame.setAttribute('allow', 'clipboard-write');
       frame.setAttribute('title', desktopTitle);
       frame.onload = function() {
+        try {
+          if (frame.contentWindow) frame.contentWindow.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          if (frame.contentDocument && frame.contentDocument.documentElement) {
+            frame.contentDocument.documentElement.scrollTop = 0;
+          }
+          if (frame.contentDocument && frame.contentDocument.body) {
+            frame.contentDocument.body.scrollTop = 0;
+          }
+        } catch (e) {}
+        const prog = document.getElementById('reader-progress-fill');
+        if (prog) prog.style.transform = 'scaleX(0)';
         const loader = document.getElementById('reader-loading-el');
         if (loader) loader.style.display = 'none';
       };
@@ -2931,7 +3003,7 @@
       return Array.isArray(window.QURAN_SURAHS) ? window.QURAN_SURAHS : [];
     }
 
-    function setQuranFilter(filter) {
+    function setQuranFilter(filter, skipAnimate) {
       quranFilter = filter;
       ['live', 'all', 'Meccan', 'Medinan', 'bookmarked', 'saved'].forEach(function(key) {
         const el = document.getElementById('qtab-' + key.toLowerCase());
@@ -2941,7 +3013,7 @@
           el.setAttribute('aria-selected', act ? 'true' : 'false');
         }
       });
-      renderQuran();
+      renderQuran(!skipAnimate);
     }
 
     function setQuranViewMode(mode) {
@@ -2952,10 +3024,10 @@
       lb.classList.toggle('active', quranView === 'list');
       gb.setAttribute('aria-pressed', quranView === 'grid' ? 'true' : 'false');
       lb.setAttribute('aria-pressed', quranView === 'list' ? 'true' : 'false');
-      renderQuran();
+      renderQuran(true);
     }
 
-    function renderQuran() {
+    function renderQuran(animateStage) {
       const stage = document.getElementById('quran-stage');
       if (!stage) return;
 
@@ -3063,7 +3135,7 @@
         }).join('');
 
         stage.innerHTML =
-          '<div class="notebook-list-wrap">' +
+          '<div class="notebook-list-wrap' + (animateStage ? ' mi-stage-in' : '') + '">' +
             '<table class="notebook-table">' +
               '<thead><tr><th>Surah</th><th>Arabic</th><th>Status</th><th style="text-align:right;">Action</th></tr></thead>' +
               '<tbody>' + rows + '</tbody>' +
@@ -3104,8 +3176,7 @@
         );
       }).join('');
 
-      stage.innerHTML = '<div class="notebook-grid">' + cards + '</div>';
-      initKineticReveals(stage);
+      stage.innerHTML = '<div class="notebook-grid' + (animateStage ? ' mi-stage-in' : '') + '">' + cards + '</div>';
     }
 
     async function launchSurah(num, btnEl, skipHistoryPush) {
@@ -3511,7 +3582,7 @@
         input.value = '';
         setPassVisibility(false);
 
-        openHub();
+        openHub(true);
         if (!remember) resetIdleLockTimer();
       } catch (err) {
         if (err.message === 'INVALID_PASSWORD') {
@@ -3535,7 +3606,7 @@
       }
     }
 
-    function openHub() {
+    function openHub(shouldScrollTop) {
       vaultUnlocked = true;
       lastVaultCheckAt = Date.now();
       startVaultHeartbeat();
@@ -3554,7 +3625,11 @@
       document.getElementById('count-invite').textContent = catalog.filter(function(g) { return g.track === 'invite'; }).length;
       document.getElementById('count-refute').textContent = catalog.filter(function(g) { return g.track === 'refute'; }).length;
 
-      renderGuides();
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+      renderGuides(Boolean(shouldScrollTop));
+      initKineticReveals(vaultHub);
     }
 
     function lockVault(customToastMsg, opts) {
@@ -3636,13 +3711,13 @@
       if (heading) {
         heading.textContent = track === 'invite' ? 'Muslims Invite Notebooks' : 'Muslims Refute Notebooks';
       }
-      renderGuides();
+      renderGuides(true);
     }
 
     function toggleVaultSubFilter(kind) {
       vaultSubFilter = vaultSubFilter === kind ? 'all' : kind;
       syncVaultSubFilterButtons();
-      renderGuides();
+      renderGuides(true);
     }
 
     function setViewMode(mode) {
@@ -3654,7 +3729,7 @@
       lb.classList.toggle('active', activeView === 'list');
       gb.setAttribute('aria-pressed', activeView === 'grid' ? 'true' : 'false');
       lb.setAttribute('aria-pressed', activeView === 'list' ? 'true' : 'false');
-      renderGuides();
+      renderGuides(true);
     }
 
     function normalizeSearchText(str) {
@@ -3677,10 +3752,10 @@
       hubSortOrder = hubSortOrder === 'asc' ? 'desc' : 'asc';
       const lbl = document.getElementById('hub-sort-label');
       if (lbl) lbl.textContent = hubSortOrder === 'asc' ? 'Order: #01 \u2192 #99' : 'Newest first';
-      renderGuides();
+      renderGuides(true);
     }
 
-    function renderGuides() {
+    function renderGuides(animateStage) {
       const stage = document.getElementById('guides-stage');
       if (!stage) return;
       const query = (document.getElementById('hub-search').value || '').trim().toLowerCase();
@@ -3777,7 +3852,7 @@
         }).join('');
 
         stage.innerHTML =
-          '<div class="notebook-list-wrap">' +
+          '<div class="notebook-list-wrap' + (animateStage ? ' mi-stage-in' : '') + '">' +
             '<table class="notebook-table">' +
               '<thead><tr><th>Title</th><th>Number</th><th>Progress</th><th style="text-align:right;">Action</th></tr></thead>' +
               '<tbody>' + rows + '</tbody>' +
@@ -3817,8 +3892,7 @@
         );
       }).join('');
 
-      stage.innerHTML = '<div class="notebook-grid">' + cards + '</div>';
-      initKineticReveals(stage);
+      stage.innerHTML = '<div class="notebook-grid' + (animateStage ? ' mi-stage-in' : '') + '">' + cards + '</div>';
     }
 
     async function launchGuide(guideId, btnEl) {
@@ -3903,7 +3977,7 @@
       }
 
       const liveSurahs = getSurahs().filter(function(s) { return isSurahLive(s[0]); }).length;
-      setQuranFilter(liveSurahs >= 114 ? 'all' : 'live');
+      setQuranFilter(liveSurahs >= 114 ? 'all' : 'live', true);
 
       const storedRec = await idbLoadVaultKey();
       if (storedRec && storedRec.key && catalog.length > 0) {
