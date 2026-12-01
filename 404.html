@@ -164,6 +164,16 @@
     .pill-tonal:hover { background: var(--surface-hover); }
     .pill-outline { background: transparent; color: var(--ink); border-color: var(--border-strong); }
     .pill-outline:hover { background: var(--surface-variant); }
+    .nav-right {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .icon-circle-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid transparent;
+      background: transparent; color: var(--ink-secondary);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-circle-btn:hover { background: var(--surface-variant); color: var(--ink); }
+    .icon { width: 18px; height: 18px; display: inline-block; }
     .site-footer {
       max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.25rem 1.5rem;
       border-top: 1px solid var(--border);
@@ -193,7 +203,13 @@
         <img src="/logo-muslims-invite.png" alt="Muslims Invite" class="brand-logo-img" width="606" height="116" decoding="async">
         <span class="brand-badge">Knowledge Hub</span>
       </a>
-      <a href="/?section=quran" class="pill-btn pill-tonal nav-quran-btn" style="height:36px; padding:0 1rem; font-size:0.83rem;">Free Quran Library</a>
+      <div class="nav-right">
+        <button type="button" class="icon-circle-btn" id="btn-404-theme" onclick="toggle404Theme()" aria-label="Toggle Light or Dark Mode" title="Switch Theme">
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="/?section=quran" class="pill-btn pill-tonal nav-quran-btn" style="height:36px; padding:0 1rem; font-size:0.83rem;">Free Quran Library</a>
+      </div>
     </div>
   </header>
 
@@ -223,5 +239,21 @@
     <span>Muslims Invite · Interactive Islamic Knowledge &amp; Dawah Hub</span>
     <a href="/">muslimsinvite.com</a>
   </footer>
+  <script>
+    function sync404ThemeIcons() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var sun = document.querySelector('.theme-icon-sun');
+      var moon = document.querySelector('.theme-icon-moon');
+      if (sun) sun.style.display = isDark ? 'inline-block' : 'none';
+      if (moon) moon.style.display = isDark ? 'none' : 'inline-block';
+    }
+    function toggle404Theme() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('mi_vault_theme_v1', next); } catch (e) {}
+      sync404ThemeIcons();
+    }
+    sync404ThemeIcons();
+  </script>
 </body>
 </html>
