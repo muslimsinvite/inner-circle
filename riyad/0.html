@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Kitab al-Muqaddimat — Interactive Study Guide to The Book of Miscellany</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven palette */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --primary-hover: #2f495a;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #3b6944;
+      --positive-container: #e3ebe2;
+      --warning: #8c5a20;
+      --warning-container: #f5ede0;
+      --error-container: #f8e8e6;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --hairline-primary: 1px solid var(--primary);
+      --elevation: none;
+      --focus: #3c5a6e;
+      --focus-ring: 0 0 0 3px var(--primary-container);
+      --accent-bar-inset: inset 3px 0 0 var(--primary);
+      --studied-top-bar: inset 0 3px 0 var(--secondary);
+
+      /* Icon sizing & micro offsets */
+      --icon-sm: 1rem;
+      --control-min-h: 2.75rem;
+      --control-sm-h: 2.5rem;
+      --space-2xs: 0.125rem;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 18ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      max-width: 28ch;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: 1.375rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    /* Hairline panels & section rhythm */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Hero & Navigation Anchor */
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      font-weight: 500;
+      max-width: 58ch;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Key figures / Progress strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tags & Buttons */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+      line-height: 1.35;
+    }
+
+    .tag-slate {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: var(--hairline-control);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-active {
+      background: var(--primary-container);
+      border: var(--hairline-primary);
+      color: var(--on-primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section 1: Pillar Explorer (Asymmetric Split) */
+    .pillar-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .pillar-btn {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .pillar-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--accent-bar-inset);
+    }
+    .pillar-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .pillar-btn-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-2xs);
+    }
+
+    .pillar-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .pillar-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .pillar-arabic-term {
+      font-family: var(--font-arabic);
+      font-size: 1.5rem;
+      color: var(--primary);
+      direction: rtl;
+    }
+
+    .pillar-principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .principle-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quote-strip {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: Intention & Deed Ledger */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .ledger-outcome {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .ledger-multiplier {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-multiplier.is-warning {
+      color: var(--warning);
+    }
+    .ledger-multiplier.is-positive {
+      color: var(--positive);
+    }
+
+    .archetype-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .archetype-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .archetype-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .archetype-table tr.is-highlighted {
+      background: var(--primary-container);
+    }
+    .archetype-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .archetype-table tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Section 3: Parables / Transformation Stepper */
+    .story-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .story-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .beat-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .beat-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .beat-step:hover {
+      background: var(--surface-container-high);
+    }
+    .beat-step.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--accent-bar-inset);
+    }
+    .beat-num {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.5rem;
+    }
+
+    /* Section 4: Narration Library */
+    .library-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: min(260px, 100%);
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .input-control {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .input-control:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .hadith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .hadith-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .hadith-card.is-studied {
+      box-shadow: var(--studied-top-bar);
+    }
+
+    .hadith-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hadith-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .note-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    textarea.input-control {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Section 5: Moral Compass Lab */
+    .scenario-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .choice-btn.is-chosen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-banner.is-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .feedback-banner.is-caution {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    /* Section 6: Mastery Quiz & Personal Practice */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 46px;
+      padding: 0.75rem var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+
+    /* Container queries */
+    @container (min-width: 520px) {
+      .hadith-card-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 860px) {
+      .hero-top,
+      .pillar-workspace,
+      .ledger-grid,
+      .story-stage,
+      .scenario-layout,
+      .mastery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toggle-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel, .panel-sage, .hadith-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Riyad as-Salihin Book 0: The Book of Miscellany (Kitab al-Muqaddimat, Ch. 1–83, Hadiths 1–679) — Arabic text, authentic citations, and mastery quiz, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/riyad/0.html">
+  <meta property="og:title" content="Riyad as-Salihin Book 0: The Book of Miscellany (Kitab al-Muqaddimat) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Riyad as-Salihin Book 0: The Book of Miscellany (Kitab al-Muqaddimat, Ch. 1–83, Hadiths 1–679) — Arabic text, authentic citations, and mastery quiz, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/riyad/0.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Riyad as-Salihin Book 0 — The Book of Miscellany (Kitab al-Muqaddimat)","description":"Interactive study companion for Riyad as-Salihin Book 0: The Book of Miscellany (Kitab al-Muqaddimat, Ch. 1–83, Hadiths 1–679) — Arabic text, authentic citations, and mastery quiz, free on Muslims Invite.","url":"https://muslimsinvite.com/riyad/0.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Hadith study","author":{"@type":"Person","name":"Imam Yahya ibn Sharaf an-Nawawi"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(typeof ds.backgroundColor==='string')ds.backgroundColor=pal[di%pal.length];});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_riyad-0';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'riyad-book-0.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Book navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=riyad">&#8592; All 20 Books</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Riyad as-Salihin (Book 0)</span>
+  </div>
+  <div class="mi-sb-right">
+    
+    <a class="mi-sb-btn" href="1.html" title="Next Book">Book 1 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header class="section">
+      <div class="hero-top">
+        <div class="hero-intro">
+          <span class="label">Riyad as-Salihin · Chapter 0 · Kitab al-Muqaddimat</span>
+          <h1 class="headline display-title">The inner architecture of a <strong>steadfast life</strong></h1>
+          <p class="hero-lede">
+            Before Imam an-Nawawi addresses worship, manners, or social law in <em>Riyad as-Salihin</em>, his opening <em>Book of Miscellany</em> establishes the spiritual foundations of the heart: sincere intention, continual repentance, enduring patience, truthfulness, divine watchfulness, and scrupulous contentment.
+          </p>
+          <nav class="jump-nav" aria-label="Study sections">
+            <a class="jump-link" href="#pillars">Six pillars</a>
+            <a class="jump-link" href="#intention-ledger">Intention ledger</a>
+            <a class="jump-link" href="#narratives">Three stories</a>
+            <a class="jump-link" href="#library">Narration library</a>
+            <a class="jump-link" href="#discernment">Discernment lab</a>
+            <a class="jump-link" href="#mastery">Mastery check</a>
+          </nav>
+        </div>
+
+        <div class="panel-sage" aria-label="Study orientation">
+          <span class="label">How to read Kitab al-Muqaddimat</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">From inward root to outward conduct</h2>
+          <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            The Book of Miscellany opens with six consecutive chapters that move inward-out: why you act (Ch. 1), how you return when you falter (Ch. 2), how you endure hardship (Ch. 3), how you align word and reality (Ch. 4), how you live aware that Allah sees you (Ch. 5), and how that awareness shapes wealth, solitude, speech, and character (Ch. 10–69).
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <span class="tag">Al-Bukhari &amp; Muslim</span>
+            <span class="tag">At-Tirmidhi &amp; Abu Dawud</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Progress Strip -->
+      <div class="metrics-grid" aria-label="Your study progress">
+        <div class="metric-card">
+          <span class="label">Pillars reviewed</span>
+          <span class="metric-value" id="metric-pillars">1 / 6</span>
+          <p class="caption-sage" id="metric-pillars-note">Explore all six foundational chapters</p>
+        </div>
+        <div class="metric-card">
+          <span class="label">Narrations studied</span>
+          <span class="metric-value" id="metric-hadiths">0 / 24</span>
+          <p class="caption-sage" id="metric-hadiths-note">Mark narrations or save reflections below</p>
+        </div>
+        <div class="metric-card">
+          <span class="label">Mastery score</span>
+          <span class="metric-value" id="metric-quiz">0 / 8</span>
+          <p class="caption-sage" id="metric-quiz-note">Complete the comprehension check</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: SIX FOUNDATIONAL PILLARS -->
+    <section class="section reveal" id="pillars">
+      <div class="section-header">
+        <span class="label">Part 1 · Thematic Framework</span>
+        <h2 class="headline section-title">Every outward deed is weighed by its <strong>inward anchor</strong></h2>
+        <p class="prose-muted">
+          Select each foundational pillar below to examine its chapter scope, prophetic definition, core principles, and the personal question it asks of a believer.
+        </p>
+      </div>
+
+      <div class="pillar-workspace">
+        <div class="pillar-list" id="pillar-list" role="tablist" aria-label="Foundational pillars"></div>
+        <div class="panel pillar-detail" id="pillar-detail" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE ASYMMETRIC LEDGER OF INTENTION -->
+    <section class="section reveal" id="intention-ledger">
+      <div class="section-header">
+        <span class="label">Part 2 · Chapter 1 Mechanics (Hadiths 1, 11 &amp; 556)</span>
+        <h2 class="headline section-title">Why a sincere resolve outweighs an <strong>unfulfilled impulse</strong></h2>
+        <p class="prose-muted">
+          In Hadith 11 (narrated by Ibn 'Abbas), the Messenger of Allah explains how divine mercy weighs intention against action—creating a radical asymmetry in favor of goodness. Test the ledger below and compare the four human archetypes from Hadith 556.
+        </p>
+      </div>
+
+      <div class="ledger-grid">
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="control-stack">
+            <span class="label">1. Select the heart's initial intention</span>
+            <div class="toggle-group" role="group" aria-label="Intention type">
+              <button type="button" class="btn btn-active" id="intent-good-btn" onclick="setLedgerIntent('good')">
+                Intend a good deed
+              </button>
+              <button type="button" class="btn btn-secondary" id="intent-bad-btn" onclick="setLedgerIntent('bad')">
+                Intend an evil act
+              </button>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <span class="label">2. Select what happens next</span>
+            <div class="toggle-group" role="group" aria-label="Execution status">
+              <button type="button" class="btn btn-active" id="exec-done-btn" onclick="setLedgerExec('done')">
+                Carried out in action
+              </button>
+              <button type="button" class="btn btn-secondary" id="exec-not-btn" onclick="setLedgerExec('not')">
+                Not carried out
+              </button>
+            </div>
+          </div>
+
+          <div class="ledger-outcome" id="ledger-outcome" aria-live="polite"></div>
+        </div>
+
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="label">Hadith 556 · Abu Kabshah al-Anmari (At-Tirmidhi)</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Four kinds of people in the world</h3>
+            <p class="prose-muted" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Click any row to see how sincere intention equalizes reward—or liability—even when outward resources differ.
+            </p>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="archetype-table">
+              <thead>
+                <tr>
+                  <th>Means &amp; Knowledge</th>
+                  <th>Orientation / Intention</th>
+                  <th>Standing</th>
+                </tr>
+              </thead>
+              <tbody id="archetype-tbody"></tbody>
+            </table>
+          </div>
+          <div class="quote-strip" id="archetype-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXTENDED NARRATIVES / TRANSFORMATION STEPPER -->
+    <section class="section reveal" id="narratives">
+      <div class="section-header">
+        <span class="label">Part 3 · Extended Parables &amp; Historical Narrations</span>
+        <h2 class="headline section-title">Three stories that show <strong>sincerity under pressure</strong></h2>
+        <p class="prose-muted">
+          <em>Kitab al-Muqaddimat</em> anchors abstract theology in unforgettable stories. Step through three cornerstone narrations from Chapters 1 and 2 to trace the exact turning point in each.
+        </p>
+      </div>
+
+      <div class="story-selector" id="story-selector" role="tablist" aria-label="Extended narrations"></div>
+
+      <div class="story-stage">
+        <div class="beat-nav" id="beat-nav" aria-label="Story progression steps"></div>
+        <div class="panel" id="story-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FILTERABLE NARRATION LIBRARY -->
+    <section class="section reveal" id="library">
+      <div class="section-header">
+        <span class="label">Part 4 · Curated Primary Texts</span>
+        <h2 class="headline section-title">Twenty-four key narrations, <strong>annotated for study</strong></h2>
+        <p class="prose-muted">
+          Filter by theme or search by narrator, concept, or Hadith number. Toggle Arabic text to study key original phrases alongside the English rendering, mark narrations as studied, and record personal notes.
+        </p>
+      </div>
+
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="library-toolbar">
+          <div class="filter-pills" id="theme-filters" role="group" aria-label="Filter narrations by theme"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: end; flex: 1; justify-content: flex-end;">
+            <div class="search-field">
+              <label class="label" for="hadith-search">Search narrator, keyword, or number</label>
+              <input type="search" id="hadith-search" class="input-control" placeholder="e.g. heart, Ka'b, 587, anger" oninput="handleSearchInput(this.value)">
+            </div>
+            <button type="button" class="btn btn-secondary" id="arabic-toggle-btn" onclick="toggleArabic()">
+              <i data-lucide="languages" style="width: var(--icon-sm); height: var(--icon-sm);" aria-hidden="true"></i>
+              <span id="arabic-toggle-label">Show Arabic text</span>
+            </button>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); border-top: var(--hairline);">
+          <span class="label" id="library-count">Showing 24 of 24 narrations</span>
+          <button type="button" class="btn btn-secondary" id="studied-filter-btn" onclick="toggleStudiedOnly()" style="min-height: var(--control-min-h); padding: var(--space-xs) var(--space-md);">
+            Show studied only
+          </button>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="hadith-grid" id="hadith-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ETHICAL DISCERNMENT LAB -->
+    <section class="section reveal" id="discernment">
+      <div class="section-header">
+        <span class="label">Part 5 · Practical Ethics (Chapters 3, 4, 25, 28, 68 &amp; 69)</span>
+        <h2 class="headline section-title">Applying the prophetic compass to <strong>everyday dilemmas</strong></h2>
+        <p class="prose-muted">
+          In Hadith 590, the Prophet told Wabisah bin Ma'bad to consult his heart—because piety brings tranquility while sin creates inner unease. Examine six real-life situations through the lens of <em>Kitab al-Muqaddimat</em>.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+          <span class="label" id="scenario-counter">Scenario 1 of 6</span>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="prev-scenario-btn" onclick="stepScenario(-1)">Previous</button>
+            <button type="button" class="btn btn-secondary" id="next-scenario-btn" onclick="stepScenario(1)">Next scenario</button>
+          </div>
+        </div>
+
+        <div class="scenario-layout" style="margin-top: var(--space-lg);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="tag" id="scenario-theme-tag">Truthfulness &amp; Trade</span>
+              <h3 class="subhead" id="scenario-title" style="margin-top: var(--space-sm);"></h3>
+            </div>
+            <p class="prose" id="scenario-prompt"></p>
+            <div class="choice-list" id="scenario-choices"></div>
+          </div>
+
+          <div id="scenario-feedback-area" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MASTERY CHECK & PERSONAL PRACTICE -->
+    <section class="section reveal" id="mastery">
+      <div class="section-header">
+        <span class="label">Part 6 · Retention &amp; Integration</span>
+        <h2 class="headline section-title">Test your mastery and build a <strong>daily practice</strong></h2>
+        <p class="prose-muted">
+          Check your recall across the chapters of <em>Kitab al-Muqaddimat</em>, track core daily habits drawn directly from its narrations, and export your study notes.
+        </p>
+      </div>
+
+      <div class="mastery-grid">
+        <!-- Quiz Panel -->
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--hairline);">
+            <div>
+              <span class="label" id="quiz-progress-label">Question 1 of 8</span>
+              <h3 class="subhead" style="margin-top: var(--space-2xs);">Comprehension check</h3>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: center;">
+              <span class="tag tag-slate" id="quiz-score-pill">Score: 0 / 8</span>
+              <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)" style="min-height: var(--control-min-h); padding: var(--space-xs) var(--space-md);">Reset</button>
+            </div>
+          </div>
+
+          <div id="quiz-body" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Daily Muhasabah Checklist + Export -->
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="padding-bottom: var(--space-sm); border-bottom: var(--hairline);">
+            <span class="label">Daily Muhasabah (Self-Accounting · Hadith 66)</span>
+            <h3 class="subhead" style="margin-top: var(--space-2xs);">Weekly practice checklist</h3>
+            <p class="prose-muted" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              <em>"A wise man is the one who calls himself to account and does noble deeds to benefit him after death."</em>
+            </p>
+          </div>
+
+          <div id="practice-checklist"></div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--hairline);">
+            <span class="label" id="checklist-status">0 of 7 habits checked</span>
+            <button type="button" class="btn btn-primary" onclick="exportStudyNotes()">
+              <i data-lucide="download" style="width: var(--icon-sm); height: var(--icon-sm);" aria-hidden="true"></i>
+              <span>Export study summary</span>
+            </button>
+          </div>
+          <p class="label" id="export-status" style="color: var(--secondary); min-height: 1.2em; margin: 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-note">
+      <div style="max-width: 65ch;">
+        <span class="label">Sources &amp; Grounding</span>
+        <p class="prose-muted" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+          Compiled strictly from the provided excerpts of Imam Yahya ibn Sharaf an-Nawawi's <em>Riyad as-Salihin</em> — <em>Kitab al-Muqaddimat</em> (The Book of Miscellany), including narrations from Sahih al-Bukhari, Sahih Muslim, Jami' at-Tirmidhi, Sunan Abi Dawud, and Musnad Ahmad (Hadiths 1 through 629+).
+        </p>
+      </div>
+      <div>
+        <span class="label">Study State</span>
+        <p class="prose-muted" style="font-size: 0.9375rem; margin-top: var(--space-xs);" id="persistence-status">
+          Ready · Study progress saves automatically
+        </p>
+      </div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=Riyad%20as-Salihin%20%C2%B7%20Book%200%3A%20The%20Book%20of%20Miscellany">Report a Hadith or Arabic typo</a></div>
+</footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (Strictly grounded in provided Kitab al-Muqaddimat excerpts)
+    // =========================================================================
+
+    const PILLARS = [
+      {
+        id: `intention`,
+        number: `Chapter 1`,
+        title: `Sincerity & Intention`,
+        arabicTitle: `الإخلاص وإحضار النية`,
+        range: `Hadiths 1–12`,
+        summary: `Imam an-Nawawi opens the entire collection with sincerity because every outward act—worship, migration, charity, or daily work—takes its moral value from the hidden orientation of the heart.`,
+        coreQuote: `The deeds are considered by the intentions, and a person will get the reward according to his intention.`,
+        quoteRef: `Riyad as-Salihin 1 · 'Umar bin Al-Khattab (Al-Bukhari and Muslim)`,
+        principles: [
+          {
+            heading: `Heart over form`,
+            text: `Allah does not look at physical figures or attire, but at hearts and sincere accomplishments (Hadith 7).`
+          },
+          {
+            heading: `Shared reward through longing`,
+            text: `Companions detained in Al-Madinah by valid illness still shared the reward of the Tabuk expedition across every valley (Hadith 4).`
+          },
+          {
+            heading: `Mundane acts elevated`,
+            text: `Even placing a morsel of food in one's spouse's mouth is rewarded as charity when done seeking Allah's pleasure (Hadith 6).`
+          }
+        ],
+        reflectionPrompt: `Before beginning a routine task today, pause to consciously align it: is this for recognition, habit, or seeking Allah's pleasure?`
+      },
+      {
+        id: `repentance`,
+        number: `Chapter 2`,
+        title: `Repentance & Return`,
+        arabicTitle: `التوبة`,
+        range: `Hadiths 13–24`,
+        summary: `Human beings inevitably slip, so the second pillar after intention is immediate return. Even the Prophet sought forgiveness over seventy to one hundred times daily, demonstrating that repentance is a constant posture of humility, not merely a crisis response.`,
+        coreQuote: `Verily, Allah is more delighted with the repentance of His slave than a person who lost his camel in a waterless desert and then finds it unexpectedly.`,
+        quoteRef: `Riyad as-Salihin 15 · Anas bin Malik (Al-Bukhari and Muslim)`,
+        principles: [
+          {
+            heading: `A door open day and night`,
+            text: `Allah stretches out His Hand by night for those who sinned by day, and by day for those who sinned by night, until the sun rises from the west or death reaches the throat (Hadiths 16–18).`
+          },
+          {
+            heading: `Environment shapes return`,
+            text: `The scholar advised the man who killed a hundred people to leave his corrupt land and join a righteous community (Hadith 20).`
+          },
+          {
+            heading: `Truthful confession saves`,
+            text: `Ka'b bin Malik endured fifty nights of isolation rather than invent a false excuse, earning permanent Qur'anic absolution (Hadith 21).`
+          }
+        ],
+        reflectionPrompt: `What recurring slip or environment keeps pulling you backward—and what concrete change of company or setting would protect your return?`
+      },
+      {
+        id: `patience`,
+        number: `Chapter 3`,
+        title: `Patience & Perseverance`,
+        arabicTitle: `الصبر`,
+        range: `Hadiths 25–53`,
+        summary: `Patience (Sabr) is described as illumination—light that carries heat and effort yet guides through darkness. It encompasses steadfast obedience, restraint from sin, composure at the first shock of loss, and mastering anger.`,
+        coreQuote: `How wonderful is the case of a believer; there is good for him in everything... If prosperity attends him, he expresses gratitude, and if adversity befalls him, he endures it patiently.`,
+        quoteRef: `Riyad as-Salihin 27 · Suhaib bin Sinan (Muslim)`,
+        principles: [
+          {
+            heading: `At the first stroke`,
+            text: `True patience is measured at the initial impact of grief or provocation, before resignation sets in (Hadith 31).`
+          },
+          {
+            heading: `Purification through hardship`,
+            text: `Discomfort, grief, illness, or even the prick of a thorn expiates sins just as a tree sheds its autumn leaves (Hadiths 37–38).`
+          },
+          {
+            heading: `Strength as self-mastery`,
+            text: `The truly strong person is not the undefeated wrestler, but the one who controls himself in a fit of rage (Hadiths 45, 48).`
+          }
+        ],
+        reflectionPrompt: `When frustration or unexpected loss strikes first, what happens in the initial ten seconds before you respond?`
+      },
+      {
+        id: `truthfulness`,
+        number: `Chapter 4`,
+        title: `Truthfulness`,
+        arabicTitle: `الصدق`,
+        range: `Hadiths 54–59`,
+        summary: `Truthfulness (Sidq) is more than factual speech—it is integrity between inner conviction, spoken word, and outward conduct. It settles the heart in peace, whereas falsehood breeds restlessness and erodes trust.`,
+        coreQuote: `Truth leads to piety and piety leads to Jannah. A man persists in speaking the truth till he is enrolled with Allah as a truthful person.`,
+        quoteRef: `Riyad as-Salihin 54 · 'Abdullah bin Mas'ud (Al-Bukhari and Muslim)`,
+        principles: [
+          {
+            heading: `Tranquility vs. unease`,
+            text: `Give up what causes doubt for what brings certainty: truth is peace of mind (tuma'ninah), while falsehood is doubt (ribah) (Hadith 55).`
+          },
+          {
+            heading: `Sincere aspiration`,
+            text: `Whoever sincerely asks Allah for martyrdom attains its rank even if he dies peacefully in his bed (Hadith 57).`
+          },
+          {
+            heading: `Honesty brings blessing`,
+            text: `When buyer and seller tell the truth and disclose flaws clearly, their transaction is blessed; concealing defects wipes out blessing (Hadith 59).`
+          }
+        ],
+        reflectionPrompt: `Where are you tempted to exaggerate, withhold a flaw, or tell a 'harmless' joke that bends the truth?`
+      },
+      {
+        id: `watchfulness`,
+        number: `Chapter 5`,
+        title: `Watchfulness & Ihsan`,
+        arabicTitle: `المراقبة`,
+        range: `Hadiths 60–67`,
+        summary: `Muraqabah is living in sustained awareness that Allah sees both public actions and private thoughts. Defined in the famous Hadith of Jibril as Ihsan, it produces moral vigilance, reliance on Allah alone, and disciplined self-accounting.`,
+        coreQuote: `Ihsan is to worship Allah as if you are seeing Him; and although you do not see Him, He sees you.`,
+        quoteRef: `Riyad as-Salihin 60 · 'Umar bin Al-Khattab (Muslim)`,
+        principles: [
+          {
+            heading: `Protect Allah's boundaries`,
+            text: `Be mindful of Allah's commandments and He will preserve you; rely on Him knowing no nation can benefit or harm you beyond what is written (Hadith 62).`
+          },
+          {
+            heading: `Erase bad with good`,
+            text: `Fear Allah wherever you are, follow a bad deed immediately with a good one to wipe it out, and treat people with noble character (Hadith 61).`
+          },
+          {
+            heading: `Prune what does not concern you`,
+            text: `Part of the excellence of a person's Islam is leaving aside words, disputes, and affairs that do not concern them (Hadiths 66–67).`
+          }
+        ],
+        reflectionPrompt: `How would your private choices, speech, and use of free time shift today if you acted as though directly in Allah's sight?`
+      },
+      {
+        id: `piety`,
+        number: `Chapters 10, 55–69`,
+        title: `Scrupulous Piety & Contentment`,
+        arabicTitle: `الورع والقناعة وحسن الخلق`,
+        range: `Hadiths 87–629`,
+        summary: `The remaining chapters of Kitab al-Muqaddimat translate inward awareness into lived discipline: hastening to good before distractions strike, guarding the heart from doubtful things (Wara'), cultivating inner richness (Qana'ah), and perfecting social character.`,
+        coreQuote: `Richness is not the abundance of wealth, rather it is self-sufficiency (contentment of the soul).`,
+        quoteRef: `Riyad as-Salihin 521 · Abu Hurairah (Al-Bukhari and Muslim)`,
+        principles: [
+          {
+            heading: `Guard the heart's sanctuary`,
+            text: `Avoid doubtful grey areas around what is forbidden, for in the body lies a morsel—the heart—whose soundness makes the whole body sound (Hadith 587).`
+          },
+          {
+            heading: `Live as a wayfarer`,
+            text: `Guard the two neglected blessings—health and free time—and do not postpone good deeds until evening or morning (Hadiths 97, 470).`
+          },
+          {
+            heading: `Nobility of character`,
+            text: `Good manners equal the rank of night prayer and daytime fasting, and protect the deeds one brings on the Day of Resurrection (Hadiths 218, 628–629).`
+          }
+        ],
+        reflectionPrompt: `Which doubtful habit or restless craving could you voluntarily step back from today to recover inner contentment?`
+      }
+    ];
+
+    const LEDGER_OUTCOMES = {
+      good_done: {
+        badge: `Executed Good Intention`,
+        multiplier: `10× to 700×+`,
+        tone: `is-positive`,
+        ruling: `Recorded as ten good deeds up to seven hundred times over—and even more by Allah's generosity.`,
+        source: `Hadith 11 ('Abdullah bin 'Abbas, Al-Bukhari and Muslim): "If he carries out his intention, then Allah the Exalted writes it down for him as from ten to seven hundred folds, and even more."`
+      },
+      good_not: {
+        badge: `Unfulfilled Good Intention`,
+        multiplier: `1 full good deed`,
+        tone: `is-positive`,
+        ruling: `Even without outward execution, a sincere resolve for good is recorded in full—and if hindered by valid excuse like illness, one shares the full reward.`,
+        source: `Hadith 11 (Al-Bukhari and Muslim) & Hadith 4 (Muslim): "He who intends to do a good deed but does not do it, Allah records it for him as a full good deed."`
+      },
+      bad_not: {
+        badge: `Restrained Evil Impulse`,
+        multiplier: `1 full good deed`,
+        tone: `is-positive`,
+        ruling: `Refraining from an intended sin for the sake of Allah transforms inward struggle into a complete good deed.`,
+        source: `Hadith 11 ('Abdullah bin 'Abbas, Al-Bukhari and Muslim): "If he intends to do an evil act and has not done it, then Allah writes it down with Him as a full good deed."`
+      },
+      bad_done: {
+        badge: `Executed Evil Intention`,
+        multiplier: `1 bad deed`,
+        tone: `is-warning`,
+        ruling: `Recorded strictly as a single bad deed—never multiplied—and immediately open to erasure through sincere repentance and following up with good.`,
+        source: `Hadith 11 (Al-Bukhari and Muslim) & Hadith 61 (At-Tirmidhi): "If he intends it and has done it, Allah writes it down as one bad deed."`
+      }
+    };
+
+    const ARCHETYPES_556 = [
+      {
+        id: 1,
+        means: `Wealth + Knowledge`,
+        intent: `Fears Allah, maintains kinship, fulfills Allah's rights`,
+        standing: `Highest rank in Jannah`,
+        detail: `This person combines outward capacity with inward wisdom and accountability, using both wealth and knowledge as trusts.`
+      },
+      {
+        id: 2,
+        means: `Knowledge only (no wealth)`,
+        intent: `Sincere: "If I had wealth, I would act like the first"`,
+        standing: `Equal reward to #1`,
+        detail: `Because intention is genuine, Allah awards the exact same spiritual standing as the wealthy philanthropist—showing that poverty never blocks the highest rank.`
+      },
+      {
+        id: 3,
+        means: `Wealth only (no knowledge)`,
+        intent: `Squanders ignorantly, neglects kinship and Allah's rights`,
+        standing: `Worst position in Hereafter`,
+        detail: `Abundance without moral knowledge turns blessing into ruin when spent heedlessly without fulfilling obligations.`
+      },
+      {
+        id: 4,
+        means: `Neither wealth nor knowledge`,
+        intent: `Corrupt: "If I had wealth, I would squander like #3"`,
+        standing: `Equal sin to #3`,
+        detail: `A sobering mirror of Type #2: even without means, harboring envy toward reckless indulgence aligns the soul with that corruption.`
+      }
+    ];
+
+    const EXTENDED_STORIES = [
+      {
+        id: `cave`,
+        title: `Three Men in the Cave`,
+        ref: `Hadith 12 · 'Abdullah bin 'Umar (Al-Bukhari & Muslim)`,
+        subtitle: `Tawassul through hidden sincerity`,
+        beats: [
+          {
+            label: `1. The entrapment`,
+            heading: `Sealed inside a mountain cave`,
+            body: `Three travellers took shelter in a cave for the night when a massive boulder rolled down the mountain and sealed the entrance completely. Seeing no human escape, they realized only calling upon Allah by virtue of a deed done purely for His pleasure could save them.`,
+            takeaway: `Crisis strips away public applause; only deeds done strictly for Allah (ibtigha'a wajhika) carry weight when all human help vanishes.`
+          },
+          {
+            label: `2. Filial devotion`,
+            heading: `Standing until dawn with a bowl of milk`,
+            body: `The first man recounted returning late from grazing to find his elderly parents asleep. Refusing to wake them or feed his crying children before them, he stood holding the milk bowl all night until they awoke at dawn. "O Allah! If I did so to seek Your Pleasure, relieve us." The boulder shifted slightly—not enough to exit.`,
+            takeaway: `Honoring parents above personal comfort and family urgency—without anyone watching—moved the first third of the obstacle.`
+          },
+          {
+            label: `3. Chastity under pressure`,
+            heading: `Stepping back at the brink`,
+            body: `The second man loved his cousin passionately. During a famine she sought his help, and he gave her 120 dinars on condition she yield to him. At the decisive moment she warned: "Fear Allah and do not break the seal unlawfully." He stepped away immediately and left her the gold. The rock shifted further, yet still blocked their escape.`,
+            takeaway: `Mastery over desire out of reverence for Allah—coupled with relinquishing even what was paid—demonstrates real vigilance.`
+          },
+          {
+            label: `4. Honest stewardship`,
+            heading: `Multiplying an absent labourer's wage`,
+            body: `The third man had hired labourers; one left without collecting his wage. Instead of keeping it, the employer invested it until it grew into camels, cattle, goats, and servants. Years later the labourer returned and received the entire multiplied estate. The boulder slipped completely aside and they walked out free.`,
+            takeaway: `Financial trustworthiness with the vulnerable—returning not just principal but full growth—completed their deliverance.`
+          }
+        ]
+      },
+      {
+        id: `hundred`,
+        title: `The Man of Ninety-Nine Lives`,
+        ref: `Hadith 20 · Abu Sa'id al-Khudri (Al-Bukhari & Muslim)`,
+        subtitle: `Hope, guidance, and leaving an evil land`,
+        beats: [
+          {
+            label: `1. Despair vs. inquiry`,
+            heading: `Ninety-nine murders and a closed door`,
+            body: `A man from an earlier nation had killed ninety-nine people, yet felt a spark of remorse and asked for the most learned person on earth. Directed to a monk, he asked whether repentance was possible for him. The monk answered "No"—and in despair, the man killed him too, reaching one hundred.`,
+            takeaway: `Knowledge without mercy can crush a seeking heart; closing the door of Allah's forgiveness drives people deeper into ruin.`
+          },
+          {
+            label: `2. The true scholar`,
+            heading: `"Who stands between you and repentance?"`,
+            body: `Still searching, the man was directed to a true scholar. Hearing of the hundred lives taken, the scholar answered: "Yes—and who stands between you and repentance?" He instructed the man to migrate from his evil homeland to a distant town where righteous people worshipped Allah.`,
+            takeaway: `Authentic repentance requires two things: certainty in Allah's mercy and physically changing the environment that fuels sin.`
+          },
+          {
+            label: `3. Overtaken mid-journey`,
+            heading: `Death at half the distance`,
+            body: `The man set out sincerely toward the land of piety, but death overtook him halfway. Angels of mercy and angels of torment disputed over his soul: he had never done a single good deed in his past, yet he had come with a repentant heart turned toward Allah.`,
+            takeaway: `Death often arrives during the transition—while a person is still striving away from old habits toward new ground.`
+          },
+          {
+            label: `4. Measured by direction`,
+            heading: `Closer to the land he intended`,
+            body: `An arbiter angel told them to measure the distance between the two lands. Finding him nearer to the land of righteous worshippers where his heart was aimed, the angels of mercy took his soul.`,
+            takeaway: `You are judged not merely by where you began, but by the direction in which you sincerely walk.`
+          }
+        ]
+      },
+      {
+        id: `kab`,
+        title: `Ka'b bin Malik's Fifty Nights`,
+        ref: `Hadith 21 · Ka'b bin Malik (Al-Bukhari & Muslim)`,
+        subtitle: `How truthfulness saved one who faltered`,
+        beats: [
+          {
+            label: `1. Procrastination`,
+            heading: `Comfort and delay before Tabuk`,
+            body: `Before the arduous expedition to Tabuk in intense summer heat, Ka'b bin Malik was wealthier and better equipped than ever, owning two riding camels. Yet each morning he delayed preparing in the shade of ripening orchards until the Muslim army marched out without him.`,
+            takeaway: `Spiritual failure rarely starts with malice; it begins with "I have plenty of time tomorrow" while comfort quietly slips into neglect.`
+          },
+          {
+            label: `2. Choosing truth`,
+            heading: `Refusing to fabricate a smooth excuse`,
+            body: `When the Prophet returned, over eighty men swore false excuses on oath and were accepted outwardly. Ka'b—a gifted poet and speaker—realized lying might appease the Prophet temporarily, only to provoke Allah's wrath. He confessed plainly: "By Allah, I had no valid excuse." The Prophet told him: "This man spoke the truth; wait until Allah decides."`,
+            takeaway: `True repentance begins by dropping rehearsed alibis and accepting accountability before Allah and people.`
+          },
+          {
+            label: `3. Fifty-night trial`,
+            heading: `Boycott and the king's temptation`,
+            body: `Along with Murarah bin ar-Rabi' and Hilal bin Umaiyyah, Ka'b was boycotted for fifty nights. The earth felt constricted despite its vastness; even his beloved cousin Abu Qatadah stayed silent. When a messenger brought an invitation from the King of Ghassan promising honor, Ka'b burned the letter in an oven: "This too is a trial."`,
+            takeaway: `Sincerity is tested when isolation tempts a believer to compromise loyalty for external validation.`
+          },
+          {
+            label: `4. Dawn relief`,
+            heading: `Salvation through honesty`,
+            body: `At Fajr on the fiftieth morning, a caller shouted from Mount Sal': "O Ka'b bin Malik, rejoice!" Qur'anic verses (9:117–118) were revealed accepting the repentance of the three. Ka'b gave his garments to the messenger and pledged never to speak anything but truth for the rest of his life.`,
+            takeaway: `As Ka'b testified, after Islam itself, no blessing matched being saved from ruin by telling the simple truth.`
+          }
+        ]
+      }
+    ];
+
+    const HADITHS = [
+      {
+        id: 1,
+        ref: `Riyad as-Salihin 1`,
+        theme: `Intention`,
+        narrator: `'Umar bin Al-Khattab`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إنما الأعمال بالنيات، وإنما لكل امرىء ما نوى فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله ، ومن كانت هجرته لدنيا يصيبها ، أو امرأة ينكحها فهجرته إلى ما هاجر إليه`,
+        english: `The deeds are considered by the intentions, and a person will get the reward according to his intention. So whoever emigrated for Allah and His Messenger, his emigration will be for Allah and His Messenger; and whoever emigrated for worldly benefits or for a woman to marry, his emigration would be for what he emigrated for.`,
+        reflection: `Two people can perform identical arduous actions—even migrating across a desert—yet receive utterly different outcomes based purely on what drew them forward.`
+      },
+      {
+        id: 4,
+        ref: `Riyad as-Salihin 4`,
+        theme: `Intention`,
+        narrator: `Jabir bin 'Abdullah & Anas bin Malik`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إن بالمدينة لرجالاً ما سرتم مسيراً ، ولا قطعتم وادياً إلا كانوا معكم حبسهم المرض... إلا شاركوكم في الأجر`,
+        english: `There are some men in Al-Madinah who are with you wherever you march and whichever valley you cross. They have not joined you in person because of their illness. In another version: They share the reward with you.`,
+        reflection: `Genuine longing to do good earns full participation in reward when physical illness or valid incapacity prevents action.`
+      },
+      {
+        id: 6,
+        ref: `Riyad as-Salihin 6`,
+        theme: `Intention`,
+        narrator: `Sa'd bin Abu Waqqas`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `وإنك لن تنفق نفقة تبتغى بها وجه الله إلا أجرت عليها حتى ما تجعل في في امرأتك`,
+        english: `It is better to leave your heirs well-off than to leave them poor, begging people. You will not expend a thing in charity for the sake of Allah, but you will be rewarded for it; even the morsel of food which you feed your wife.`,
+        reflection: `Caring for dependents and everyday family tenderness become acts of charity when anchored in seeking Allah's pleasure.`
+      },
+      {
+        id: 7,
+        ref: `Riyad as-Salihin 7`,
+        theme: `Intention`,
+        narrator: `Abu Hurairah`,
+        source: `Muslim`,
+        arabic: `إن الله لا ينظر إلى أجسامكم ، ولا إلى صوركم، ولكن ينظر إلى قلوبكم وأعمالكم`,
+        english: `Allah does not look at your figures, nor at your attire, but He looks at your hearts and accomplishments.`,
+        reflection: `External status, appearance, and display carry no weight with Allah compared to the soundness of the heart and sincerity of deeds.`
+      },
+      {
+        id: 11,
+        ref: `Riyad as-Salihin 11`,
+        theme: `Intention`,
+        narrator: `'Abdullah bin 'Abbas`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إن الله كتب الحسنات والسيئات ثم بين ذلك فمن هم بحسنة فلم يعملها كتبها الله تبارك وتعالى عنده حسنة كاملة، وإن هم بها فعملها كتبها الله عشر حسنات إلى سبعمائه ضعف إلى أضعاف كثيرة`,
+        english: `He who intends to do a good deed but he does not do it, then Allah records it for him as a full good deed, but if he carries out his intention, then Allah writes it down for him as from ten to seven hundred folds, and even more. But if he intends to do an evil act and has not done it, then Allah writes it down with Him as a full good deed, but if he intends it and has done it, Allah writes it down as one bad deed.`,
+        reflection: `Divine accounting multiplies sincere good while restraining evil—turning even unfulfilled good resolves and resisted temptations into complete rewards.`
+      },
+      {
+        id: 13,
+        ref: `Riyad as-Salihin 13`,
+        theme: `Repentance`,
+        narrator: `Abu Hurairah`,
+        source: `Al-Bukhari`,
+        arabic: `والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة`,
+        english: `By Allah, I seek Allah's forgiveness and repent to Him more than seventy times a day.`,
+        reflection: `Istighfar is not only for major transgressions; it is the daily hygiene of a humble heart, modeled by the Prophet himself.`
+      },
+      {
+        id: 15,
+        ref: `Riyad as-Salihin 15`,
+        theme: `Repentance`,
+        narrator: `Anas bin Malik`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `الله أفرح بتوبة عبده من أحدكم سقط على بعيره وقد أضله في أرض فلاة`,
+        english: `Verily, Allah is more delighted with the repentance of His slave than a person who lost his camel in a desert land and then finds it unexpectedly.`,
+        reflection: `Allah does not begrudge a returning servant; He welcomes genuine repentance with immeasurable mercy and joy.`
+      },
+      {
+        id: 18,
+        ref: `Riyad as-Salihin 18`,
+        theme: `Repentance`,
+        narrator: `'Abdullah bin 'Umar`,
+        source: `At-Tirmidhi (Hasan)`,
+        arabic: `إن الله عز وجل يقبل توبة العبد ما لم يغرغر`,
+        english: `Allah accepts a slave's repentance as long as the latter is not on his death bed (that is, before the soul of the dying person reaches the throat).`,
+        reflection: `No past sin is beyond forgiveness while life remains, yet postponing repentance until death is perilous.`
+      },
+      {
+        id: 25,
+        ref: `Riyad as-Salihin 25`,
+        theme: `Patience`,
+        narrator: `Abu Malik Al-Ash'ari`,
+        source: `Muslim`,
+        arabic: `الطهور شطر الإيمان، والحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن أو تملأ - ما بين السماوات والأرض، والصلاة نور، والصدقة برهان، والصبر ضياء`,
+        english: `Purity is half of faith, and the praise of Allah fills the scale. Glorification and praise fill up what is between the heavens and the earth. Prayer is a light, charity is proof, and patience is illumination. The Quran is a proof for you or against you.`,
+        reflection: `Prayer is called nur (cool guiding light), while patience is called diya' (radiant brightness carrying heat)—endurance shines, though it demands effort.`
+      },
+      {
+        id: 26,
+        ref: `Riyad as-Salihin 26`,
+        theme: `Patience`,
+        narrator: `Abu Sa'id Al-Khudri`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `ومن يستعفف يعفه الله، ومن يستغن يغنه الله، ومن يتصبر يصبره الله. وما أعطي أحد عطاء خيراً وأوسع من الصبر`,
+        english: `Whosoever would be chaste and modest, Allah will keep him chaste and modest; and whosoever would seek self-sufficiency, Allah will make him self-sufficient; and whosoever would be patient, Allah will give him patience, and no one is granted a gift better and more comprehensive than patience.`,
+        reflection: `Patience is cultivated by deliberate effort (tasabbur); whoever strives to practice it receives divine strengthening.`
+      },
+      {
+        id: 27,
+        ref: `Riyad as-Salihin 27`,
+        theme: `Patience`,
+        narrator: `Suhaib bin Sinan`,
+        source: `Muslim`,
+        arabic: `عجبا لأمر المؤمن إن أمره كله له خير، وليس ذلك لأحد إلا للمؤمن : إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له`,
+        english: `How wonderful is the case of a believer; there is good for him in everything and this applies only to a believer. If prosperity attends him, he expresses gratitude to Allah and that is good for him; and if adversity befalls him, he endures it patiently and that is better for him.`,
+        reflection: `A believer has no losing season: ease becomes a doorway to gratitude, and hardship becomes a doorway to patient reward.`
+      },
+      {
+        id: 31,
+        ref: `Riyad as-Salihin 31`,
+        theme: `Patience`,
+        narrator: `Anas bin Malik`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إنما الصبر عند الصدمة الأولى`,
+        english: `Patience is becoming only at the first stroke of grief.`,
+        reflection: `Anyone eventually grows accustomed to a loss over time; real patience is restraining panic and bitterness in the very first shock.`
+      },
+      {
+        id: 37,
+        ref: `Riyad as-Salihin 37`,
+        theme: `Patience`,
+        narrator: `Abu Sa'id & Abu Hurairah`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها إلا كفر الله بها من خطاياه`,
+        english: `Never a believer is stricken with a discomfort, an illness, an anxiety, a grief or mental worry or even the pricking of a thorn but Allah will expiate his sins on account of his patience.`,
+        reflection: `Not even silent mental worry or the smallest physical sting goes uncounted when borne with faith.`
+      },
+      {
+        id: 45,
+        ref: `Riyad as-Salihin 45`,
+        theme: `Patience`,
+        narrator: `Abu Hurairah`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب`,
+        english: `The strong man is not one who is good at wrestling, but the strong man is one who controls himself in a fit of rage.`,
+        reflection: `Prophetic strength is emotional self-government—holding the tongue and hand steady when provoked.`
+      },
+      {
+        id: 54,
+        ref: `Riyad as-Salihin 54`,
+        theme: `Truthfulness`,
+        narrator: `'Abdullah bin Mas'ud`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إن الصدق يهدي إلى البر وإن البر يهدي إلى الجنة، وإن الرجل ليصدق حتى يكتب عند الله صديقاً، وإن الكذب يهدي إلى الفجور، وإن الفجور يهدي إلى النار`,
+        english: `Truth leads to piety and piety leads to Jannah. A man persists in speaking the truth till he is enrolled with Allah as a truthful. Falsehood leads to vice and vice leads to the Fire, and a person persists on telling lies until he is enrolled as a liar.`,
+        reflection: `Small habits of honesty or deception compound into a permanent trajectory—shaping one's entire moral identity.`
+      },
+      {
+        id: 55,
+        ref: `Riyad as-Salihin 55`,
+        theme: `Truthfulness`,
+        narrator: `Hasan bin 'Ali`,
+        source: `At-Tirmidhi (Hasan Sahih)`,
+        arabic: `دع ما يريبك إلى ما لا يريبك؛ فإن الصدق طمأنينة، والكذب ريبة`,
+        english: `Give up what is doubtful to you for that which is not doubtful; for truth is peace of mind and falsehood is doubt.`,
+        reflection: `Inner clarity is a diagnostic signal: stepping away from murky compromises restores tranquility to the conscience.`
+      },
+      {
+        id: 59,
+        ref: `Riyad as-Salihin 59`,
+        theme: `Truthfulness`,
+        narrator: `Hakim bin Hizam`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `البيعان بالخيار مالم يتفرقا ، فإن صدقاً وبينا بورك لهما في بيعهما، وإن كتما وكذبا محقت بركة بيعهما`,
+        english: `Both parties in a business transaction have a right to annul it so long as they have not separated; and if they tell the truth and make everything clear to each other they will be blessed in their transaction, but if they conceal anything and lie, the blessing on their transaction will be eliminated.`,
+        reflection: `Transparency in livelihood may cost a quick margin, yet it secures lasting barakah; hidden flaws strip wealth of blessing.`
+      },
+      {
+        id: 60,
+        ref: `Riyad as-Salihin 60`,
+        theme: `Watchfulness`,
+        narrator: `'Umar bin Al-Khattab`,
+        source: `Muslim`,
+        arabic: `أن تعبد الله كأنك تراه؛ فإن لم تكن تراه فإنه يراك`,
+        english: `Tell me about Ihsan. He replied: It is to worship Allah as if you are seeing Him; and although you do not see Him, He sees you.`,
+        reflection: `The pinnacle of watchfulness (Muraqabah) is acting with the reverence of direct sight, knowing nothing in the heart is hidden from Allah.`
+      },
+      {
+        id: 61,
+        ref: `Riyad as-Salihin 61`,
+        theme: `Watchfulness`,
+        narrator: `Abu Dharr & Mu'adh bin Jabal`,
+        source: `At-Tirmidhi (Hasan)`,
+        arabic: `اتق الله حيثما كنت واتبع السيئة الحسنة تمحها ، وخالق الناس بخلق حسن`,
+        english: `Fear Allah wherever you are, do good deeds after doing bad ones, the former will wipe out the latter, and behave decently towards people.`,
+        reflection: `Three complete rules for moral balance: God-consciousness in solitude and public, immediate repair after sin, and warmth toward people.`
+      },
+      {
+        id: 62,
+        ref: `Riyad as-Salihin 62`,
+        theme: `Watchfulness`,
+        narrator: `'Abdullah bin 'Abbas`,
+        source: `At-Tirmidhi (Hasan Sahih)`,
+        arabic: `احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله ، وإذا استعنت فاستعن بالله`,
+        english: `Be watchful of Allah, He will preserve you. Safeguard His Rights, He will be ever with you. If you beg, beg of Him Alone; and if you need assistance, supplicate to Allah Alone for help.`,
+        reflection: `Knowing that all humanity together cannot alter what Allah has written liberates a person from anxious people-pleasing.`
+      },
+      {
+        id: 66,
+        ref: `Riyad as-Salihin 66`,
+        theme: `Watchfulness`,
+        narrator: `Shaddad bin Aus`,
+        source: `At-Tirmidhi (Hasan)`,
+        arabic: `الكيس من دان نفسه، وعمل لما بعد الموت ، والعاجز من أتبع نفسه هواها ، وتمنى على الله`,
+        english: `A wise man is the one who calls himself to account (and refrains from doing evil deeds) and does noble deeds to benefit him after death; and the foolish person is the one who subdues himself to his temptations and desires and seeks from Allah the fulfillment of his vain desires.`,
+        reflection: `True intelligence is daily self-audit paired with action, whereas wishful thinking without restraint is spiritual helplessness.`
+      },
+      {
+        id: 521,
+        ref: `Riyad as-Salihin 521`,
+        theme: `Piety & Character`,
+        narrator: `Abu Hurairah`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `ليس الغنى عن كثرة العرض، ولكن الغنى غنى النفس`,
+        english: `Richness is not the abundance of wealth, rather it is self-sufficiency.`,
+        reflection: `Contentment (ghina an-nafs) decouples peace of mind from endless accumulation.`
+      },
+      {
+        id: 587,
+        ref: `Riyad as-Salihin 587`,
+        theme: `Piety & Character`,
+        narrator: `An-Nu'man bin Bashir`,
+        source: `Al-Bukhari and Muslim`,
+        arabic: `إن الحلال بين، وإن الحرام بين وبينهما مشتبهات لا يعلمهن كثير من الناس... ألا وإن في الجسد مضغة إذا صلحت صلح الجسد كله، وإذا فسدت فسد الجسد كله : ألا وهى القلب`,
+        english: `What is lawful is clear and what is unlawful is clear, but between them are certain doubtful things which many people do not know. So he who guards against doubtful things keeps his religion and his honour blameless... Verily, there is a piece of flesh in the body, if it is healthy, the whole body is healthy, and if it is corrupt, the whole body is corrupt. Verily, it is the heart.`,
+        reflection: `Protecting one's honor requires staying clear of the borderlands around what is unlawful—because the spiritual health of the heart governs every limb.`
+      },
+      {
+        id: 629,
+        ref: `Riyad as-Salihin 629`,
+        theme: `Piety & Character`,
+        narrator: `Abu Umamah Al-Bahili`,
+        source: `Abu Dawud (mentioned in Ch. 69+ sequence)`,
+        arabic: ``,
+        english: `I guarantee a house in Jannah for one who gives up arguing, even if he is in the right; and I guarantee a home in the middle of Jannah for one who abandons lying even for the sake of fun; and I guarantee a house in the highest part of Jannah for one who has good manners.`,
+        reflection: `Refusing ego-driven arguments, avoiding playful falsehoods, and refining daily courtesy lead to the highest spiritual residences.`
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        theme: `Truthfulness & Livelihood · Hadith 59`,
+        title: `Selling an item with a subtle defect`,
+        prompt: `You are selling a used laptop or vehicle. It runs smoothly right now, though you noticed an intermittent battery flaw that only shows up after heavy use. Mentioning it will likely lower the price; saying nothing will close the sale today.`,
+        choices: [
+          {
+            label: `Disclose the battery flaw clearly before agreeing on the final price.`,
+            correct: true,
+            feedback: `Blessed transparency. In Riyad as-Salihin 59 (Hakim bin Hizam), the Prophet taught that if buyer and seller speak the truth and make everything clear, their transaction is blessed (burika lahuma). Honesty protects both your livelihood and conscience.`
+          },
+          {
+            label: `Stay silent unless the buyer specifically asks about the battery.`,
+            correct: false,
+            feedback: `Concealing a known defect removes blessing. Hadith 59 warns that when either party conceals flaws or misleads, "the blessing on their transaction will be eliminated" (muhiqat barakatu bay'ihima), even if cash changes hands.`
+          },
+          {
+            label: `Say "It works great for me!" so you technically avoid lying.`,
+            correct: false,
+            feedback: `Technical half-truths fail the standard of Hadith 55 and 59: truth brings peace of mind (tuma'ninah), whereas evasive phrasing leaves doubt (ribah) and conceals what clarity requires.`
+          }
+        ]
+      },
+      {
+        theme: `Patience & Anger · Hadiths 45, 46, 50`,
+        title: `Insulted unfairly in front of others`,
+        prompt: `In a meeting or family gathering, someone accuses you harshly and unfairly—much like 'Uyainah bin Hisn accusing Caliph 'Umar of injustice in Hadith 50. You feel your face flush and have a sharp, accurate rebuttal ready that would embarrass them.`,
+        choices: [
+          {
+            label: `Pause silently, seek refuge with Allah from Satan, and hold back the sharp reply.`,
+            correct: true,
+            feedback: `Prophetic strength. In Hadith 45, the strong person is the one who controls himself in rage; in Hadith 46, seeking refuge with Allah cools anger; and in Hadith 50, 'Umar immediately stilled himself when reminded of Qur'an 7:199 ("Show forgiveness... and turn away from the foolish").`
+          },
+          {
+            label: `Deliver the stinging rebuttal immediately because your point is factually right.`,
+            correct: false,
+            feedback: `Winning an argument through anger forfeits the higher prize. In Hadith 629, the Prophet guaranteed a house in Jannah specifically to the one who gives up arguing—even when in the right.`
+          },
+          {
+            label: `Stay quiet in public, then vent bitterly about them to others afterward.`,
+            correct: false,
+            feedback: `Outward restraint followed by backbiting breaks Hadith 211 ("A Muslim is one from whose tongue and hands others are safe") and Hadith 218 (the "real bankrupt" who loses good deeds by reviling others).`
+          }
+        ]
+      },
+      {
+        theme: `Scrupulous Piety · Hadiths 55, 587, 590`,
+        title: `A murky offer others call permissible`,
+        prompt: `A friend invites you into a side arrangement that sits in a legal and ethical grey area. Several acquaintances insist "everyone does it" and offer casual rationalizations, yet whenever you think about it, your chest feels uneasy.`,
+        choices: [
+          {
+            label: `Step away from it to preserve inner peace and keep clear of the protected boundary.`,
+            correct: true,
+            feedback: `Soundness of heart (Wara'). Hadith 587 compares doubtful things to grazing near a king's sanctuary; Hadith 55 urges leaving what causes doubt; and Hadith 590 advises Wabisah: "Consult your heart... sin is that which perturbs the heart, even if people give you verdicts again and again."`
+          },
+          {
+            label: `Go ahead with it since acquaintances reassured you it is fine.`,
+            correct: false,
+            feedback: `Casual consensus cannot override an unsettled conscience when a matter is genuinely murky. Hadith 595 notes that a person does not reach true taqwa until leaving even harmless things out of caution against what is harmful.`
+          },
+          {
+            label: `Join temporarily and promise to donate a portion of the proceeds later.`,
+            correct: false,
+            feedback: `Mixing questionable gain with charity does not cleanse the source. Guarding against doubtful matters keeps both religion and honor blameless (Hadith 587).`
+          }
+        ]
+      },
+      {
+        theme: `Sincerity & Means · Hadiths 4 & 556`,
+        title: `Seeing someone accomplish good you cannot afford`,
+        prompt: `You hear about a generous donor funding community relief or a scholar dedicating full hours to teaching. You currently lack their wealth or capacity, and a small sting of comparison rises in your chest.`,
+        choices: [
+          {
+            label: `Sincerely make du'a for their blessing and resolve: "If I had their means, I would spend in the same good way."`,
+            correct: true,
+            feedback: `Equal reward without equal wealth. In Hadith 556, the person with knowledge and sincere intention who says "Had I possessed wealth, I would have acted like so-and-so" receives the exact same reward—echoing Hadith 4 where excused companions shared the reward of Tabuk.`
+          },
+          {
+            label: `Assume there is no point in small contributions until you become wealthy.`,
+            correct: false,
+            feedback: `Hadith 117, 141, and 248 remind us there are countless doors to charity: a good word, removing harm from a path, helping a worker, or refraining from harming anyone—every joint owes charity daily.`
+          },
+          {
+            label: `Question publicly whether the donor is only giving for reputation.`,
+            correct: false,
+            feedback: `Judging hidden motives violates the ethic of leaving inward secrets to Allah (Hadith 21, 395) and trades away your own deeds.`
+          }
+        ]
+      },
+      {
+        theme: `Covering Faults & Repentance · Hadiths 241 & 61`,
+        title: `A private mistake nobody saw`,
+        prompt: `You slip into a private wrongdoing at night that no one else knows about. The next morning, you feel guilty and are tempted either to confess it casually in conversation with friends or to sink into despair.`,
+        choices: [
+          {
+            label: `Conceal what Allah has covered, repent sincerely to Him, and follow it immediately with good deeds.`,
+            correct: true,
+            feedback: `Quiet repair. Hadith 241 warns against tearing away the cover Allah placed over a sin by broadcasting it to people; Hadith 61 prescribes following a bad deed with a good one to wipe it out; and Hadith 16 affirms Allah stretches His Hand by day for night-sinners.`
+          },
+          {
+            label: `Tell friends about it casually for laughs or to feel relieved.`,
+            correct: false,
+            feedback: `Hadith 241 explicitly warns against exposing sins Allah kept hidden during the night—every follower is forgiven except those who boast or openly expose their wrongdoings.`
+          },
+          {
+            label: `Stop praying for a few days because you feel too hypocritical to stand before Allah.`,
+            correct: false,
+            feedback: `Despair is the trap described in Hadith 20 and 421. No matter how heavy the slip, turning back immediately with prayer and repentance is what wipes out the past.`
+          }
+        ]
+      },
+      {
+        theme: `Speech & Social Ethics · Hadiths 308 & 629`,
+        title: `A funny exaggeration in group conversation`,
+        prompt: `Friends are trading lively stories, and embellishing a minor detail—or poking light fun at an absent acquaintance—would get an instant laugh from the whole room.`,
+        choices: [
+          {
+            label: `Keep the story strictly accurate and abstain from mocking anyone—choosing silence if needed.`,
+            correct: true,
+            feedback: `Guarded tongue, highest station. Hadith 308 commands whoever believes in Allah and the Last Day to "speak good or remain silent," and Hadith 629 promises a home in the middle of Jannah for abandoning lying even in jest.`
+          },
+          {
+            label: `Exaggerate slightly since everyone knows it is just humor.`,
+            correct: false,
+            feedback: `Even playful fabrication erodes the habit of Sidq. Hadith 629 singles out "abandoning lying even for the sake of fun" as a direct condition for a promised home in Jannah.`
+          },
+          {
+            label: `Tell the joke about the absent acquaintance because it is technically true.`,
+            correct: false,
+            feedback: `Speaking disparagingly of others—even when accurate—violates the trust of brotherhood and risks the spiritual bankruptcy warned against in Hadith 218.`
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `In Hadith 11 ('Abdullah bin 'Abbas), what is recorded if a person intends to do an evil act and then refrains from doing it?`,
+        options: [
+          `Nothing is recorded either way`,
+          `One full good deed is written for them`,
+          `Half of a good deed is written`,
+          `One bad deed is recorded for the thought`
+        ],
+        correctIndex: 1,
+        explanation: `Hadith 11 (Al-Bukhari and Muslim) states: "If he intends to do an evil act and has not done it, then Allah writes it down with Him as a full good deed."`
+      },
+      {
+        question: `Why did the Companions left behind in Al-Madinah during the Tabuk expedition still share in the reward (Hadith 4)?`,
+        options: [
+          `They sent extra camels ahead of the army`,
+          `They had sincere intention and were detained only by illness or valid excuse`,
+          `They marched halfway and turned back`,
+          `They fasted every day while the army traveled`
+        ],
+        correctIndex: 1,
+        explanation: `Both Jabir and Anas reported that the Prophet said those left behind in Al-Madinah accompanied the army in spirit across every valley because only illness or a valid excuse held them back.`
+      },
+      {
+        question: `In the story of the man who killed one hundred people (Hadith 20), what two things did the scholar advise him?`,
+        options: [
+          `To give away all his gold and stay indoors`,
+          `That repentance is open, and to leave his evil homeland for a land of righteous worshippers`,
+          `That he could only be forgiven after living seventy years`,
+          `To seek vengeance on the monk first`
+        ],
+        correctIndex: 1,
+        explanation: `The scholar affirmed: "Who stands between you and repentance?" and told him to migrate from his evil place to join people devoted to worship—and angels measured him closer to that pious land.`
+      },
+      {
+        question: `In Hadith 21, what saved Ka'b bin Malik after he stayed behind from Tabuk despite having two camels and full means?`,
+        options: [
+          `Borrowing an excuse from Banu Salimah`,
+          `Speaking the plain truth without inventing an excuse`,
+          `Paying a ransom in Khaibar`,
+          `Accepting the invitation from the King of Ghassan`
+        ],
+        correctIndex: 1,
+        explanation: `Unlike over eighty others who swore false excuses, Ka'b confessed honestly that he had no excuse, endured fifty nights of trial, and testified: "Allah granted me salvation because of my truthfulness."`
+      },
+      {
+        question: `According to Hadith 31, when is true patience (Sabr) especially demonstrated?`,
+        options: [
+          `After a full year has passed`,
+          `Only when surrounded by friends`,
+          `At the first stroke of grief or calamity`,
+          `When someone asks you for forgiveness`
+        ],
+        correctIndex: 2,
+        explanation: `When advising a grieving woman at a grave, the Prophet taught: "Patience is (becoming) only at the first (stroke) of grief" (Al-Bukhari and Muslim).`
+      },
+      {
+        question: `How does Hadith 60 (Hadith Jibril) define Ihsan (spiritual excellence and watchfulness)?`,
+        options: [
+          `Memorizing every chapter of law`,
+          `Worshipping Allah as if you see Him, knowing that even though you do not see Him, He sees you`,
+          `Retiring permanently from society`,
+          `Giving two-thirds of one's estate in charity`
+        ],
+        correctIndex: 1,
+        explanation: `Ihsan is the essence of Chapter 5 (Watchfulness / Al-Muraqabah): "To worship Allah as if you are seeing Him; and although you do not see Him, He sees you" (Muslim).`
+      },
+      {
+        question: `In Hadith 587 (An-Nu'man bin Bashir), what metaphor does the Prophet use for falling into doubtful matters (mushtabihat)?`,
+        options: [
+          `A swimmer entering a deep river`,
+          `A shepherd grazing cattle right beside a king's forbidden pasture`,
+          `A merchant weighing coins in darkness`,
+          `A traveller crossing a desert without water`
+        ],
+        correctIndex: 1,
+        explanation: `Just as cattle grazing near a royal sanctuary risk straying inside, one who indulges in doubtful matters risks falling into what is clearly unlawful—highlighting the need to keep the heart sound.`
+      },
+      {
+        question: `Which three commitments carry a prophetic guarantee of houses in Jannah in Hadith 629 (Abu Umamah)?`,
+        options: [
+          `Fasting Mondays, waking before dawn, and travelling to Makkah`,
+          `Giving up arguing even when right, abandoning lying even in fun, and having good manners`,
+          `Building a mosque, memorizing Surah Al-Baqarah, and lending a she-goat`,
+          `Speaking loudly, debating scholars, and refusing all gifts`
+        ],
+        correctIndex: 1,
+        explanation: `Hadith 629 guarantees a house in Jannah for abandoning arguments even when right, a home in its middle for abandoning lying even in jest, and a house in its highest part for noble character.`
+      }
+    ];
+
+    const PRACTICE_HABITS = [
+      { id: `h1`, text: `Renew my intention silently before beginning daily work or study (Hadith 1)` },
+      { id: `h2`, text: `Seek Allah's forgiveness (Istighfar) consciously throughout the day (Hadith 13)` },
+      { id: `h3`, text: `Pause and restrain anger at the first flash of irritation (Hadiths 45, 48)` },
+      { id: `h4`, text: `Keep speech strictly truthful—avoiding exaggerations even in jest (Hadiths 54, 629)` },
+      { id: `h5`, text: `Follow any slip immediately with a quiet good deed (Hadith 61)` },
+      { id: `h6`, text: `Step back from doubtful habits or affairs that do not concern me (Hadiths 67, 587)` },
+      { id: `h7`, text: `Practice gratitude in ease and patience in discomfort, guarding health and free time (Hadiths 27, 97)` }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Persisted via window.notebookAppApi)
+    // =========================================================================
+
+    const appState = {
+      selectedPillarId: `intention`,
+      visitedPillars: [`intention`],
+      ledgerIntent: `good`,
+      ledgerExec: `done`,
+      selectedArchetypeId: 1,
+      selectedStoryId: `cave`,
+      selectedBeatIndex: 0,
+      themeFilter: `All`,
+      searchQuery: ``,
+      showArabic: false,
+      studiedOnly: false,
+      studiedHadiths: [],
+      hadithNotes: {},
+      openNoteIds: [],
+      scenarioIndex: 0,
+      scenarioChoices: {},
+      quizIndex: 0,
+      quizAnswers: {},
+      checkedHabits: []
+    };
+
+    let saveTimer = null;
+
+    async function persistState() {
+      const statusEl = document.getElementById(`persistence-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedPillarId: appState.selectedPillarId,
+            visitedPillars: appState.visitedPillars,
+            ledgerIntent: appState.ledgerIntent,
+            ledgerExec: appState.ledgerExec,
+            selectedArchetypeId: appState.selectedArchetypeId,
+            selectedStoryId: appState.selectedStoryId,
+            selectedBeatIndex: appState.selectedBeatIndex,
+            themeFilter: appState.themeFilter,
+            showArabic: appState.showArabic,
+            studiedOnly: appState.studiedOnly,
+            studiedHadiths: appState.studiedHadiths,
+            hadithNotes: appState.hadithNotes,
+            scenarioIndex: appState.scenarioIndex,
+            scenarioChoices: appState.scenarioChoices,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            checkedHabits: appState.checkedHabits
+          });
+          if (statusEl) statusEl.textContent = `Saved · Progress synced`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Active session (sync paused)`;
+        }
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState();
+      }, 200);
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.selectedPillarId === `string`) appState.selectedPillarId = saved.selectedPillarId;
+      if (Array.isArray(saved.visitedPillars) && saved.visitedPillars.length) appState.visitedPillars = saved.visitedPillars;
+      if (saved.ledgerIntent === `good` || saved.ledgerIntent === `bad`) appState.ledgerIntent = saved.ledgerIntent;
+      if (saved.ledgerExec === `done` || saved.ledgerExec === `not`) appState.ledgerExec = saved.ledgerExec;
+      if (typeof saved.selectedArchetypeId === `number`) appState.selectedArchetypeId = saved.selectedArchetypeId;
+      if (typeof saved.selectedStoryId === `string`) appState.selectedStoryId = saved.selectedStoryId;
+      if (typeof saved.selectedBeatIndex === `number`) appState.selectedBeatIndex = saved.selectedBeatIndex;
+      if (typeof saved.themeFilter === `string`) appState.themeFilter = saved.themeFilter;
+      if (typeof saved.showArabic === `boolean`) appState.showArabic = saved.showArabic;
+      if (typeof saved.studiedOnly === `boolean`) appState.studiedOnly = saved.studiedOnly;
+      if (Array.isArray(saved.studiedHadiths)) appState.studiedHadiths = saved.studiedHadiths;
+      if (saved.hadithNotes && typeof saved.hadithNotes === `object`) appState.hadithNotes = saved.hadithNotes;
+      if (typeof saved.scenarioIndex === `number`) appState.scenarioIndex = saved.scenarioIndex;
+      if (saved.scenarioChoices && typeof saved.scenarioChoices === `object`) appState.scenarioChoices = saved.scenarioChoices;
+      if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      if (Array.isArray(saved.checkedHabits)) appState.checkedHabits = saved.checkedHabits;
+    }
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function updateTopMetrics() {
+      const pVal = document.getElementById(`metric-pillars`);
+      const pNote = document.getElementById(`metric-pillars-note`);
+      const hVal = document.getElementById(`metric-hadiths`);
+      const hNote = document.getElementById(`metric-hadiths-note`);
+      const qVal = document.getElementById(`metric-quiz`);
+      const qNote = document.getElementById(`metric-quiz-note`);
+
+      const visitedCount = appState.visitedPillars.length;
+      if (pVal) pVal.textContent = `${visitedCount} / ${PILLARS.length}`;
+      if (pNote) pNote.textContent = visitedCount === PILLARS.length ? `All six pillars explored` : `Explore all six foundational chapters`;
+
+      const studiedCount = appState.studiedHadiths.length;
+      if (hVal) hVal.textContent = `${studiedCount} / ${HADITHS.length}`;
+      if (hNote) {
+        const notesCount = Object.keys(appState.hadithNotes).filter(function (k) {
+          return appState.hadithNotes[k] && appState.hadithNotes[k].trim().length > 0;
+        }).length;
+        hNote.textContent = notesCount > 0
+          ? `${notesCount} personal reflection${notesCount === 1 ? `` : `s`} saved`
+          : `Mark narrations or save reflections below`;
+      }
+
+      let score = 0;
+      let answered = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answered++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correctIndex) score++;
+        }
+      }
+      if (qVal) qVal.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (qNote) {
+        qNote.textContent = answered === QUIZ_QUESTIONS.length
+          ? `Completed (${Math.round((score / QUIZ_QUESTIONS.length) * 100)}% accuracy)`
+          : `${answered} of ${QUIZ_QUESTIONS.length} questions answered`;
+      }
+    }
+
+    // --- Section 1: Pillars ---
+    function renderPillars() {
+      const listEl = document.getElementById(`pillar-list`);
+      const detailEl = document.getElementById(`pillar-detail`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = PILLARS.map(function (p) {
+        const isSelected = p.id === appState.selectedPillarId;
+        const isVisited = appState.visitedPillars.indexOf(p.id) !== -1;
+        return `
+          <button
+            type="button"
+            class="pillar-btn ${isSelected ? `is-selected` : ``}"
+            role="tab"
+            aria-selected="${isSelected ? `true` : `false`}"
+            onclick="selectPillar('${p.id}')"
+          >
+            <div>
+              <span class="pillar-btn-title">${escapeHtml(p.title)}</span>
+              <span class="pillar-btn-meta">${escapeHtml(p.number)} · ${escapeHtml(p.range)}</span>
+            </div>
+            <span class="tag">${isVisited ? `Reviewed` : `Open`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const active = PILLARS.find(function (p) { return p.id === appState.selectedPillarId; }) || PILLARS[0];
+      const principlesHtml = active.principles.map(function (pr) {
+        return `
+          <div class="principle-item">
+            <span class="label" style="color: var(--primary);">${escapeHtml(pr.heading)}</span>
+            <p class="prose-muted" style="font-size: 0.9375rem;">${escapeHtml(pr.text)}</p>
+          </div>
+        `;
+      }).join(``);
+
+      detailEl.innerHTML = `
+        <div class="pillar-detail-head">
+          <div>
+            <span class="label">${escapeHtml(active.number)} · ${escapeHtml(active.range)}</span>
+            <h3 class="subhead" style="font-size: 1.5rem; margin-top: var(--space-2xs);">${escapeHtml(active.title)}</h3>
+          </div>
+          <span class="pillar-arabic-term" lang="ar" dir="rtl">${escapeHtml(active.arabicTitle)}</span>
+        </div>
+        <p class="prose">${escapeHtml(active.summary)}</p>
+        <div class="quote-strip">
+          <p class="prose" style="font-style: italic;">“${escapeHtml(active.coreQuote)}”</p>
+          <span class="label">${escapeHtml(active.quoteRef)}</span>
+        </div>
+        <div class="pillar-principles">${principlesHtml}</div>
+        <div style="padding-top: var(--space-md); border-top: var(--hairline);">
+          <span class="label" style="color: var(--secondary);">Personal reflection</span>
+          <p class="prose-muted" style="font-size: 0.96rem; margin-top: var(--space-xs);">${escapeHtml(active.reflectionPrompt)}</p>
+        </div>
+      `;
+    }
+
+    function selectPillar(id) {
+      appState.selectedPillarId = id;
+      if (appState.visitedPillars.indexOf(id) === -1) {
+        appState.visitedPillars.push(id);
+      }
+      renderPillars();
+      updateTopMetrics();
+      schedulePersist();
+    }
+
+    // --- Section 2: Intention Ledger & Hadith 556 ---
+    function renderLedger() {
+      const goodBtn = document.getElementById(`intent-good-btn`);
+      const badBtn = document.getElementById(`intent-bad-btn`);
+      const doneBtn = document.getElementById(`exec-done-btn`);
+      const notBtn = document.getElementById(`exec-not-btn`);
+      const outEl = document.getElementById(`ledger-outcome`);
+
+      if (goodBtn) goodBtn.className = `btn ${appState.ledgerIntent === `good` ? `btn-active` : `btn-secondary`}`;
+      if (badBtn) badBtn.className = `btn ${appState.ledgerIntent === `bad` ? `btn-active` : `btn-secondary`}`;
+      if (doneBtn) doneBtn.className = `btn ${appState.ledgerExec === `done` ? `btn-active` : `btn-secondary`}`;
+      if (notBtn) notBtn.className = `btn ${appState.ledgerExec === `not` ? `btn-active` : `btn-secondary`}`;
+
+      const key = `${appState.ledgerIntent}_${appState.ledgerExec}`;
+      const outcome = LEDGER_OUTCOMES[key] || LEDGER_OUTCOMES.good_done;
+      if (outEl) {
+        outEl.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <span class="tag">${escapeHtml(outcome.badge)}</span>
+            <span class="label">Hadith 11 Recording</span>
+          </div>
+          <div class="ledger-multiplier ${outcome.tone}">${escapeHtml(outcome.multiplier)}</div>
+          <p class="prose">${escapeHtml(outcome.ruling)}</p>
+          <p class="prose-muted" style="font-size: 0.9rem;">${escapeHtml(outcome.source)}</p>
+        `;
+      }
+
+      const tbody = document.getElementById(`archetype-tbody`);
+      const detail = document.getElementById(`archetype-detail`);
+      if (tbody) {
+        tbody.innerHTML = ARCHETYPES_556.map(function (row) {
+          const active = row.id === appState.selectedArchetypeId;
+          return `
+            <tr class="${active ? `is-highlighted` : ``}" onclick="selectArchetype(${row.id})" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectArchetype(${row.id});}">
+              <td><strong>${escapeHtml(row.means)}</strong></td>
+              <td>${escapeHtml(row.intent)}</td>
+              <td style="white-space: nowrap;">${escapeHtml(row.standing)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+      if (detail) {
+        const chosen = ARCHETYPES_556.find(function (a) { return a.id === appState.selectedArchetypeId; }) || ARCHETYPES_556[0];
+        detail.innerHTML = `
+          <span class="label" style="color: var(--primary);">Type ${chosen.id}: ${escapeHtml(chosen.means)}</span>
+          <p class="prose-muted" style="font-size: 0.9375rem;">${escapeHtml(chosen.detail)}</p>
+        `;
+      }
+    }
+
+    function setLedgerIntent(intent) {
+      appState.ledgerIntent = intent;
+      renderLedger();
+      schedulePersist();
+    }
+
+    function setLedgerExec(exec) {
+      appState.ledgerExec = exec;
+      renderLedger();
+      schedulePersist();
+    }
+
+    function selectArchetype(id) {
+      appState.selectedArchetypeId = id;
+      renderLedger();
+      schedulePersist();
+    }
+
+    // --- Section 3: Extended Stories ---
+    function renderStories() {
+      const selEl = document.getElementById(`story-selector`);
+      const navEl = document.getElementById(`beat-nav`);
+      const panelEl = document.getElementById(`story-panel`);
+      if (!selEl || !navEl || !panelEl) return;
+
+      selEl.innerHTML = EXTENDED_STORIES.map(function (st) {
+        const active = st.id === appState.selectedStoryId;
+        return `
+          <button
+            type="button"
+            class="btn ${active ? `btn-primary` : `btn-secondary`}"
+            role="tab"
+            aria-selected="${active ? `true` : `false`}"
+            onclick="selectStory('${st.id}')"
+          >
+            ${escapeHtml(st.title)}
+          </button>
+        `;
+      }).join(``);
+
+      const story = EXTENDED_STORIES.find(function (s) { return s.id === appState.selectedStoryId; }) || EXTENDED_STORIES[0];
+      if (appState.selectedBeatIndex >= story.beats.length) appState.selectedBeatIndex = 0;
+
+      navEl.innerHTML = story.beats.map(function (b, idx) {
+        const active = idx === appState.selectedBeatIndex;
+        return `
+          <button type="button" class="beat-step ${active ? `is-active` : ``}" onclick="selectBeat(${idx})">
+            <span class="beat-num">0${idx + 1}</span>
+            <span style="font-weight: 500; font-size: 0.96rem;">${escapeHtml(b.label.replace(/^\d+\.\s*/, ``))}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const beat = story.beats[appState.selectedBeatIndex];
+      panelEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+          <div>
+            <span class="label">${escapeHtml(story.ref)}</span>
+            <h3 class="subhead" style="margin-top: var(--space-2xs);">${escapeHtml(beat.heading)}</h3>
+          </div>
+          <span class="tag">${escapeHtml(story.subtitle)}</span>
+        </div>
+        <p class="prose" style="margin-top: var(--space-md);">${escapeHtml(beat.body)}</p>
+        <div class="quote-strip" style="margin-top: var(--space-lg);">
+          <span class="label" style="color: var(--secondary);">Moral takeaway</span>
+          <p class="prose-muted" style="font-size: 0.96rem;">${escapeHtml(beat.takeaway)}</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+          <button type="button" class="btn btn-secondary" ${appState.selectedBeatIndex === 0 ? `disabled` : ``} onclick="selectBeat(${appState.selectedBeatIndex - 1})">Previous beat</button>
+          <span class="label">Beat ${appState.selectedBeatIndex + 1} of ${story.beats.length}</span>
+          <button type="button" class="btn btn-primary" ${appState.selectedBeatIndex >= story.beats.length - 1 ? `disabled` : ``} onclick="selectBeat(${appState.selectedBeatIndex + 1})">Next beat</button>
+        </div>
+      `;
+    }
+
+    function selectStory(id) {
+      appState.selectedStoryId = id;
+      appState.selectedBeatIndex = 0;
+      renderStories();
+      schedulePersist();
+    }
+
+    function selectBeat(idx) {
+      const story = EXTENDED_STORIES.find(function (s) { return s.id === appState.selectedStoryId; }) || EXTENDED_STORIES[0];
+      if (idx >= 0 && idx < story.beats.length) {
+        appState.selectedBeatIndex = idx;
+        renderStories();
+        schedulePersist();
+      }
+    }
+
+    // --- Section 4: Narration Library ---
+    const THEMES = [`All`, `Intention`, `Repentance`, `Patience`, `Truthfulness`, `Watchfulness`, `Piety & Character`];
+
+    function renderLibraryControls() {
+      const filtersEl = document.getElementById(`theme-filters`);
+      if (filtersEl) {
+        filtersEl.innerHTML = THEMES.map(function (t) {
+          const active = t === appState.themeFilter;
+          return `
+            <button type="button" class="btn ${active ? `btn-active` : `btn-secondary`}" style="min-height: var(--control-min-h); padding: var(--space-xs) var(--space-md);" onclick="setThemeFilter('${t}')">
+              ${escapeHtml(t)}
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const arBtn = document.getElementById(`arabic-toggle-btn`);
+      const arLabel = document.getElementById(`arabic-toggle-label`);
+      if (arBtn) arBtn.className = `btn ${appState.showArabic ? `btn-active` : `btn-secondary`}`;
+      if (arLabel) arLabel.textContent = appState.showArabic ? `Hide Arabic text` : `Show Arabic text`;
+
+      const stBtn = document.getElementById(`studied-filter-btn`);
+      if (stBtn) {
+        stBtn.className = `btn ${appState.studiedOnly ? `btn-active` : `btn-secondary`}`;
+        stBtn.textContent = appState.studiedOnly ? `Showing studied only` : `Show studied only`;
+      }
+    }
+
+    function getFilteredHadiths() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return HADITHS.filter(function (h) {
+        if (appState.themeFilter !== `All` && h.theme !== appState.themeFilter) return false;
+        if (appState.studiedOnly && appState.studiedHadiths.indexOf(h.id) === -1) return false;
+        if (q) {
+          const hay = `${h.id} ${h.ref} ${h.theme} ${h.narrator} ${h.source} ${h.english} ${h.reflection}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHadithGrid() {
+      renderLibraryControls();
+      const gridEl = document.getElementById(`hadith-grid`);
+      const countEl = document.getElementById(`library-count`);
+      if (!gridEl) return;
+
+      const list = getFilteredHadiths();
+      if (countEl) {
+        countEl.textContent = `Showing ${list.length} of ${HADITHS.length} narrations`;
+      }
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <span class="subhead">No narrations match your current filter</span>
+            <p class="prose-muted">Try clearing your search keyword or switching back to all themes.</p>
+            <button type="button" class="btn btn-primary" onclick="clearLibraryFilters()">Show all 24 narrations</button>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = list.map(function (h) {
+        const isStudied = appState.studiedHadiths.indexOf(h.id) !== -1;
+        const noteText = appState.hadithNotes[h.id] || ``;
+        const isNoteOpen = appState.openNoteIds.indexOf(h.id) !== -1 || noteText.trim().length > 0;
+        const arabicBlock = (appState.showArabic && h.arabic)
+          ? `<p class="arabic-text" lang="ar" dir="rtl" style="padding: var(--space-sm) 0; border-bottom: var(--hairline);">${escapeHtml(h.arabic)}</p>`
+          : ``;
+
+        return `
+          <article class="hadith-card ${isStudied ? `is-studied` : ``}">
+            <div class="hadith-card-body">
+              <div class="hadith-meta">
+                <span class="label" style="color: var(--primary);">${escapeHtml(h.ref)}</span>
+                <span class="tag">${escapeHtml(h.theme)}</span>
+              </div>
+              <p class="label" style="margin-top: var(--space-2xs);">${escapeHtml(h.narrator)} · ${escapeHtml(h.source)}</p>
+              ${arabicBlock}
+              <p class="prose" style="margin-top: var(--space-sm); font-size: 1rem;">“${escapeHtml(h.english)}”</p>
+              <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.92rem;"><strong>Reflection:</strong> ${escapeHtml(h.reflection)}</p>
+            </div>
+
+            <div>
+              <div class="hadith-actions">
+                <button type="button" class="btn ${isStudied ? `btn-active` : `btn-secondary`}" style="min-height: var(--control-min-h); padding: var(--space-xs) var(--space-md);" onclick="toggleStudied(${h.id})">
+                  ${isStudied ? `Studied ✓` : `Mark studied`}
+                </button>
+                <button type="button" class="btn btn-secondary" style="min-height: var(--control-min-h); padding: var(--space-xs) var(--space-md);" onclick="toggleNoteDrawer(${h.id})">
+                  ${isNoteOpen ? `Note` : `Add note`}
+                </button>
+              </div>
+              ${isNoteOpen ? `
+                <div class="note-box" style="margin-top: var(--space-sm);">
+                  <label class="label" for="note-input-${h.id}">Personal reflection for Hadith ${h.id}</label>
+                  <textarea id="note-input-${h.id}" class="input-control" placeholder="Write a reflection or application..." oninput="saveHadithNote(${h.id}, this.value)">${escapeHtml(noteText)}</textarea>
+                </div>
+              ` : ``}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function setThemeFilter(theme) {
+      appState.themeFilter = theme;
+      renderHadithGrid();
+      schedulePersist();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderHadithGrid();
+    }
+
+    function toggleArabic() {
+      appState.showArabic = !appState.showArabic;
+      renderHadithGrid();
+      schedulePersist();
+    }
+
+    function toggleStudiedOnly() {
+      appState.studiedOnly = !appState.studiedOnly;
+      renderHadithGrid();
+      schedulePersist();
+    }
+
+    function clearLibraryFilters() {
+      appState.themeFilter = `All`;
+      appState.searchQuery = ``;
+      appState.studiedOnly = false;
+      const searchEl = document.getElementById(`hadith-search`);
+      if (searchEl) searchEl.value = ``;
+      renderHadithGrid();
+      schedulePersist();
+    }
+
+    function toggleStudied(id) {
+      const idx = appState.studiedHadiths.indexOf(id);
+      if (idx === -1) {
+        appState.studiedHadiths.push(id);
+      } else {
+        appState.studiedHadiths.splice(idx, 1);
+      }
+      renderHadithGrid();
+      updateTopMetrics();
+      schedulePersist();
+    }
+
+    function toggleNoteDrawer(id) {
+      const idx = appState.openNoteIds.indexOf(id);
+      if (idx === -1) {
+        appState.openNoteIds.push(id);
+      } else {
+        appState.openNoteIds.splice(idx, 1);
+      }
+      renderHadithGrid();
+    }
+
+    function saveHadithNote(id, value) {
+      appState.hadithNotes[id] = value;
+      updateTopMetrics();
+      schedulePersist();
+    }
+
+    // --- Section 5: Discernment Lab ---
+    function renderScenario() {
+      const idx = Math.max(0, Math.min(appState.scenarioIndex, SCENARIOS.length - 1));
+      appState.scenarioIndex = idx;
+      const sc = SCENARIOS[idx];
+
+      const counterEl = document.getElementById(`scenario-counter`);
+      const themeEl = document.getElementById(`scenario-theme-tag`);
+      const titleEl = document.getElementById(`scenario-title`);
+      const promptEl = document.getElementById(`scenario-prompt`);
+      const choicesEl = document.getElementById(`scenario-choices`);
+      const feedbackEl = document.getElementById(`scenario-feedback-area`);
+      const prevBtn = document.getElementById(`prev-scenario-btn`);
+      const nextBtn = document.getElementById(`next-scenario-btn`);
+
+      if (counterEl) counterEl.textContent = `Scenario ${idx + 1} of ${SCENARIOS.length}`;
+      if (themeEl) themeEl.textContent = sc.theme;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (promptEl) promptEl.textContent = sc.prompt;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === SCENARIOS.length - 1;
+
+      const selectedIdx = appState.scenarioChoices[idx];
+      if (choicesEl) {
+        choicesEl.innerHTML = sc.choices.map(function (ch, cIdx) {
+          const chosen = selectedIdx === cIdx;
+          return `
+            <button type="button" class="choice-btn ${chosen ? `is-chosen` : ``}" onclick="chooseScenarioOption(${idx}, ${cIdx})">
+              <span class="beat-num">${String.fromCharCode(65 + cIdx)}</span>
+              <span>${escapeHtml(ch.label)}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackEl) {
+        if (typeof selectedIdx === `number` && sc.choices[selectedIdx]) {
+          const chosenObj = sc.choices[selectedIdx];
+          feedbackEl.innerHTML = `
+            <div class="feedback-banner ${chosenObj.correct ? `is-positive` : `is-caution`}">
+              <span class="label" style="color: ${chosenObj.correct ? `var(--positive)` : `var(--warning)`};">
+                ${chosenObj.correct ? `Aligned with Kitab al-Muqaddimat` : `Re-examine through the narrations`}
+              </span>
+              <p class="prose" style="font-size: 0.98rem;">${escapeHtml(chosenObj.feedback)}</p>
+            </div>
+          `;
+        } else {
+          feedbackEl.innerHTML = `
+            <div class="panel-sage">
+              <span class="label">Consult your heart (Hadith 590)</span>
+              <p class="prose-muted" style="font-size: 0.95rem; margin-top: var(--space-xs);">
+                Select one of the responses on the left to test how the teachings of <em>Kitab al-Muqaddimat</em> evaluate this situation.
+              </p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function stepScenario(delta) {
+      const next = appState.scenarioIndex + delta;
+      if (next >= 0 && next < SCENARIOS.length) {
+        appState.scenarioIndex = next;
+        renderScenario();
+        schedulePersist();
+      }
+    }
+
+    function chooseScenarioOption(sIdx, cIdx) {
+      appState.scenarioChoices[sIdx] = cIdx;
+      renderScenario();
+      schedulePersist();
+    }
+
+    // --- Section 6: Mastery Quiz & Practice Checklist ---
+    function renderQuiz() {
+      const progressEl = document.getElementById(`quiz-progress-label`);
+      const scoreEl = document.getElementById(`quiz-score-pill`);
+      const bodyEl = document.getElementById(`quiz-body`);
+      if (!bodyEl) return;
+
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correctIndex) score++;
+      }
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+
+      const idx = Math.max(0, Math.min(appState.quizIndex, QUIZ_QUESTIONS.length - 1));
+      appState.quizIndex = idx;
+      if (progressEl) progressEl.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length}`;
+
+      const q = QUIZ_QUESTIONS[idx];
+      const userAnswer = appState.quizAnswers[idx];
+      const isAnswered = typeof userAnswer === `number`;
+
+      const optionsHtml = q.options.map(function (opt, oIdx) {
+        let cls = `quiz-option`;
+        if (isAnswered) {
+          if (oIdx === q.correctIndex) cls += ` is-correct`;
+          else if (oIdx === userAnswer) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${idx}, ${oIdx})">
+            <span class="beat-num">${String.fromCharCode(65 + oIdx)}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const explanationHtml = isAnswered ? `
+        <div class="feedback-banner ${userAnswer === q.correctIndex ? `is-positive` : `is-caution`}">
+          <span class="label" style="color: ${userAnswer === q.correctIndex ? `var(--positive)` : `var(--warning)`};">
+            ${userAnswer === q.correctIndex ? `Correct` : `Review`}
+          </span>
+          <p class="prose-muted" style="font-size: 0.94rem;">${escapeHtml(q.explanation)}</p>
+        </div>
+      ` : ``;
+
+      bodyEl.innerHTML = `
+        <p class="prose" style="font-weight: 500;">${escapeHtml(q.question)}</p>
+        <div class="choice-list">${optionsHtml}</div>
+        ${explanationHtml}
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); border-top: var(--hairline);">
+          <button type="button" class="btn btn-secondary" ${idx === 0 ? `disabled` : ``} onclick="stepQuiz(-1)">Previous</button>
+          <button type="button" class="btn btn-primary" ${idx === QUIZ_QUESTIONS.length - 1 ? `disabled` : ``} onclick="stepQuiz(1)">Next question</button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      updateTopMetrics();
+      schedulePersist();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        schedulePersist();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      updateTopMetrics();
+      schedulePersist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`practice-checklist`);
+      const statusEl = document.getElementById(`checklist-status`);
+      if (!container) return;
+
+      container.innerHTML = PRACTICE_HABITS.map(function (item) {
+        const checked = appState.checkedHabits.indexOf(item.id) !== -1;
+        return `
+          <label class="checklist-item">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleHabit('${item.id}', this.checked)">
+            <span style="font-size: 0.96rem;">${escapeHtml(item.text)}</span>
+          </label>
+        `;
+      }).join(``);
+
+      if (statusEl) {
+        statusEl.textContent = `${appState.checkedHabits.length} of ${PRACTICE_HABITS.length} habits checked`;
+      }
+    }
+
+    function toggleHabit(id, isChecked) {
+      const idx = appState.checkedHabits.indexOf(id);
+      if (isChecked && idx === -1) {
+        appState.checkedHabits.push(id);
+      } else if (!isChecked && idx !== -1) {
+        appState.checkedHabits.splice(idx, 1);
+      }
+      renderChecklist();
+      schedulePersist();
+    }
+
+    function exportStudyNotes() {
+      const statusEl = document.getElementById(`export-status`);
+      const lines = [
+        `KITAB AL-MUQADDIMAT (RIYAD AS-SALIHIN) - STUDY SUMMARY`,
+        `=======================================================`,
+        ``,
+        `Pillars Reviewed: ${appState.visitedPillars.length} / ${PILLARS.length}`,
+        `Narrations Marked Studied: ${appState.studiedHadiths.length} / ${HADITHS.length}`,
+        ``
+      ];
+
+      lines.push(`DAILY MUHASABAH HABITS CHECKED (${appState.checkedHabits.length}/${PRACTICE_HABITS.length}):`);
+      PRACTICE_HABITS.forEach(function (h) {
+        const mark = appState.checkedHabits.indexOf(h.id) !== -1 ? `[x]` : `[ ]`;
+        lines.push(`${mark} ${h.text}`);
+      });
+
+      lines.push(``);
+      lines.push(`PERSONAL HADITH REFLECTIONS:`);
+      let hasNotes = false;
+      HADITHS.forEach(function (h) {
+        const note = (appState.hadithNotes[h.id] || ``).trim();
+        if (note) {
+          hasNotes = true;
+          lines.push(`- ${h.ref} (${h.narrator}): ${note}`);
+        }
+      });
+      if (!hasNotes) {
+        lines.push(`(No personal notes recorded yet.)`);
+      }
+
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `kitab-al-muqaddimat-study-notes.txt`
+        });
+        if (statusEl) statusEl.textContent = `Exported kitab-al-muqaddimat-study-notes.txt`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `kitab-al-muqaddimat-study-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Exported study summary file.`;
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+
+    function setupReveals() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        reveals.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      reveals.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applyRestoredState(saved);
+        } catch (err) {
+          // Proceed with initial empty state cleanly
+        }
+      }
+
+      renderPillars();
+      renderLedger();
+      renderStories();
+      renderHadithGrid();
+      renderScenario();
+      renderQuiz();
+      renderChecklist();
+      updateTopMetrics();
+      setupReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

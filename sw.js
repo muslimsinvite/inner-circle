@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v10';
+const CACHE_NAME = 'muslims-invite-pwa-v11';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -7,7 +7,8 @@ const CORE_ASSETS = [
   '/vendor/lucide.min.js',
   '/quran-editorial.css',
   '/catalog.js',
-  '/quran-catalog.js'
+  '/quran-catalog.js',
+  '/riyad-catalog.js'
 ];
 
 self.addEventListener('install', function(event) {
