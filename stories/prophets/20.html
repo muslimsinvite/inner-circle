@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Jeremiah and the Prophecy of Israel’s Fate — Interactive Study Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #3d5a3b;
+      --warning: #8a6f48;
+      --focus: #4a5d46;
+
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .label-muted {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 60ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    blockquote.scripture-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      max-width: 66ch;
+    }
+
+    blockquote.scripture-quote p {
+      font-family: var(--font-headline);
+      font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    blockquote.scripture-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Header & Seal */
+    .study-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Navigation & Study Progress Strip */
+    .study-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .anchor-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .anchor-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .progress-readout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .progress-track {
+      width: 96px;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Washi cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter-section.first-section {
+      border-top: none;
+      padding-top: var(--space-sm);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Two-column asymmetric editorial layout for paired prose + visual */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.is-active,
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Stage Stepper (Section 1: Divine Call & Intercession) */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .voice-box {
+      background: var(--background);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .voice-box h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Thematic Matrix (Section 2) */
+    .theme-selector {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .theme-item-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      border-left: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-item-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .theme-item-btn.is-active {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+    }
+
+    .theme-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Chronicle Explorer (Section 3) */
+    .chronicle-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .chronicle-btn {
+      min-height: 54px;
+      padding: var(--space-sm);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chronicle-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .chronicle-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chronicle-btn.is-active .label,
+    .chronicle-btn.is-active .chronicle-btn-title {
+      color: var(--on-primary);
+    }
+
+    .chronicle-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Diagram Container */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Takeaways & Reflection */
+    .reflection-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Quiz Module */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-option-btn.is-correct {
+      background: var(--surface-container-low);
+      border-color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+
+    .quiz-option-btn.is-incorrect {
+      background: var(--surface-container-low);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    .quiz-feedback.is-error {
+      border-left-color: var(--error);
+    }
+
+    .checklist-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+    }
+
+    .checklist-pill.is-done {
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+
+    /* Collapsible Tradition Notes */
+    details.tradition-drawer {
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-sm) 0;
+    }
+
+    details.tradition-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    details.tradition-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .drawer-body {
+      padding: var(--space-sm) 0 var(--space-md);
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-layout-equal,
+      .dialogue-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .study-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .study-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #20: Prophet Armiya — Jeremiah (AS) (Warning &amp; Exile) — From his commissioning at Jerusalem and fearless warnings against moral decay to Nebuchadnezzar’s Babylonian siege and the promised rebuilding after a century. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/20.html">
+  <meta property="og:title" content="Stories of the Prophets #20: Prophet Armiya — Jeremiah (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #20: Prophet Armiya — Jeremiah (AS) (Warning &amp; Exile) — From his commissioning at Jerusalem and fearless warnings against moral decay to Nebuchadnezzar’s Babylonian siege and the promised rebuilding after a century. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/20.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #20 — Prophet Armiya — Jeremiah (AS)","description":"Interactive study companion for Stories of the Prophets #20: Prophet Armiya — Jeremiah (AS) (Warning & Exile) — From his commissioning at Jerusalem and fearless warnings against moral decay to Nebuchadnezzar’s Babylonian siege and the promised rebuilding after a century. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/20.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p20';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-20.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (20/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="19.html" title="Prophet Sha’ya — Isaiah (AS)">&#8592; #19</a>
+    <a class="mi-sb-btn" href="21.html" title="Prophet Daniyal — Daniel (AS)">#21 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <div class="page-grid">
+    <header class="study-header">
+      <div>
+        <div class="header-meta">
+          <span class="label">Chapter Study Guide</span>
+          <span class="label-muted">Prophetic History &amp; Scriptural Exegesis</span>
+        </div>
+        <h1 class="display">Jeremiah and the Prophecy of Israel’s Fate</h1>
+        <p class="subhead-moss">From the commission at the Dome of the Rock and tireless warnings against moral decay, to the Babylonian siege under Nebuchadnezzar and Jerusalem’s rebuilding after a hundred years.</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">Jeremiah · Ch.</div>
+    </header>
+
+    <nav class="study-bar" aria-label="Chapter sections">
+      <div class="anchor-nav">
+        <a class="anchor-link" href="#call">01 Calling</a>
+        <a class="anchor-link" href="#warnings">02 Warnings</a>
+        <a class="anchor-link" href="#fall">03 Fall &amp; Exile</a>
+        <a class="anchor-link" href="#takeaways">04 Takeaways</a>
+        <a class="anchor-link" href="#quiz">05 Quiz</a>
+      </div>
+      <div class="progress-readout">
+        <span id="study-progress-label">0 / 4 Sections Reviewed</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="study-progress-fill"></div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="chapter-section first-section" aria-label="Chapter at a glance">
+      <div class="card-grid">
+        <div class="washi-card">
+          <div class="label">Lineage</div>
+          <div class="value">Ibn Hilkiah</div>
+          <div class="note">House of Levi Ibn Jacob; distinct from Al-Khidr</div>
+        </div>
+        <div class="washi-card">
+          <div class="label">Babylonian Captivity</div>
+          <div class="value">70,000</div>
+          <div class="note">Young princes &amp; children of priests carried east</div>
+        </div>
+        <div class="washi-card">
+          <div class="label">Prophetic Sleep</div>
+          <div class="value">100 Years</div>
+          <div class="note">Awakened briefly at 70 years as rebuilding began</div>
+        </div>
+        <div class="washi-card">
+          <div class="label">Scriptural Anchor</div>
+          <div class="value">17:2–8</div>
+          <div class="note">Quranic decree of two transgressions &amp; 2:269 wisdom</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LINEAGE, TRADITIONS & DIVINE CALL -->
+    <section class="chapter-section" id="call">
+      <div class="section-header-row">
+        <div>
+          <span class="label">01 · Lineage &amp; Commissioning</span>
+          <h2>The Last Prophet Before the Ruin of Jerusalem</h2>
+        </div>
+        <button type="button" class="checklist-pill" id="mark-call" onclick="toggleSectionDone('call')">Mark Reviewed</button>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p><strong>Prophet Aramaya (Jeremiah)</strong> was the son of Hilkiah from the House of Levi, son of Jacob. While Al-Dahak transmitted a claim from Ibn Abbas identifying Jeremiah with Al-Khidr, the chapter explicitly notes that this identification is not true.</p>
+          <p>Early traditions illuminate his spiritual stature. Ibn Asakir records that Jeremiah once stood over the flowing blood of John Ibn Zechariah and addressed it: <em>“O blood! You have enlightened the people, so take a rest”</em>—whereupon the blood condensed and vanished. In another tradition, Jeremiah asked Allah which of His servants is most beloved to Him and received a portrait of inward detachment: remembering Allah above creatures, neither obsessing over death nor boasting of eternal life, despising worldly wealth when it tempts, and rejoicing when it departs.</p>
+
+          <blockquote class="scripture-quote">
+            <p>“And We decreed for the children of Israel in the Scripture, that indeed you would do mischief of the earth twice and you will become tyrants and extremely arrogant! … If you do good, you do good for yourselves, and if you do evil you do it against yourselves.”</p>
+            <cite>Quran 17:4–7 · Cited in Allah’s Warning to the Children of Israel</cite>
+          </blockquote>
+
+          <details class="tradition-drawer">
+            <summary>
+              <span>Prophetic Predecessor: Amos (Mamia) and the Pattern of Warning</span>
+              <span class="label-muted">Toggle Note</span>
+            </summary>
+            <div class="drawer-body">
+              <p>Wahb Ibn Munbah relates that before Jerusalem’s fall, Allah first sent the Israelite prophet Amos (Mamia) to confront a people described as hard-headed, blind, and deaf. Even beasts remember their homelands and return to them, Amos warned, yet the people forgot why Allah favored them for their forefathers’ sake. He foretold the coming of an army of strange tongues and faces—clouds of troops, eagle-winged banners, and a cruel king who would turn towns into dust.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="interactive-panel" aria-live="polite">
+          <div class="label">Interactive Sequence · Wahb Ibn Munbah &amp; Ka‘b</div>
+          <h3>The Divine Call and Jeremiah’s Plea</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">Select a moment to examine the dialogue between Allah and Jeremiah at the Dome of the Rock.</p>
+
+          <div class="step-tabs" role="tablist" aria-label="Moments of Jeremiah’s call">
+            <button type="button" class="tab-btn is-active" id="call-tab-0" onclick="selectCallStage(0)">1. The Decree</button>
+            <button type="button" class="tab-btn" id="call-tab-1" onclick="selectCallStage(1)">2. The Invader</button>
+            <button type="button" class="tab-btn" id="call-tab-2" onclick="selectCallStage(2)">3. Assurance</button>
+            <button type="button" class="tab-btn" id="call-tab-3" onclick="selectCallStage(3)">4. Intercession</button>
+          </div>
+
+          <div id="call-stage-content">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THEMATIC BREAKDOWN OF WARNINGS -->
+    <section class="chapter-section" id="warnings">
+      <div class="section-header-row">
+        <div>
+          <span class="label">02 · Thematic Breakdown</span>
+          <h2>Why Punishment Became Inevitable: Moral Decay Across Every Rank</h2>
+        </div>
+        <button type="button" class="checklist-pill" id="mark-warnings" onclick="toggleSectionDone('warnings')">Mark Reviewed</button>
+      </div>
+
+      <p>In the revelations delivered through Amos and Jeremiah, judgment does not fall arbitrarily. Allah diagnoses a society in which every class—monarchs, scholars, descendants of prophets, and ordinary worshippers—abandoned covenant integrity while keeping empty religious appearances.</p>
+
+      <div class="split-layout">
+        <div class="theme-selector" role="listbox" aria-label="Moral and spiritual themes">
+          <button type="button" class="theme-item-btn is-active" id="theme-btn-0" onclick="selectTheme(0)">
+            <span class="theme-item-title">Kings, Princes &amp; Political Hubris</span>
+            <span class="tag-pill">Rulers</span>
+          </button>
+          <button type="button" class="theme-item-btn" id="theme-btn-1" onclick="selectTheme(1)">
+            <span class="theme-item-title">Scholars, Priests, Reciters &amp; Jurists</span>
+            <span class="tag-pill">Clergy</span>
+          </button>
+          <button type="button" class="theme-item-btn" id="theme-btn-2" onclick="selectTheme(2)">
+            <span class="theme-item-title">Children of the Prophets</span>
+            <span class="tag-pill">Legacy</span>
+          </button>
+          <button type="button" class="theme-item-btn" id="theme-btn-3" onclick="selectTheme(3)">
+            <span class="theme-item-title">Orphans, Widows &amp; Outward Display</span>
+            <span class="tag-pill">Justice</span>
+          </button>
+          <button type="button" class="theme-item-btn" id="theme-btn-4" onclick="selectTheme(4)">
+            <span class="theme-item-title">The Measure of Allah’s Beloved Slaves</span>
+            <span class="tag-pill">Devotion</span>
+          </button>
+        </div>
+
+        <div class="interactive-panel" id="theme-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="diagram-frame">
+        <div class="label">Structural Contrast · Ka‘b Narration</div>
+        <h3>Hollow Ritual vs. Covenant Care</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">Allah contrasts the four arenas where the people paraded outward obedience against the four vulnerable groups they were commanded to protect.</p>
+        <svg viewBox="0 0 760 220" role="img" aria-label="Diagram contrasting outward ritual arenas with neglected social duties">
+          <!-- Left column: What was displayed -->
+          <rect x="8" y="12" width="320" height="196" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+          <text x="26" y="38" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" letter-spacing="1.5">OUTWARD DISPLAY (REJECTED)</text>
+          <line x1="26" y1="48" x2="310" y2="48" stroke="var(--outline-variant)" stroke-width="1"></line>
+          <text x="26" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">01 · The Temple</text>
+          <text x="26" y="108" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">02 · The Marketplace</text>
+          <text x="26" y="138" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">03 · Hill &amp; Mountain Tops</text>
+          <text x="26" y="168" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">04 · Under the Shade of Trees</text>
+          <text x="26" y="194" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Heavens, earth &amp; beasts wondered—yet the Book had no effect</text>
+
+          <!-- Center connector -->
+          <line x1="340" y1="110" x2="416" y2="110" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <text x="378" y="96" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">VS.</text>
+
+          <!-- Right column: What was demanded -->
+          <rect x="428" y="12" width="324" height="196" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+          <text x="446" y="38" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)" letter-spacing="1.5">COVENANT CARE (REQUIRED)</text>
+          <line x1="446" y1="48" x2="734" y2="48" stroke="var(--outline-variant)" stroke-width="1"></line>
+          <text x="446" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">01 · Protect the Orphans</text>
+          <text x="446" y="108" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">02 · Protect the Widows</text>
+          <text x="446" y="138" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">03 · Protect the Helpless</text>
+          <text x="446" y="168" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">04 · Protect the Stranded</text>
+          <text x="446" y="194" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--secondary)">“I would have been their Sustainer… like a blissful garden”</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FALL OF JERUSALEM, EXILE & 100-YEAR RENEWAL -->
+    <section class="chapter-section" id="fall">
+      <div class="section-header-row">
+        <div>
+          <span class="label">03 · Interactive Chronicle</span>
+          <h2>Siege, Captivity, Dispersion, and the Hundred-Year Awakening</h2>
+        </div>
+        <button type="button" class="checklist-pill" id="mark-fall" onclick="toggleSectionDone('fall')">Mark Reviewed</button>
+      </div>
+
+      <p>Follow the historical arc from Jeremiah’s imprisonment to Nebuchadnezzar’s conquest, the refusal to remain and repent, and Jerusalem’s eventual restoration under Persian rule.</p>
+
+      <div class="chronicle-rail" role="tablist" aria-label="Chronological stages of Jerusalem’s fall and renewal">
+        <button type="button" class="chronicle-btn is-active" id="chr-btn-0" onclick="selectChronicle(0)">
+          <span class="label">Stage 01</span>
+          <span class="chronicle-btn-title">Rejection &amp; Prison</span>
+        </button>
+        <button type="button" class="chronicle-btn" id="chr-btn-1" onclick="selectChronicle(1)">
+          <span class="label">Stage 02</span>
+          <span class="chronicle-btn-title">Siege &amp; Fall</span>
+        </button>
+        <button type="button" class="chronicle-btn" id="chr-btn-2" onclick="selectChronicle(2)">
+          <span class="label">Stage 03</span>
+          <span class="chronicle-btn-title">Babylonian Rule</span>
+        </button>
+        <button type="button" class="chronicle-btn" id="chr-btn-3" onclick="selectChronicle(3)">
+          <span class="label">Stage 04</span>
+          <span class="chronicle-btn-title">King &amp; Prophet Meet</span>
+        </button>
+        <button type="button" class="chronicle-btn" id="chr-btn-4" onclick="selectChronicle(4)">
+          <span class="label">Stage 05</span>
+          <span class="chronicle-btn-title">Refusal &amp; Exile</span>
+        </button>
+        <button type="button" class="chronicle-btn" id="chr-btn-5" onclick="selectChronicle(5)">
+          <span class="label">Stage 06</span>
+          <span class="chronicle-btn-title">100-Year Renewal</span>
+        </button>
+      </div>
+
+      <div class="interactive-panel" id="chronicle-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Visual summary of the 100-year sleep & Persian succession -->
+      <div class="diagram-frame">
+        <div class="label">Timeline Synthesis · Hisham Ibn al-Kalbi &amp; Ibn Jarir</div>
+        <h3>From Devastation to Restoration: The 100-Year Arc</h3>
+        <svg viewBox="0 0 760 155" role="img" aria-label="Timeline of Jeremiah’s 70-year and 100-year sleep across Persian reigns">
+          <line x1="40" y1="68" x2="720" y2="68" stroke="var(--outline)" stroke-width="1.5"></line>
+          <!-- Year 0 -->
+          <circle cx="52" cy="68" r="6" fill="var(--tertiary)"></circle>
+          <text x="52" y="42" text-anchor="start" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)">YEAR 0</text>
+          <text x="52" y="96" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Ruined City</text>
+          <text x="52" y="114" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Jeremiah &amp; donkey sleep</text>
+
+          <!-- Span 0-70 -->
+          <rect x="64" y="61" width="380" height="14" fill="var(--surface-container-high)" opacity="0.65"></rect>
+          <text x="254" y="54" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--on-surface-variant)">LAHARASAB (120-YR REIGN) &amp; NEBUCHADNEZZAR PERISH</text>
+
+          <!-- Year 70 -->
+          <circle cx="456" cy="68" r="6" fill="var(--secondary)"></circle>
+          <text x="456" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">YEAR 70</text>
+          <text x="456" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Bashtaasib (Cyrus)</text>
+          <text x="456" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Permits return; city rises</text>
+          <text x="456" y="131" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--secondary)">Jeremiah blinks awake briefly</text>
+
+          <!-- Year 100 -->
+          <circle cx="696" cy="68" r="6" fill="var(--primary)"></circle>
+          <text x="696" y="42" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">YEAR 100</text>
+          <text x="696" y="96" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">City Rebuilt</text>
+          <text x="696" y="114" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Feels like an hour (2:269)</text>
+        </svg>
+      </div>
+
+      <details class="tradition-drawer">
+        <summary>
+          <span>Comparing the Classical Narrations: Ka‘b vs. Hisham Ibn al-Kalbi &amp; Ibn Jarir</span>
+          <span class="label-muted">Toggle Table</span>
+        </summary>
+        <div class="drawer-body">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>Episode</th>
+                <th>Ka‘b / Wahb Ibn Munbah</th>
+                <th>Hisham Ibn al-Kalbi / Ibn Jarir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cause of Jerusalem’s Fall</strong></td>
+                <td>People accused Jeremiah of lying and imprisoned him; prolonged siege ended when they opened the gates.</td>
+                <td>A Davidic king made peace with Nebuchadnezzar; Israelites killed their own king, prompting Nebuchadnezzar to execute hostages and invade.</td>
+              </tr>
+              <tr>
+                <td><strong>Jeremiah’s Post-Siege Life</strong></td>
+                <td>Offered honor by Nebuchadnezzar; remained in Elia (Elat) in the security of Allah.</td>
+                <td>Gathered weak remnants, urged repentance; when they refused to stay in the ruined city, dispersion spread to Hijaz, Egypt, and Morocco.</td>
+              </tr>
+              <tr>
+                <td><strong>Identity of the 100-Year Wayfarer</strong></td>
+                <td>—</td>
+                <td>Ibn Jarir narrates Jeremiah as the sleeper; notes the consensus of ancients and later scholars identifies the wayfarer as Hosea (Ozir), adding “Allah knows best.”</td>
+              </tr>
+              <tr>
+                <td><strong>Persian Context &amp; Aftermath</strong></td>
+                <td>—</td>
+                <td>Laharasab (just king), Bashtaasib (Cyrus; Zoroastrianism/al-Majusia spreads via Zoroaster after Jeremiah’s curse), Barman; later Roman conquest in the era of tribal kings.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: REFLECTIVE TAKEAWAYS & NOTES -->
+    <section class="chapter-section" id="takeaways">
+      <div class="section-header-row">
+        <div>
+          <span class="label">04 · Ethical Synthesis</span>
+          <h2>Enduring Takeaways for Moral Accountability &amp; Hope</h2>
+        </div>
+        <button type="button" class="checklist-pill" id="mark-takeaways" onclick="toggleSectionDone('takeaways')">Mark Reviewed</button>
+      </div>
+
+      <div class="split-layout-equal">
+        <div class="washi-card">
+          <div class="label">Takeaway 01</div>
+          <h3>Inherited Lineage Never Replaces Personal Piety</h3>
+          <p>Being the offspring of Abraham, David, or the prophets did not shield the leaders or scholars from accountability. Allah rejected those who sought their fathers’ status without their fathers’ patience, piety, and kindness.</p>
+        </div>
+        <div class="washi-card">
+          <div class="label">Takeaway 02</div>
+          <h3>Worship Without Social Mercy Is Empty</h3>
+          <p>Outward displays of obedience in temples and marketplaces could not compensate for abandoning orphans, widows, the helpless, and the stranded. Divine sustenance follows mercy shown to the vulnerable.</p>
+        </div>
+        <div class="washi-card">
+          <div class="label">Takeaway 03</div>
+          <h3>Sincere Repentance Demands Steadfastness</h3>
+          <p>When the surviving remnant asked Jeremiah to pray for forgiveness, Allah required them to remain with him in the ruined city. Running away from hardship revealed an unwillingness to bear true repentance.</p>
+        </div>
+        <div class="washi-card">
+          <div class="label">Takeaway 04</div>
+          <h3>Judgment Is Never Allah’s Final Word</h3>
+          <p>Even after total devastation and a century of ruin, Allah revived Jerusalem when a new generation returned—affirming that both ruin and renewal lie wholly within His wisdom and decree (Quran 2:269).</p>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="label">Personal Reflection Notebook</div>
+        <h3>Capture Your Study Reflection</h3>
+        <div class="btn-row" role="group" aria-label="Reflection prompts">
+          <button type="button" class="tab-btn is-active" id="prompt-btn-0" onclick="selectPrompt(0)">Outward Ritual vs. Justice</button>
+          <button type="button" class="tab-btn" id="prompt-btn-1" onclick="selectPrompt(1)">Staying in the Ruined City</button>
+          <button type="button" class="tab-btn" id="prompt-btn-2" onclick="selectPrompt(2)">Prophetic Courage</button>
+        </div>
+        <p id="reflection-prompt-text" style="font-weight: 500; color: var(--secondary); margin: 0;"></p>
+        <div>
+          <label class="input-label" for="reflection-notes">Your Reflection (Saved Automatically)</label>
+          <textarea id="reflection-notes" class="reflection-textarea" oninput="saveReflectionNote(this.value)"></textarea>
+        </div>
+        <div class="btn-row" style="justify-content: space-between;">
+          <span id="reflection-status" class="status-note">No note saved yet.</span>
+          <button type="button" class="btn" onclick="exportStudyNotes()">Export Study Notes (.txt)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE QUIZ -->
+    <section class="chapter-section" id="quiz">
+      <div class="section-header-row">
+        <div>
+          <span class="label">05 · Mastery Check</span>
+          <h2>Chapter Comprehension Quiz</h2>
+        </div>
+        <div class="btn-row">
+          <span class="label-muted" id="quiz-score-badge">Score: 0 / 7</span>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="handleQuizReset(this)">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div class="interactive-panel" id="quiz-container">
+        <div class="section-header-row">
+          <span class="label" id="quiz-counter">Question 1 of 7</span>
+          <span class="tag-pill" id="quiz-topic">Lineage &amp; Tradition</span>
+        </div>
+        <h3 id="quiz-question" style="font-size: 1.25rem; line-height: 1.35;"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+        <div class="btn-row" style="justify-content: space-between; padding-top: var(--space-xs);">
+          <button type="button" class="btn" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <div class="label">Source Attribution</div>
+      <p style="font-size: 0.9rem; color: var(--on-surface-variant); max-width: 74ch;">
+        Compiled from excerpts of <em>Jeremiah and the Prophecy of Israel’s Fate</em>, citing Quran 17:2–8 and 2:269 alongside classical historical and prophetic transmissions attributed to Ibn Asakir, Wahb Ibn Munbah, Ka‘b, Hisham Ibn al-Kalbi, and Ibn Jarir.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CALL_STAGES = [
+      {
+        title: `The Decree at the Dome of the Rock`,
+        leftLabel: `Allah’s Command`,
+        leftText: `When disobedience, covetousness, and the killing of prophets worsened, Allah revealed to Jeremiah: “I am going to destroy Jerusalem (the children of Israel) in revenge. Go to the Dome of the Rock. I will give you My commands and revelations.”`,
+        rightLabel: `Jeremiah’s Grief`,
+        rightText: `Jeremiah stood, rent his clothes, placed ashes upon his face, and fell prostrate weeping: “O Lord! Would that my mother had not borne me, when You made me the last prophet of Israel, and Jerusalem be destroyed in my time.”`
+      },
+      {
+        title: `The Instrument of Judgment`,
+        leftLabel: `Jeremiah’s Question`,
+        leftText: `Raising his head in tears, Jeremiah asked: “O my Lord! Whom will You set against them?”`,
+        rightLabel: `Allah’s Reply`,
+        rightText: `Allah answered: “The worshippers of fire who do not fear My punishment, nor expect My reward.” He reminded Jeremiah that before choosing him, He had formed, favored, and honored him, and commanded him to go with the king to guide and protect him.`
+      },
+      {
+        title: `Strength in Prophetic Weakness`,
+        leftLabel: `Jeremiah’s Plea of Frailty`,
+        leftText: `Feeling overwhelmed by the burden of confronting rulers and scholars, Jeremiah cried: “O Allah! I am weak and if You do not strengthen me…”`,
+        rightLabel: `Divine Assurance`,
+        rightText: `“Do you not know that all affairs are controlled by Me? I am Allah without semblance, or any like Me. I spoke to the oceans so; I am with you, and nothing shall harm you.”`
+      },
+      {
+        title: `Intercession for Abraham’s Descendants`,
+        leftLabel: `Jeremiah’s Appeal`,
+        leftText: `According to Ka‘b, Jeremiah pleaded: “Are You going to destroy their country when it is the place of Your prophets and Your revelations? … when they are the issue of Abraham Your faithful friend and David Your chosen one?”`,
+        rightLabel: `Allah’s Verdict`,
+        rightText: `“I honor only those who honor and despise those who despise My command. If your people had protected the orphans, the widows, the helpless, and the stranded, I would have been their Sustainer. They would have been like a blissful garden to Me.”`
+      }
+    ];
+
+    const THEMES = [
+      {
+        title: `Kings, Princes & Political Hubris`,
+        tag: `Rulers`,
+        indictment: `Lavished with divine bounty, the kings and princes presumed themselves immune from Allah’s decree. They abandoned Allah’s Book and killed His prophets.`,
+        consequence: `Allah swore by His power to replace their palaces and luxury with ordeal, chains, and dust—turning their security into humiliation before a merciless foreign king.`,
+        citation: `Wahb Ibn Munbah narration`
+      },
+      {
+        title: `Scholars, Priests, Reciters & Jurists`,
+        tag: `Clergy`,
+        indictment: `Religious authorities went astray and worshipped other gods besides Allah. Reciters and jurists taught and learned only whatever suited their own desires, filling hearts and mouths with lies.`,
+        consequence: `Their scholarly standing offered no shield when they corrupted sacred knowledge and betrayed monotheism.`,
+        citation: `Wahb Ibn Munbah · Amos & Jeremiah narrations`
+      },
+      {
+        title: `Children of the Prophets`,
+        tag: `Legacy`,
+        indictment: `Oppressed, seduced, and drifting with the crowd, they coveted the honored positions of their righteous fathers without cultivating their fathers’ discipline, patience, piety, and kindness.`,
+        consequence: `Spiritual lineage without character cannot sustain a community; privilege divorced from virtue invites chastisement.`,
+        citation: `Wahb Ibn Munbah narration`
+      },
+      {
+        title: `Orphans, Widows & Outward Display`,
+        tag: `Justice`,
+        indictment: `The people paraded piety in temples, marketplaces, hilltops, and beneath trees—astonishing the heavens, earth, and beasts—yet left orphans, widows, the helpless, and the stranded unprotected.`,
+        consequence: `Outward ritual without social compassion left the Book ineffective among them and forfeited Allah’s sustaining protection.`,
+        citation: `Ka‘b narration`
+      },
+      {
+        title: `The Measure of Allah’s Beloved Slaves`,
+        tag: `Devotion`,
+        indictment: `When Jeremiah asked Allah which of His slaves is most lovable to Him, the answer overturned worldly metrics of success and attachment.`,
+        consequence: `Beloved slaves remember Allah away from creatures, neither dwell on death nor boast of eternal living, despise worldly riches when tempted by them, and remain happy when those riches are lost.`,
+        citation: `Traditions about Jeremiah`
+      }
+    ];
+
+    const CHRONICLE_STAGES = [
+      {
+        label: `Stage 01 · Rejection & Imprisonment`,
+        title: `“You Are Lying” — The Prophet Bound in Prison`,
+        summary: `When Jeremiah delivered Allah’s warnings of impending ruin, the people refused to believe that Allah would permit the destruction of His land, temple, Book, and monotheistic worship. Branding Jeremiah a liar, they seized him, tied him up, and cast him into prison.`,
+        detail: `Notice the irony emphasized in the chapter: the community trusted in the external permanence of the temple and scripture while violating the moral and spiritual covenant those institutions stood for.`,
+        hasSplit: false
+      },
+      {
+        label: `Stage 02 · The Siege & Fall of Jerusalem`,
+        title: `Two Classical Accounts of Nebuchadnezzar’s Entry`,
+        summary: `The source preserves two complementary narrations explaining how the Babylonian forces breached Jerusalem.`,
+        detailKaab: `Ka‘b narrates that once Jeremiah was imprisoned, Allah sent Nebuchadnezzar with his troops to surround Jerusalem. After a prolonged siege, the inhabitants surrendered to his rule and opened the city gates, allowing his army to stream inside.`,
+        detailKalbi: `Hisham Ibn al-Kalbi narrates that a descendant of David ruling Jerusalem initially made peace with Nebuchadnezzar, who departed with hostages. Upon reaching Thahria, Nebuchadnezzar learned that the Israelites had rebelled and killed their own king for making peace. Enraged, he beheaded all the hostages, returned to Jerusalem, and stormed the city.`,
+        hasSplit: true
+      },
+      {
+        label: `Stage 03 · Nebuchadnezzar’s Rule`,
+        title: `Devastation of the City and Deportation to Babylon`,
+        summary: `Nebuchadnezzar’s rule over the conquered city was ruthless. He killed one third of the population, captured one third, and spared only the lame and the elderly, trampling upon them with horses, demolishing homes, destroying castles and temples, and burning the Torah.`,
+        detail: `When he inquired about the elder prophet Daniel who had written to him, he learned Daniel had died. Daniel’s family produced the letter; among them were the younger Daniel (son of Ezekiel), Azariah, and Mishael. After marching through Syria and nearly exterminating the Israelites there, Nebuchadnezzar returned to Babylon with treasure and 70,000 captives, including young princes and children of priests.`,
+        hasSplit: false,
+        hasPopulationBar: true
+      },
+      {
+        label: `Stage 04 · Nebuchadnezzar Meets Jeremiah`,
+        title: `Released from Prison, Choosing to Stay in Elia`,
+        summary: `Informed that an Israelite prophet had foretold every detail of his conquest and had been imprisoned for it, Nebuchadnezzar ordered Jeremiah released. Hearing Jeremiah confirm how the people beat and jailed him, the king remarked: “What a wicked race, to deny their prophet and their Lord’s message!”`,
+        detail: `Nebuchadnezzar offered to honor Jeremiah and take him freely, or let him remain in his land. Jeremiah chose to stay in Elia (Elat), declaring: “I am still in the security of Allah when I did not go away from the country at all. If the Israelites did not go out of it, they would not fear you, nor any other, nor would you have authority over them.”`,
+        hasSplit: false
+      },
+      {
+        label: `Stage 05 · Refusal to Repent & Dispersion`,
+        title: `The Test of Staying in the Ruined Town`,
+        summary: `Jeremiah gathered the remaining weak souls and called them to repent to Allah. When he prayed for their forgiveness, Allah revealed the condition of sincerity: “If they are sincere, they must stay with you in this country (or town).”`,
+        detail: `They refused, saying: “How can we stay in this town when it has been devastated and Allah is angry with its people?” From that moment, the Children of Israel dispersed across the lands—to the Hijaz, Taif, Medina, Wadi al-Qura, Egypt, and Morocco. When Egypt’s king refused to extradite them, Nebuchadnezzar defeated him and marched to the extreme of Morocco, returning with captives including the younger Daniel.`,
+        hasSplit: false
+      },
+      {
+        label: `Stage 06 · The 100-Year Sleep & Rebuilding`,
+        title: `Jerusalem Reconstructed Under Bashtaasib (Cyrus)`,
+        summary: `Commanded by Allah to visit Jerusalem with the promise of its reconstruction, Jeremiah beheld only wilderness and wondered when Allah would restore it to life. He and his donkey slept for seventy years while Nebuchadnezzar and King Laharasab (who ruled 120 years) passed away.`,
+        detail: `Laharasab’s son Bashtaasib (identified with Cyrus of Persia in Ezra 1) heard of Syria and Palestine’s ruin and invited the exiles in Babylon to return under a ruler from the House of David to rebuild Jerusalem and its temple. Jeremiah opened his eyes at seventy years to see rebuilding underway, slept on until completing one hundred years, and awoke feeling it had been no more than an hour—reciting Quran 2:269. Ibn Al-Kalbi notes their rebuilt glory lasted until Rome vanquished them in the era of tribal kings.`,
+        hasSplit: false
+      }
+    ];
+
+    const REFLECTION_PROMPTS = [
+      `Why did outward acts of worship in the temple, marketplace, and mountains fail to avert judgment when orphans, widows, and the stranded were neglected?`,
+      `What does the remnant’s refusal to remain with Jeremiah in the devastated city reveal about the difference between regret and sincere repentance?`,
+      `Which aspect of Jeremiah’s conduct—his grief at his calling, his persistence despite imprisonment, or his answer to Nebuchadnezzar—resonates most strongly with you?`
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Lineage & Tradition`,
+        question: `What is Prophet Jeremiah’s lineage according to the opening of the chapter, and how does the text treat the claim that he was Al-Khidr?`,
+        options: [
+          `He was Ibn Hilkiah from the House of Levi Ibn Jacob, and the claim identifying him as Al-Khidr is stated as not true.`,
+          `He was a descendant of David from Judah, and Ibn Abbas confirmed he was Al-Khidr.`,
+          `He was the son of Ezekiel from Babylon, and scholars unanimously agree he was Al-Khidr.`,
+          `He was from the tribe of Benjamin, and Al-Dahak proved he was Al-Khidr.`
+        ],
+        correct: 0,
+        explanation: `Jeremiah (pbuh) is identified as Ibn Hilkiah from the House of Levi Ibn Jacob. While Al-Dahak related from Ibn Abbas that he was Al-Khidr, the text explicitly states it is not true.`
+      },
+      {
+        topic: `Divine Call`,
+        question: `Where did Allah instruct Jeremiah to go to receive His commands and revelations, and how did Jeremiah react upon hearing Jerusalem would be destroyed?`,
+        options: [
+          `To Mount Sinai; he immediately marched to Babylon to negotiate peace.`,
+          `To the Dome of the Rock; he rent his clothes, put ashes on his face, fell prostrate, and wept.`,
+          `To Wadi al-Qura; he gathered the elders to fortify the city gates.`,
+          `To Egypt; he asked for relief from prophetic duty without speaking.`
+        ],
+        correct: 1,
+        explanation: `Allah told Jeremiah: “Go to the Dome of the Rock. I will give you My commands and revelations.” Jeremiah tore his garments, placed ashes on his face, and wept over being the last prophet of Israel before its destruction.`
+      },
+      {
+        topic: `Moral Indictment`,
+        question: `In Ka‘b’s narration of Jeremiah’s plea, what condition did Allah say would have made Him the Children of Israel’s Sustainer—like a “blissful garden”?`,
+        options: [
+          `Building higher fortifications around the mosque in Jerusalem.`,
+          `Expanding their public recitations in the marketplace and on mountain tops.`,
+          `Protecting the orphans, the widows, the helpless, and the stranded.`,
+          `Sending ambassadors to make treaties with King Laharasab.`
+        ],
+        correct: 2,
+        explanation: `Allah revealed: “If your people had protected the orphans, the widows, the helpless, and the stranded, I would have been their Sustainer. They would have been like a blissful garden to Me.”`
+      },
+      {
+        topic: `Two Accounts of the Fall`,
+        question: `In Hisham Ibn al-Kalbi’s variation, what triggered Nebuchadnezzar’s return to invade Jerusalem after he had already departed with hostages?`,
+        options: [
+          `The younger Daniel sent a letter calling him back to Syria.`,
+          `The Israelites rose up and killed their own Davidic king because he had made peace with Nebuchadnezzar.`,
+          `Jeremiah escaped from prison and led a rebellion in Elia.`,
+          `The king of Egypt attacked Nebuchadnezzar at Thahria.`
+        ],
+        correct: 1,
+        explanation: `At Thahria, Nebuchadnezzar learned the Israelites had killed their king (a descendant of David) for making peace with him; in response he beheaded the hostages and returned to invade the city.`
+      },
+      {
+        topic: `Babylonian Conquest`,
+        question: `How did Nebuchadnezzar divide the inhabitants of Jerusalem after conquering the city, and how many young princes and priests’ children did he bring back to Babylon?`,
+        options: [
+          `He exiled half and spared half, returning with 12,000 captives.`,
+          `He killed a third, captured a third, and spared the lame and the old; he returned with 70,000 captives.`,
+          `He enslaved everyone except the jurists, returning with 40,000 captives.`,
+          `He spared all civilians and burned only the royal palace.`
+        ],
+        correct: 1,
+        explanation: `Nebuchadnezzar killed a third, captured a third, and spared the lame and the old. He returned to Babylon with treasure and 70,000 captives, among them young princes and children of priests.`
+      },
+      {
+        topic: `Repentance & Dispersion`,
+        question: `What condition did Allah place on accepting the repentance of the remaining weak souls who gathered around Jeremiah after the conquest?`,
+        options: [
+          `They had to travel to Babylon to recover the Torah scrolls.`,
+          `They had to fast for seventy days in the Hijaz.`,
+          `If they were sincere, they had to stay with Jeremiah in the devastated town.`,
+          `They had to pay tribute to the king of Egypt.`
+        ],
+        correct: 2,
+        explanation: `Allah revealed: “If they are sincere, they must stay with you in this country (or town).” When they refused because the town was devastated, dispersion spread across the Hijaz, Egypt, and Morocco.`
+      },
+      {
+        topic: `100-Year Sleep & Renewal`,
+        question: `Which ruler allowed the Children of Israel in Babylon to return and rebuild Jerusalem while Jeremiah slept, and how long did Jeremiah’s total sleep last?`,
+        options: [
+          `Bashtaasib (identified with Cyrus of Persia); Jeremiah blinked awake at 70 years and completed 100 years.`,
+          `Laharasab; Jeremiah slept for 40 years before waking to see Rome arrive.`,
+          `Barman; Jeremiah slept for 120 years without waking at all.`,
+          `Nebuchadnezzar; Jeremiah slept for 70 days and rebuilt the temple himself.`
+        ],
+        correct: 0,
+        explanation: `After Nebuchadnezzar and Laharasab perished, Bashtaasib (Cyrus of Persia) permitted the return under a House of David ruler. Jeremiah woke briefly at 70 years to see reconstruction underway and slept until completing 100 years, feeling it was only an hour.`
+      }
+    ];
+
+    let appState = {
+      callStage: 0,
+      themeIndex: 0,
+      chronicleIndex: 0,
+      promptIndex: 0,
+      reflectionNotes: [` `, ` `, ` `].map(() => ``),
+      completedSections: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      lastSaved: ``
+    };
+
+    function renderCallStage(idx) {
+      const container = document.getElementById(`call-stage-content`);
+      if (!container) return;
+      const stage = CALL_STAGES[idx] || CALL_STAGES[0];
+      for (let i = 0; i < CALL_STAGES.length; i++) {
+        const btn = document.getElementById(`call-tab-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      container.innerHTML = `
+        <p style="font-family: var(--font-headline); font-weight: 600; font-size: 1.1rem; margin-bottom: var(--space-sm);">${stage.title}</p>
+        <div class="dialogue-grid">
+          <div class="voice-box">
+            <h4>${stage.leftLabel}</h4>
+            <p style="font-size: 0.9375rem;">${stage.leftText}</p>
+          </div>
+          <div class="voice-box">
+            <h4>${stage.rightLabel}</h4>
+            <p style="font-size: 0.9375rem;">${stage.rightText}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCallStage(idx) {
+      appState.callStage = idx;
+      renderCallStage(idx);
+      persistState();
+    }
+
+    function renderTheme(idx) {
+      const panel = document.getElementById(`theme-detail-panel`);
+      if (!panel) return;
+      const item = THEMES[idx] || THEMES[0];
+      for (let i = 0; i < THEMES.length; i++) {
+        const btn = document.getElementById(`theme-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      panel.innerHTML = `
+        <div class="section-header-row">
+          <span class="label">${item.citation}</span>
+          <span class="tag-pill">${item.tag}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <div class="voice-box">
+          <h4>Prophetic Diagnosis</h4>
+          <p style="font-size: 0.9375rem;">${item.indictment}</p>
+        </div>
+        <div class="voice-box">
+          <h4>Divine Principle &amp; Outcome</h4>
+          <p style="font-size: 0.9375rem;">${item.consequence}</p>
+        </div>
+      `;
+    }
+
+    function selectTheme(idx) {
+      appState.themeIndex = idx;
+      renderTheme(idx);
+      persistState();
+    }
+
+    function renderChronicle(idx) {
+      const panel = document.getElementById(`chronicle-detail`);
+      if (!panel) return;
+      const stage = CHRONICLE_STAGES[idx] || CHRONICLE_STAGES[0];
+      for (let i = 0; i < CHRONICLE_STAGES.length; i++) {
+        const btn = document.getElementById(`chr-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+
+      let extraHtml = ``;
+      if (stage.hasSplit) {
+        extraHtml = `
+          <div class="dialogue-grid">
+            <div class="voice-box">
+              <h4>Ka‘b’s Account (Prolonged Siege)</h4>
+              <p style="font-size: 0.9375rem;">${stage.detailKaab}</p>
+            </div>
+            <div class="voice-box">
+              <h4>Hisham Ibn al-Kalbi’s Account (Broken Truce)</h4>
+              <p style="font-size: 0.9375rem;">${stage.detailKalbi}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        extraHtml = `
+          <div class="voice-box">
+            <h4>Historical &amp; Spiritual Context</h4>
+            <p style="font-size: 0.9375rem;">${stage.detail}</p>
+          </div>
+        `;
+      }
+
+      if (stage.hasPopulationBar) {
+        extraHtml += `
+          <div style="padding-top: var(--space-xs);">
+            <div class="label" style="margin-bottom: var(--space-xs);">Fate of Jerusalem’s Population Under Nebuchadnezzar</div>
+            <svg viewBox="0 0 600 56" role="img" aria-label="Population divided into one-third slain, one-third captured, and one-third lame and elderly spared" style="width: 100%; height: auto; display: block;">
+              <rect x="0" y="6" width="200" height="22" fill="var(--tertiary)"></rect>
+              <rect x="200" y="6" width="200" height="22" fill="var(--primary)"></rect>
+              <rect x="400" y="6" width="200" height="22" fill="var(--secondary)"></rect>
+              <text x="100" y="46" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">1/3 SLAIN</text>
+              <text x="300" y="46" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">1/3 CAPTURED</text>
+              <text x="500" y="46" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">1/3 LAME &amp; OLD SPARED</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="section-header-row">
+          <span class="label">${stage.label}</span>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="stepChronicle(-1)" ${idx === 0 ? `disabled` : ``}>Prev Stage</button>
+            <button type="button" class="btn btn-primary" onclick="stepChronicle(1)" ${idx === CHRONICLE_STAGES.length - 1 ? `disabled` : ``}>Next Stage</button>
+          </div>
+        </div>
+        <h3>${stage.title}</h3>
+        <p>${stage.summary}</p>
+        ${extraHtml}
+      `;
+    }
+
+    function selectChronicle(idx) {
+      appState.chronicleIndex = idx;
+      renderChronicle(idx);
+      persistState();
+    }
+
+    function stepChronicle(delta) {
+      const next = Math.max(0, Math.min(CHRONICLE_STAGES.length - 1, appState.chronicleIndex + delta));
+      selectChronicle(next);
+    }
+
+    function renderReflection() {
+      const promptEl = document.getElementById(`reflection-prompt-text`);
+      const textarea = document.getElementById(`reflection-notes`);
+      const statusEl = document.getElementById(`reflection-status`);
+      for (let i = 0; i < REFLECTION_PROMPTS.length; i++) {
+        const btn = document.getElementById(`prompt-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.promptIndex);
+      }
+      if (promptEl) promptEl.textContent = REFLECTION_PROMPTS[appState.promptIndex] || REFLECTION_PROMPTS[0];
+      if (textarea) textarea.value = appState.reflectionNotes[appState.promptIndex] || ``;
+      if (statusEl) {
+        const currentText = appState.reflectionNotes[appState.promptIndex] || ``;
+        statusEl.textContent = currentText.trim().length > 0
+          ? `Saved (${currentText.trim().length} characters)`
+          : `No note saved for this prompt yet.`;
+      }
+    }
+
+    function selectPrompt(idx) {
+      appState.promptIndex = idx;
+      renderReflection();
+      persistState();
+    }
+
+    function saveReflectionNote(value) {
+      appState.reflectionNotes[appState.promptIndex] = value;
+      const statusEl = document.getElementById(`reflection-status`);
+      if (statusEl) {
+        statusEl.textContent = value.trim().length > 0
+          ? `Saved (${value.trim().length} characters)`
+          : `Cleared.`;
+      }
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const lines = [
+        `JEREMIAH AND THE PROPHECY OF ISRAEL'S FATE — STUDY NOTES`,
+        `=======================================================`,
+        ``
+      ];
+      REFLECTION_PROMPTS.forEach((prompt, i) => {
+        const note = (appState.reflectionNotes[i] || ``).trim();
+        lines.push(`Prompt ${i + 1}: ${prompt}`);
+        lines.push(`Response: ${note || `(No reflection recorded)`}`);
+        lines.push(``);
+      });
+      const score = calculateScore();
+      lines.push(`Quiz Progress: ${Object.keys(appState.quizAnswers).length} / ${QUIZ_QUESTIONS.length} answered (Score: ${score} / ${QUIZ_QUESTIONS.length})`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `jeremiah-study-notes.txt`
+        });
+      }
+      const statusEl = document.getElementById(`reflection-status`);
+      if (statusEl) statusEl.textContent = `Study notes prepared for download.`;
+    }
+
+    function renderProgress() {
+      const sections = [`call`, `warnings`, `fall`, `takeaways`];
+      sections.forEach((id) => {
+        const btn = document.getElementById(`mark-${id}`);
+        if (!btn) return;
+        const done = appState.completedSections.includes(id);
+        btn.classList.toggle(`is-done`, done);
+        btn.textContent = done ? `Reviewed` : `Mark Reviewed`;
+      });
+      const count = appState.completedSections.length;
+      const labelEl = document.getElementById(`study-progress-label`);
+      const fillEl = document.getElementById(`study-progress-fill`);
+      if (labelEl) labelEl.textContent = `${count} / 4 Sections Reviewed`;
+      if (fillEl) fillEl.style.width = `${Math.round((count / 4) * 100)}%`;
+    }
+
+    function toggleSectionDone(sectionId) {
+      const idx = appState.completedSections.indexOf(sectionId);
+      if (idx === -1) {
+        appState.completedSections.push(sectionId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      renderProgress();
+      persistState();
+    }
+
+    function calculateScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        if (appState.quizAnswers[i] === q.correct) score++;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx] || QUIZ_QUESTIONS[0];
+      const answered = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof answered === `number`;
+
+      const counterEl = document.getElementById(`quiz-counter`);
+      const topicEl = document.getElementById(`quiz-topic`);
+      const questionEl = document.getElementById(`quiz-question`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const scoreEl = document.getElementById(`quiz-score-badge`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (counterEl) counterEl.textContent = `Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = q.topic;
+      if (questionEl) questionEl.textContent = q.question;
+      if (scoreEl) scoreEl.textContent = `Score: ${calculateScore()} / ${QUIZ_QUESTIONS.length}`;
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `Final Question` : `Next Question`;
+      }
+
+      if (optionsEl) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optionsEl.innerHTML = q.options.map((opt, idx) => {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === answered) cls += ` is-incorrect`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${idx})" ${hasAnswered ? `disabled` : ``}>
+              <span class="quiz-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isCorrect = answered === q.correct;
+          feedbackEl.hidden = false;
+          feedbackEl.className = isCorrect ? `quiz-feedback` : `quiz-feedback is-error`;
+          feedbackEl.innerHTML = `
+            <div class="label" style="margin-bottom: var(--space-xs); color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+              ${isCorrect ? `Correct` : `Review Note`}
+            </div>
+            <p style="font-size: 0.9375rem;">${q.explanation}</p>
+          `;
+        } else {
+          feedbackEl.hidden = true;
+          feedbackEl.innerHTML = ``;
+        }
+      }
+    }
+
+    function answerQuiz(optionIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = optionIdx;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reset Quiz`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizIndex + delta));
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleQuizReset(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient call
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              callStage: typeof saved.callStage === `number` ? saved.callStage : 0,
+              themeIndex: typeof saved.themeIndex === `number` ? saved.themeIndex : 0,
+              chronicleIndex: typeof saved.chronicleIndex === `number` ? saved.chronicleIndex : 0,
+              promptIndex: typeof saved.promptIndex === `number` ? saved.promptIndex : 0,
+              reflectionNotes: Array.isArray(saved.reflectionNotes) ? saved.reflectionNotes : [``, ``, ``],
+              completedSections: Array.isArray(saved.completedSections) ? saved.completedSections : [],
+              quizIndex: typeof saved.quizIndex === `number` ? saved.quizIndex : 0,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              lastSaved: typeof saved.lastSaved === `string` ? saved.lastSaved : ``
+            };
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      renderCallStage(appState.callStage);
+      renderTheme(appState.themeIndex);
+      renderChronicle(appState.chronicleIndex);
+      renderReflection();
+      renderProgress();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

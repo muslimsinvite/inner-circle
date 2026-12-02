@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 25: Prophet Muhammad (PBUH) — Interactive Learning Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-secondary-btn: #c4b29e;
+      --border-error: #d89b9b;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-hover: #9c3c1b;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error-container: #7d1a1a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared semantic & focus tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.625rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-meta {
+      color: var(--secondary);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-xl);
+      line-height: 1.6;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h2.section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Defining Treatments */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--border-secondary-btn);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-emerald {
+      background-color: var(--tertiary-container);
+      border-color: var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Study Progress & Navigation Panel */
+    .study-control-bar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-stats strong {
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Containers */
+    .tonal-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    /* Narrative Chapters */
+    .chapter-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .chapter-pill:hover {
+      background: var(--primary-container);
+    }
+    .chapter-pill.is-reviewed {
+      background: var(--tertiary-container);
+      border-color: var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+
+    .chapters-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .chapter-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      scroll-margin-top: var(--space-lg);
+    }
+    .chapter-card.is-reviewed {
+      border-color: var(--border-emerald);
+    }
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .chapter-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .chapter-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chapter-prose {
+      max-width: 65ch;
+    }
+    .chapter-prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .chapter-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .chapter-aside {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quote-panel {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .quote-panel blockquote {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .quote-source {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .facts-box {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .facts-box-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-sm);
+    }
+    .facts-list {
+      margin: 0;
+      padding-left: 1.125rem;
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Interactive Timeline */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .era-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .era-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .era-card h3 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.3125rem;
+      font-weight: 600;
+    }
+    .era-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .timeline-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-item-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .timeline-item-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+      box-shadow: var(--soft-shadow);
+    }
+    .timeline-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+    .timeline-item-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .timeline-detail-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .timeline-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+    .meta-cell-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface-variant);
+    }
+    .meta-cell-val {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .timeline-step-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Thematic Explorer */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .theme-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .theme-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .theme-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .theme-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .theme-grounding {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Farewell Sermon & Charters Interactive Reflection */
+    .sermon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .excerpt-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .excerpt-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .excerpt-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .excerpt-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .excerpt-btn-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .excerpt-btn-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .reflection-workspace {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .reflection-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .reflection-textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .insight-drawer {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-tertiary-container);
+      font-size: 0.9375rem;
+    }
+
+    /* Flashcards & Quiz */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .flashcard-panel, .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flashcard-stage {
+      width: 100%;
+      min-height: 230px;
+      background: var(--background);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .flashcard-stage:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .flashcard-stage.is-flipped {
+      background: var(--primary-container);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--border-emerald);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--border-error);
+      color: var(--on-error-container);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border: 1px solid var(--border-error);
+      color: var(--on-error-container);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .status-inline {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 620px) {
+      .chapter-body-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .timeline-layout,
+      .sermon-grid,
+      .practice-grid,
+      .chapter-body-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-list {
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .chapter-card,
+      .tonal-band,
+      .timeline-detail-card,
+      .reflection-workspace,
+      .flashcard-panel,
+      .quiz-panel {
+        padding: var(--space-lg);
+      }
+      .arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #28: Prophet Muhammad (ﷺ) (Seal of the Prophets) — From an orphaned youth known as Al-Ameen and the first revelation in Cave Hira to Hijrah, building Madinah’s brotherhood, and the Farewell Sermon at Arafat. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/28.html">
+  <meta property="og:title" content="Stories of the Prophets #28: Prophet Muhammad (ﷺ) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #28: Prophet Muhammad (ﷺ) (Seal of the Prophets) — From an orphaned youth known as Al-Ameen and the first revelation in Cave Hira to Hijrah, building Madinah’s brotherhood, and the Farewell Sermon at Arafat. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/28.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #28 — Prophet Muhammad (ﷺ)","description":"Interactive study companion for Stories of the Prophets #28: Prophet Muhammad (ﷺ) (Seal of the Prophets) — From an orphaned youth known as Al-Ameen and the first revelation in Cave Hira to Hijrah, building Madinah’s brotherhood, and the Farewell Sermon at Arafat. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/28.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p28';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-28.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (28/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="27.html" title="Prophet Isa — Jesus (AS)">&#8592; #27</a>
+    
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header>
+      <div class="kicker-row">
+        <span>Chapter 25 · Seerah Study Guide</span>
+        <span class="kicker-meta">Mecca &amp; Medina · 570–632 CE</span>
+      </div>
+      <h1 class="hero-title">The Life &amp; Moral Legacy of <em>Prophet Muhammad</em></h1>
+      <p class="hero-lede">
+        From an orphaned childhood in Mecca and the trusted title <em>Al-Ameen</em> to the revelation in Cave Hira, the migration to Medina, and the Farewell Sermon at Mount Arafat—an interactive study guide grounded in Chapter 25.
+      </p>
+
+      <div class="arch-grid" aria-label="Key Prophetic Milestones">
+        <div class="arch-card">
+          <span class="arch-label">Birth in Mecca</span>
+          <span class="arch-value">570 CE</span>
+          <span class="arch-caption">12 Rabi’ Al-Awal</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">First Revelation</span>
+          <span class="arch-value">Age 40</span>
+          <span class="arch-caption">Cave of Mount Hira</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">The Hijrah</span>
+          <span class="arch-value">622 CE</span>
+          <span class="arch-caption">Year 1 · Islamic Calendar</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Farewell Pilgrimage</span>
+          <span class="arch-value">90k–140k</span>
+          <span class="arch-caption">Mount Arafat · 632 CE</span>
+        </div>
+      </div>
+
+      <!-- Study Progress & Navigation Strip -->
+      <section class="study-control-bar" aria-label="Study progress and navigation">
+        <div class="progress-header">
+          <div>
+            <span class="badge-emerald">Interactive Study Tracker</span>
+          </div>
+          <div class="progress-stats" id="progress-stats-text">
+            <span>Chapters: <strong id="stat-chapters">0 / 6</strong></span>
+            <span>Flashcards Mastered: <strong id="stat-cards">0 / 12</strong></span>
+            <span>Quiz Score: <strong id="stat-quiz">0 / 10</strong></span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+        <nav class="jump-nav" aria-label="Section shortcuts">
+          <a class="jump-link" href="#narrative-journey">1. Six-Stage Narrative</a>
+          <a class="jump-link" href="#timeline-explorer">2. Interactive Timeline</a>
+          <a class="jump-link" href="#thematic-lens">3. Thematic Explorer</a>
+          <a class="jump-link" href="#sermon-reflections">4. Farewell Sermon &amp; Charters</a>
+          <a class="jump-link" href="#active-recall">5. Flashcards &amp; Quiz</a>
+        </nav>
+      </section>
+    </header>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Part I · The Chronological Narrative &nbsp; ◆</div>
+
+    <!-- SECTION 1: MULTI-STAGE NARRATIVE JOURNEY -->
+    <section id="narrative-journey" class="reveal-section">
+      <h2 class="section-title">Six-Stage <em>Narrative Journey</em></h2>
+      <p class="section-subtitle">
+        Follow the unfolding life of Prophet Muhammad (PBUH) across six thematic stages. Mark each chapter reviewed as you study to record your progress.
+      </p>
+
+      <div class="chapter-nav-pills" id="chapter-pills" aria-label="Chapter quick navigation">
+        <a href="#stage-1" class="chapter-pill" data-chapter-pill="1">1. Early Life</a>
+        <a href="#stage-2" class="chapter-pill" data-chapter-pill="2">2. Prophethood</a>
+        <a href="#stage-3" class="chapter-pill" data-chapter-pill="3">3. Milestones &amp; Hijrah</a>
+        <a href="#stage-4" class="chapter-pill" data-chapter-pill="4">4. Medina Era</a>
+        <a href="#stage-5" class="chapter-pill" data-chapter-pill="5">5. Mecca &amp; Farewell</a>
+        <a href="#stage-6" class="chapter-pill" data-chapter-pill="6">6. Moral Legacy</a>
+      </div>
+
+      <div class="chapters-stack">
+
+        <!-- Stage 1 -->
+        <article id="stage-1" class="chapter-card card-wrapper" data-chapter="1">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 1 · 570–610 CE</span>
+              <h3 class="card-heading">Early Life, Orphanhood &amp; The Trustworthy Youth</h3>
+            </div>
+            <span class="badge-terracotta">Meccan Youth</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                Muhammad (PBUH) was born in Mecca on Monday, 12 Rabi’ Al-Awal (2 August 570 CE). His father, ‘Abdullah—son of Abdul Muttalib—passed away before his birth, and his lineage traced roughly forty generations back to Ishmael, son of Prophet Abraham. Before age six, his mother Aminah died as well, leaving the doubly orphaned child in the tender care of his grandfather Abdul Muttalib, and two years later under the guardianship of his uncle Abu Talib.
+              </p>
+              <p>
+                Growing up amid modest means, Muhammad tended his uncle’s flocks. At twelve, he accompanied Abu Talib on a trade journey to Busra in Syria, where the Christian monk Bahira recognized signs of a great destiny awaiting him. Throughout his youth, troubled by the lawlessness, tribal quarrels at the Fair of Okadh, and moral decay of Mecca, he maintained extraordinary integrity—earning by common consent the title <strong>“Al-Ameen” (The Faithful)</strong>.
+              </p>
+              <p>
+                At age twenty-five, he led a trade caravan to Syria for Khadijah, a noble and wealthy Quraishi widow. Impressed by his honesty, she offered marriage—beginning a deeply devoted partnership that consoled him during his hardest years and blessed them with four daughters and three sons (the sons all died in childhood). In civic life, he helped revive the <strong>Federation of Fudul</strong> to defend the weak and strangers from oppression, and at age thirty-five (605 CE) resolved a volatile tribal dispute over placing the Black Stone during the Ka’ba’s rebuilding by having every tribe lift a single cloth together. Privately, he educated Abu Talib’s son ‘Ali, adopted ‘Akil, and publicly adopted Zaid Ibn Haritha after Zaid chose to remain with him over ransom.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="facts-box">
+                <h4 class="facts-box-title">Key Anchors · Stage 1</h4>
+                <ul class="facts-list">
+                  <li><strong>Birth:</strong> 12 Rabi’ Al-Awal (2 Aug 570 CE), Mecca</li>
+                  <li><strong>Guardians:</strong> Aminah → Abdul Muttalib → Abu Talib</li>
+                  <li><strong>Civic League:</strong> Revived Federation of Fudul to protect the vulnerable</li>
+                  <li><strong>Ka’ba Arbitration (605 CE):</strong> Shared cloth prevented inter-tribal war</li>
+                  <li><strong>Contemplation:</strong> Frequent retreats to the cave of Mount Hira</li>
+                </ul>
+              </div>
+              <div class="quote-panel">
+                <blockquote>“Let Zaid come here, and if he chooses to go with you, take him without ransom; but if it be his choice to stay with me, why should I not keep him?”</blockquote>
+                <span class="quote-source">Muhammad to Zaid’s father Haritha before adopting Zaid at the Ka’ba</span>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-1">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(1)" id="btn-ch-1">Mark Stage 1 Reviewed</button>
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article id="stage-2" class="chapter-card card-wrapper" data-chapter="2">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 2 · 610–619 CE</span>
+              <h3 class="card-heading">The Call to Prophethood &amp; Meccan Endurance</h3>
+            </div>
+            <span class="badge-terracotta">Early Revelation</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                Approaching forty, Muhammad spent long nights in prayer and meditation inside the cave of Mount Hira. One night, Angel Gabriel (Jibreel) appeared and commanded him three times: <em>“Read!”</em> When Muhammad replied that he was unlettered, the angel revealed the opening verses of <strong>Surah Al-Alaq (96:1–4)</strong>, proclaiming creation by the Lord who taught humanity by the pen. Trembling, he returned to Khadijah, who wrapped him in a garment and reassured him—pointing to his truthfulness, charity, and kindness—and brought him to her blind Christian cousin <strong>Waraqa Ibn Naufal</strong>, who recognized the same spirit (<em>Namus</em>) that came to Moses and foretold persecution.
+              </p>
+              <p>
+                After a trying period of spiritual silence and sorrow, the command to preach arrived in <strong>Surah Al-Muddathir (74:1–3)</strong>: <em>“Arise and warn!”</em> For three quiet years he shared the message privately, beginning with Khadijah, young ‘Ali, Zaid, and his trusted friend Abu Bakr, securing around thirty followers. When he called Meccans publicly and spoke to pilgrims at Okadh, the Quraish—whose prestige and economy depended on pagan idols—turned hostile. They hurled filth during prayer, scattered thorns, and tortured unprotected converts at Ramada and Bata.
+              </p>
+              <p>
+                Even as powerful figures like <strong>Hamza</strong> (“Lion of Allah”) and <strong>‘Umar Al-Khattab</strong> embraced Islam, persecution intensified. In 615 CE (the fifth year of the mission), the Prophet advised vulnerable Muslims to seek refuge in Abyssinia under the just Christian king <strong>Al-Najashi (Negus)</strong>; eighty-three men and eighteen women migrated, and Ja’far Ibn Abu Talib’s eloquent defense won the Negus’s protection. Back in Mecca, the Quraish imposed a three-year social and marriage boycott on Bani Hashim and Bani Muttalib in a narrow defile, yet Abu Talib stood firm beside his nephew until the pact was annulled in the tenth year.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="quote-panel">
+                <blockquote>“O my uncle, if they placed the sun in my right hand and the moon in my left hand to cause me to renounce my task, verily I would not desist therefrom until Allah made manifest His cause or I perished in the attempt.”</blockquote>
+                <span class="quote-source">Prophet Muhammad’s reply when Abu Talib faced Quraish threats</span>
+              </div>
+              <div class="facts-box">
+                <h4 class="facts-box-title">Key Anchors · Stage 2</h4>
+                <ul class="facts-list">
+                  <li><strong>First Converts:</strong> Khadijah, ‘Ali, Zaid, Abu Bakr</li>
+                  <li><strong>Refutation of Bribes:</strong> Answered ‘Utba Ibn Rabi’a’s offer of wealth and kingship with Surah Fussilat (41:1–13)</li>
+                  <li><strong>First Hijrah (615 CE):</strong> Refuge in Christian Abyssinia under Al-Najashi</li>
+                  <li><strong>Boycott (Years 7–10):</strong> 3-year blockade of Bani Hashim &amp; Bani Muttalib</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-2">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(2)" id="btn-ch-2">Mark Stage 2 Reviewed</button>
+          </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article id="stage-3" class="chapter-card card-wrapper" data-chapter="3">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 3 · 619–622 CE</span>
+              <h3 class="card-heading">Year of Sorrow, Heavenly Ascension &amp; The Hijrah</h3>
+            </div>
+            <span class="badge-brass">Turning Point</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                In the eleventh year of his mission, both <strong>Abu Talib</strong> (his steadfast protector) and <strong>Khadijah</strong> (his lifelong confidante) passed away. Seeking a new field for his message, the Prophet walked sixty miles east to <strong>Ta’if</strong> with Zaid, only to be coldly rejected and driven out after a month. Returning to Mecca, he continued preaching to pilgrims and won six converts from <strong>Yathrib</strong> (later Medina).
+              </p>
+              <p>
+                In the twelfth year occurred the bodily Night Journey and Ascension (<strong>Isra and Mi’raj</strong>): carried on the swift steed <strong>Buraq</strong> from Al-Masjid al-Haram in Mecca to Jerusalem and thence through seven heavens, he greeted Adam, John and Jesus, Joseph, Enoch, Aaron, Moses, and Abraham, ascending to <em>Sidrat-ul-Muntaha</em>. At Allah’s command—and following Moses’s compassionate counsel to seek relief for the community—the daily obligation of fifty prayers was mercifully reduced to <strong>five daily prayers</strong>.
+              </p>
+              <p>
+                Soon after, twelve Yathribites swore the <strong>First Covenant of Al-Aqaba</strong> (the “Women’s Oath” of moral fidelity), and Mus’ab Ibn Umair taught Islam across Yathrib. In 622 CE, seventy-three men and two women pledged mutual defense at the <strong>Second Covenant of Al-Aqaba</strong>. About a hundred Muslim families migrated quietly before the Quraish plotted to assassinate Muhammad using one youth from every tribe. Leaving ‘Ali wrapped in his green cloak, the Prophet escaped with Abu Bakr to the <strong>Cave of Thaur</strong> for three nights, aided by Abdullah, Asma (<em>Dhat-un-Nitaqain</em>), and ‘Amir Ibn Fuhaira, and evaded pursuit by Suraqa Ibn Ju’sham. Upon reaching Quba and Yathrib—renamed <strong>Al-Madina Al-Munawara</strong> (“The Illuminated City”)—the <strong>Hijrah</strong> marked the opening year of the Islamic calendar.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="facts-box">
+                <h4 class="facts-box-title">Key Anchors · Stage 3</h4>
+                <ul class="facts-list">
+                  <li><strong>Year of Sorrow:</strong> Loss of Abu Talib &amp; Khadijah; trial at Ta’if</li>
+                  <li><strong>Isra &amp; Mi’raj (Year 12):</strong> Jerusalem, seven heavens, 5 daily prayers</li>
+                  <li><strong>Al-Aqaba Pledges:</strong> 12 delegates (Year 12) → 75 delegates (622 CE)</li>
+                  <li><strong>Cave of Thaur:</strong> 3-night refuge during Quraish manhunt of 100 camels bounty</li>
+                  <li><strong>First Act in Medina:</strong> Built Mosque of Quba &amp; Prophet’s Mosque</li>
+                </ul>
+              </div>
+              <div class="quote-panel">
+                <blockquote>“O Allah! The actual reward is the reward in the Hereafter, so bestow Your Mercy on the Ansar and the Emigrants.”</blockquote>
+                <span class="quote-source">Prophet Muhammad while carrying bricks to build the Mosque in Medina</span>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-3">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(3)" id="btn-ch-3">Mark Stage 3 Reviewed</button>
+          </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article id="stage-4" class="chapter-card card-wrapper" data-chapter="4">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 4 · 622–629 CE</span>
+              <h3 class="card-heading">The Medina Commonwealth, Defense &amp; Diplomacy</h3>
+            </div>
+            <span class="badge-emerald">Medina Era</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                In Medina, the Prophet reconciled the feuding Aws and Khazraj tribes and forged a formal brotherhood uniting local <strong>Ansar</strong> (Helpers) and Meccan <strong>Muhajireen</strong> (Emigrants). He then issued the <strong>Charter of Medina</strong>, establishing a composite commonwealth in which Muslims and Jewish tribes shared civic defense, mutual protection, religious freedom, and impartial rule of law—even while vigilant against internal Hypocrites (<em>Munafiqeen</em>) under Abdullah Ibn Ubai and groups who later broke the compact.
+              </p>
+              <p>
+                When Meccan raids threatened Medina’s survival, three major defensive encounters tested the community. At <strong>Badr (2 AH)</strong>, roughly three hundred Muslims defeated a well-armed Meccan force of one thousand; the Prophet mandated extraordinary humanity toward prisoners of war, who were fed wheaten bread and allowed to ride. At <strong>Uhud (3 AH)</strong>, an initial Muslim advance turned into a painful setback when archers left their ridge for plunder; seventy Muslims, including Hamza, fell and the Prophet was wounded. In <strong>5 AH (Battle of the Trench / Khandaq)</strong>, three thousand Muslims dug a deep moat to withstand a ten-thousand-strong coalition for twenty days until a severe storm scattered the besiegers, followed by judgment upon the treaty-breaking Bani Quraiza.
+              </p>
+              <p>
+                Even in conflict, the Prophet established enduring protections—such as his <strong>Charter to the Monks of St. Catherine</strong> near Mount Sinai, safeguarding Christian churches, monks, pilgrims, and religious freedom. In the sixth year of Hijrah, he negotiated the <strong>Treaty of Hudaybiyyah</strong>, securing a ten-year truce and peaceful pilgrimage the following year (during which Khalid Ibn Al-Walid and ‘Amr Ibn Al-‘As embraced Islam). He also dispatched universal diplomatic letters to rulers including Chosroes of Persia and Emperor Heraclius of Rome, and secured peace at Khaibar and Muta.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="quote-panel">
+                <blockquote>“Blessing be on the men of Medina; they made us ride, while they themselves walked; they gave us wheaten bread to eat, when there was little of it, contenting themselves with dates.”</blockquote>
+                <span class="quote-source">Captive from Badr, quoted in Sir William Muir’s Life of Muhammad</span>
+              </div>
+              <div class="facts-box">
+                <h4 class="facts-box-title">Key Anchors · Stage 4</h4>
+                <ul class="facts-list">
+                  <li><strong>Charter of Medina:</strong> Equal civic protection &amp; religious freedom</li>
+                  <li><strong>Badr (2 AH):</strong> ~300 vs. 1,000; 1/5th spoils for poor/treasury</li>
+                  <li><strong>Uhud (3 AH):</strong> Lesson in discipline when 50 archers left post</li>
+                  <li><strong>Trench (5 AH):</strong> 20-day defensive siege against 10,000 troops</li>
+                  <li><strong>Hudaybiyyah (6 AH):</strong> 10-year truce enabling peaceful pilgrimage &amp; outreach</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-4">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(4)" id="btn-ch-4">Mark Stage 4 Reviewed</button>
+          </div>
+        </article>
+
+        <!-- Stage 5 -->
+        <article id="stage-5" class="chapter-card card-wrapper" data-chapter="5">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 5 · 630–632 CE</span>
+              <h3 class="card-heading">Conquest of Mecca, Farewell Pilgrimage &amp; Passing</h3>
+            </div>
+            <span class="badge-emerald">Completion</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                When the Quraish and their allies violated Hudaybiyyah by attacking the Muslim-allied Bani Khuzaah, the Prophet marched in January 630 CE with ten thousand Muslims. After Abu Sufyan embraced Islam at Marr Az-Zahran, the Prophet entered Mecca almost unopposed reciting <strong>Surah Al-Fath (48:1–3)</strong>. To a city that had persecuted and exiled him, he granted a sweeping <strong>general amnesty</strong>—no house was looted, no citizen insulted—while clearing 350 idols from the Ka’ba and proclaiming <strong>Surah 49:13</strong> on the equality of all humanity in righteousness. When Khalid Ibn Al-Walid’s detachment shed blood among Bani Jazima, the Prophet cried out his innocence and dispatched compensation for the widows and orphans.
+              </p>
+              <p>
+                Following victory at Hunain and the eventual submission of Ta’if, the <strong>Year of Embassies (9 AH)</strong> brought tribal delegations from Yemen, Oman, Mahra, and Yamama into Islam. Teachers dispatched across Arabia were instructed: <em>“Deal gently with the people, and be not harsh; cheer them, and do not look down upon them with contempt.”</em>
+              </p>
+              <p>
+                In February 632 CE, accompanied by ninety to one hundred and forty thousand believers, the Prophet led his <strong>Farewell Pilgrimage</strong> and delivered his historic sermon atop <strong>Mount Arafat</strong>—affirming the sanctity of life and property, mutual rights of spouses, humane care of servants, and universal brotherhood. Returning to Medina in 11 AH, he fell ill and asked to stay at ‘Aisha’s home beside the mosque. Days before passing, he settled a three-dirham debt publicly, urged integrity upon his congregation and family, and passed away peacefully with his head resting on ‘Aisha’s bosom. Abu Bakr steadied the grieving community with <strong>Surah 3:144</strong>, reminding all that while Muhammad had passed, Allah is ever-living.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="quote-panel">
+                <blockquote>“Muhammad is not more than a Messenger, and indeed (many) Messengers have passed away before him… If anyone of you has been worshipping Muhammad, then let me tell you that Muhammad is dead. But if you really do worship Allah then know that Allah is living and will never die.”</blockquote>
+                <span class="quote-source">Abu Bakr’s address upon the Prophet’s passing (citing Quran 3:144)</span>
+              </div>
+              <div class="facts-box">
+                <h4 class="facts-box-title">Key Anchors · Stage 5</h4>
+                <ul class="facts-list">
+                  <li><strong>Jan 630 CE:</strong> Peaceful entry into Mecca with 10,000 Muslims</li>
+                  <li><strong>General Amnesty:</strong> Forgiveness of former enemies; 350 idols removed</li>
+                  <li><strong>Year of Embassies (9 AH):</strong> Tribes across Arabia unite in Islam</li>
+                  <li><strong>Feb 632 CE:</strong> Farewell Sermon at Mount Arafat</li>
+                  <li><strong>11 AH:</strong> Passing in ‘Aisha’s home; buried where he died</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-5">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(5)" id="btn-ch-5">Mark Stage 5 Reviewed</button>
+          </div>
+        </article>
+
+        <!-- Stage 6 -->
+        <article id="stage-6" class="chapter-card card-wrapper" data-chapter="6">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">Stage 6 · Enduring Synthesis</span>
+              <h3 class="card-heading">Core Teachings, Character &amp; Moral Legacy</h3>
+            </div>
+            <span class="badge-brass">Moral Framework</span>
+          </div>
+          <div class="chapter-body-grid">
+            <div class="chapter-prose">
+              <p>
+                Across twenty-three years of prophethood, Chapter 25 presents a transformation rooted not in coercive spectacle—when challenged to produce wonders, the Prophet pointed to nature and the Quran as enduring signs—but in moral persuasion, steadfastness, and service. From watching flocks in youth to governing a peninsula-wide federation, his personal humility never wavered: he carried unburned mud bricks alongside companions to build the Medina mosque and asked publicly on his deathbed if he owed anyone a debt or wronged any soul.
+              </p>
+              <p>
+                Socially, his mission dismantled entrenched tribal arrogance and infanticide, replacing blood feuds with constitutional solidarity. He taught that in the sight of the Creator, all human beings are equal regardless of lineage, distinguished only by piety (<em>At-Taqwa</em>) and good deeds. Whether freeing captives out of respect for Hatim’s generosity, enshrining religious protections for Christians at Mount Sinai, or mandating that servants eat the same food and wear the same clothes as masters, compassion and justice formed the backbone of his leadership.
+              </p>
+            </div>
+            <aside class="chapter-aside">
+              <div class="facts-box">
+                <h4 class="facts-box-title">Five Pillars of His Moral Legacy</h4>
+                <ul class="facts-list">
+                  <li><strong>Truthfulness &amp; Trust:</strong> Known as <em>Al-Ameen</em> before and after revelation</li>
+                  <li><strong>Mercy over Vengeance:</strong> Amnesty at Mecca &amp; kindness to captives at Badr</li>
+                  <li><strong>Equality &amp; Pluralism:</strong> Surah 49:13 &amp; protections for Jews and Christians</li>
+                  <li><strong>Care for the Vulnerable:</strong> Orphans, widows, strangers, and servants</li>
+                  <li><strong>Accountability:</strong> Settling even three dirhams before meeting God</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <div class="chapter-footer">
+            <span class="status-inline" id="status-ch-6">Not yet marked reviewed</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleChapterReviewed(6)" id="btn-ch-6">Mark Stage 6 Reviewed</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Part II · Interactive Exploration &amp; Practice &nbsp; ◆</div>
+
+    <!-- SECTION 2: INTERACTIVE TIMELINE (MECCAN VS MEDINAN) -->
+    <section id="timeline-explorer" class="tonal-band reveal-section">
+      <h2 class="section-title">Interactive <em>Timeline Explorer</em></h2>
+      <p class="section-subtitle">
+        Compare the thirteen-year Meccan period of spiritual formation and perseverance against the ten-year Medinan period of civic leadership, treaties, and reconciliation.
+      </p>
+
+      <div class="era-comparison">
+        <div class="era-card">
+          <span class="badge-terracotta">Meccan Period · 570–622 CE</span>
+          <h3>Formation &amp; Steadfast Endurance</h3>
+          <p>Focuses on monotheism, moral accountability, quiet community-building (~30 early followers), enduring Quraish persecution and boycott, the Abyssinian refuge, Isra &amp; Mi’raj, and the Pledges of Al-Aqaba.</p>
+        </div>
+        <div class="era-card">
+          <span class="badge-emerald">Medinan Period · 622–632 CE</span>
+          <h3>Commonwealth, Treaties &amp; Fulfillment</h3>
+          <p>Focuses on brotherhood of Ansar &amp; Muhajireen, the Charter of Medina, defensive battles (Badr, Uhud, Trench), diplomatic treaties (Hudaybiyyah, St. Catherine’s), Conquest of Mecca, and the Farewell Sermon.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter timeline by period">
+        <button type="button" class="filter-btn is-active" onclick="filterTimeline('all', this)">All Milestones (16)</button>
+        <button type="button" class="filter-btn" onclick="filterTimeline('meccan', this)">Meccan Era (8)</button>
+        <button type="button" class="filter-btn" onclick="filterTimeline('medinan', this)">Medinan Era (8)</button>
+      </div>
+
+      <div class="timeline-layout">
+        <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Chronological milestones"></div>
+
+        <div class="timeline-detail-card" id="timeline-detail-card" aria-live="polite">
+          <div class="timeline-detail-top">
+            <span class="badge-terracotta" id="tl-detail-era">Meccan Era</span>
+            <span class="kicker-meta" id="tl-detail-date">570 CE</span>
+          </div>
+          <h3 class="card-heading" id="tl-detail-title">Birth in Mecca</h3>
+          <div class="timeline-meta-grid">
+            <div>
+              <span class="meta-cell-label">Location</span>
+              <span class="meta-cell-val" id="tl-detail-location">Mecca, Arabia</span>
+            </div>
+            <div>
+              <span class="meta-cell-label">Key Figures</span>
+              <span class="meta-cell-val" id="tl-detail-figures">Aminah, Abdul Muttalib, Abu Talib</span>
+            </div>
+          </div>
+          <p id="tl-detail-summary"></p>
+          <div class="quote-panel" id="tl-detail-quote-wrap">
+            <blockquote id="tl-detail-quote"></blockquote>
+            <span class="quote-source" id="tl-detail-quote-source"></span>
+          </div>
+          <div class="timeline-step-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepTimeline(-1)" id="tl-prev-btn">
+              <i data-lucide="arrow-left" aria-hidden="true"></i> Previous
+            </button>
+            <span class="kicker-meta" id="tl-step-counter">1 of 16</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="stepTimeline(1)" id="tl-next-btn">
+              Next <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FILTERABLE THEMATIC VIEW -->
+    <section id="thematic-lens" class="reveal-section">
+      <h2 class="section-title">Thematic <em>Lens Explorer</em></h2>
+      <p class="section-subtitle">
+        Examine how Prophet Muhammad’s life weaves together four interconnected dimensions across Chapter 25: Spiritual devotion, Social Justice, Civic Leadership, and Personal Character.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter thematic episodes">
+        <button type="button" class="filter-btn is-active" onclick="filterThemes('all', this)">All Themes (12)</button>
+        <button type="button" class="filter-btn" onclick="filterThemes('Spiritual', this)">Spiritual</button>
+        <button type="button" class="filter-btn" onclick="filterThemes('Social Justice', this)">Social Justice</button>
+        <button type="button" class="filter-btn" onclick="filterThemes('Leadership', this)">Leadership</button>
+        <button type="button" class="filter-btn" onclick="filterThemes('Character', this)">Character</button>
+      </div>
+
+      <div class="theme-grid" id="theme-grid"></div>
+    </section>
+
+    <!-- SECTION 4: FAREWELL SERMON & CHARTERS INTERACTIVE REFLECTIONS -->
+    <section id="sermon-reflections" class="tonal-band reveal-section">
+      <h2 class="section-title">Farewell Sermon &amp; <em>Moral Charters</em></h2>
+      <p class="section-subtitle">
+        Select any excerpt from the Farewell Sermon at Mount Arafat (632 CE) or earlier civic charters. Explore its historical context, compare a guided insight, and save your own reflection note.
+      </p>
+
+      <div class="sermon-grid">
+        <div class="excerpt-selector-list" id="excerpt-list" role="listbox" aria-label="Sermon and charter excerpts"></div>
+
+        <div class="reflection-workspace" aria-live="polite">
+          <div class="timeline-detail-top">
+            <span class="badge-emerald" id="sermon-badge">Farewell Sermon · 632 CE</span>
+            <span class="kicker-meta" id="sermon-saved-indicator"></span>
+          </div>
+          <h3 class="card-heading" id="sermon-title">Sanctity of Life &amp; Property</h3>
+          <div class="quote-panel">
+            <blockquote id="sermon-quote"></blockquote>
+            <span class="quote-source" id="sermon-source"></span>
+          </div>
+          <div>
+            <span class="field-label">Historical Significance</span>
+            <p id="sermon-context" style="margin: 0; font-size: 0.9375rem;"></p>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="toggleGuidedInsight()" id="btn-guided-insight">
+              Show Guided Study Insight
+            </button>
+            <div class="insight-drawer" id="guided-insight-box" style="display: none; margin-top: var(--space-sm);"></div>
+          </div>
+
+          <div>
+            <label for="reflection-input" class="field-label">Your Personal Study Reflection</label>
+            <textarea id="reflection-input" class="reflection-textarea" placeholder="Write how this principle connects to earlier events in Chapter 25 or its ethical meaning today…" oninput="handleReflectionDraft(this.value)"></textarea>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentReflection()">Save Reflection</button>
+              <span class="status-inline" id="reflection-save-msg"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ACTIVE RECALL (FLASHCARDS & QUIZ) -->
+    <section id="active-recall" class="reveal-section">
+      <h2 class="section-title">Active Recall: <em>Flashcards &amp; Self-Assessment</em></h2>
+      <p class="section-subtitle">
+        Reinforce names, dates, treaties, and moral principles from Chapter 25. Your mastery status and quiz answers are saved automatically.
+      </p>
+
+      <div class="practice-grid">
+        <!-- Flashcard Deck -->
+        <div class="flashcard-panel">
+          <div class="timeline-detail-top">
+            <div>
+              <span class="chapter-kicker" style="margin-bottom: 0;">Part A · Flashcard Deck</span>
+              <h3 class="card-heading" style="margin: 0;">Key Terms &amp; Episodes</h3>
+            </div>
+            <span class="badge-emerald" id="fc-mastered-badge">0 / 12 Mastered</span>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom: 0;" role="group" aria-label="Filter flashcards">
+            <button type="button" class="filter-btn is-active" onclick="filterFlashcards('all', this)">All (12)</button>
+            <button type="button" class="filter-btn" onclick="filterFlashcards('Meccan', this)">Meccan</button>
+            <button type="button" class="filter-btn" onclick="filterFlashcards('Medinan', this)">Medinan</button>
+            <button type="button" class="filter-btn" onclick="filterFlashcards('Legacy', this)">Texts &amp; Legacy</button>
+          </div>
+
+          <button type="button" class="flashcard-stage" id="flashcard-stage" onclick="flipFlashcard()" aria-label="Flashcard front and back toggle">
+            <div class="timeline-detail-top" style="width: 100%; margin-bottom: 0;">
+              <span class="badge-terracotta" id="fc-category">Meccan</span>
+              <span class="kicker-meta" id="fc-side-label">Front · Click to Reveal</span>
+            </div>
+            <div id="fc-content" class="flashcard-prompt"></div>
+            <div class="kicker-meta" id="fc-counter">Card 1 of 12</div>
+          </button>
+
+          <div class="flashcard-controls">
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stepFlashcard(-1)">Prev</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stepFlashcard(1)">Next</button>
+            </div>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="toggleFlashcardMastered()" id="fc-master-btn">
+              Mark Mastered
+            </button>
+          </div>
+        </div>
+
+        <!-- Comprehension Quiz -->
+        <div class="quiz-panel">
+          <div class="timeline-detail-top">
+            <div>
+              <span class="chapter-kicker" style="margin-bottom: 0;">Part B · Comprehension Check</span>
+              <h3 class="card-heading" style="margin: 0;" id="quiz-question-title">Question 1 of 10</h3>
+            </div>
+            <span class="badge-terracotta" id="quiz-score-badge">Score: 0 / 10</span>
+          </div>
+
+          <p id="quiz-prompt" style="font-weight: 600; font-size: 1.0625rem; margin: 0;"></p>
+
+          <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz answer choices"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback" style="display: none;" aria-live="polite"></div>
+
+          <div class="flashcard-controls">
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stepQuiz(-1)" id="quiz-prev-btn">Previous</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="stepQuiz(1)" id="quiz-next-btn">Next Question</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetQuiz(this)" id="quiz-reset-btn">Reset Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & EXPORT -->
+    <footer class="source-footer">
+      <div>
+        <strong>Source Credit:</strong> Grounded strictly in the provided text <em>“25. Prophet Muhammad”</em>, incorporating narrated traditions from <em>Sahih Al-Bukhari</em>, referenced Quranic verses, and historical observations cited in the text (Sir William Muir, <em>Life of Muhammad</em>).
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudySummary()">
+          <i data-lucide="download" aria-hidden="true"></i> Export Study Notes
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA CATALOGS (backtick template literals throughout for safe escaping)
+       ========================================================================= */
+    const TIMELINE_EVENTS = [
+      {
+        id: `tl-570`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `570 CE`,
+        title: `Birth & Doubly Orphaned Childhood`,
+        location: `Mecca (Makkah), Arabia`,
+        figures: `Aminah, ‘Abdullah, Abdul Muttalib, Abu Talib`,
+        summary: `Born on Monday, 12 Rabi’ Al-Awal (2 August 570 CE) after his father ‘Abdullah passed away. His mother Aminah died before he turned six, leaving him first with grandfather Abdul Muttalib and two years later with uncle Abu Talib.`,
+        quote: `His genealogy has been traced to the noble house of Ishmael, the son of Prophet Abraham in about the fortieth descent.`,
+        quoteSource: `Chapter 25 · Early Lineage`
+      },
+      {
+        id: `tl-582`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `c. 582 CE (Age 12)`,
+        title: `Trade Journey to Busra & Monk Bahira`,
+        location: `Busra, Syria`,
+        figures: `Abu Talib, Monk Bahira`,
+        summary: `Accompanied his uncle Abu Talib on a months-long mercantile journey to Syria. At Busra, the Christian monk Bahira met the boy and urged Abu Talib to guard him carefully, foreseeing a great destiny.`,
+        quote: `“Return with this boy and guard him… for a great career awaits your nephew.”`,
+        quoteSource: `Monk Bahira to Abu Talib`
+      },
+      {
+        id: `tl-595`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `c. 595 CE (Age 25)`,
+        title: `Reputation as Al-Ameen & Marriage to Khadijah`,
+        location: `Mecca & Syria`,
+        figures: `Muhammad “Al-Ameen”, Khadijah`,
+        summary: `Known across Mecca for purity of character as “Al-Ameen” (The Faithful), he managed a Syrian trade caravan for Khadijah, whose admiration for his integrity led to their deeply devoted twenty-five-year marriage.`,
+        quote: `This marriage gave him the loving heart of a woman who was ever ready to console him in his despair and keep alive within him the feeble, flickering flame of hope.`,
+        quoteSource: `Chapter 25 · Marriage to Khadijah`
+      },
+      {
+        id: `tl-605`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `605 CE (Age 35)`,
+        title: `Federation of Fudul & Ka’ba Arbitration`,
+        location: `Mecca (Sacred House of the Ka’ba)`,
+        figures: `Quraish Tribes, Zaid Ibn Haritha`,
+        summary: `After helping revive the Federation of Fudul to defend strangers and the weak, Muhammad prevented an inter-tribal war by placing the sacred Black Stone on a cloth so every clan could lift it into place together.`,
+        quote: `The first man who entered the gate was Muhammad “Al-Ameen.” His advice satisfied all the contending parties.`,
+        quoteSource: `Chapter 25 · Rebuilding the Ka’ba`
+      },
+      {
+        id: `tl-610`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `c. 610 CE (Age 40)`,
+        title: `First Revelation in Cave of Mount Hira`,
+        location: `Mount Hira, near Mecca`,
+        figures: `Angel Gabriel (Jibreel), Khadijah, Waraqa Ibn Naufal`,
+        summary: `During solitary prayer at Mount Hira, Angel Gabriel commanded him to read and revealed Surah Al-Alaq (96:1–4). Khadijah consoled him, and her learned cousin Waraqa confirmed the prophetic calling.`,
+        quote: `“Read! In the Name of Your Lord, Who has created (all that exists), has created a man from a clot…”`,
+        quoteSource: `Quran, Surah Al-Alaq (96:1–4)`
+      },
+      {
+        id: `tl-613`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `Years 1–4 of Mission`,
+        title: `Secret Preaching to Public Declaration`,
+        location: `Mecca & Fair of Okadh`,
+        figures: `Khadijah, ‘Ali, Zaid, Abu Bakr, Hamza, ‘Umar`,
+        summary: `After three quiet years gaining roughly thirty companions, he called Meccans publicly from a neighboring hill and preached at Okadh, facing rising hostility and torture of unprotected believers.`,
+        quote: `“O you enveloped (in garments)! Arise and warn! And your Lord magnify!”`,
+        quoteSource: `Quran, Surah Al-Muddathir (74:1–3)`
+      },
+      {
+        id: `tl-615`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `615 CE (5th Year)`,
+        title: `First Hijrah to Abyssinia`,
+        location: `Kingdom of Abyssinia`,
+        figures: `Al-Najashi (Negus), Ja’far Ibn Abu Talib`,
+        summary: `To escape severe Quraish torture, unprotected Muslims—eventually eighty-three men and eighteen women—sought sanctuary under the pious Christian king Al-Najashi, who refused to surrender them after hearing Ja’far’s speech.`,
+        quote: `“He enjoined us to speak the truth, to be faithful to our trusts, to be merciful, and to regard the rights of neighbors…”`,
+        quoteSource: `Ja’far Ibn Abu Talib before the Negus`
+      },
+      {
+        id: `tl-619`,
+        era: `meccan`,
+        eraLabel: `Meccan Era`,
+        date: `Years 7–12 of Mission`,
+        title: `Boycott, Year of Sorrow & Isra and Mi’raj`,
+        location: `Mecca, Ta’if, Jerusalem & Heavens`,
+        figures: `Abu Talib, Khadijah, Zaid, Prophets in Heaven`,
+        summary: `Following a three-year blockade of Bani Hashim, both Abu Talib and Khadijah died, and Ta’if rejected his message. In the twelfth year, the Night Journey (Isra & Mi’raj) carried him to Jerusalem and seven heavens, establishing the five daily prayers.`,
+        quote: `“I have requested so much of my Lord that I feel ashamed, but I am satisfied now and surrender to Allah’s Order.”`,
+        quoteSource: `Sahih Al-Bukhari · Narration of the Mi’raj`
+      },
+      {
+        id: `tl-622`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `622 CE (Year 1 AH)`,
+        title: `Pledges of Al-Aqaba & The Hijrah to Medina`,
+        location: `Cave of Thaur → Quba → Al-Madina Al-Munawara`,
+        figures: `Abu Bakr, ‘Ali, Asma, Suraqa, Ansar & Muhajireen`,
+        summary: `Following the two Covenants of Al-Aqaba with people of Yathrib, the Prophet escaped a Meccan assassination plot, sheltered three nights in Cave Thaur, and arrived in Medina—establishing brotherhood and the Charter of Medina.`,
+        quote: `“The Jews who attach themselves to our commonwealth shall be protected from all insults and vexations… they shall practice their religion as freely as the Muslims.”`,
+        quoteSource: `Charter of Medina`
+      },
+      {
+        id: `tl-624`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Year 2 AH (624 CE)`,
+        title: `Battle of Badr & Humane POW Code`,
+        location: `Valley of Badr`,
+        figures: `300 Muslims vs. 1,000 Meccans under Abu Jahl`,
+        summary: `Against superior numbers, the Muslims won a decisive defensive victory. Contrary to prevailing custom, the Prophet mandated compassionate care for prisoners of war and allocated one-fifth of spoils to the poor.`,
+        quote: `“Blessing be on the men of Medina; they made us ride, while they themselves walked; they gave us wheaten bread to eat…”`,
+        quoteSource: `Captive at Badr (via Sir William Muir)`
+      },
+      {
+        id: `tl-625`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Year 3 AH (625 CE)`,
+        title: `Battle of Uhud`,
+        location: `Mount Uhud, north of Medina`,
+        figures: `700 Muslims, Hamza, 50 Archers under Abdullah Ibn Jubair`,
+        summary: `After Abdullah Ibn Ubai withdrew 300 Hypocrites, 700 Muslims gained an early advantage until archers left their hilltop post for booty, allowing Meccan cavalry to flank. Seventy Muslims, including Hamza, were martyred.`,
+        quote: `“Stick to your place, and don’t leave it even if you see birds snatching us, till I send for you…”`,
+        quoteSource: `Prophet’s instruction to the archers at Uhud`
+      },
+      {
+        id: `tl-627`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Year 5 AH (627 CE)`,
+        title: `Battle of the Trench & Charter of St. Catherine`,
+        location: `Medina & Mount Sinai Charter`,
+        figures: `3,000 Defenders vs. 10,000 Coalition; Monks of St. Catherine`,
+        summary: `Medina dug a defensive moat to repel a twenty-day siege of ten thousand troops until storm winds dispersed them. Around this time, the Prophet granted his protective charter to Christian monks near Mount Sinai.`,
+        quote: `No bishop was to be driven out of his diocese, no monk expelled from his monastery, nor Christian churches pulled down.`,
+        quoteSource: `Charter to the Monks of St. Catherine`
+      },
+      {
+        id: `tl-628`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Years 6–7 AH`,
+        title: `Treaty of Hudaybiyyah & Envoys to Rulers`,
+        location: `Hudaybiyyah, Jerusalem, Persia, Khaibar`,
+        figures: `Heraclius, Abu Sufyan, Chosroes, Khalid Ibn Al-Walid`,
+        summary: `Leading 700–800 unarmed pilgrims, the Prophet agreed to a ten-year truce at Hudaybiyyah, performed pilgrimage the next year, and sent envoys to Chosroes and Byzantine Emperor Heraclius, who verified the Prophet’s integrity.`,
+        quote: `“So I wondered how a person who does not tell a lie about others could ever tell a lie about Allah.”`,
+        quoteSource: `Emperor Heraclius questioning Abu Sufyan (Sahih Al-Bukhari)`
+      },
+      {
+        id: `tl-630`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `January 630 CE (8 AH)`,
+        title: `Peaceful Conquest of Mecca & General Amnesty`,
+        location: `Mecca (Ka’ba & As-Safa)`,
+        figures: `10,000 Muslims, Abu Sufyan, ‘Umar`,
+        summary: `After Quraish allies breached the truce, ten thousand Muslims entered Mecca almost bloodlessly. The Prophet forgave his former persecutors, cleared 350 idols from the Ka’ba, and preached universal human equality.`,
+        quote: `“Truth has come and falsehood has vanished; verily falsehood is fleeting.”`,
+        quoteSource: `Prophet Muhammad upon clearing idols at the Ka’ba`
+      },
+      {
+        id: `tl-631`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Years 9–10 AH`,
+        title: `Year of Embassies & Proclamation at the Ka’ba`,
+        location: `Medina & Mecca`,
+        figures: `Delegations of Yemen, Oman, Mahra, Yamama, ‘Adi Ibn Hatim`,
+        summary: `Tribes across Arabia sent embassies to pledge allegiance. The Prophet freed Hatim’s daughter and tribe out of honor for generosity, barred naked pagan rites at the Ka’ba, and instructed teachers to be gentle.`,
+        quote: `“Deal gently with the people, and be not harsh; cheer them, and do not look down upon them with contempt.”`,
+        quoteSource: `Injunction to provincial teachers (10 AH)`
+      },
+      {
+        id: `tl-632`,
+        era: `medinan`,
+        eraLabel: `Medinan Era`,
+        date: `Feb–June 632 CE (10–11 AH)`,
+        title: `Farewell Pilgrimage, Arafat Sermon & Passing`,
+        location: `Mount Arafat & Medina`,
+        figures: `90,000–140,000 Pilgrims, ‘Aisha, Abu Bakr, Fatimah`,
+        summary: `Delivered the Farewell Sermon at Mount Arafat before a vast gathering. In 11 AH, after settling a final three-dirham debt and urging personal devotion, he passed away peacefully at ‘Aisha’s home.`,
+        quote: `“O Lord, I have fulfilled my message and accomplished my work.”`,
+        quoteSource: `Closing words of the Farewell Sermon at Mount Arafat`
+      }
+    ];
+
+    const THEMATIC_CARDS = [
+      {
+        theme: `Spiritual`,
+        title: `Solitude at Mount Hira & Surah Al-Alaq`,
+        summary: `Long before revelation, Muhammad withdrew for nights of contemplation away from Meccan idolatry, receiving the first divine command to read and recognize God as the Teacher of humanity.`,
+        grounding: `Source: Cave Hira & Quran 96:1–4`
+      },
+      {
+        theme: `Spiritual`,
+        title: `Isra, Mi’raj & The Gift of Five Prayers`,
+        summary: `During the Night Journey to Jerusalem and ascension through the seven heavens, the daily prayer discipline was reduced from fifty to five through divine mercy and Moses’s counsel.`,
+        grounding: `Source: Year 12 · Quran 17:1 & Hadith`
+      },
+      {
+        theme: `Spiritual`,
+        title: `The Quran & Nature as Enduring Signs`,
+        summary: `When challenged by Meccans to perform physical miracles, the Prophet pointed to nature’s order and the Quran itself as a living miracle of wisdom, inner conscience, and guidance.`,
+        grounding: `Source: Meccan Dialogues & Quran 41:6`
+      },
+      {
+        theme: `Social Justice`,
+        title: `Reviving the Federation of Fudul`,
+        summary: `In a lawless city lacking central justice, young Muhammad rallied a civic league committed to defending every weak individual—Meccan or stranger, free or slave—against oppression.`,
+        grounding: `Source: Pre-Prophetic Civic Life (Age ~30)`
+      },
+      {
+        theme: `Social Justice`,
+        title: `Charter of Medina & Pluralistic Commonwealth`,
+        summary: `Uniting Emigrants, Helpers, and Jewish tribes into one civic body, the Charter guaranteed Jews equal protection, shared defense, and complete freedom to practice their religion.`,
+        grounding: `Source: Year 1 AH · Charter of Medina`
+      },
+      {
+        theme: `Social Justice`,
+        title: `Charter to the Monks of St. Catherine`,
+        summary: `Protected Christian churches, priests, pilgrims, and Christian women married to Muslims against forced conversion, unfair taxes, or demolition of houses of worship.`,
+        grounding: `Source: Medina Period · Mount Sinai Charter`
+      },
+      {
+        theme: `Leadership`,
+        title: `Arbitration of the Black Stone (605 CE)`,
+        summary: `When clans stood on the brink of war over who would set the Black Stone in the rebuilt Ka’ba, Muhammad placed it on a cloth so every tribe shared equally in lifting it.`,
+        grounding: `Source: Ka’ba Rebuilding (Age 35)`
+      },
+      {
+        theme: `Leadership`,
+        title: `Treaty of Hudaybiyyah & Universal Envoys`,
+        summary: `Demonstrated strategic patience by accepting a ten-year truce at Hudaybiyyah instead of armed clash, opening the way for peaceful pilgrimage, conversions, and outreach to rulers.`,
+        grounding: `Source: Years 6–7 AH · Hudaybiyyah`
+      },
+      {
+        theme: `Leadership`,
+        title: `General Amnesty at the Conquest of Mecca`,
+        summary: `Entering Mecca with ten thousand troops after twenty years of hostility, he forbade pillage and revenge, pardoning the population while removing idols from the Ka’ba.`,
+        grounding: `Source: January 630 CE · Surah Al-Fath`
+      },
+      {
+        theme: `Character`,
+        title: `Earned Title “Al-Ameen” & Adoption of Zaid`,
+        summary: `Meccans entrusted him with their confidence before prophethood; when Zaid’s father offered ransom, Muhammad gave Zaid free choice and publicly adopted him at the Ka’ba.`,
+        grounding: `Source: Youth & Early Marriage`
+      },
+      {
+        theme: `Character`,
+        title: `Humane Treatment of Captives & Rebuking Excess`,
+        summary: `At Badr, Muslims walked while captives rode and ate wheaten bread; later after Mecca’s conquest, the Prophet publicly disavowed Khalid’s unauthorized killing of Bani Jazima and sent compensation.`,
+        grounding: `Source: Badr (2 AH) & Post-Conquest (8 AH)`
+      },
+      {
+        theme: `Character`,
+        title: `Final Accountability Over Three Dirhams`,
+        summary: `During his final illness, he stood before the mosque asking if he owed anyone anything, promptly repaying a three-dirham claim: “Better to blush in this world than in the next.”`,
+        grounding: `Source: Final Days · 11 AH`
+      }
+    ];
+
+    const SERMON_EXCERPTS = [
+      {
+        id: `sermon-1`,
+        badge: `Farewell Sermon · 632 CE`,
+        title: `Sanctity of Life, Property & Accountability`,
+        quote: `“Your lives and property are sacred and inviolable among one another until you appear before the Lord, as this day and this month are sacred for all; and remember, you will have to appear before your Lord Who will demand from you an account for all your actions.”`,
+        source: `Mount Arafat · February 632 CE`,
+        context: `Addressed a society once torn by raiding, tribal blood feuds, and theft of strangers’ property, grounding civic security in ultimate moral accountability before God.`,
+        insight: `Notice how the sermon elevates everyday personal security—life and property—to the same sacred status as the holy month and pilgrimage site itself.`
+      },
+      {
+        id: `sermon-2`,
+        badge: `Farewell Sermon · 632 CE`,
+        title: `Mutual Rights of Husbands and Wives`,
+        quote: `“O people, you have rights over your wives, and your wives have a right over you. Verily you have taken them on the security of Allah and have made their people lawful unto you by the words of Allah.”`,
+        source: `Mount Arafat · February 632 CE`,
+        context: `Affirmed women as bearers of reciprocal legal and moral rights at a time when pre-Islamic society tolerated female infanticide and treated women as property.`,
+        insight: `Earlier in the chapter, the Women’s Oath at Al-Aqaba explicitly prohibited killing children and mistreating families; Arafat seals marriage as a sacred covenant of mutual dignity.`
+      },
+      {
+        id: `sermon-3`,
+        badge: `Farewell Sermon · 632 CE`,
+        title: `Dignity & Fair Treatment of Servants`,
+        quote: `“And your slaves, see that you feed them with such food as you eat yourselves, and clothe them with the stuff you wear, and if they commit a fault which you are not inclined to forgive, then part with them; for they are the servants of the Lord and are not to be harshly treated.”`,
+        source: `Mount Arafat · February 632 CE`,
+        context: `Directly challenged harsh bondage by mandating equality in food and clothing, echoing the Prophet’s lifelong kindness toward Zaid Ibn Haritha and unprotected converts.`,
+        insight: `Calling them “servants of the Lord” strips away masters’ presumed superiority and frames humane treatment as a religious duty.`
+      },
+      {
+        id: `sermon-4`,
+        badge: `Farewell Sermon · 632 CE`,
+        title: `Universal Brotherhood & Rejection of Injustice`,
+        quote: `“Know that all Muslims are brothers. You are one brotherhood; but no man shall take ought from his brother, unless by his free consent. Keep yourselves from injustice.”`,
+        source: `Mount Arafat · February 632 CE`,
+        context: `Reinforced the unity forged earlier between Ansar and Muhajireen and echoed Surah 49:13 recited at the Conquest of Mecca: true honor lies in righteousness, not tribe.`,
+        insight: `Compare this closing brotherhood with the tribal anarchy of Mecca’s Fair of Okadh described at the start of Chapter 25—the entire arc moves from fragmentation to ethical community.`
+      },
+      {
+        id: `sermon-5`,
+        badge: `Civic Charter · Medina Era`,
+        title: `Protection of Religious Minorities (St. Catherine’s & Medina)`,
+        quote: `“They were not to be unfairly taxed; no bishop was to be driven out of his diocese; no Christian was to be forced to reject his religion… nor were the Christian churches to be pulled down for the sake of building mosques.”`,
+        source: `Charter to the Monks of St. Catherine, near Mount Sinai`,
+        context: `Mirrored the Charter of Medina’s pledge that Jews domiciled in the commonwealth practice their religion freely, establishing institutional protection for minority faiths.`,
+        insight: `The charter went beyond non-interference: it obliged Muslims to assist in repairing churches in special circumstances while prohibiting any contempt toward Christian residents.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        category: `Meccan`,
+        front: `Why did the people of Mecca give young Muhammad the title “Al-Ameen”?`,
+        back: `By common consent for his rare purity of manners, truthfulness, and honorable conduct—leading clans to trust him even in high-stakes disputes.`
+      },
+      {
+        id: `fc-2`,
+        category: `Meccan`,
+        front: `How did Muhammad (age 35) resolve the Ka’ba Black Stone dispute in 605 CE?`,
+        back: `He placed the Black Stone on a piece of cloth and invited each contending tribe to hold a part of the cloth and lift it together, preventing war.`
+      },
+      {
+        id: `fc-3`,
+        category: `Meccan`,
+        front: `What was the purpose of the Federation of Fudul?`,
+        back: `An alliance revived at Muhammad’s instigation to repress Meccan lawlessness and defend any weak person—Meccan or stranger, free or slave—against oppression.`
+      },
+      {
+        id: `fc-4`,
+        category: `Meccan`,
+        front: `Who was Waraqa Ibn Naufal, and what did he confirm after Cave Hira?`,
+        back: `Khadijah’s blind elderly cousin versed in Jewish and Christian Scriptures; he identified Gabriel as the Namus who came to Moses and foretold Muhammad’s persecution.`
+      },
+      {
+        id: `fc-5`,
+        category: `Meccan`,
+        front: `Who spoke for the Muslim refugees before King Al-Najashi (Negus) in 615 CE?`,
+        back: `Ja’far Ibn Abu Talib (brother of ‘Ali), whose description of Islam’s call to monotheism, truthfulness, and mercy persuaded the Negus to shelter the exiles.`
+      },
+      {
+        id: `fc-6`,
+        category: `Meccan`,
+        front: `What happened during the Isra and Mi’raj in the 12th year of the mission?`,
+        back: `A bodily Night Journey on Buraq to Jerusalem and ascension through seven heavens (meeting earlier prophets), where five daily prayers were enjoined.`
+      },
+      {
+        id: `fc-7`,
+        category: `Medinan`,
+        front: `What were the two key titles given to Muslims in Medina after the Hijrah?`,
+        back: `“Muhajireen” (Emigrants from Mecca) and “Ansar” (Helpers of Medina, uniting the Aws and Khazraj tribes), linked in brotherhood by the Prophet.`
+      },
+      {
+        id: `fc-8`,
+        category: `Medinan`,
+        front: `What caused the Muslim setback at the Battle of Uhud (3 AH)?`,
+        back: `First Abdullah Ibn Ubai withdrew 300 Hypocrites; then 50 archers stationed on the rear ridge disobeyed orders and left their post for war booty.`
+      },
+      {
+        id: `fc-9`,
+        category: `Medinan`,
+        front: `What defensive innovation saved Medina during the 20-day siege in 5 AH?`,
+        back: `Digging a deep trench (moat) around the unprotected quarters of Medina to block Abu Sufyan’s 10,000-man army until storm winds broke the siege.`
+      },
+      {
+        id: `fc-10`,
+        category: `Medinan`,
+        front: `Which major Meccan commanders embraced Islam after the peaceful pilgrimage of 7 AH?`,
+        back: `Khalid Ibn Al-Walid (later called the Sword of Allah) and ‘Amr Ibn Al-‘As.`
+      },
+      {
+        id: `fc-11`,
+        category: `Legacy`,
+        front: `What did the Prophet say to provincial teachers dispatched in 10 AH?`,
+        back: `“Deal gently with the people, and be not harsh; cheer them, and do not look down upon them with contempt.”`
+      },
+      {
+        id: `fc-12`,
+        category: `Legacy`,
+        front: `How did Abu Bakr steady the grieving crowd at the Prophet’s passing in 11 AH?`,
+        back: `By citing Quran 3:144 (“Muhammad is not more than a Messenger…”) and reminding believers that while Muhammad died, Allah is living and never dies.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `In 605 CE, how did Muhammad (“Al-Ameen”) prevent inter-tribal conflict during the rebuilding of the Ka’ba?`,
+        options: [
+          `He drew lots among the Quraish elders to pick one tribe`,
+          `He placed the Black Stone on a cloth so every tribe could lift it together`,
+          `He asked Abu Talib to carry the stone on behalf of Bani Hashim`,
+          `He deferred placement until the pilgrimage season`
+        ],
+        correctIndex: 1,
+        explanation: `Chosen by agreement as the first man through the gate, Muhammad placed the Black Stone on a cloth so every competing tribe shared the honor of raising it.`
+      },
+      {
+        id: `q2`,
+        prompt: `Which verses were revealed first to Muhammad by Angel Gabriel (Jibreel) in the cave of Mount Hira?`,
+        options: [
+          `Surah Al-Muddathir (74:1–3)`,
+          `Surah Al-Fath (48:1–3)`,
+          `Surah Al-Alaq (96:1–4)`,
+          `Surah Fussilat (41:1–13)`
+        ],
+        correctIndex: 2,
+        explanation: `Surah Al-Alaq (96:1–4) begins with “Read! In the Name of Your Lord, Who has created…”; Surah Al-Muddathir came later when the call to preach publicly began.`
+      },
+      {
+        id: `q3`,
+        prompt: `Which Christian ruler protected eighty-three Muslim men and eighteen women during the First Hijrah of 615 CE?`,
+        options: [
+          `Emperor Heraclius of Byzantium`,
+          `Monk Bahira of Busra`,
+          `Al-Najashi (Negus), King of Abyssinia`,
+          `The Ghassanite prince of Syria`
+        ],
+        correctIndex: 2,
+        explanation: `King Al-Najashi (Negus) of Abyssinia listened to Ja’far Ibn Abu Talib’s explanation of Islam and refused the Quraish deputies’ demand to hand over the refugees.`
+      },
+      {
+        id: `q4`,
+        prompt: `During the Mi’raj (Night Journey & Ascension), which prophet advised Muhammad to ask Allah to lessen the daily prayer obligation from fifty to five?`,
+        options: [
+          `Abraham (Ibrahim)`,
+          `Moses (Musa)`,
+          `Jesus (Isa)`,
+          `Joseph (Yusuf)`
+        ],
+        correctIndex: 1,
+        explanation: `In the sixth heaven, Moses repeatedly advised Muhammad that his followers could not bear fifty prayers, leading to progressive reductions down to five.`
+      },
+      {
+        id: `q5`,
+        prompt: `Who helped conceal the Prophet’s escape from Mecca in 622 CE by lying in his bed wrapped in his green cloak?`,
+        options: [
+          `Zaid Ibn Haritha`,
+          `Abu Bakr`,
+          `‘Ali Ibn Abi Talib`,
+          `Hamza Ibn Abdul Muttalib`
+        ],
+        correctIndex: 2,
+        explanation: `Young ‘Ali slept in the Prophet’s bed while Muhammad and Abu Bakr slipped away to the Cave of Thaur for three nights.`
+      },
+      {
+        id: `q6`,
+        prompt: `What key principle did the Charter of Medina establish for the Jewish tribes who joined the Medinan commonwealth?`,
+        options: [
+          `Compulsory conversion before receiving civic defense`,
+          `Exclusion from defending Medina against outside attacks`,
+          `Equal protection, shared defense, and freedom to practice their religion`,
+          `Exemption from all accountability for crimes`
+        ],
+        correctIndex: 2,
+        explanation: `The Charter formed a composite nation protecting Jews from insults and guaranteeing free practice of their religion alongside shared defense of Medina.`
+      },
+      {
+        id: `q7`,
+        prompt: `What historical record from the Battle of Badr highlights the Prophet’s treatment of prisoners of war?`,
+        options: [
+          `Captives were executed immediately after battle`,
+          `Medinites let captives ride while they walked and gave them wheaten bread`,
+          `Captives were starved until ransomed by the Quraish`,
+          `All captives were banished to Abyssinia`
+        ],
+        correctIndex: 1,
+        explanation: `Sir William Muir quotes a Badr captive praising Medinan Muslims for letting prisoners ride and feeding them wheaten bread while eating dates themselves.`
+      },
+      {
+        id: `q8`,
+        prompt: `Which agreement established a ten-year truce and permitted Muslims to perform pilgrimage the following year?`,
+        options: [
+          `The First Covenant of Al-Aqaba`,
+          `The Federation of Fudul`,
+          `The Treaty of Hudaybiyyah`,
+          `The Pact of Bani Hashim`
+        ],
+        correctIndex: 2,
+        explanation: `Concluded in the sixth year of Hijrah when 700–800 unarmed Muslims sought pilgrimage, the Treaty of Hudaybiyyah secured a ten-year peace.`
+      },
+      {
+        id: `q9`,
+        prompt: `How did Prophet Muhammad respond upon entering Mecca in January 630 CE with ten thousand Muslims?`,
+        options: [
+          `He ordered general reprisals against Quraish households`,
+          `He granted a general amnesty while clearing 350 idols from the Ka’ba`,
+          `He imposed heavy taxes on Meccan families`,
+          `He relocated the Ka’ba’s sanctuary to Medina`
+        ],
+        correctIndex: 1,
+        explanation: `Entering peacefully reciting Surah Al-Fath, he prohibited looting or insults, pardoned the population, removed 350 idols, and proclaimed human equality (Surah 49:13).`
+      },
+      {
+        id: `q10`,
+        prompt: `Which action marked Prophet Muhammad’s final public appearance in the Medina mosque just hours before his passing?`,
+        options: [
+          `Appointing a new military campaign against Persia`,
+          `Settling a three-dirham debt and urging peace, duty, and accountability`,
+          `Composing a new treaty with the Hawazin tribe`,
+          `Proclaiming a second boycott against Ta’if`
+        ],
+        correctIndex: 1,
+        explanation: `He asked if he owed anyone anything, repaid a three-dirham claim immediately (“Better to blush in this world than in the next”), and urged his family and congregation toward righteousness.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (persisted via window.notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      reviewedChapters: [],
+      timelineFilter: `all`,
+      selectedTimelineId: `tl-570`,
+      themeFilter: `all`,
+      selectedExcerptId: `sermon-1`,
+      reflections: {},
+      flashcardFilter: `all`,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      masteredFlashcards: [],
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    let appState = cloneDefaultState();
+    let insightVisible = false;
+
+    function cloneDefaultState() {
+      return {
+        reviewedChapters: [],
+        timelineFilter: `all`,
+        selectedTimelineId: `tl-570`,
+        themeFilter: `all`,
+        selectedExcerptId: `sermon-1`,
+        reflections: {},
+        flashcardFilter: `all`,
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        masteredFlashcards: [],
+        quizIndex: 0,
+        quizAnswers: {}
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Safe fallback if shim is unavailable during static checks */
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              reviewedChapters: Array.isArray(saved.reviewedChapters) ? saved.reviewedChapters : [],
+              timelineFilter: typeof saved.timelineFilter === `string` ? saved.timelineFilter : `all`,
+              selectedTimelineId: typeof saved.selectedTimelineId === `string` ? saved.selectedTimelineId : `tl-570`,
+              themeFilter: typeof saved.themeFilter === `string` ? saved.themeFilter : `all`,
+              selectedExcerptId: typeof saved.selectedExcerptId === `string` ? saved.selectedExcerptId : `sermon-1`,
+              reflections: (saved.reflections && typeof saved.reflections === `object`) ? saved.reflections : {},
+              flashcardFilter: typeof saved.flashcardFilter === `string` ? saved.flashcardFilter : `all`,
+              flashcardIndex: typeof saved.flashcardIndex === `number` ? saved.flashcardIndex : 0,
+              flashcardFlipped: Boolean(saved.flashcardFlipped),
+              masteredFlashcards: Array.isArray(saved.masteredFlashcards) ? saved.masteredFlashcards : [],
+              quizIndex: typeof saved.quizIndex === `number` ? saved.quizIndex : 0,
+              quizAnswers: (saved.quizAnswers && typeof saved.quizAnswers === `object`) ? saved.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        appState = cloneDefaultState();
+      }
+    }
+
+    /* =========================================================================
+       OVERALL PROGRESS RENDERING
+       ========================================================================= */
+    function updateOverallProgress() {
+      const chCount = appState.reviewedChapters.length;
+      const fcCount = appState.masteredFlashcards.length;
+      let correctQuiz = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        if (appState.quizAnswers[q.id] === q.correctIndex) {
+          correctQuiz++;
+        }
+      }
+      const answeredQuiz = Object.keys(appState.quizAnswers).length;
+
+      const statCh = document.getElementById(`stat-chapters`);
+      const statFc = document.getElementById(`stat-cards`);
+      const statQz = document.getElementById(`stat-quiz`);
+      if (statCh) statCh.textContent = chCount + ` / 6`;
+      if (statFc) statFc.textContent = fcCount + ` / ` + FLASHCARDS.length;
+      if (statQz) statQz.textContent = correctQuiz + ` / ` + QUIZ_QUESTIONS.length;
+
+      const totalUnits = 6 + FLASHCARDS.length + QUIZ_QUESTIONS.length;
+      const completedUnits = chCount + fcCount + answeredQuiz;
+      const pct = Math.round((completedUnits / totalUnits) * 100);
+
+      const bar = document.getElementById(`overall-progress-bar`);
+      const fill = document.getElementById(`overall-progress-fill`);
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+      if (fill) fill.style.width = pct + `%`;
+    }
+
+    /* =========================================================================
+       SECTION 1: CHAPTER REVIEW TOGGLES
+       ========================================================================= */
+    function renderChaptersState() {
+      for (let num = 1; num <= 6; num++) {
+        const reviewed = appState.reviewedChapters.indexOf(num) !== -1;
+        const card = document.getElementById(`stage-` + num);
+        const btn = document.getElementById(`btn-ch-` + num);
+        const status = document.getElementById(`status-ch-` + num);
+        const pill = document.querySelector(`[data-chapter-pill="` + num + `"]`);
+
+        if (card) card.classList.toggle(`is-reviewed`, reviewed);
+        if (pill) pill.classList.toggle(`is-reviewed`, reviewed);
+        if (status) {
+          status.textContent = reviewed ? `Reviewed ✓` : `Not yet marked reviewed`;
+        }
+        if (btn) {
+          btn.textContent = reviewed ? `Stage ` + num + ` Reviewed ✓` : `Mark Stage ` + num + ` Reviewed`;
+          btn.className = reviewed ? `btn btn-emerald btn-sm` : `btn btn-secondary btn-sm`;
+        }
+      }
+    }
+
+    function toggleChapterReviewed(num) {
+      const idx = appState.reviewedChapters.indexOf(num);
+      if (idx === -1) {
+        appState.reviewedChapters.push(num);
+      } else {
+        appState.reviewedChapters.splice(idx, 1);
+      }
+      renderChaptersState();
+      updateOverallProgress();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 2: INTERACTIVE TIMELINE
+       ========================================================================= */
+    function getFilteredTimeline() {
+      if (appState.timelineFilter === `all`) return TIMELINE_EVENTS;
+      return TIMELINE_EVENTS.filter(function(item) {
+        return item.era === appState.timelineFilter;
+      });
+    }
+
+    function renderTimeline() {
+      const list = getFilteredTimeline();
+      const listEl = document.getElementById(`timeline-list`);
+      if (!listEl || list.length === 0) return;
+
+      let selectedIdx = -1;
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === appState.selectedTimelineId) {
+          selectedIdx = i;
+          break;
+        }
+      }
+      if (selectedIdx === -1) {
+        selectedIdx = 0;
+        appState.selectedTimelineId = list[0].id;
+      }
+
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const ev = list[i];
+        const isSelected = i === selectedIdx;
+        html += `<button type="button" role="option" aria-selected="` + isSelected + `" class="timeline-item-btn` + (isSelected ? ` is-selected` : ``) + `" onclick="selectTimelineEvent('` + ev.id + `')">` +
+          `<span class="timeline-item-meta"><span>` + ev.date + `</span><span>` + ev.eraLabel + `</span></span>` +
+          `<span class="timeline-item-title">` + ev.title + `</span>` +
+          `</button>`;
+      }
+      listEl.innerHTML = html;
+
+      const active = list[selectedIdx];
+      const eraBadge = document.getElementById(`tl-detail-era`);
+      const dateEl = document.getElementById(`tl-detail-date`);
+      const titleEl = document.getElementById(`tl-detail-title`);
+      const locEl = document.getElementById(`tl-detail-location`);
+      const figEl = document.getElementById(`tl-detail-figures`);
+      const sumEl = document.getElementById(`tl-detail-summary`);
+      const quoteEl = document.getElementById(`tl-detail-quote`);
+      const quoteSrcEl = document.getElementById(`tl-detail-quote-source`);
+      const counterEl = document.getElementById(`tl-step-counter`);
+      const prevBtn = document.getElementById(`tl-prev-btn`);
+      const nextBtn = document.getElementById(`tl-next-btn`);
+
+      if (eraBadge) {
+        eraBadge.textContent = active.eraLabel;
+        eraBadge.className = active.era === `medinan` ? `badge-emerald` : `badge-terracotta`;
+      }
+      if (dateEl) dateEl.textContent = active.date;
+      if (titleEl) titleEl.textContent = active.title;
+      if (locEl) locEl.textContent = active.location;
+      if (figEl) figEl.textContent = active.figures;
+      if (sumEl) sumEl.textContent = active.summary;
+      if (quoteEl) quoteEl.textContent = active.quote;
+      if (quoteSrcEl) quoteSrcEl.textContent = active.quoteSource;
+      if (counterEl) counterEl.textContent = (selectedIdx + 1) + ` of ` + list.length;
+      if (prevBtn) prevBtn.disabled = selectedIdx === 0;
+      if (nextBtn) nextBtn.disabled = selectedIdx === list.length - 1;
+    }
+
+    function filterTimeline(era, btnEl) {
+      appState.timelineFilter = era;
+      const bar = btnEl ? btnEl.parentElement : null;
+      if (bar) {
+        const btns = bar.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.remove(`is-active`);
+        }
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTimeline();
+      persistState();
+    }
+
+    function selectTimelineEvent(id) {
+      appState.selectedTimelineId = id;
+      renderTimeline();
+      persistState();
+    }
+
+    function stepTimeline(delta) {
+      const list = getFilteredTimeline();
+      let idx = 0;
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === appState.selectedTimelineId) {
+          idx = i;
+          break;
+        }
+      }
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        appState.selectedTimelineId = list[nextIdx].id;
+        renderTimeline();
+        persistState();
+      }
+    }
+
+    /* =========================================================================
+       SECTION 3: FILTERABLE THEMATIC LENS
+       ========================================================================= */
+    function renderThemes() {
+      const grid = document.getElementById(`theme-grid`);
+      if (!grid) return;
+
+      const items = appState.themeFilter === `all`
+        ? THEMATIC_CARDS
+        : THEMATIC_CARDS.filter(function(card) { return card.theme === appState.themeFilter; });
+
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const c = items[i];
+        let badgeCls = `badge-terracotta`;
+        if (c.theme === `Social Justice` || c.theme === `Leadership`) badgeCls = `badge-emerald`;
+        if (c.theme === `Character`) badgeCls = `badge-brass`;
+
+        html += `<article class="theme-card">` +
+          `<div class="theme-card-top"><span class="` + badgeCls + `">` + c.theme + `</span></div>` +
+          `<h3 class="card-heading">` + c.title + `</h3>` +
+          `<p>` + c.summary + `</p>` +
+          `<div class="theme-grounding">` + c.grounding + `</div>` +
+          `</article>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function filterThemes(theme, btnEl) {
+      appState.themeFilter = theme;
+      const bar = btnEl ? btnEl.parentElement : null;
+      if (bar) {
+        const btns = bar.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.remove(`is-active`);
+        }
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderThemes();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 4: FAREWELL SERMON & CHARTERS REFLECTIONS
+       ========================================================================= */
+    function renderSermonSection() {
+      const listEl = document.getElementById(`excerpt-list`);
+      if (!listEl) return;
+
+      let active = SERMON_EXCERPTS[0];
+      for (let i = 0; i < SERMON_EXCERPTS.length; i++) {
+        if (SERMON_EXCERPTS[i].id === appState.selectedExcerptId) {
+          active = SERMON_EXCERPTS[i];
+          break;
+        }
+      }
+      appState.selectedExcerptId = active.id;
+
+      let listHtml = ``;
+      for (let i = 0; i < SERMON_EXCERPTS.length; i++) {
+        const ex = SERMON_EXCERPTS[i];
+        const isSel = ex.id === active.id;
+        const hasNote = Boolean(appState.reflections[ex.id] && appState.reflections[ex.id].trim().length > 0);
+        listHtml += `<button type="button" role="option" aria-selected="` + isSel + `" class="excerpt-btn` + (isSel ? ` is-selected` : ``) + `" onclick="selectExcerpt('` + ex.id + `')">` +
+          `<span class="kicker-meta">` + ex.badge + `</span>` +
+          `<span class="excerpt-btn-title">` + ex.title + `</span>` +
+          (hasNote ? `<span class="excerpt-btn-status">Reflection saved ✓</span>` : ``) +
+          `</button>`;
+      }
+      listEl.innerHTML = listHtml;
+
+      const badgeEl = document.getElementById(`sermon-badge`);
+      const titleEl = document.getElementById(`sermon-title`);
+      const quoteEl = document.getElementById(`sermon-quote`);
+      const srcEl = document.getElementById(`sermon-source`);
+      const ctxEl = document.getElementById(`sermon-context`);
+      const insightBox = document.getElementById(`guided-insight-box`);
+      const insightBtn = document.getElementById(`btn-guided-insight`);
+      const textarea = document.getElementById(`reflection-input`);
+      const savedInd = document.getElementById(`sermon-saved-indicator`);
+      const saveMsg = document.getElementById(`reflection-save-msg`);
+
+      if (badgeEl) badgeEl.textContent = active.badge;
+      if (titleEl) titleEl.textContent = active.title;
+      if (quoteEl) quoteEl.textContent = active.quote;
+      if (srcEl) srcEl.textContent = active.source;
+      if (ctxEl) ctxEl.textContent = active.context;
+
+      if (insightBox) {
+        insightBox.textContent = active.insight;
+        insightBox.style.display = insightVisible ? `block` : `none`;
+      }
+      if (insightBtn) {
+        insightBtn.textContent = insightVisible ? `Hide Guided Study Insight` : `Show Guided Study Insight`;
+      }
+      const currentNote = appState.reflections[active.id] || ``;
+      if (textarea) textarea.value = currentNote;
+      if (savedInd) {
+        savedInd.textContent = currentNote.trim().length > 0 ? `Note saved` : `No note yet`;
+      }
+      if (saveMsg) saveMsg.textContent = ``;
+    }
+
+    function selectExcerpt(id) {
+      appState.selectedExcerptId = id;
+      insightVisible = false;
+      renderSermonSection();
+      persistState();
+    }
+
+    function toggleGuidedInsight() {
+      insightVisible = !insightVisible;
+      renderSermonSection();
+    }
+
+    function handleReflectionDraft(val) {
+      appState.reflections[appState.selectedExcerptId] = val;
+      const saveMsg = document.getElementById(`reflection-save-msg`);
+      if (saveMsg) saveMsg.textContent = `Draft updated`;
+    }
+
+    function saveCurrentReflection() {
+      const textarea = document.getElementById(`reflection-input`);
+      if (textarea) {
+        appState.reflections[appState.selectedExcerptId] = textarea.value;
+      }
+      renderSermonSection();
+      const saveMsg = document.getElementById(`reflection-save-msg`);
+      if (saveMsg) saveMsg.textContent = `Reflection saved to your study log ✓`;
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 5A: FLASHCARDS
+       ========================================================================= */
+    function getFilteredFlashcards() {
+      if (appState.flashcardFilter === `all`) return FLASHCARDS;
+      return FLASHCARDS.filter(function(fc) {
+        return fc.category === appState.flashcardFilter;
+      });
+    }
+
+    function renderFlashcards() {
+      const deck = getFilteredFlashcards();
+      if (deck.length === 0) return;
+
+      if (appState.flashcardIndex >= deck.length || appState.flashcardIndex < 0) {
+        appState.flashcardIndex = 0;
+      }
+      const card = deck[appState.flashcardIndex];
+      const isMastered = appState.masteredFlashcards.indexOf(card.id) !== -1;
+
+      const stage = document.getElementById(`flashcard-stage`);
+      const catEl = document.getElementById(`fc-category`);
+      const sideEl = document.getElementById(`fc-side-label`);
+      const contentEl = document.getElementById(`fc-content`);
+      const counterEl = document.getElementById(`fc-counter`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+      const masteredBadge = document.getElementById(`fc-mastered-badge`);
+
+      if (stage) stage.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+      if (catEl) {
+        catEl.textContent = card.category;
+        catEl.className = card.category === `Medinan` ? `badge-emerald` : (card.category === `Legacy` ? `badge-brass` : `badge-terracotta`);
+      }
+      if (sideEl) {
+        sideEl.textContent = appState.flashcardFlipped ? `Back · Answer (Click to Flip)` : `Front · Question (Click to Reveal)`;
+      }
+      if (contentEl) {
+        contentEl.className = appState.flashcardFlipped ? `flashcard-answer` : `flashcard-prompt`;
+        contentEl.textContent = appState.flashcardFlipped ? card.back : card.front;
+      }
+      if (counterEl) {
+        counterEl.textContent = `Card ` + (appState.flashcardIndex + 1) + ` of ` + deck.length + (isMastered ? ` · Mastered ✓` : ``);
+      }
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `Mastered ✓ (Undo)` : `Mark Mastered`;
+        masterBtn.className = isMastered ? `btn btn-primary btn-sm` : `btn btn-emerald btn-sm`;
+      }
+      if (masteredBadge) {
+        masteredBadge.textContent = appState.masteredFlashcards.length + ` / ` + FLASHCARDS.length + ` Mastered`;
+      }
+    }
+
+    function filterFlashcards(cat, btnEl) {
+      appState.flashcardFilter = cat;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      const bar = btnEl ? btnEl.parentElement : null;
+      if (bar) {
+        const btns = bar.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.remove(`is-active`);
+        }
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderFlashcards();
+      persistState();
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcards();
+      persistState();
+    }
+
+    function stepFlashcard(delta) {
+      const deck = getFilteredFlashcards();
+      appState.flashcardIndex = (appState.flashcardIndex + delta + deck.length) % deck.length;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcardMastered() {
+      const deck = getFilteredFlashcards();
+      const card = deck[appState.flashcardIndex];
+      if (!card) return;
+      const idx = appState.masteredFlashcards.indexOf(card.id);
+      if (idx === -1) {
+        appState.masteredFlashcards.push(card.id);
+      } else {
+        appState.masteredFlashcards.splice(idx, 1);
+      }
+      renderFlashcards();
+      updateOverallProgress();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 5B: COMPREHENSION QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      if (appState.quizIndex < 0 || appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        appState.quizIndex = 0;
+      }
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      const userChoice = appState.quizAnswers[q.id];
+      const isAnswered = typeof userChoice === `number`;
+
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[QUIZ_QUESTIONS[i].id] === QUIZ_QUESTIONS[i].correctIndex) {
+          score++;
+        }
+      }
+
+      const titleEl = document.getElementById(`quiz-question-title`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const promptEl = document.getElementById(`quiz-prompt`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (titleEl) titleEl.textContent = `Question ` + (appState.quizIndex + 1) + ` of ` + QUIZ_QUESTIONS.length;
+      if (scoreBadge) scoreBadge.textContent = `Score: ` + score + ` / ` + QUIZ_QUESTIONS.length;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (optionsEl) {
+        let optHtml = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        for (let i = 0; i < q.options.length; i++) {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (i === q.correctIndex) cls += ` is-correct`;
+            else if (i === userChoice) cls += ` is-wrong`;
+          }
+          optHtml += `<button type="button" class="` + cls + `" ` + (isAnswered ? `disabled` : ``) + ` onclick="selectQuizOption(` + i + `)">` +
+            `<strong>` + letters[i] + `.</strong> <span>` + q.options[i] + `</span>` +
+            `</button>`;
+        }
+        optionsEl.innerHTML = optHtml;
+      }
+
+      if (feedbackEl) {
+        if (isAnswered) {
+          const right = userChoice === q.correctIndex;
+          feedbackEl.style.display = `block`;
+          feedbackEl.className = `quiz-feedback ` + (right ? `is-correct` : `is-wrong`);
+          feedbackEl.textContent = (right ? `Correct. ` : `Not quite. `) + q.explanation;
+        } else {
+          feedbackEl.style.display = `none`;
+          feedbackEl.textContent = ``;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.quizIndex === QUIZ_QUESTIONS.length - 1;
+    }
+
+    function selectQuizOption(optionIdx) {
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!q) return;
+      appState.quizAnswers[q.id] = optionIdx;
+      renderQuiz();
+      updateOverallProgress();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      updateOverallProgress();
+      persistState();
+    }
+
+    /* =========================================================================
+       EXPORT STUDY SUMMARY
+       ========================================================================= */
+    function exportStudySummary() {
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[QUIZ_QUESTIONS[i].id] === QUIZ_QUESTIONS[i].correctIndex) {
+          score++;
+        }
+      }
+
+      let lines = [
+        `CHAPTER 25: PROPHET MUHAMMAD (PBUH) — STUDY SUMMARY`,
+        `===================================================`,
+        `Reviewed Narrative Stages: ` + appState.reviewedChapters.length + ` / 6`,
+        `Flashcards Mastered: ` + appState.masteredFlashcards.length + ` / ` + FLASHCARDS.length,
+        `Quiz Score: ` + score + ` / ` + QUIZ_QUESTIONS.length,
+        ``,
+        `SAVED REFLECTIONS`,
+        `-----------------`
+      ];
+
+      for (let i = 0; i < SERMON_EXCERPTS.length; i++) {
+        const ex = SERMON_EXCERPTS[i];
+        const note = appState.reflections[ex.id];
+        if (note && note.trim().length > 0) {
+          lines.push(ex.title + ` (` + ex.badge + `):`);
+          lines.push(note.trim());
+          lines.push(``);
+        }
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter25_prophet_muhammad_study_notes.txt`
+        });
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      await loadPersistedState();
+
+      /* Sync filter buttons with restored state */
+      const tlSection = document.getElementById(`timeline-explorer`);
+      if (tlSection) {
+        const tlBtns = tlSection.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < tlBtns.length; i++) {
+          const fnStr = tlBtns[i].getAttribute(`onclick`) || ``;
+          tlBtns[i].classList.toggle(`is-active`, fnStr.indexOf(`'` + appState.timelineFilter + `'`) !== -1);
+        }
+      }
+
+      const thSection = document.getElementById(`thematic-lens`);
+      if (thSection) {
+        const thBtns = thSection.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < thBtns.length; i++) {
+          const fnStr = thBtns[i].getAttribute(`onclick`) || ``;
+          thBtns[i].classList.toggle(`is-active`, fnStr.indexOf(`'` + appState.themeFilter + `'`) !== -1);
+        }
+      }
+
+      const fcPanel = document.querySelector(`.flashcard-panel`);
+      if (fcPanel) {
+        const fcBtns = fcPanel.querySelectorAll(`.filter-btn`);
+        for (let i = 0; i < fcBtns.length; i++) {
+          const fnStr = fcBtns[i].getAttribute(`onclick`) || ``;
+          fcBtns[i].classList.toggle(`is-active`, fnStr.indexOf(`'` + appState.flashcardFilter + `'`) !== -1);
+        }
+      }
+
+      renderChaptersState();
+      renderTimeline();
+      renderThemes();
+      renderSermonSection();
+      renderFlashcards();
+      renderQuiz();
+      updateOverallProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

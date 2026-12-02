@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>The Story of Habil and Qabil — Interactive Study Monograph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln tokens: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared semantic, focus, type scale, spacing, and motion tokens */
+      --positive: #3d5239;
+      --positive-bg: #e2e8df;
+      --error-bg: #f1e1de;
+      --warning: #8a6f48;
+      --focus: #4a5d46;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+    }
+
+    .label-muted {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Kiln defining treatments */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      align-self: start;
+      user-select: none;
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-moss {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-cinnabar {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value,
+    .washi-card-moss .value,
+    .washi-card-cinnabar .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note,
+    .washi-card-moss .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .washi-card-cinnabar .note {
+      color: var(--tertiary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .tag-cinnabar {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--background);
+    }
+
+    /* Header & Opening Folio */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+      align-items: start;
+    }
+
+    .masthead-copy {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Study Progress Bar & Quick Index */
+    .study-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md) var(--space-xl);
+      align-items: center;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      text-decoration: none;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Overview KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section Dividers & Framing */
+    .folio-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 1: Walkthrough Split */
+    .walkthrough-shell {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .step-rail {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .step-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-low);
+      border-left-color: var(--outline);
+    }
+
+    .step-btn.is-current {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .step-title-short {
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .step-check-mark {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--positive);
+    }
+
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-visual {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      min-height: 190px;
+    }
+
+    .stage-visual svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .stage-quote {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .stage-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Full timeline drawer (inline expandable) */
+    .full-arc-list {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .arc-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 2: Character Perspectives & Dialogue */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dialogue-exchange {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .utterance {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .utterance-habil {
+      border-left: var(--rule-moss-left);
+    }
+
+    .utterance-qabil {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .utterance-text {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .utterance-sub {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background: var(--background);
+    }
+
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .kiln-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .kiln-table tbody td:first-child {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      width: 22%;
+    }
+
+    /* Section 3: Thematic Breakdowns */
+    .theme-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .theme-tab-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .theme-tab-btn.is-selected {
+      background: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      border-top-color: var(--outline);
+      border-right-color: var(--outline);
+      border-bottom-color: var(--outline);
+    }
+
+    .theme-detail-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+
+    .theme-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 580px) {
+      .theme-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verification-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section 4: Moral Lessons & Hadith Synthesis */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lesson-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+
+    .lesson-card.is-internalized {
+      background: var(--positive-bg);
+      border-left: 2px solid var(--positive);
+    }
+
+    .lesson-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Lineage & Context Collapsible */
+    details.folio-details {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.folio-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    details.folio-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Section 5: Mastery Check */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding-top: 2px;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.is-incorrect {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .quiz-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .domain-meter {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .domain-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .q-dot.is-current {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+      font-weight: 600;
+    }
+
+    .q-dot.is-right {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .q-dot.is-missed {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .folio-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .study-bar {
+        grid-template-columns: 1fr;
+      }
+      .walkthrough-shell {
+        grid-template-columns: 1fr;
+      }
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+      .arc-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Quran #1: Habil and Qabil (Surah Al-Ma’idah) — Two offerings, one accepted through Taqwa—unpacking the psychology of envy, Habil’s principled refusal to strike back, and the first crime on earth. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/quran/1.html">
+  <meta property="og:title" content="Stories of the Quran #1: Habil and Qabil | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Quran #1: Habil and Qabil (Surah Al-Ma’idah) — Two offerings, one accepted through Taqwa—unpacking the psychology of envy, Habil’s principled refusal to strike back, and the first crime on earth. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/quran/1.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Quran #1 — Habil and Qabil","description":"Interactive study companion for Stories of the Quran #1: Habil and Qabil (Surah Al-Ma’idah) — Two offerings, one accepted through Taqwa—unpacking the psychology of envy, Habil’s principled refusal to strike back, and the first crime on earth. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/quran/1.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced Quranic narratives and tafsir study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-q1';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-quran-1.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=quran">&#8592; All 19 Quran Stories</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Quran (1/19)</span>
+  </div>
+  <div class="mi-sb-right">
+    
+    <a class="mi-sb-btn" href="2.html" title="The Trial of Harut and Marut">#2 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- Masthead & Orientation -->
+    <header class="masthead">
+      <div class="masthead-copy">
+        <span class="label">Interactive Scriptural &amp; Historical Study</span>
+        <h1 class="display">The Story of Habil and Qabil</h1>
+        <p class="subhead-moss">Piety, the Tempting Self, and the First Crime on Earth</p>
+        <p class="lede">
+          Grounded in Surah Al-Ma'idah (5:27–31) and classical Prophetic narrations, this study monograph traces how envy over marriage and divine acceptance led to the first murder in human history—and why Habil's refusal to retaliate became the Prophet's model for times of turmoil.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="Source Index: Surah Al-Ma'idah 27–31">Al-Ma'idah · 27–31</div>
+    </header>
+
+    <!-- Study Progress & Section Index -->
+    <section class="study-bar" aria-label="Study progress and navigation">
+      <div>
+        <div style="display: flex; justify-content: space-between; gap: var(--space-md); align-items: baseline;">
+          <span class="label" id="progress-label">Study Mastery Progress</span>
+          <span class="label-muted" id="progress-summary">0 of 7 stages · 0 of 8 checks</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <nav class="index-nav" aria-label="Sections">
+        <a class="index-link" href="#walkthrough">01 Walkthrough</a>
+        <a class="index-link" href="#perspectives">02 Perspectives</a>
+        <a class="index-link" href="#themes">03 Themes</a>
+        <a class="index-link" href="#lessons">04 Lessons</a>
+        <a class="index-link" href="#mastery">05 Mastery Check</a>
+      </nav>
+    </section>
+
+    <!-- Key Anchor Facts -->
+    <section class="kpi-grid reveal" aria-label="Foundational overview">
+      <article class="washi-card-moss">
+        <span class="label">Primary Revelation</span>
+        <div class="value">5:27–31</div>
+        <p class="note">Surah Al-Ma'idah — five foundational verses</p>
+      </article>
+      <article class="washi-card">
+        <span class="label">The Criterion of Acceptance</span>
+        <div class="value">Al-Muttaqun</div>
+        <p class="note">Allah accepts only from the pious and sincere</p>
+      </article>
+      <article class="washi-card-cinnabar">
+        <span class="label">Lasting Precedent</span>
+        <div class="value">First Crime</div>
+        <p class="note">A share of every unjust killing rests on Qabil</p>
+      </article>
+      <article class="washi-card">
+        <span class="label">Prophetic Counsel</span>
+        <div class="value">Be Like Habil</div>
+        <p class="note">Refusing to raise a weapon in times of turmoil</p>
+      </article>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE CHRONOLOGICAL WALKTHROUGH -->
+    <section id="walkthrough" class="folio-section reveal" aria-labelledby="walkthrough-title">
+      <div class="section-header">
+        <span class="label">01 · Chronological Walkthrough</span>
+        <h2 class="section-heading" id="walkthrough-title">Seven Moments From Divine Law to Regret</h2>
+        <p class="prose-muted">
+          Step through the sequence of events as preserved in Surah Al-Ma'idah and the reports of the Companions and early historians. Mark each stage as studied or expand the complete chronological ledger below.
+        </p>
+      </div>
+
+      <div class="walkthrough-shell">
+        <div class="step-rail" role="tablist" aria-label="Story stages" id="step-rail">
+          <!-- Populated by JS -->
+        </div>
+
+        <article class="stage-panel" id="stage-panel" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="label" id="stage-kicker">Stage 01 of 07</span>
+            <span class="tag" id="stage-source-tag">Narrated by As-Sadiy</span>
+          </div>
+
+          <h3 class="section-heading" style="font-size: var(--subhead-size);" id="stage-heading">Loading stage…</h3>
+
+          <div class="stage-visual" id="stage-svg-box" aria-hidden="true">
+            <!-- Purposeful bespoke SVG per stage -->
+          </div>
+
+          <blockquote class="stage-quote" id="stage-quote"></blockquote>
+
+          <p class="prose" id="stage-body"></p>
+
+          <div class="washi-card-moss" style="background: var(--background);" id="stage-note-box">
+            <span class="label">Scholarly &amp; Textual Note</span>
+            <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;" id="stage-note"></p>
+          </div>
+
+          <div class="stage-controls">
+            <div class="stage-nav-group">
+              <button type="button" class="btn btn-secondary" id="btn-prev-stage" onclick="prevStage()">Previous</button>
+              <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="nextStage()">Next Stage</button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-mark-stage" onclick="toggleCurrentStageComplete()">Mark Stage Studied</button>
+          </div>
+        </article>
+      </div>
+
+      <details class="folio-details">
+        <summary>
+          <span>Inspect Complete Seven-Stage Chronological Ledger</span>
+          <span class="label-muted">Expand / Collapse</span>
+        </summary>
+        <div class="details-body">
+          <div class="full-arc-list" id="full-arc-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: CHARACTER DIALOGUES & PERSPECTIVES -->
+    <section id="perspectives" class="folio-section reveal" aria-labelledby="perspectives-title">
+      <div class="section-header">
+        <span class="label">02 · Character Dialogues &amp; Perspectives</span>
+        <h2 class="section-heading" id="perspectives-title">The Moral Polarity of Two Brothers</h2>
+        <p class="prose-muted">
+          Surah Al-Ma'idah preserves the direct spoken exchange between Habil and Qabil. Filter the perspective lens to examine how each brother's inner disposition shaped his words, his physical restraint or aggression, and his eternal standing.
+        </p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Perspective filter">
+        <button type="button" class="btn btn-secondary is-active" id="lens-all" onclick="setPerspectiveLens('all')">Both Brothers</button>
+        <button type="button" class="btn btn-secondary" id="lens-habil" onclick="setPerspectiveLens('habil')">Habil (The Pious)</button>
+        <button type="button" class="btn btn-secondary" id="lens-qabil" onclick="setPerspectiveLens('qabil')">Qabil (Driven by Nafs)</button>
+        <button type="button" class="btn btn-secondary" id="lens-adam" onclick="setPerspectiveLens('adam')">Adam's Mediation</button>
+      </div>
+
+      <div class="dialogue-grid">
+        <div class="dialogue-exchange" id="dialogue-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <aside class="washi-card" id="perspective-analysis-box">
+          <span class="label" id="lens-label">Comparative Inner State</span>
+          <h3 class="section-heading" style="font-size: var(--subhead-size); margin-top: var(--space-xs);" id="lens-heading">Strength Restrained vs. Rage Unleashed</h3>
+          <p class="prose" style="margin-top: var(--space-sm);" id="lens-summary"></p>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-linen);">
+            <span class="label">Key Evidence in the Source</span>
+            <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;" id="lens-evidence"></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Habil (Abel)</th>
+              <th>Qabil (Cain)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Marriage Decree</td>
+              <td>Submitted to Adam's ruling to marry Qabil's twin sister.</td>
+              <td>Refused Adam's order, wanting to keep his own twin sister for himself.</td>
+            </tr>
+            <tr>
+              <td>The Sacrifice</td>
+              <td>Offered a fat she-goat—the best of his livestock with sincerity.</td>
+              <td>Offered a bundle of bad plants—an unwilling, inferior offering.</td>
+            </tr>
+            <tr>
+              <td>Divine Sign</td>
+              <td>Fire descended from heaven and consumed his sacrifice.</td>
+              <td>Left untouched; he accused Adam of praying only for Habil's sake.</td>
+            </tr>
+            <tr>
+              <td>Physical Capacity</td>
+              <td>Reported by 'Abdullah Ibn 'Amr to be physically stronger and tougher than Qabil.</td>
+              <td>Weaker physically, yet fueled by unchecked rage and his tempting <em>Nafs</em>.</td>
+            </tr>
+            <tr>
+              <td>Response to Threat</td>
+              <td>Refused to stretch out his hand: <em>"I fear Allah, the Lord of the 'Alamin."</em></td>
+              <td>Threatened murder and followed through, becoming one of the losers.</td>
+            </tr>
+            <tr>
+              <td>Aftermath</td>
+              <td>Honored as the Prophetic benchmark of moral restraint in turmoil.</td>
+              <td>Carried the corpse until a crow taught him burial; suffered rapid earthly penalty and lasting regret.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KEY THEMATIC BREAKDOWNS & SOURCE VERIFICATION -->
+    <section id="themes" class="folio-section reveal" aria-labelledby="themes-title">
+      <div class="section-header">
+        <span class="label">03 · Key Thematic Breakdowns</span>
+        <h2 class="section-heading" id="themes-title">Five Foundational Principles &amp; Narrational Cautions</h2>
+        <p class="prose-muted">
+          Select a theme to examine its Qur'anic anchor, doctrinal implication, and the careful scholarly distinctions made in the source text regarding authentic vs. uncertain reports.
+        </p>
+      </div>
+
+      <div class="theme-selector-grid" role="tablist" aria-label="Core themes" id="theme-tabs">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="card-wrapper">
+        <article class="theme-detail-box" id="theme-detail-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+
+      <!-- Verification Ledger: Grounded Facts vs Cautions -->
+      <div style="display: grid; gap: var(--space-md);">
+        <h3 class="section-heading" style="font-size: var(--subhead-size);">Source Verification Ledger: Established vs. Cautioned Reports</h3>
+        <div class="verification-grid">
+          <article class="washi-card-moss">
+            <span class="label">Confirmed in Qur'an &amp; Sahih Hadith</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Allah accepts only from <em>Al-Muttaqun</em>; Habil refused to fight back out of fear of Allah; every unjust murder places a share of responsibility upon Qabil who initiated killing (Imam Ahmed's Musnad).
+            </p>
+          </article>
+          <article class="washi-card-cinnabar">
+            <span class="label">Explicitly Unverified Hadith</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              The wording <em>"The killer will bear all sins of the slain"</em> has no known grade of validity—neither Authentic, Good, nor Weak—and does not appear in any Hadith compilation. Surah 5:29 means Qabil bears the sin of the murder alongside his own previous sins.
+            </p>
+          </article>
+          <article class="washi-card">
+            <span class="label">Visions &amp; Uncertain Numbers</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              The northern Syria "Blood Cave" dream narrated in Ahmed Ibn Katheer's biography is only a vision; no religious ruling can rest upon it. Likewise, exact counts of Eve's births (20 vs. 120) and names are uncertain—only Allah knows best.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MORAL LESSONS & PROPHETIC GUIDANCE -->
+    <section id="lessons" class="folio-section reveal" aria-labelledby="lessons-title">
+      <div class="section-header">
+        <span class="label">04 · Moral Lessons &amp; Prophetic Guidance</span>
+        <h2 class="section-heading" id="lessons-title">How the Prophet Applied Habil's Example</h2>
+        <p class="prose-muted">
+          The story of Habil and Qabil is not merely ancient history—the Prophet Muhammad (Peace be upon him) invoked it directly when advising Companions on bloodshed, intention, and kinship. Review each moral principle and mark those you have internalized.
+        </p>
+      </div>
+
+      <div class="lesson-grid" id="lesson-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <details class="folio-details">
+        <summary>
+          <span>Context from the Source: Adam's Honor, Lineage &amp; Mankind's Single Origin</span>
+          <span class="label-muted">Expand / Collapse</span>
+        </summary>
+        <div class="details-body">
+          <div class="kpi-grid">
+            <article class="washi-card">
+              <span class="label">Prophets &amp; Messengers</span>
+              <div class="value">124,000 / 313</div>
+              <p class="note">Adam was the very first Prophet sent with a Message (Ibn Hibban after Abu Dharr)</p>
+            </article>
+            <article class="washi-card">
+              <span class="label">Stature of Adam</span>
+              <div class="value">60 Cubits</div>
+              <p class="note">Created by Allah's Hand; mankind diminished in size thereafter (Al-Bukhari &amp; Muslim)</p>
+            </article>
+            <article class="washi-card">
+              <span class="label">Progeny Witnessed</span>
+              <div class="value">400,000</div>
+              <p class="note">Reported by historians before Adam's passing; Allah knows best</p>
+            </article>
+          </div>
+          <p class="prose">
+            The source concludes by situating the tragedy within the dignity of Adam (Peace be upon him)—created by the Hand of Allah, breathed into from His Soul, honored by the prostration of the angels, and taught the names of all things. In the Night Journey Hadith (Al-Bukhari and Muslim), the Prophet saw Adam in the nearest heaven laughing when looking right toward the souls of Paradise and weeping when looking left toward the souls of Hell.
+          </p>
+          <p class="prose-muted">
+            Surah An-Nisa' (4:1) reminds humanity that all people descend from this single soul and his wife Hawwa' (Eve), commanding believers to fear Allah and never sever the ties of the womb (kinship). Surah Al-A'raf (7:189–190), like Al-Mu'minun (23:12–13) and Al-Mulk (67:5), transitions from Adam individually to the broader human race as a whole.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE MASTERY CHECK -->
+    <section id="mastery" class="folio-section reveal" aria-labelledby="mastery-title">
+      <div class="section-header">
+        <span class="label">05 · Mastery Check</span>
+        <h2 class="section-heading" id="mastery-title">Verify Your Command of the Narrative &amp; Lessons</h2>
+        <p class="prose-muted">
+          Test your comprehension across eight source-grounded questions covering textual chronology, character theology, Prophetic Hadiths, and scholarly verification. Your progress saves automatically across sessions.
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-card" id="quiz-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="label" id="quiz-kicker">Question 01 of 08</span>
+            <span class="tag" id="quiz-domain-tag">Textual Sequence</span>
+          </div>
+
+          <h3 class="section-heading" style="font-size: var(--subhead-size);" id="quiz-question">Loading question…</h3>
+
+          <div class="quiz-options" id="quiz-options">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback" hidden>
+            <span class="label" id="quiz-feedback-title">Explanation</span>
+            <p class="prose" style="font-size: 0.95rem;" id="quiz-feedback-text"></p>
+          </div>
+
+          <div class="stage-controls">
+            <div class="stage-nav-group">
+              <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="prevQuestion()">Previous</button>
+              <button type="button" class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">Next Question</button>
+            </div>
+            <div class="stage-nav-group">
+              <button type="button" class="btn btn-ghost" id="btn-reset-quiz" onclick="resetMastery(this)">Reset Answers</button>
+            </div>
+          </div>
+          <div class="inline-status" id="quiz-status-msg" aria-live="polite"></div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <article class="washi-card-moss">
+            <span class="label">Mastery Score</span>
+            <div class="value" id="score-readout">0 / 8</div>
+            <p class="note" id="score-note">Answer questions to record mastery</p>
+          </article>
+
+          <article class="washi-card">
+            <span class="label">Question Navigator</span>
+            <div class="quiz-dots" style="margin-top: var(--space-sm);" id="quiz-dots">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <article class="washi-card">
+            <span class="label">Domain Breakdown</span>
+            <div class="domain-meter" style="margin-top: var(--space-sm);" id="domain-breakdown">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">Export Study Summary (.txt)</button>
+          <div class="inline-status" id="export-status" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Footer & Grounding Attribution -->
+    <footer class="folio-footer">
+      <span class="label">Sources &amp; Grounding</span>
+      <p style="margin: 0; max-width: 72ch;">
+        All narrative episodes, Qur'anic quotations, and scholarly notes in this study app are drawn directly from the provided text, <em>The Story of Habil and Qabil ("Abel and Cain"): The First Crime on Earth</em>—citing Surah Al-Ma'idah (5:27–31), Surah An-Nisa' (4:1), Surah Al-A'raf (7:189–190), Sahih Al-Bukhari and Muslim, Imam Ahmed's Musnad, Abu Dawud, At-Tirmidhi, Ibn Hibban, and classical commentaries including As-Sadiy, Ibn 'Abbas, Ibn Mas'ud, 'Abdullah Ibn 'Amr, Abu Ja'far Al-Baqir, Mujahid, and Ibn Ishaq.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES = [
+      {
+        id: `stage-1`,
+        num: `01`,
+        shortTitle: `Twin Births & The Marriage Order`,
+        heading: `The Law of Cross-Twin Marriage & Qabil's Refusal`,
+        sourceTag: `As-Sadiy after Ibn 'Abbas & Ibn Mas'ud`,
+        quote: `Adam (Peace be upon him) used to get the male brought by one birth married to the female brought by the other.`,
+        body: `In the earliest human family, Eve gave birth to twins—one male and one female—in each birth. By divine arrangement through Adam, Habil was meant to marry Qabil's twin sister, who was described as better and more beautiful than anyone else. Qabil wanted to keep her for himself and flatly refused Adam's order to allow Habil to marry her.`,
+        note: `Imam Abu Ja'far and Ibn Ishaq mentioned 40 children across 20 births, while others spoke of 120 births (beginning with Qabil and Qalimah, ending with 'Abdul Mughith and Ummul Mughith)—yet the source emphasizes that nothing is certain of their exact names or numbers; only Allah knows best.`,
+        svgType: `twins`
+      },
+      {
+        id: `stage-2`,
+        num: `02`,
+        shortTitle: `The Heavy Trust & Pilgrimage`,
+        heading: `Adam Departs for Mecca & Entrusts His Children to Qabil`,
+        sourceTag: `Classical Narration`,
+        quote: `Before leaving, Adam tried to entrust the affairs of his children to the heavens, the earth, and finally to the mountains, but all declined to shoulder the heavy trust.`,
+        body: `Seeking resolution, Adam ordered both sons to offer a sacrifice to Allah Almighty while he set forth toward Mecca to perform Pilgrimage. Seeking a guardian for his family in his absence, Adam offered the responsibility to the heavens, the earth, and the mountains—each declined the weight of that trust. Qabil stepped forward and accepted it.`,
+        note: `Abu Ja'far Al-Baqir also recorded an alternative account in which Adam was physically present when the sacrifices were offered, highlighting that classical compilers preserved multiple narrational lines around the exact setting.`,
+        svgType: `trust`
+      },
+      {
+        id: `stage-3`,
+        num: `03`,
+        shortTitle: `Two Sacrifices & Heavenly Fire`,
+        heading: `A Fat She-Goat Consumed; Bad Plants Left Untouched`,
+        sourceTag: `Surah Al-Ma'idah 5:27 & Tafsir`,
+        quote: `"Verily, Allah accepts only from those who are Al-Muttaqun (the pious)."`,
+        body: `After Adam's departure, the two brothers presented their offerings. Habil brought a fat, healthy she-goat; Qabil brought a bundle of bad plants. A fire descended from heaven and consumed Habil's sacrifice as a sign of divine acceptance, leaving Qabil's offering untouched. Enraged, Qabil threatened: "I will surely kill you so as not to marry my sister."`,
+        note: `In Abu Ja'far Al-Baqir's narration, Qabil deflected responsibility onto his father, claiming: "It was accepted only from him because you invoked Allah for his sake," while secretly plotting against Habil.`,
+        svgType: `sacrifice`
+      },
+      {
+        id: `stage-4`,
+        num: `04`,
+        shortTitle: `Strength Restrained by Taqwa`,
+        heading: `Habil's Absolute Refusal to Stretch His Hand`,
+        sourceTag: `Surah Al-Ma'idah 5:28–29 & 'Abdullah Ibn 'Amr`,
+        quote: `"If you do stretch your hand against me to kill me, I shall never stretch my hand against you to kill you: for I fear Allah, the Lord of the 'Alamin."`,
+        body: `'Abdullah Ibn 'Amr testified that Habil was physically stronger and tougher than Qabil—he could have overpowered his brother in self-defense. Yet Habil chose non-retaliation out of fear of Allah and warned Qabil that he would draw both the sin of the murder and his own prior sins upon himself, becoming among the dwellers of the Fire.`,
+        note: `The source explicitly clarifies in a footnote that a narration claiming "The killer will bear all sins of the slain" has no known degree of authenticity and is absent from Hadith compilations.`,
+        svgType: `restraint`
+      },
+      {
+        id: `stage-5`,
+        num: `05`,
+        shortTitle: `The Nafs & The First Murder`,
+        heading: `Qabil's Self Makes Murder Fair-Seeming`,
+        sourceTag: `Surah Al-Ma'idah 5:30 & Historical Reports`,
+        quote: `So the Nafs (self) of the other encouraged him and made fair-seeming to him the murder of his brother; he murdered him and became one of the losers.`,
+        body: `One day Habil was late returning, and Adam sent Qabil to look for him. Confronting Habil again over the rejected sacrifice and receiving the same calm answer about piety, Qabil succumbed to his own Nafs. Three accounts describe the act: striking Habil with an iron rod, throwing a rock at his head while he slept, or choking and biting him like a beast.`,
+        note: `A cave in northern Syria called the "Blood Cave" is linked by local tradition (via People of the Book) and a dream reported in Ibn 'Asakir to the scene, though the source stresses it is only a vision upon which no religious ruling can be built.`,
+        svgType: `nafs`
+      },
+      {
+        id: `stage-6`,
+        num: `06`,
+        shortTitle: `The Crow & The First Burial`,
+        heading: `Wandering With the Corpse Until a Crow Teaches Humility`,
+        sourceTag: `Surah Al-Ma'idah 5:31`,
+        quote: `"Woe to me! Am I not even able to be as this crow and to hide the dead body of my brother?" Then he became one of those who regretted.`,
+        body: `Having never witnessed human death before, Qabil did not know what to do with Habil's body—some interpreters said he carried his brother on his back for a full year, others said one hundred years. Allah then sent a crow (or two crows that fought until one killed the other) to scratch the earth and bury the dead bird, shaming Qabil into burying Habil.`,
+        note: `Adam became deeply sick at heart and felt immense sorrow over the death of his pious son Habil.`,
+        svgType: `crow`
+      },
+      {
+        id: `stage-7`,
+        num: `07`,
+        shortTitle: `Rapid Penalty & Shared Guilt`,
+        heading: `Worldly Punishment & Responsibility for Every Unjust Killing`,
+        sourceTag: `Mujahid & Musnad Imam Ahmed`,
+        quote: `"None (no human being) is killed or murdered (unjustly), but a part of responsibility for the crime is laid on the first son of Adam who invented the tradition of killing."`,
+        body: `Mujahid reported that Qabil received immediate earthly punishment on the very day of the murder: his foot was bound to his thighbone and his face was forcibly turned toward the sun disk, following its course across the sky. Beyond his own penalty, the Prophet taught that Qabil carries a share of guilt whenever an unjust murder occurs anywhere on earth.`,
+        note: `This echoes the Prophetic Hadith: no sin brings swifter recurring punishment in this life—alongside what awaits in the Hereafter—than transgression and severing ties of kinship.`,
+        svgType: `consequence`
+      }
+    ];
+
+    const DIALOGUES = [
+      {
+        speaker: `qabil`,
+        label: `Qabil · Surah Al-Ma'idah 5:27`,
+        text: `"I will surely kill you."`,
+        context: `Spoken in livid rage after fire descended from heaven to consume Habil's fat she-goat and left Qabil's bundle of bad plants untouched.`
+      },
+      {
+        speaker: `habil`,
+        label: `Habil · Surah Al-Ma'idah 5:27`,
+        text: `"Verily, Allah accepts only from those who are Al-Muttaqun (the pious)."`,
+        context: `Habil refuses to take credit or provoke Qabil; he redirects attention to the universal divine standard—sincere piety, not favoritism.`
+      },
+      {
+        speaker: `habil`,
+        label: `Habil · Surah Al-Ma'idah 5:28`,
+        text: `"If you do stretch your hand against me to kill me, I shall never stretch my hand against you to kill you: for I fear Allah, the Lord of the 'Alamin (mankind, jinn, and all that exists)."`,
+        context: `Though physically stronger ('Abdullah Ibn 'Amr), Habil establishes an absolute ethical boundary rooted in reverence for the Creator.`
+      },
+      {
+        speaker: `habil`,
+        label: `Habil · Surah Al-Ma'idah 5:29`,
+        text: `"Verily, I intend to let you draw my sin on yourself as well as yours, then you will be one of the dwellers of the Fire; and that is the recompense of the Zalimin (polytheists and wrong-doers)."`,
+        context: `Habil prefers to die wronged rather than enter Hell-Fire alongside an aggressor by harboring mutual intent to kill.`
+      },
+      {
+        speaker: `qabil`,
+        label: `Qabil (Narrated by Al-Baqir & Al-Ma'idah 5:31)`,
+        text: `"It was accepted only from him because you invoked Allah for his sake." … "Woe to me! Am I not even able to be as this crow and to hide the dead body of my brother?"`,
+        context: `First blaming Adam rather than examining his own offering, Qabil ends in bitter humiliation—forced to learn basic burial from a bird.`
+      }
+    ];
+
+    const LENS_DETAILS = {
+      all: {
+        label: `Comparative Inner State`,
+        heading: `Strength Restrained vs. Rage Unleashed`,
+        summary: `The core contrast between Habil and Qabil is not physical power—Habil was stronger—but moral governance. Habil's inner compass was Taqwa (God-consciousness), which governed both his offering and his refusal to fight. Qabil's inner compass was his Nafs (self-interest and envy), which turned rejected worship into fratricide.`,
+        evidence: `Surah Al-Ma'idah 5:27–30; 'Abdullah Ibn 'Amr's testimony that Habil was stronger yet restrained his hand out of fear of Allah.`
+      },
+      habil: {
+        label: `Habil's Perspective · Al-Muttaqun`,
+        heading: `Why the Stronger Brother Refused Self-Defense`,
+        summary: `Habil recognized that divine acceptance cannot be coerced or envied—it follows piety. By refusing to stretch his hand even when threatened with death, Habil ensured he would not fall under the Prophetic warning that both combatants who intend to kill each other enter Hell-Fire.`,
+        evidence: `Abu Bakrah's Hadith on two Muslims confronting each other with weapons; Sa'd Ibn Abi Waqqas & Hudhaifah's reports: "Be just like the best of Adam's two sons."`
+      },
+      qabil: {
+        label: `Qabil's Perspective · Driven by Nafs`,
+        heading: `How Rejection Spiral Into the First Murder`,
+        summary: `Qabil began by rejecting Adam's marriage rule out of desire to keep his twin sister. When his inferior offering of bad plants was rejected, he blamed Adam's supplication instead of his own heart, allowed his Nafs to rationalize murder, and bore both immediate worldly torment and a lasting share of every unjust killing.`,
+        evidence: `As-Sadiy's narration; Abu Ja'far Al-Baqir's account; Mujahid's report on Qabil's face turning toward the sun; Ibn Mas'ud's Hadith on inventing killing.`
+      },
+      adam: {
+        label: `Adam's Perspective · Father & Prophet`,
+        heading: `Arbitration, Trust, and Deep Sorrow`,
+        summary: `Adam acted with fairness by enforcing the cross-twin marriage law and referring the dispute to Allah through sacrifice. Before departing for Mecca, he sought a faithful guardian—heavens, earth, and mountains declined the heavy trust before Qabil accepted it. Afterward, Adam felt profound grief for Habil.`,
+        evidence: `As-Sadiy after Ibn 'Abbas and Ibn Mas'ud; historical reports of Adam's heartbreak and the Night Journey Hadith showing Adam weeping over his doomed descendants.`
+      }
+    };
+
+    const THEMES = [
+      {
+        id: `taqwa`,
+        kicker: `Theme 01 · Worship`,
+        title: `Sincerity of Offering (Taqwa)`,
+        headline: `Why Heaven Consumed a Goat and Ignored Plants`,
+        body: `The outward ritual—offering a sacrifice—was performed by both brothers. Yet fire descended from heaven only for Habil's fat she-goat, leaving Qabil's bundle of bad plants untouched. Habil stated the timeless law immediately: Allah does not evaluate appearances or bloodlines, but accepts only from Al-Muttaqun (those who act with piety and sincerity).`,
+        evidence: `Surah Al-Ma'idah 5:27; As-Sadiy's narration contrasting the fat she-goat with bad plants.`,
+        takeaway: `True worship requires giving one's best with a clean heart; blaming others when inferior effort is rejected only deepens spiritual blindness.`
+      },
+      {
+        id: `nafs`,
+        kicker: `Theme 02 · Psychology`,
+        title: `The Tempting Self (Nafs)`,
+        headline: `How Envy Makes Evil Appear Fair-Seeming`,
+        body: `Murder did not begin with an iron rod or stone—it began with Qabil wanting to keep his twin sister against Adam's order, and festered into jealousy after the sacrifice. Notice the Qur'anic phrasing in 5:30: Qabil's own Nafs encouraged him and made the killing seem attractive and justified ("fair-seeming").`,
+        evidence: `Surah Al-Ma'idah 5:30 ("Fa-tawwa'at lahu nafsuhu"); Qabil's accusation that Adam only prayed for Habil.`,
+        takeaway: `Unchecked resentment distorts moral perception until a grave crime feels like a rightful solution.`
+      },
+      {
+        id: `restraint`,
+        kicker: `Theme 03 · Ethics`,
+        title: `Intention & Moral Restraint`,
+        headline: `Why Both Intentions Matter in Violent Confrontation`,
+        body: `'Abdullah Ibn 'Amr affirmed that Habil was physically stronger than Qabil. His restraint was therefore an active moral choice, not weakness. The Prophet illuminated this principle through Abu Bakrah's Hadith: when two Muslims confront each other with weapons, both the slayer and the slain enter Hell-Fire—because the slain also intended to kill his companion.`,
+        evidence: `Surah Al-Ma'idah 5:28–29; Hadith narrated by Abu Bakrah; 'Abdullah Ibn 'Amr's report.`,
+        takeaway: `Habil refused even the intention of lethal retaliation against his brother, securing his innocence before Allah.`
+      },
+      {
+        id: `precedent`,
+        kicker: `Theme 04 · Accountability`,
+        title: `Inventing an Evil Precedent`,
+        headline: `Collective Weight of the First Unjust Murder`,
+        body: `Before Qabil struck Habil, no human being had murdered another. In Imam Ahmed's Musnad (after Ibn Mas'ud), the Prophet warned that whenever any person is killed unjustly, a portion of responsibility rests on the first son of Adam because he invented the tradition of killing on earth.`,
+        evidence: `Musnad Imam Ahmed (after 'Abdullah Ibn Mas'ud); Surah Al-Ma'idah 5:30 ("became one of the losers").`,
+        takeaway: `Moral actions do not end in isolation; pioneering an evil practice multiplies accountability across generations.`
+      },
+      {
+        id: `rigor`,
+        kicker: `Theme 05 · Method`,
+        title: `Narrational Verification & Caution`,
+        headline: `Distinguishing Revelation from Weak Reports & Visions`,
+        body: `The source models disciplined Islamic scholarship by separating firm revelation from uncertain details. It rejects the unverified claim that "the killer bears all sins of the slain," treats the northern Syria "Blood Cave" vision as non-binding for any religious ruling, and notes that exact numbers of Eve's births or killing instruments vary across reports.`,
+        evidence: `Source Footnote 1; Ibn 'Asakir's biography of Ahmed Ibn Katheer; Ibn Ishaq & Abu Ja'far comparisons.`,
+        takeaway: `Faithful learning preserves certainty where Qur'an and Sahih Hadith speak clearly, and says "Allah knows best" where reports diverge.`
+      }
+    ];
+
+    const LESSONS = [
+      {
+        id: `lesson-1`,
+        title: `In Times of Civil Turmoil, Be Like Habil`,
+        source: `Imam Ahmed, Abu Dawud, At-Tirmidhi (Sa'd Ibn Abi Waqqas) & Ibn Mardwiyah (Hudhaifah)`,
+        text: `When asked what a believer should do if someone enters his home and stretches a hand to kill him during turmoil (such as the ordeal of 'Uthman Ibn 'Affan), the Prophet answered: "Be just like the son of Adam (Abel)"—and in Hudhaifah's wording: "Be just like the best of Adam's two sons."`
+      },
+      {
+        id: `lesson-2`,
+        title: `Intention Determines Standing When Weapons Are Drawn`,
+        source: `Hadith reported by Abu Bakrah`,
+        text: `"When two Muslims confront each other and the one amongst them attacks his brother with a weapon, both of them get into Hell-Fire." Why the slain? Because "He also intended to kill his companion." Habil's declaration in 5:28 stripped him of any reciprocal murderous intent.`
+      },
+      {
+        id: `lesson-3`,
+        title: `Transgression & Severing Kinship Bring Swift Penalty`,
+        source: `Prophetic Hadith & Mujahid's Report`,
+        text: `"There is no sin more recurring punishment (very rapidly) in the present life, along with what awaits for its doer in the Hereafter, than transgression and severing the ties of relationship." Mujahid noted Qabil faced penalty on the very day of his crime.`
+      },
+      {
+        id: `lesson-4`,
+        title: `Honor the Shared Origin of Humanity`,
+        source: `Surah An-Nisa' 4:1 & Hadith of Adam`,
+        text: `All mankind descends from a single person (Adam) and his wife Hawwa' (Eve). Believers are commanded to fear Allah and guard the ties of the womb rather than letting envy fracture kinship.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        domain: `Textual Sequence`,
+        question: `What dispute originally sparked Qabil's hostility toward Habil according to the narration of As-Sadiy (after Ibn 'Abbas and Ibn Mas'ud)?`,
+        options: [
+          `Disagreement over who would inherit Adam's flock of sheep`,
+          `Adam's rule requiring cross-twin marriage, where Habil was to marry Qabil's beautiful twin sister`,
+          `Qabil's refusal to accompany Adam on Pilgrimage to Mecca`,
+          `A dispute over farming boundaries between fertile and dry land`
+        ],
+        correct: 1,
+        explanation: `As-Sadiy narrated that Adam used to marry the male of one birth to the female of another. Habil was supposed to marry Qabil's twin sister, who was better and more beautiful than anyone else, but Qabil wanted to keep her for himself and refused Adam's order.`
+      },
+      {
+        id: `q2`,
+        domain: `Textual Sequence`,
+        question: `How did Allah demonstrate acceptance of Habil's sacrifice over Qabil's?`,
+        options: [
+          `A voice from the sky announced Habil's name before the family`,
+          `Rain watered Habil's plants while Qabil's livestock perished`,
+          `Fire descended from heaven and consumed Habil's fat she-goat, leaving Qabil's bad plants untouched`,
+          `Adam judged the fat she-goat to be more valuable and blessed it`
+        ],
+        correct: 2,
+        explanation: `Habil offered a fat she-goat while Qabil offered a bundle of bad plants. A fire came down from heaven and consumed Habil's sacrifice, leaving Qabil's offering untouched.`
+      },
+      {
+        id: `q3`,
+        domain: `Theology & Intent`,
+        question: `What did 'Abdullah Ibn 'Amr testify regarding the physical strength of the two brothers?`,
+        options: [
+          `Qabil was far stronger, which forced Habil into passive surrender`,
+          `Both brothers were identical in strength and avoided combat out of fear of Adam`,
+          `Habil (the murdered) was stronger than Qabil, yet refused to stretch his hand due to piety and fear of Allah`,
+          `Habil was injured beforehand and unable to defend himself`
+        ],
+        correct: 2,
+        explanation: `'Abdullah Ibn 'Amr stated: "By Allah! The murdered (Abel) was stronger (than the murderer, Cain), but he refused to stretch his hand against his brother to kill him due to his piety and God-fearing."`
+      },
+      {
+        id: `q4`,
+        domain: `Theology & Intent`,
+        question: `According to Surah Al-Ma'idah 5:27, what is the sole criterion by which Allah accepts an offering?`,
+        options: [
+          `Material monetary value of the gift`,
+          `Intercession of a father or Prophet`,
+          `Being among Al-Muttaqun (the pious)`,
+          `Offering the sacrifice in Mecca`
+        ],
+        correct: 2,
+        explanation: `When Qabil threatened to kill him, Habil answered directly from Surah Al-Ma'idah 5:27: "Verily, Allah accepts only from those who are Al-Muttaqun (the pious)."`
+      },
+      {
+        id: `q5`,
+        domain: `Source Verification`,
+        question: `What does the source clarify about the phrase "The killer will bear all sins of the slain" in connection with Surah 5:29?`,
+        options: [
+          `It is an authentic Hadith recorded in Sahih Al-Bukhari`,
+          `It has no known degree of validity and cannot be found in any Prophetic Hadith compilation; 5:29 means bearing the sin of the murder alongside Qabil's own prior sins`,
+          `It applies only when a twin brother is killed`,
+          `It was spoken by Adam upon discovering Habil's corpse`
+        ],
+        correct: 1,
+        explanation: `Footnote 1 explicitly states that the narration "The killer will bear all sins of the slain" has no known degree of validity (neither Authentic, Good, nor Weak) and is not in any Hadith compilation. Surah 5:29 means Qabil bears the sin of murdering Habil along with his own previous sins.`
+      },
+      {
+        id: `q6`,
+        domain: `Hadith & Lessons`,
+        question: `In Abu Bakrah's Hadith ("When two Muslims confront each other with a weapon, both get into Hell-Fire"), why does the slain man also face Hell-Fire?`,
+        options: [
+          `Because he failed to call for mediation before fighting`,
+          `Because he also intended to kill his companion`,
+          `Because carrying any tool in public is forbidden`,
+          `Because he was physically weaker than his attacker`
+        ],
+        correct: 1,
+        explanation: `When asked about the slain man, the Prophet replied: "He also intended to kill his companion." This highlights why Habil's refusal even to stretch out his hand ("I shall never stretch my hand against you to kill you") saved him.`
+      },
+      {
+        id: `q7`,
+        domain: `Hadith & Lessons`,
+        question: `What long-term moral consequence rests upon Qabil according to the Hadith transmitted by Imam Ahmed after Ibn Mas'ud?`,
+        options: [
+          `Every person who refuses marriage shares in his sin`,
+          `A part of responsibility for every subsequent unjust human murder is laid on him because he invented killing on earth`,
+          `His descendants were forbidden from offering sacrifices`,
+          `No burial ritual was permitted for him`
+        ],
+        correct: 1,
+        explanation: `The Prophet said in Ahmed's Musnad: "None (no human being) is killed or murdered (unjustly), but a part of responsibility for the crime is laid on the first son of Adam who invented the tradition of killing (murdering on earth)."`
+      },
+      {
+        id: `q8`,
+        domain: `Source Verification`,
+        question: `How does the source evaluate the northern Syria "Blood Cave" dream narrated in the biography of Ahmed Ibn Katheer?`,
+        options: [
+          `As a confirmed geographical proof required for pilgrimage`,
+          `As a dream/vision upon which no religious ruling can ever be based`,
+          `As a fabrication invented by Mujahid`,
+          `As a verse abrogated from Surah Al-Ma'idah`
+        ],
+        correct: 1,
+        explanation: `After recounting the vision of Ahmed Ibn Katheer, the source cautions: "However, it is to be stated that this narration represents only a vision. Even if it were true, no religious ruling can ever be based on such a thing; and Allah knows best!"`
+      }
+    ];
+
+    let appState = {
+      currentStageIdx: 0,
+      completedStages: [],
+      perspectiveLens: `all`,
+      selectedThemeId: `taqwa`,
+      internalizedLessons: [],
+      currentQuestionIdx: 0,
+      quizAnswers: {}
+    };
+
+    function buildStageSvg(type) {
+      if (type === `twins`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="125" x2="390" y2="125" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="70" y="34" width="110" height="72" rx="2" stroke="var(--outline)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="125" y="64" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">BIRTH ONE</text>
+          <text x="125" y="84" text-anchor="middle" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Qabil &amp; Twin Sister</text>
+          <rect x="240" y="34" width="110" height="72" rx="2" stroke="var(--secondary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="295" y="64" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">BIRTH TWO</text>
+          <text x="295" y="84" text-anchor="middle" fill="var(--secondary)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Habil &amp; Twin Sister</text>
+          <path d="M180 54 C205 24, 215 24, 240 54" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M240 88 C215 114, 205 114, 180 88" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="210" y="22" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">CROSS-MARRIAGE DECREE</text>
+        </svg>`;
+      }
+      if (type === `trust`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 120 L105 55 L155 120 Z" stroke="var(--outline-variant)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <path d="M130 120 L195 45 L260 120 Z" stroke="var(--outline-variant)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <circle cx="90" cy="34" r="14" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="145" y="138" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">HEAVENS, EARTH &amp; MOUNTAINS DECLINED</text>
+          <rect x="290" y="42" width="94" height="66" rx="2" stroke="var(--tertiary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="337" y="72" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11">TRUST</text>
+          <text x="337" y="90" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Qabil Accepted</text>
+        </svg>`;
+      }
+      if (type === `sacrifice`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="25" y1="126" x2="395" y2="126" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M115 16 L103 48 L119 48 L108 78" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="65" y="84" width="100" height="42" rx="2" stroke="var(--secondary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="115" y="103" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">ACCEPTED</text>
+          <text x="115" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Fat She-Goat</text>
+          <rect x="255" y="84" width="100" height="42" rx="2" stroke="var(--tertiary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="305" y="103" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">UNTOUCHED</text>
+          <text x="305" y="118" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Bad Plants</text>
+          <text x="210" y="34" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">FIRE FROM HEAVEN</text>
+        </svg>`;
+      }
+      if (type === `restraint`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="42" width="144" height="68" rx="2" stroke="var(--secondary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="116" y="68" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">STRONGER BODY</text>
+          <text x="116" y="90" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Hand Withheld</text>
+          <line x1="210" y1="30" x2="210" y2="125" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="232" y="42" width="144" height="68" rx="2" stroke="var(--tertiary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <text x="304" y="68" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">UNCHECKED ANGER</text>
+          <text x="304" y="90" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Hand Stretched</text>
+        </svg>`;
+      }
+      if (type === `nafs`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="74" r="46" stroke="var(--tertiary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <circle cx="210" cy="74" r="24" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="210" y="71" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11">NAFS</text>
+          <text x="210" y="86" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Made Fair-Seeming</text>
+          <text x="210" y="138" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">SURAH AL-MA'IDAH 5:30</text>
+        </svg>`;
+      }
+      if (type === `crow`) {
+        return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="114" x2="380" y2="114" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M165 114 Q210 138 255 114" stroke="var(--outline)" stroke-width="1.5" fill="var(--surface-container)"/>
+          <path d="M175 78 C192 54, 218 54, 232 72 L248 68 L236 82 C226 96, 198 96, 175 78 Z" stroke="var(--outline)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+          <line x1="205" y1="92" x2="200" y2="114" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="216" y1="92" x2="222" y2="114" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="210" y="34" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">SCRATCHING THE EARTH TO HIDE THE BODY</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="210" cy="48" r="22" stroke="var(--tertiary)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+        <line x1="210" y1="14" x2="210" y2="22" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <line x1="176" y1="48" x2="184" y2="48" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <line x1="236" y1="48" x2="244" y2="48" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <rect x="85" y="88" width="250" height="42" rx="2" stroke="var(--outline)" stroke-width="1.5" fill="var(--surface-container-low)"/>
+        <text x="210" y="106" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">FIRST PRECEDENT OF KILLING</text>
+        <text x="210" y="121" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Ongoing Accountability &amp; Swift Penalty</text>
+      </svg>`;
+    }
+
+    function renderWalkthrough() {
+      const rail = document.getElementById(`step-rail`);
+      const fullList = document.getElementById(`full-arc-list`);
+      if (rail) {
+        rail.innerHTML = STAGES.map((st, idx) => {
+          const isCurrent = idx === appState.currentStageIdx;
+          const isDone = appState.completedStages.includes(st.id);
+          return `<button type="button" role="tab" aria-selected="${isCurrent}" class="step-btn ${isCurrent ? `is-current` : ``}" onclick="selectStage(${idx})">
+            <span class="step-num">${st.num}</span>
+            <span class="step-title-short">${st.shortTitle}</span>
+            <span class="step-check-mark">${isDone ? `Studied` : ``}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fullList && fullList.children.length === 0) {
+        fullList.innerHTML = STAGES.map((st) => {
+          return `<div class="arc-row">
+            <div><span class="label">Stage ${st.num}</span></div>
+            <div style="display: grid; gap: var(--space-xs);">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">${st.heading}</strong>
+              <p class="prose-muted" style="font-size: 0.9375rem;">${st.body}</p>
+              <span class="label-muted">${st.sourceTag}</span>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+
+      const stage = STAGES[appState.currentStageIdx];
+      if (!stage) return;
+
+      const kicker = document.getElementById(`stage-kicker`);
+      const srcTag = document.getElementById(`stage-source-tag`);
+      const heading = document.getElementById(`stage-heading`);
+      const svgBox = document.getElementById(`stage-svg-box`);
+      const quote = document.getElementById(`stage-quote`);
+      const body = document.getElementById(`stage-body`);
+      const note = document.getElementById(`stage-note`);
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      const markBtn = document.getElementById(`btn-mark-stage`);
+
+      if (kicker) kicker.textContent = `Stage ${stage.num} of 0${STAGES.length}`;
+      if (srcTag) srcTag.textContent = stage.sourceTag;
+      if (heading) heading.textContent = stage.heading;
+      if (svgBox) svgBox.innerHTML = buildStageSvg(stage.svgType);
+      if (quote) quote.textContent = stage.quote;
+      if (body) body.textContent = stage.body;
+      if (note) note.textContent = stage.note;
+
+      if (prevBtn) prevBtn.disabled = appState.currentStageIdx === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentStageIdx === STAGES.length - 1;
+      if (markBtn) {
+        const done = appState.completedStages.includes(stage.id);
+        markBtn.textContent = done ? `Stage Marked Studied` : `Mark Stage Studied`;
+        markBtn.classList.toggle(`is-active`, done);
+      }
+    }
+
+    function selectStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      appState.currentStageIdx = idx;
+      const st = STAGES[idx];
+      if (st && !appState.completedStages.includes(st.id)) {
+        appState.completedStages.push(st.id);
+      }
+      renderWalkthrough();
+      updateProgressUI();
+      saveState();
+    }
+
+    function prevStage() {
+      if (appState.currentStageIdx > 0) {
+        selectStage(appState.currentStageIdx - 1);
+      }
+    }
+
+    function nextStage() {
+      if (appState.currentStageIdx < STAGES.length - 1) {
+        selectStage(appState.currentStageIdx + 1);
+      }
+    }
+
+    function toggleCurrentStageComplete() {
+      const st = STAGES[appState.currentStageIdx];
+      if (!st) return;
+      const pos = appState.completedStages.indexOf(st.id);
+      if (pos >= 0) {
+        appState.completedStages.splice(pos, 1);
+      } else {
+        appState.completedStages.push(st.id);
+      }
+      renderWalkthrough();
+      updateProgressUI();
+      saveState();
+    }
+
+    function renderPerspectives() {
+      const lens = appState.perspectiveLens;
+      const btns = {
+        all: document.getElementById(`lens-all`),
+        habil: document.getElementById(`lens-habil`),
+        qabil: document.getElementById(`lens-qabil`),
+        adam: document.getElementById(`lens-adam`)
+      };
+      Object.keys(btns).forEach((k) => {
+        if (btns[k]) btns[k].classList.toggle(`is-active`, k === lens);
+      });
+
+      const container = document.getElementById(`dialogue-container`);
+      if (container) {
+        const filtered = DIALOGUES.filter((d) => {
+          if (lens === `all` || lens === `adam`) return true;
+          return d.speaker === lens;
+        });
+        container.innerHTML = filtered.map((d) => {
+          const cls = d.speaker === `habil` ? `utterance-habil` : `utterance-qabil`;
+          return `<article class="utterance ${cls}">
+            <span class="label" style="${d.speaker === `qabil` ? `color: var(--tertiary);` : ``}">${d.label}</span>
+            <p class="utterance-text">${d.text}</p>
+            <p class="utterance-sub">${d.context}</p>
+          </article>`;
+        }).join(``);
+      }
+
+      const detail = LENS_DETAILS[lens] || LENS_DETAILS.all;
+      const lbl = document.getElementById(`lens-label`);
+      const hd = document.getElementById(`lens-heading`);
+      const sum = document.getElementById(`lens-summary`);
+      const ev = document.getElementById(`lens-evidence`);
+      if (lbl) lbl.textContent = detail.label;
+      if (hd) hd.textContent = detail.heading;
+      if (sum) sum.textContent = detail.summary;
+      if (ev) ev.textContent = detail.evidence;
+    }
+
+    function setPerspectiveLens(lens) {
+      appState.perspectiveLens = lens;
+      renderPerspectives();
+      saveState();
+    }
+
+    function renderThemes() {
+      const tabBox = document.getElementById(`theme-tabs`);
+      const detailBox = document.getElementById(`theme-detail-box`);
+      if (tabBox) {
+        tabBox.innerHTML = THEMES.map((t) => {
+          const sel = t.id === appState.selectedThemeId;
+          return `<button type="button" role="tab" aria-selected="${sel}" class="theme-tab-btn ${sel ? `is-selected` : ``}" onclick="selectTheme('${t.id}')">
+            <span class="label">${t.kicker}</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.02rem; font-weight: 500;">${t.title}</strong>
+          </button>`;
+        }).join(``);
+      }
+
+      const active = THEMES.find((t) => t.id === appState.selectedThemeId) || THEMES[0];
+      if (detailBox && active) {
+        detailBox.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label">${active.kicker}</span>
+            <span class="tag">${active.title}</span>
+          </div>
+          <h3 class="section-heading" style="font-size: var(--subhead-size);">${active.headline}</h3>
+          <div class="theme-two-col">
+            <p class="prose">${active.body}</p>
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="washi-card" style="background: var(--background);">
+                <span class="label">Source Anchor</span>
+                <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.92rem;">${active.evidence}</p>
+              </div>
+              <div class="washi-card-moss" style="background: var(--background);">
+                <span class="label">Core Takeaway</span>
+                <p class="prose" style="margin-top: var(--space-xs); font-size: 0.92rem;">${active.takeaway}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectTheme(id) {
+      appState.selectedThemeId = id;
+      renderThemes();
+      saveState();
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById(`lesson-grid`);
+      if (!grid) return;
+      grid.innerHTML = LESSONS.map((ls) => {
+        const done = appState.internalizedLessons.includes(ls.id);
+        return `<article class="lesson-card ${done ? `is-internalized` : ``}">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="label">${ls.source}</span>
+            <h3 class="section-heading" style="font-size: 1.2rem;">${ls.title}</h3>
+            <p class="prose" style="font-size: 0.95rem;">${ls.text}</p>
+          </div>
+          <div class="lesson-footer">
+            <span class="label-muted">${done ? `Internalized` : `Unmarked`}</span>
+            <button type="button" class="btn ${done ? `btn-primary` : `btn-secondary`}" onclick="toggleLesson('${ls.id}')">
+              ${done ? `Marked Complete` : `Mark Internalized`}
+            </button>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function toggleLesson(id) {
+      const idx = appState.internalizedLessons.indexOf(id);
+      if (idx >= 0) {
+        appState.internalizedLessons.splice(idx, 1);
+      } else {
+        appState.internalizedLessons.push(id);
+      }
+      renderLessons();
+      updateProgressUI();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.currentQuestionIdx;
+      const q = QUIZ_QUESTIONS[qIdx];
+      if (!q) return;
+
+      const kicker = document.getElementById(`quiz-kicker`);
+      const domainTag = document.getElementById(`quiz-domain-tag`);
+      const qText = document.getElementById(`quiz-question`);
+      const optsBox = document.getElementById(`quiz-options`);
+      const fbBox = document.getElementById(`quiz-feedback`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbText = document.getElementById(`quiz-feedback-text`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (kicker) kicker.textContent = `Question 0${qIdx + 1} of 0${QUIZ_QUESTIONS.length}`;
+      if (domainTag) domainTag.textContent = q.domain;
+      if (qText) qText.textContent = q.question;
+
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (optsBox) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optsBox.innerHTML = q.options.map((opt, idx) => {
+          let cls = ``;
+          if (hasAnswered) {
+            if (idx === q.correct) cls = `is-correct`;
+            else if (idx === chosen && chosen !== q.correct) cls = `is-wrong`;
+          }
+          return `<button type="button" class="option-btn ${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuestion('${q.id}', ${idx})">
+            <span class="option-key">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbBox && fbTitle && fbText) {
+        if (hasAnswered) {
+          const isRight = chosen === q.correct;
+          fbBox.hidden = false;
+          fbBox.classList.toggle(`is-incorrect`, !isRight);
+          fbTitle.textContent = isRight ? `Correct — Source Verified` : `Review Needed — Source Explanation`;
+          fbTitle.style.color = isRight ? `var(--positive)` : `var(--tertiary)`;
+          fbText.textContent = q.explanation;
+        } else {
+          fbBox.hidden = true;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+
+      renderQuizSidebar();
+    }
+
+    function renderQuizSidebar() {
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      const domains = {};
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (!domains[q.domain]) domains[q.domain] = { total: 0, right: 0 };
+        domains[q.domain].total += 1;
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number` && ans === q.correct) {
+          correctCount += 1;
+          domains[q.domain].right += 1;
+        }
+      });
+
+      const scoreReadout = document.getElementById(`score-readout`);
+      const scoreNote = document.getElementById(`score-note`);
+      if (scoreReadout) scoreReadout.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (scoreNote) {
+        if (answeredKeys.length === 0) {
+          scoreNote.textContent = `Answer questions to record mastery`;
+        } else if (answeredKeys.length < QUIZ_QUESTIONS.length) {
+          scoreNote.textContent = `${answeredKeys.length} of ${QUIZ_QUESTIONS.length} answered so far`;
+        } else if (correctCount === QUIZ_QUESTIONS.length) {
+          scoreNote.textContent = `Complete mastery achieved`;
+        } else {
+          scoreNote.textContent = `Completed — review explanations for missed items`;
+        }
+      }
+
+      const dotsBox = document.getElementById(`quiz-dots`);
+      if (dotsBox) {
+        dotsBox.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+          const ans = appState.quizAnswers[q.id];
+          let cls = ``;
+          if (idx === appState.currentQuestionIdx) cls += ` is-current`;
+          if (typeof ans === `number`) {
+            cls += ans === q.correct ? ` is-right` : ` is-missed`;
+          }
+          return `<button type="button" class="q-dot ${cls}" aria-label="Go to question ${idx + 1}" onclick="jumpToQuestion(${idx})">0${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      const domainBox = document.getElementById(`domain-breakdown`);
+      if (domainBox) {
+        domainBox.innerHTML = Object.keys(domains).map((d) => {
+          const stat = domains[d];
+          return `<div class="domain-row">
+            <span style="color: var(--on-surface-variant);">${d}</span>
+            <span style="font-family: var(--font-label); font-weight: 500;">${stat.right}/${stat.total}</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function answerQuestion(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      const resetBtn = document.getElementById(`btn-reset-quiz`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reset Answers`;
+      }
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (statusMsg) statusMsg.textContent = ``;
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+      appState.currentQuestionIdx = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuestionIdx > 0) {
+        jumpToQuestion(appState.currentQuestionIdx - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+        jumpToQuestion(appState.currentQuestionIdx + 1);
+      }
+    }
+
+    function resetMastery(btn) {
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        if (statusMsg) statusMsg.textContent = `Click "Confirm Reset" again to clear your quiz answers.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Answers`;
+      appState.quizAnswers = {};
+      appState.currentQuestionIdx = 0;
+      if (statusMsg) statusMsg.textContent = `Quiz answers cleared.`;
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function updateProgressUI() {
+      const stageCount = appState.completedStages.length;
+      const lessonCount = appState.internalizedLessons.length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const totalItems = STAGES.length + LESSONS.length + QUIZ_QUESTIONS.length;
+      const completedItems = stageCount + lessonCount + answeredCount;
+      const pct = Math.round((completedItems / totalItems) * 100);
+
+      const summary = document.getElementById(`progress-summary`);
+      const fill = document.getElementById(`progress-fill`);
+      const bar = document.getElementById(`progress-bar`);
+
+      if (summary) {
+        summary.textContent = `${stageCount} of ${STAGES.length} stages · ${lessonCount} of ${LESSONS.length} lessons · ${answeredCount} of ${QUIZ_QUESTIONS.length} checks`;
+      }
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function exportStudySummary() {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount += 1;
+      });
+
+      const lines = [
+        `THE STORY OF HABIL AND QABIL — STUDY SUMMARY`,
+        `Source Anchor: Surah Al-Ma'idah (5:27-31) & Classical Narrations`,
+        `----------------------------------------------------------`,
+        `Stages Studied: ${appState.completedStages.length} / ${STAGES.length}`,
+        `Lessons Internalized: ${appState.internalizedLessons.length} / ${LESSONS.length}`,
+        `Mastery Check Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `KEY MORAL PRINCIPLES:`
+      ];
+
+      LESSONS.forEach((ls, i) => {
+        const mark = appState.internalizedLessons.includes(ls.id) ? `[Internalized]` : `[Pending]`;
+        lines.push(`${i + 1}. ${ls.title} ${mark}`);
+        lines.push(`   ${ls.text}`);
+      });
+
+      const content = lines.join(`\n`);
+      const status = document.getElementById(`export-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `habil-and-qabil-study-summary.txt`
+        });
+        if (status) status.textContent = `Summary exported as habil-and-qabil-study-summary.txt.`;
+      } else {
+        if (status) status.textContent = `Export is available inside the Gemini Notebook host environment.`;
+      }
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host denies write
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => obs.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Start fresh if state load fails
+        }
+      }
+
+      if (appState.completedStages.length === 0 && STAGES[0]) {
+        appState.completedStages.push(STAGES[0].id);
+      }
+
+      renderWalkthrough();
+      renderPerspectives();
+      renderThemes();
+      renderLessons();
+      renderQuiz();
+      updateProgressUI();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

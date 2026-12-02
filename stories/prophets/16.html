@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Samuel, Saul, and the Ark of the Covenant — Interactive Learning Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --secondary-border: #c4b29e;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error-container: #7b1818;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+      --body-size: clamp(1.03rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-edge: #d8c3b0;
+      --brass-mid: #b5893e;
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--brass-mid), var(--brass-edge));
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .title em, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick Jump Nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .nav-pill.is-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-pill.is-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    /* Brass Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Riad Arch Metric / Milestone Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      line-height: 1.4;
+    }
+
+    /* Chronological Interactive Stepper */
+    .timeline-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      container-type: inline-size;
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .step-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-surface);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+    }
+
+    .step-short {
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    @container (max-width: 680px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-visual {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      text-align: center;
+    }
+
+    .stage-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin-bottom: var(--space-sm);
+    }
+
+    .stage-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Section & Tonal Bands */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .band-plaster {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout.is-balanced {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Scripture / Chronicle Pull Quotes */
+    .scripture-card {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .scripture-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.4rem);
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .scripture-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Comparison Cards */
+    .compare-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .compare-box h3 {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .clean-list li {
+      color: var(--on-surface);
+    }
+
+    /* Interactive Ark Inspector */
+    .ark-explorer {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .ark-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ark-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .ark-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .ark-tab.is-selected {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .ark-detail-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    /* River Test & Readiness Filter Interactive Module */
+    .filter-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .filter-stage-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .funnel-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .funnel-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .funnel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .funnel-track {
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .funnel-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-context);
+      transition: width var(--dur-long) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .funnel-fill.is-focal {
+      background: var(--data-1);
+    }
+
+    .funnel-fill.is-emerald {
+      background: var(--data-2);
+    }
+
+    .funnel-insight {
+      background: var(--background);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Thematic Pillars */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .theme-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .theme-toggle {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-container);
+    }
+
+    .theme-evidence {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--warm-hairline);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .theme-evidence[hidden] {
+      display: none;
+    }
+
+    /* Knowledge-Check Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.975rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .quiz-opt.is-correct .opt-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .quiz-opt.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .quiz-summary {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Footer */
+    .guide-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-layout,
+      .split-layout.is-balanced {
+        grid-template-columns: 1fr;
+      }
+      .timeline-panel,
+      .filter-card,
+      .quiz-shell,
+      .band-plaster {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #16: Prophet Samuel &amp; Talut (Saul) (Ark &amp; River of Trial) — After losing the sacred Ark, the Israelites asked for a king—receiving Talut by knowledge and strength, tested at the river before facing Jalut’s army. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/16.html">
+  <meta property="og:title" content="Stories of the Prophets #16: Prophet Samuel &amp; Talut (Saul) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #16: Prophet Samuel &amp; Talut (Saul) (Ark &amp; River of Trial) — After losing the sacred Ark, the Israelites asked for a king—receiving Talut by knowledge and strength, tested at the river before facing Jalut’s army. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/16.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #16 — Prophet Samuel & Talut (Saul)","description":"Interactive study companion for Stories of the Prophets #16: Prophet Samuel & Talut (Saul) (Ark & River of Trial) — After losing the sacred Ark, the Israelites asked for a king—receiving Talut by knowledge and strength, tested at the river before facing Jalut’s army. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/16.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p16';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-16.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (16/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="15.html" title="Prophet Hizqeel — Ezekiel (AS)">&#8592; #15</a>
+    <a class="mi-sb-btn" href="17.html" title="Prophet Dawud — David (AS)">#17 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- Hero -->
+    <header>
+      <div class="kicker-row">
+        <span>Prophetic Narrative Study Guide</span>
+        <span>Surah Al-Baqarah 2:246–251 · Classical Chronicles</span>
+      </div>
+      <h1 class="title">Samuel, Saul, and the <em>Ark of the Covenant</em></h1>
+      <p class="lede">
+        When the Children of Israel lost the sacred Ark and wandered like sheep without a shepherd,
+        Allah answered their plea not with wealth or royal lineage, but with a humble farmer named
+        Talut, a river of trial, and a small band whose certainty overcame a mighty army.
+      </p>
+
+      <nav class="chapter-nav" aria-label="Chapter sections">
+        <button type="button" class="nav-pill is-primary" onclick="scrollToSection('chronology')">Chronological Explorer</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('crisis')">Samuel &amp; Israel’s Plea</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('appointment')">Talut &amp; the Ark</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('river-test')">The River Test</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('goliath')">Jalut &amp; Young David</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('themes')">Spiritual Lessons</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('quiz')">Knowledge Check</button>
+      </nav>
+    </header>
+
+    <div class="ornament-rule" aria-hidden="true">◆ Four Movements of the Chapter ◆</div>
+
+    <!-- 4-Card Arch Overview -->
+    <section aria-label="Four movements of the narrative">
+      <div class="arch-grid">
+        <article class="arch-card">
+          <div class="arch-label">Act I · Crisis</div>
+          <div class="arch-figure">The Lost Ark</div>
+          <div class="arch-caption">Disobedience brings defeat; Prophet Samuel arrives to guide a broken nation</div>
+        </article>
+        <article class="arch-card is-featured">
+          <div class="arch-label">Act II · Selection</div>
+          <div class="arch-figure">Talut Chosen</div>
+          <div class="arch-caption">Abundant knowledge &amp; stature over wealth; angels return At-Tabut</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Act III · Discipline</div>
+          <div class="arch-figure">One Handful</div>
+          <div class="arch-caption">The river trial separates the steadfast few from the undisciplined majority</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Act IV · Victory</div>
+          <div class="arch-figure">Dawud &amp; Jalut</div>
+          <div class="arch-caption">Patience, prayer, and a youth’s courage topple a towering host</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Chronological Narrative Explorer -->
+    <section id="chronology" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Interactive Chronology</span>
+          <span>Seven Sequential Beats</span>
+        </div>
+        <h2 class="section-heading">Walk Through the Narrative <em>Step by Step</em></h2>
+        <p class="prose-col">
+          Follow the arc from Israel’s darkest defeat to Dawud’s triumph. Select any milestone below
+          or step through sequentially to examine the event, its spiritual turning point, and its primary record.
+        </p>
+      </div>
+
+      <div class="timeline-panel">
+        <div class="timeline-steps" role="tablist" aria-label="Chronological stages">
+          <button type="button" class="step-btn is-active" onclick="selectStage(0)" id="stage-tab-0">
+            <span class="step-num">01</span>
+            <span class="step-short">Fall &amp; Loss of Ark</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(1)" id="stage-tab-1">
+            <span class="step-num">02</span>
+            <span class="step-short">Samuel’s Mission</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(2)" id="stage-tab-2">
+            <span class="step-num">03</span>
+            <span class="step-short">Search for Donkeys</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(3)" id="stage-tab-3">
+            <span class="step-num">04</span>
+            <span class="step-short">Angels Bring Tabut</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(4)" id="stage-tab-4">
+            <span class="step-num">05</span>
+            <span class="step-short">The River Test</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(5)" id="stage-tab-5">
+            <span class="step-num">06</span>
+            <span class="step-short">Facing Jalut</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectStage(6)" id="stage-tab-6">
+            <span class="step-num">07</span>
+            <span class="step-short">David’s Victory</span>
+          </button>
+        </div>
+
+        <div class="stage-grid">
+          <div>
+            <div class="badge-emerald" id="stage-badge">Beat 01 · After Joshua</div>
+            <h3 class="subhead" id="stage-title" style="margin-top: var(--space-md);">Deterioration and the Capture of the Ark</h3>
+            <p id="stage-summary"></p>
+            <div class="scripture-card" style="margin-top: var(--space-md);">
+              <p class="scripture-quote" id="stage-quote"></p>
+              <div class="scripture-source" id="stage-source"></div>
+            </div>
+          </div>
+
+          <div class="stage-visual">
+            <div id="stage-svg-host" aria-hidden="true"></div>
+            <p class="stage-caption" id="stage-caption"></p>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <span class="arch-label" id="stage-counter">Stage 1 of 7</span>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="prev-stage-btn" onclick="stepStage(-1)">Previous Stage</button>
+            <button type="button" class="btn-primary" id="next-stage-btn" onclick="stepStage(1)">Next Stage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: After Joshua & Prophet Samuel's Mission -->
+    <section id="crisis" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Chapter I · Crisis &amp; Calling</span>
+          <span>Ibn Jarir &amp; Ibn ‘Asaker</span>
+        </div>
+        <h2 class="section-heading">Sheep Without a Shepherd: Prophet <em>Samuel’s</em> Mission</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            As chronicled by Ibn Jarir and Ibn ‘Asaker, the spiritual condition of the Children of Israel
+            deteriorated sharply in the generations after Joshua. They fell into widespread sin, ignored
+            Allah’s law, and even killed prophets sent to correct them. Yet in battle they continued to
+            carry the <strong>Ark of the Covenant (<em>At-Tabut</em>)</strong>—a sacred relic left behind
+            from the time of Moses and Aaron—trusting that its mere physical presence would bring calm,
+            courage, and victory while their enemies feared its power.
+          </p>
+          <p>
+            When corruption became habitual, external protection vanished. Allah sent the Philistines
+            (the people of Gaza and Askalon) against them. The Israelites were routed, the Ark was
+            captured, their king died on the spot upon hearing the news, and families were driven from
+            their homes with children taken as slaves. Scattered and humiliated, they remained like
+            sheep without a shepherd until Allah sent <strong>Prophet Samuel (<em>Shammil</em>, peace be upon him)</strong>
+            to restore guidance and hope.
+          </p>
+        </div>
+
+        <aside class="scripture-card">
+          <p class="scripture-quote">
+            “He said: ‘Would you then refrain from fighting, if fighting was prescribed for you?’
+            They said: ‘Why should we not fight in Allah’s Way while we have been driven out of our
+            homes and our families have been taken as captives?’”
+          </p>
+          <div class="scripture-source">Surah Al-Baqarah 2:246</div>
+        </aside>
+      </div>
+
+      <div class="split-layout is-balanced">
+        <div class="compare-box">
+          <h3>The People’s Urgent Demand</h3>
+          <ul class="clean-list">
+            <li>Sought a strong king to unite their fractured tribes under a single military banner.</li>
+            <li>Believed they had suffered enough humiliation to endure any sacrifice in battle.</li>
+            <li>Expected a ruler fitting their own social standards: high status, lineage, and wealth.</li>
+          </ul>
+        </div>
+        <div class="compare-box">
+          <h3>Prophet Samuel’s Insight</h3>
+          <ul class="clean-list">
+            <li>Knew the fragility of their resolve when comfort clashes with sacred duty.</li>
+            <li>Warned them directly that once fighting was ordered, most would turn away.</li>
+            <li>Turned to Allah in prayer rather than choosing a king by human popularity.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Appointment of Talut & The Miraculous Return of the Ark -->
+    <section id="appointment" class="narrative-section band-plaster reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Chapter II · Divine Wisdom</span>
+          <span>Surah Al-Baqarah 2:247–248</span>
+        </div>
+        <h2 class="section-heading">From Lost Donkeys to Kingship: The Appointment of <em>Talut</em></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Allah revealed to Samuel that He had already chosen a king—<strong>Talut (Saul)</strong>—and
+            that Saul would come to the prophet on his own. Tall, sturdy, pious, and deeply intelligent,
+            Saul worked quietly with his father on their farm. When several family donkeys went missing,
+            Saul and a servant searched for days without success. Ready to turn back lest his father worry
+            about him and the remaining animals, Saul followed his servant’s suggestion to ask the Prophet
+            Samuel for guidance.
+          </p>
+          <p>
+            Directed by maidens carrying water toward the mountain where a crowd awaited Samuel, Saul
+            immediately recognized the prophet, and Samuel recognized the divinely chosen king. Before
+            Saul could even worry further, Samuel reassured him that the donkeys were already heading back
+            to his father’s farm—and then delivered the astonishing news that Allah had appointed him to
+            unite and defend the Children of Israel. Overwhelmed, Saul protested with genuine humility:
+            he belonged to the tribe of <strong>Benjamin</strong>, the least famous among the tribes of
+            Jacob, and possessed neither wealth nor royal training.
+          </p>
+          <p>
+            When Samuel presented Saul to the elders, they echoed that same worldly skepticism:
+            <em>“How can he be a king over us when we are better fitted than him for the kingdom, and he
+            has not been given enough wealth?”</em> Samuel answered with the timeless standard of Islamic
+            leadership: Allah had chosen him above them and blessed him abundantly in
+            <strong>knowledge (<em>‘ilm</em>) and physical stature (<em>jism</em>)</strong>. Sovereignty
+            belongs to Allah, who grants it to whom He wills.
+          </p>
+        </div>
+
+        <!-- Interactive Sign & Symbol Explorer for the Ark -->
+        <div class="ark-explorer">
+          <div class="badge-brass">Interactive Sign Explorer · At-Tabut</div>
+          <h3 class="subhead" style="margin: 0;">The Miraculous Return of the Ark</h3>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            To silence doubt, the elders demanded a direct sign. Samuel led them outside the city to
+            witness the return of <em>At-Tabut</em>. Select each aspect of the sign below:
+          </p>
+          <div class="ark-tabs" role="tablist" aria-label="Aspects of the Ark sign">
+            <button type="button" class="ark-tab is-selected" onclick="selectArkAspect(0)" id="ark-tab-0">Borne by Angels</button>
+            <button type="button" class="ark-tab" onclick="selectArkAspect(1)" id="ark-tab-1">Sakinah (Peace)</button>
+            <button type="button" class="ark-tab" onclick="selectArkAspect(2)" id="ark-tab-2">Sacred Remnants</button>
+            <button type="button" class="ark-tab" onclick="selectArkAspect(3)" id="ark-tab-3">Proof of Kingship</button>
+          </div>
+          <div class="ark-detail-box" id="ark-detail-panel">
+            <h4 class="subhead" id="ark-detail-title" style="font-size: 1.25rem;"></h4>
+            <p id="ark-detail-body" style="margin: 0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The River Water Test & Discipline -->
+    <section id="river-test" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Chapter III · Obedience Under Strain</span>
+          <span>Surah Al-Baqarah 2:249</span>
+        </div>
+        <h2 class="section-heading">Quality Over Numbers: The <em>River Test</em> of Discipline</h2>
+        <p class="prose-col">
+          Talut knew that an undisciplined multitude collapses in battle. First, he exempted anyone
+          distracted by personal affairs—men building homes, men about to marry, and merchants occupied
+          with business—so only dedicated volunteers marched. Next came a decisive test of self-control
+          at a river along the route: soldiers could not drink freely, except for a single scoop in the
+          hollow of one’s hand.
+        </p>
+      </div>
+
+      <div class="filter-card">
+        <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+          <span>Interactive Attrition Explorer</span>
+          <span>Step Through the Three Filters</span>
+        </div>
+        <h3 class="subhead">How Talut Distilled a Multitude into an Unshakable Remnant</h3>
+        <div class="filter-stage-row" role="tablist" aria-label="Army filtering stages">
+          <button type="button" class="filter-btn is-active" onclick="selectFilterStage(0)" id="filter-btn-0">1. Initial Mobilization</button>
+          <button type="button" class="filter-btn" onclick="selectFilterStage(1)" id="filter-btn-1">2. Worldly Exemptions</button>
+          <button type="button" class="filter-btn" onclick="selectFilterStage(2)" id="filter-btn-2">3. The River Trial</button>
+          <button type="button" class="filter-btn" onclick="selectFilterStage(3)" id="filter-btn-3">4. Sighting Jalut</button>
+        </div>
+
+        <div class="funnel-bars">
+          <div class="funnel-row">
+            <div class="funnel-meta">
+              <span>Willful Volunteers Marching</span>
+              <span id="funnel-val-march">100% — The Entire Levy</span>
+            </div>
+            <div class="funnel-track">
+              <div class="funnel-fill is-focal" id="funnel-bar-march" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-meta">
+              <span>Discharged / Turned Back</span>
+              <span id="funnel-val-lost">0% — No Filter Applied Yet</span>
+            </div>
+            <div class="funnel-track">
+              <div class="funnel-fill" id="funnel-bar-lost" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-meta">
+              <span>Steadfast Core Ready to Fight</span>
+              <span id="funnel-val-core">Untested — Resolve Unknown</span>
+            </div>
+            <div class="funnel-track">
+              <div class="funnel-fill is-emerald" id="funnel-bar-core" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="funnel-insight">
+          <strong id="funnel-insight-title">Stage 1: The Call to Arms</strong>
+          <p id="funnel-insight-text" style="margin: var(--space-xs) 0 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Battle Against Jalut & Young David's Victory -->
+    <section id="goliath" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Chapter IV · Courage &amp; Deliverance</span>
+          <span>Surah Al-Baqarah 2:249–251</span>
+        </div>
+        <h2 class="section-heading">Facing <em>Jalut</em> and Young Dawud’s Victory</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Once across the river, the small Israelite force sighted the enemy on the opposite bank:
+            well-armed, physically imposing, and led by the towering champion <strong>Jalut (Goliath)</strong>,
+            renowned for brute strength. Even among those who had passed the river test, fear divided the
+            ranks. Some despaired aloud, <em>“We have no power on this day against Goliath and his hosts,”</em>
+            and many fled.
+          </p>
+          <p>
+            Yet those who knew with certainty that they would meet their Lord stood firm. Recalling how
+            Allah had repeatedly granted victory to tiny groups over vast empires, they raised a shared
+            supplication as they advanced: <em>“Our Lord! Pour forth on us patience, and make us victorious
+            over the disbelieving people.”</em>
+          </p>
+          <p>
+            From within this steadfast remnant stepped <strong>young Dawud (David, peace be upon him)</strong>.
+            Where seasoned warriors trembled before Jalut’s armor and stature, Dawud met the giant armed
+            with faith rather than fear—slaying Jalut by Allah’s permission (Surah Al-Baqarah 2:251).
+            The Philistine ranks broke and fled, and Allah subsequently honored Dawud with both
+            sovereignty (<em>mulk</em>) and prophetic wisdom (<em>hikmah</em>), demonstrating that divine
+            support outweighs earthly might.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Contrast at the Valley</th>
+                <th>Fainthearted Majority</th>
+                <th>Steadfast Believers &amp; Dawud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Focus of Attention</strong></td>
+                <td>Jalut’s size, armor, and superior numbers</td>
+                <td>Allah’s promise and past deliverances</td>
+              </tr>
+              <tr>
+                <td><strong>River Obedience</strong></td>
+                <td>Indulged thirst beyond one handful</td>
+                <td>Restrained appetite out of loyalty</td>
+              </tr>
+              <tr>
+                <td><strong>Words Spoken</strong></td>
+                <td>“We have no power this day…”</td>
+                <td>“Our Lord! Pour forth on us patience…”</td>
+              </tr>
+              <tr>
+                <td><strong>Outcome</strong></td>
+                <td>Discharged or fled in panic</td>
+                <td>Routed Jalut’s army by Allah’s leave</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Core Spiritual Lessons -->
+    <section id="themes" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Thematic Synthesis</span>
+          <span>Four Enduring Lessons</span>
+        </div>
+        <h2 class="section-heading">Pillars of <em>Faith, Leadership, Humility</em> &amp; Divine Will</h2>
+        <p class="prose-col">
+          Beyond the historical sequence, the chapter of Samuel, Talut, and Dawud serves as a mirror
+          for communities and individuals alike. Expand each pillar to trace how its lesson is anchored
+          directly in the narrative.
+        </p>
+      </div>
+
+      <div class="themes-grid">
+        <article class="theme-card">
+          <div>
+            <div class="badge-emerald" style="margin-bottom: var(--space-sm);">01 · Faith &amp; Patience</div>
+            <h3 class="subhead">Victory Belongs to Obedience, Not Relics</h3>
+            <p>
+              The Israelites initially treated <em>At-Tabut</em> as a guarantee of victory even while
+              breaking Allah’s commands. Only when faith was paired with patience (<em>sabr</em>) and
+              certainty of meeting Allah did a tiny force prevail.
+            </p>
+          </div>
+          <button type="button" class="theme-toggle" onclick="toggleThemeDetail(0)" aria-expanded="false" id="theme-btn-0">
+            Connect to the Narrative
+          </button>
+          <div class="theme-evidence" id="theme-ev-0" hidden>
+            <strong>Textual Anchor:</strong> After neglecting Allah’s law, the Ark did not prevent defeat at Gaza and Askalon. Later, without trusting in numbers, the patient remnant prayed for <em>sabr</em> before engaging Jalut (2:250).
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <div>
+            <div class="badge-brass" style="margin-bottom: var(--space-sm);">02 · Leadership</div>
+            <h3 class="subhead">Character &amp; Knowledge Outrank Wealth</h3>
+            <p>
+              True authority is not measured by aristocratic lineage or treasury size. Allah chose Talut
+              because He endowed him with sound knowledge, piety, and the physical vigor needed to
+              unite a broken people.
+            </p>
+          </div>
+          <button type="button" class="theme-toggle" onclick="toggleThemeDetail(1)" aria-expanded="false" id="theme-btn-1">
+            Connect to the Narrative
+          </button>
+          <div class="theme-evidence" id="theme-ev-1" hidden>
+            <strong>Textual Anchor:</strong> When the elders objected that Talut lacked wealth, Samuel replied: <em>“Verily, Allah has chosen him above you and has increased him abundantly in knowledge and stature”</em> (2:247).
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <div>
+            <div class="badge-emerald" style="margin-bottom: var(--space-sm);">03 · Humility</div>
+            <h3 class="subhead">Reluctance to Rule &amp; Self-Restraint</h3>
+            <p>
+              Those most worthy of trust rarely chase power. Talut saw himself as an ordinary farmer
+              from the smallest tribe, and his soldiers proved their inner nobility not by boasting,
+              but by obeying a simple limit at a stream.
+            </p>
+          </div>
+          <button type="button" class="theme-toggle" onclick="toggleThemeDetail(2)" aria-expanded="false" id="theme-btn-2">
+            Connect to the Narrative
+          </button>
+          <div class="theme-evidence" id="theme-ev-2" hidden>
+            <strong>Textual Anchor:</strong> Talut protested that Benjamin was the least famous tribe of Jacob; later, Dawud stepped out as a modest youth trusting Allah rather than royal armor.
+          </div>
+        </article>
+
+        <article class="theme-card">
+          <div>
+            <div class="badge-brass" style="margin-bottom: var(--space-sm);">04 · Divine Will</div>
+            <h3 class="subhead">Unseen Mercy Behind Ordinary Steps</h3>
+            <p>
+              Allah weaves deliverance through ordinary events. Searching for stray donkeys led Talut
+              straight to a prophet and a throne, while angels carried back the lost Ark as an unmistakable
+              seal of divine choreography.
+            </p>
+          </div>
+          <button type="button" class="theme-toggle" onclick="toggleThemeDetail(3)" aria-expanded="false" id="theme-btn-3">
+            Connect to the Narrative
+          </button>
+          <div class="theme-evidence" id="theme-ev-3" hidden>
+            <strong>Textual Anchor:</strong> Saul was ready to turn home empty-handed when his servant urged him to visit Samuel—where Allah’s plan for Israel’s renewal was already waiting.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Interactive Knowledge-Check Quiz -->
+    <section id="quiz" class="narrative-section reveal-item">
+      <div>
+        <div class="kicker-row">
+          <span>Interactive Assessment</span>
+          <span>Eight Chapter Questions</span>
+        </div>
+        <h2 class="section-heading">Knowledge Check: <em>Test Your Understanding</em></h2>
+        <p class="prose-col">
+          Verify your grasp of the historical sequence, Quranic principles, and thematic lessons.
+          Immediate explanations accompany every response.
+        </p>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-topbar">
+          <span class="badge-emerald" id="quiz-progress-label">Question 1 of 8</span>
+          <span class="arch-label" id="quiz-score-label">Score: 0 / 0</span>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 12.5%;"></div>
+        </div>
+
+        <div id="quiz-active-view">
+          <h3 class="quiz-question" id="quiz-q-text"></h3>
+          <div class="quiz-options" id="quiz-options-list"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box" hidden>
+            <strong id="quiz-feedback-heading"></strong>
+            <p id="quiz-feedback-text" style="margin: var(--space-xs) 0 0;"></p>
+          </div>
+          <div class="stage-controls" style="margin-top: 0;">
+            <span class="arch-label" id="quiz-category-tag"></span>
+            <button type="button" class="btn-primary" id="quiz-next-btn" onclick="advanceQuiz()" disabled>
+              Next Question
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" class="quiz-summary" hidden>
+          <div class="badge-emerald" id="summary-badge">Assessment Complete</div>
+          <h3 class="section-heading" id="summary-score-heading" style="margin-bottom: 0;"></h3>
+          <p class="prose-col" id="summary-message"></p>
+          <button type="button" class="btn-primary" onclick="restartQuiz()">Retake Knowledge Check</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="guide-footer">
+      <span>Sources: Classical Islamic chronicles (Ibn Jarir, Ibn ‘Asaker) and Surah Al-Baqarah (2:246–251).</span>
+      <span>Interactive Study Guide · Samuel, Saul, and the Ark of the Covenant</span>
+    </footer>
+  </main>
+
+  <script>
+    const STAGES = [
+      {
+        badge: `Beat 01 · State After Joshua`,
+        title: `Spiritual Decline and Capture of the Ark`,
+        summary: `After Joshua’s era, the Children of Israel grew neglectful of Allah’s law and even killed prophets. Though they still carried the Ark of the Covenant (At-Tabut) into war for courage and blessing, their disobedience cost them divine protection. Defeated by the Philistines of Gaza and Askalon, they lost the Ark, their king died on the spot, and their children were enslaved.`,
+        quote: `“Gradually the Israelites started to ignore Allah’s law; evil habits became part of their lives. Allah sent upon them an enemy, the Philistines, who defeated the Israelites, captured their Ark, drove them out of their homes…”`,
+        source: `Historical Chronicle · Ibn ‘Asaker & Ibn Jarir`,
+        caption: `The captured wooden Ark symbolized a community that relied on a relic while abandoning obedience.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="48" y="48" width="124" height="66" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M40 48H180L170 34H50L40 48Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="36" y1="74" x2="184" y2="74" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="36" y1="88" x2="184" y2="88" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M98 60L122 98M122 60L98 98" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+          <circle cx="110" cy="128" r="3" fill="var(--secondary)"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 02 · Prophet Samuel Arrives`,
+        title: `“Appoint for Us a King” and Samuel’s Warning`,
+        summary: `Scattered like sheep without a shepherd, the Israelites received Prophet Samuel (Shammil, pbuh). The elders asked him to appoint a king under whose banner they could unite and reclaim their families. Samuel warned them that when fighting was actually commanded, many would shrink back—yet they insisted they had endured enough humiliation.`,
+        quote: `“He said: ‘Would you then refrain from fighting, if fighting was prescribed for you?’ They said: ‘Why should we not fight in Allah’s Way while we have been driven out of our homes…’”`,
+        source: `Surah Al-Baqarah 2:246`,
+        caption: `Samuel prayed for divine guidance rather than bowing to tribal politics.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 24V126" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M110 24C110 14 126 14 126 26C126 36 114 40 110 42" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="66" cy="96" r="14" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="154" cy="96" r="14" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M48 126C48 114 84 114 84 126" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M136 126C136 114 172 114 172 126" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 03 · Divine Calling`,
+        title: `Lost Donkeys Lead Talut to Kingship`,
+        summary: `Allah revealed that He had chosen Talut (Saul)—a tall, sturdy, pious, and wise young man working his father’s farm. While searching with his servant for missing donkeys, Saul climbed the mountain to consult Samuel. Samuel told him the donkeys were already returning home, and announced that Allah had appointed him king. Saul humbly protested his modest tribe (Benjamin) and lack of wealth.`,
+        quote: `“Verily, Allah has chosen him above you and has increased him abundantly in knowledge and stature. And Allah grants His Kingdom to whom He wills.”`,
+        source: `Surah Al-Baqarah 2:247`,
+        caption: `Divine leadership rests on knowledge and integrity, not inherited wealth.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M34 122L88 54L130 92L162 44L194 122H34Z" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M88 32L95 42L107 44L98 52L100 64L88 58L76 64L78 52L69 44L81 42L88 32Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="162" cy="28" r="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 04 · The Miraculous Sign`,
+        title: `At-Tabut Returns Borne by Angels`,
+        summary: `When the Israelite elders demanded proof of Saul’s appointment, Samuel led them outside the city. Before their eyes, angels carried the Ark of the Covenant (At-Tabut) back to them—bringing Sakinah (tranquility and reassurance) from their Lord and sacred remnants left behind by Moses and Aaron.`,
+        quote: `“Verily! The sign of His Kingdom is that there shall come to you At-Tabut (a wooden box), wherein is Sakinah (peace and reassurance) from your Lord… carried by the angels.”`,
+        source: `Surah Al-Baqarah 2:248`,
+        caption: `Sakinah calmed fractured hearts and confirmed Talut’s authority without dispute.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 52C52 30 78 34 86 58C72 64 52 64 36 52Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M184 52C168 30 142 34 134 58C148 64 168 64 184 52Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <rect x="68" y="54" width="84" height="48" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M62 54H158L150 42H70L62 54Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M84 118C98 124 122 124 136 118" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 05 · The Filter of Obedience`,
+        title: `Exemptions and the River Water Test`,
+        summary: `Talut first excused men distracted by building houses, imminent marriage, or business. Then, marching through thirst, he warned his army that Allah would test them at a river: anyone who drank freely was not with him—only those who refrained or took a single scoop in the hollow of a hand. Most drank deeply and were discharged; only a disciplined few remained.`,
+        quote: `“Verily! Allah will try you by a river. So whoever drinks thereof, he is not of me, and whoever tastes it not, he is of me, except him who takes thereof in the hollow of his hand.”`,
+        source: `Surah Al-Baqarah 2:249`,
+        caption: `Self-restraint at the river proved who could endure the greater test of battle.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 92C56 76 88 108 120 92C152 76 176 104 196 92" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M24 110C56 94 88 126 120 110C152 94 176 122 196 110" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          <path d="M86 48C86 64 98 72 110 72C122 72 134 64 134 48" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="110" cy="40" r="6" fill="var(--tertiary)"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 06 · On the Opposite Bank`,
+        title: `Facing Jalut (Goliath) with Prayer`,
+        summary: `Crossing the river, the small force beheld Goliath’s towering, heavily armed ranks. Some panicked and cried out that they stood no chance; many fled. Yet those certain of meeting Allah reminded everyone how often a small group defeats a mighty host by Allah’s leave, praying for patience and victory.`,
+        quote: `“How often a small group overcame a mighty host by Allah’s Leave? And Allah is with As-Sabirin (the patient ones)… Our Lord! Pour forth on us patience and make us victorious…”`,
+        source: `Surah Al-Baqarah 2:249–250`,
+        caption: `When human strength appears small, certainty and patience unlock divine aid.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="134" y="34" width="46" height="82" rx="8" fill="var(--surface-container-high)" stroke="var(--data-4)" stroke-width="2.5"/>
+          <circle cx="58" cy="94" r="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="84" cy="94" r="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M106 80L122 80" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M116 74L122 80L116 86" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        badge: `Beat 07 · Courage & Sovereignty`,
+        title: `Young Dawud Slays Jalut by Allah’s Leave`,
+        summary: `As the two armies confronted each other, young David (Dawud, pbuh) stepped forward from Talut’s faithful band. Unintimidated by Jalut’s armor or brute stature, Dawud defeated the giant champion by Allah’s permission. The Philistines routed, and Allah later granted Dawud both sovereignty and prophetic wisdom.`,
+        quote: `“So they defeated them by Allah’s Leave, and Dawud (David) killed Jalut (Goliath), and Allah gave him [Dawud] the kingdom and Al-Hikmah (prophethood/wisdom)…”`,
+        source: `Surah Al-Baqarah 2:251`,
+        caption: `Courage rooted in trust in Allah transforms a humble youth into a historic deliverer.`,
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 24L138 66L110 124L82 66L110 24Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="110" cy="64" r="11" fill="var(--tertiary)" opacity="0.9"/>
+          <path d="M52 114L168 114" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    const ARK_ASPECTS = [
+      {
+        title: `Carried by Angels Before Their Eyes`,
+        body: `Instead of arriving through military reconquest or human negotiation, the wooden Ark was visibly borne through the air by angels outside the city. Every tribal elder who questioned Saul’s humble background witnessed an undeniable heavenly seal.`
+      },
+      {
+        title: `Sakinah: Peace and Reassurance`,
+        body: `Within At-Tabut was Sakinah—deep tranquility and spiritual reassurance from Allah. For a displaced, demoralized nation grieving lost homes and enslaved children, Sakinah healed panic and restored moral courage.`
+      },
+      {
+        title: `Relics Left by Moses and Aaron`,
+        body: `The Ark preserved cherished remnants from the households of Musa (Moses) and Harun (Aaron)—connecting the present generation back to their prophetic covenant and reminding them that victory flows from faithfulness to that legacy.`
+      },
+      {
+        title: `A Sign of Kingdom for Those Who Believe`,
+        body: `Prophet Samuel explicitly framed the Ark’s return as “a sign for you if you are indeed believers” (2:248). The sign did not replace obedience; rather, it removed all excuses for doubting Talut’s divinely mandated leadership.`
+      }
+    ];
+
+    const FILTER_STAGES = [
+      {
+        marchWidth: `100%`,
+        marchLabel: `100% — The Entire Levy`,
+        lostWidth: `0%`,
+        lostLabel: `0% — No Filter Applied Yet`,
+        coreWidth: `100%`,
+        coreLabel: `Untested — Resolve Unknown`,
+        title: `Stage 1: Initial Mobilization`,
+        text: `Following the Ark’s miraculous return, a vast army gathered under Talut’s banner. On paper, numbers appeared impressive—yet Prophet Samuel had already warned that enthusiasm easily fades when real hardship arrives.`
+      },
+      {
+        marchWidth: `76%`,
+        marchLabel: `Committed Volunteers Only`,
+        lostWidth: `24%`,
+        lostLabel: `Excused (Home, Marriage, Trade)`,
+        coreWidth: `76%`,
+        coreLabel: `Unencumbered — Still Untested`,
+        title: `Stage 2: Exemption of Worldly Ties`,
+        text: `With wise leadership, Talut ordered men building homes, about to marry, or occupied with business not to march. Divided hearts weaken a frontline; he wanted soldiers free of pressing domestic distractions.`
+      },
+      {
+        marchWidth: `22%`,
+        marchLabel: `Small Obedient Remnant`,
+        lostWidth: `78%`,
+        lostLabel: `Majority Discharged at River`,
+        coreWidth: `22%`,
+        coreLabel: `Disciplined — Proven Loyalty`,
+        title: `Stage 3: The River Water Test (Surah 2:249)`,
+        text: `Thirsty on the march, the army reached a river with a strict command: do not drink freely, taking at most one scoop in the hollow of the hand. The overwhelming majority drank deeply and were discharged. Talut preferred a small band of faithful, self-controlled men over a huge, unreliable crowd.`
+      },
+      {
+        marchWidth: `14%`,
+        marchLabel: `Final Faithful Core`,
+        lostWidth: `86%`,
+        lostLabel: `Discharged + Fled on Sighting Jalut`,
+        coreWidth: `14%`,
+        coreLabel: `Certain of Meeting Allah`,
+        title: `Stage 4: Sighting Goliath’s Forces`,
+        text: `Even after crossing the river, the sight of Jalut’s heavily armed host caused many to despair and flee. Only those certain of meeting their Lord stood fast—raising the prayer for patience and witnessing Dawud’s triumph.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        category: `Crisis & Samuel’s Mission`,
+        question: `According to Ibn Jarir and Ibn ‘Asaker, what was the root cause of the Israelites’ defeat and loss of the Ark of the Covenant at Gaza and Askalon?`,
+        options: [
+          `They lacked iron weapons and chariots compared to the Philistines.`,
+          `They ignored Allah’s law, committed sins, and relied on the Ark as a talisman while living in disobedience.`,
+          `They had too many tribes competing for trade routes.`,
+          `Prophet Samuel refused to pray for their protection.`
+        ],
+        correct: 1,
+        explanation: `While the Israelites carried the Ark into battle hoping for automatic protection, they ignored Allah’s commandments and even killed prophets. When evil habits became entrenched, Allah withdrew their victory.`
+      },
+      {
+        category: `Israel’s Request`,
+        question: `What caution did Prophet Samuel express when the Israelites asked him to appoint a king to lead them in war?`,
+        options: [
+          `He warned that when fighting was actually ordered, they might turn away and refuse.`,
+          `He told them that kingship was forbidden to the Children of Israel.`,
+          `He insisted that only a prophet from the tribe of Levi could lead an army.`,
+          `He asked them to wait forty years before mobilizing.`
+        ],
+        correct: 0,
+        explanation: `In Surah Al-Baqarah 2:246 and the historical chronicle, Samuel asked: “Would you then refrain from fighting, if fighting was prescribed for you?”—foreseeing that most would turn back when tested.`
+      },
+      {
+        category: `Saul’s Calling & Humility`,
+        question: `What errand led Talut (Saul) to meet Prophet Samuel, and why did Saul initially protest his appointment?`,
+        options: [
+          `He was collecting taxes; he protested that he was too young to command elders.`,
+          `He was searching for his father’s lost donkeys; he protested that he came from Benjamin, the least famous tribe, and lacked wealth or leadership training.`,
+          `He was fleeing Philistine soldiers; he protested that he had no sword.`,
+          `He was delivering water to the mountain; he protested that his older brother deserved the throne.`
+        ],
+        correct: 1,
+        explanation: `Saul and his servant traveled for days looking for lost donkeys before visiting Samuel on the mountain. When chosen as king, Saul humbly pointed out his modest tribal lineage (Benjamin) and lack of wealth.`
+      },
+      {
+        category: `Criteria of Leadership`,
+        question: `When the Israelite elders objected that Talut lacked wealth, what two qualities did Samuel cite as Allah’s basis for choosing him (Surah 2:247)?`,
+        options: [
+          `Royal ancestry and military alliances`,
+          `Abundant knowledge (‘ilm) and physical stature (jism)`,
+          `Eloquent poetry and commercial success`,
+          `Ownership of land and large herds`
+        ],
+        correct: 1,
+        explanation: `Surah Al-Baqarah 2:247 states: “Verily, Allah has chosen him above you and has increased him abundantly in knowledge and stature.” True leadership depends on capability, wisdom, and integrity—not wealth.`
+      },
+      {
+        category: `The Sign of At-Tabut`,
+        question: `How did Allah confirm Talut’s kingship to the skeptical elders outside the city (Surah 2:248)?`,
+        options: [
+          `A river parted before Talut’s staff.`,
+          `Angels carried back At-Tabut (the Ark), bringing Sakinah (peace and reassurance) and relics left by Moses and Aaron.`,
+          `Thunder struck the Philistine camp in Gaza.`,
+          `Golden crowns appeared upon the heads of the twelve tribal leaders.`
+        ],
+        correct: 1,
+        explanation: `The unmistakable sign of Talut’s kingdom was the miraculous return of At-Tabut borne by angels, filled with Sakinah (calm and reassurance) and remnants from the households of Musa and Harun.`
+      },
+      {
+        category: `Discipline & Exemptions`,
+        question: `Before the river test, whom did Talut excuse from joining his army?`,
+        options: [
+          `Anyone over thirty years of age`,
+          `Men building homes, men about to be married, and those occupied with business`,
+          `Farmers from the tribe of Benjamin`,
+          `All soldiers who had lost relatives in previous battles`
+        ],
+        correct: 1,
+        explanation: `Talut knew distracted soldiers cannot fight wholeheartedly, so he excused men preoccupied with building homes, impending marriage, or business affairs—valuing commitment over headcount.`
+      },
+      {
+        category: `The River Test`,
+        question: `What was the exact exception permitted during Talut’s river water test (Surah 2:249)?`,
+        options: [
+          `Soldiers could fill one waterskin for the next day’s march.`,
+          `Only commanders were allowed to drink freely.`,
+          `Soldiers could take only a single scoop in the hollow of one’s hand.`,
+          `Drinking was permitted only after sunset.`
+        ],
+        correct: 2,
+        explanation: `Talut declared: “Whoever drinks thereof is not of me, and whoever tastes it not is of me, except him who takes thereof in the hollow of his hand.” Those who drank freely were discharged for indiscipline.`
+      },
+      {
+        category: `Jalut, Dawud & Faith`,
+        question: `What mindset enabled the steadfast remnant—and young Dawud (David)—to overcome Jalut’s mighty army?`,
+        options: [
+          `They relied on superior armor captured from Gaza.`,
+          `They held certainty of meeting Allah, remembered that small groups overcome mighty hosts by Allah’s leave, prayed for patience, and Dawud stepped forward with courage.`,
+          `They waited for the angels to fight the entire battle alone.`,
+          `They negotiated a tribute with Jalut before retreating.`
+        ],
+        correct: 1,
+        explanation: `Those certain of meeting their Lord recalled how small faithful groups defeat vast armies by Allah’s permission, invoked Allah for patience (sabr) and victory (2:250), and witnessed young Dawud slay Jalut by Allah’s leave (2:251).`
+      }
+    ];
+
+    let currentStage = 0;
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnsweredCount = 0;
+    let currentQuestionAnswered = false;
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectStage(index) {
+      if (index < 0 || index >= STAGES.length) return;
+      currentStage = index;
+      const stage = STAGES[index];
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const btn = document.getElementById(`stage-tab-${i}`);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      const badge = document.getElementById('stage-badge');
+      const title = document.getElementById('stage-title');
+      const summary = document.getElementById('stage-summary');
+      const quote = document.getElementById('stage-quote');
+      const source = document.getElementById('stage-source');
+      const svgHost = document.getElementById('stage-svg-host');
+      const caption = document.getElementById('stage-caption');
+      const counter = document.getElementById('stage-counter');
+      const prevBtn = document.getElementById('prev-stage-btn');
+      const nextBtn = document.getElementById('next-stage-btn');
+
+      if (badge) badge.textContent = stage.badge;
+      if (title) title.textContent = stage.title;
+      if (summary) summary.textContent = stage.summary;
+      if (quote) quote.textContent = stage.quote;
+      if (source) source.textContent = stage.source;
+      if (svgHost) svgHost.innerHTML = stage.svg;
+      if (caption) caption.textContent = stage.caption;
+      if (counter) counter.textContent = `Stage ${index + 1} of ${STAGES.length}`;
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === STAGES.length - 1;
+    }
+
+    function stepStage(delta) {
+      selectStage(currentStage + delta);
+    }
+
+    function selectArkAspect(index) {
+      if (index < 0 || index >= ARK_ASPECTS.length) return;
+      for (let i = 0; i < ARK_ASPECTS.length; i++) {
+        const tab = document.getElementById(`ark-tab-${i}`);
+        if (tab) {
+          if (i === index) {
+            tab.classList.add('is-selected');
+          } else {
+            tab.classList.remove('is-selected');
+          }
+        }
+      }
+      const title = document.getElementById('ark-detail-title');
+      const body = document.getElementById('ark-detail-body');
+      if (title) title.textContent = ARK_ASPECTS[index].title;
+      if (body) body.textContent = ARK_ASPECTS[index].body;
+    }
+
+    function selectFilterStage(index) {
+      if (index < 0 || index >= FILTER_STAGES.length) return;
+      const data = FILTER_STAGES[index];
+
+      for (let i = 0; i < FILTER_STAGES.length; i++) {
+        const btn = document.getElementById(`filter-btn-${i}`);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      const mBar = document.getElementById('funnel-bar-march');
+      const mVal = document.getElementById('funnel-val-march');
+      const lBar = document.getElementById('funnel-bar-lost');
+      const lVal = document.getElementById('funnel-val-lost');
+      const cBar = document.getElementById('funnel-bar-core');
+      const cVal = document.getElementById('funnel-val-core');
+      const iTitle = document.getElementById('funnel-insight-title');
+      const iText = document.getElementById('funnel-insight-text');
+
+      if (mBar) mBar.style.width = data.marchWidth;
+      if (mVal) mVal.textContent = data.marchLabel;
+      if (lBar) lBar.style.width = data.lostWidth;
+      if (lVal) lVal.textContent = data.lostLabel;
+      if (cBar) cBar.style.width = data.coreWidth;
+      if (cVal) cVal.textContent = data.coreLabel;
+      if (iTitle) iTitle.textContent = data.title;
+      if (iText) iText.textContent = data.text;
+    }
+
+    function toggleThemeDetail(index) {
+      const ev = document.getElementById(`theme-ev-${index}`);
+      const btn = document.getElementById(`theme-btn-${index}`);
+      if (!ev || !btn) return;
+      const isHidden = ev.hasAttribute('hidden');
+      if (isHidden) {
+        ev.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = `Hide Narrative Anchor`;
+      } else {
+        ev.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = `Connect to the Narrative`;
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      currentQuestionAnswered = false;
+
+      const activeView = document.getElementById('quiz-active-view');
+      const summaryView = document.getElementById('quiz-summary-view');
+      if (activeView) activeView.removeAttribute('hidden');
+      if (summaryView) summaryView.setAttribute('hidden', '');
+
+      const progressLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const qText = document.getElementById('quiz-q-text');
+      const optsList = document.getElementById('quiz-options-list');
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const catTag = document.getElementById('quiz-category-tag');
+
+      if (progressLabel) progressLabel.textContent = `Question ${currentQuizIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (scoreLabel) scoreLabel.textContent = `Score: ${quizScore} / ${quizAnsweredCount}`;
+      if (progressBar) {
+        const pct = ((currentQuizIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+        progressBar.style.width = `${pct}%`;
+      }
+      if (qText) qText.textContent = q.question;
+      if (catTag) catTag.textContent = q.category;
+      if (feedbackBox) {
+        feedbackBox.setAttribute('hidden', '');
+        feedbackBox.classList.remove('is-correct', 'is-wrong');
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = currentQuizIdx === QUIZ_QUESTIONS.length - 1 ? `View Results` : `Next Question`;
+      }
+
+      if (optsList) {
+        optsList.innerHTML = '';
+        const letters = [`A`, `B`, `C`, `D`];
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.onclick = function () { selectQuizOption(idx); };
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = letters[idx];
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optsList.appendChild(btn);
+        });
+      }
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (currentQuestionAnswered) return;
+      currentQuestionAnswered = true;
+      quizAnsweredCount += 1;
+
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      const isCorrect = selectedIdx === q.correct;
+      if (isCorrect) quizScore += 1;
+
+      const optsList = document.getElementById('quiz-options-list');
+      if (optsList) {
+        const buttons = optsList.querySelectorAll('.quiz-opt');
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.correct) {
+            btn.classList.add('is-correct');
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add('is-wrong');
+          }
+        });
+      }
+
+      const scoreLabel = document.getElementById('quiz-score-label');
+      if (scoreLabel) scoreLabel.textContent = `Score: ${quizScore} / ${quizAnsweredCount}`;
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const feedbackHeading = document.getElementById('quiz-feedback-heading');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (feedbackBox) {
+        feedbackBox.removeAttribute('hidden');
+        feedbackBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      }
+      if (feedbackHeading) {
+        feedbackHeading.textContent = isCorrect ? `Correct Answer` : `Not Quite — Review the Narrative`;
+      }
+      if (feedbackText) feedbackText.textContent = q.explanation;
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function advanceQuiz() {
+      if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+        currentQuizIdx += 1;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      const activeView = document.getElementById('quiz-active-view');
+      const summaryView = document.getElementById('quiz-summary-view');
+      const scoreHeading = document.getElementById('summary-score-heading');
+      const summaryMessage = document.getElementById('summary-message');
+      const summaryBadge = document.getElementById('summary-badge');
+
+      if (activeView) activeView.setAttribute('hidden', '');
+      if (summaryView) summaryView.removeAttribute('hidden');
+
+      const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+      if (scoreHeading) scoreHeading.textContent = `${quizScore} out of ${QUIZ_QUESTIONS.length} Correct (${pct}%)`;
+      if (summaryBadge) {
+        summaryBadge.textContent = pct >= 75 ? `Strong Mastery` : `Keep Exploring`;
+      }
+      if (summaryMessage) {
+        if (pct === 100) {
+          summaryMessage.textContent = `Excellent command of the chapter—from Samuel’s calling and Talut’s appointment to the river discipline test and Dawud’s victory over Jalut.`;
+        } else if (pct >= 75) {
+          summaryMessage.textContent = `Solid understanding of the chronological events and core lessons. Revisit any thematic pillars above to sharpen the finer details.`;
+        } else {
+          summaryMessage.textContent = `Good start. Step back through the Chronological Explorer and River Test module above, then retake the quiz to reinforce each milestone.`;
+        }
+      }
+    }
+
+    function restartQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      quizAnsweredCount = 0;
+      renderQuizQuestion();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectStage(0);
+      selectArkAspect(0);
+      selectFilterStage(0);
+      renderQuizQuestion();
+
+      const revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealItems.forEach(function (item) {
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach(function (item) {
+          item.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

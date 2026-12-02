@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Prophet Salih and the She-Camel of Thamud — Interactive Study Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --button-outline: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e6;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      max-width: 64ch;
+      margin: var(--space-lg) auto 0;
+      color: var(--on-surface-variant);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .prose:last-child { margin-bottom: 0; }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige emerald badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero-section {
+      text-align: center;
+      padding-top: var(--space-md);
+    }
+    .hero-section .kicker-row {
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    /* Riad arch metric & chapter cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.08;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Mastery Progress Strip */
+    .study-bar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      text-align: left;
+    }
+    .study-bar-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+    .study-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .study-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--button-outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    /* Major Section Layout */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .check-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-toggle:hover { background: var(--surface-container-high); }
+    .check-toggle[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    /* Asymmetric Split Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .panel-highlighted {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Scripture / Quote Block */
+    .quran-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quran-quote blockquote {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .quran-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Lineage Strip */
+    .lineage-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .lineage-node {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .lineage-node.is-anchor {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      color: var(--on-primary-container);
+    }
+    .lineage-arrow {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Interactive Selector / Stepper Controls */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .pill-btn[aria-selected="true"],
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Illustration Frame */
+    .viz-frame {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .viz-frame svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 540px) {
+      .card-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Role & Sequence Cards */
+    .actor-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .actor-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .actor-name {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* 3-Day Timeline Bar */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .day-btn {
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .day-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .day-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow);
+    }
+    .day-btn-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .day-btn-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead tr {
+      background: var(--surface-container);
+    }
+    th {
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .tabular-ref {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Quiz & Mastery Studio */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feedback-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--tertiary-container);
+      border-left: 3px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      border-left: 3px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-lg);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .section-band, .quiz-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .study-bar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #5: Prophet Salih (AS) &amp; Thamud (The Miraculous Sign) — The stone-carving tribe of Thamud demanded a sign, received the miraculous She-Camel of Allah, defied the covenant of shared water, and faced the Blast. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/5.html">
+  <meta property="og:title" content="Stories of the Prophets #5: Prophet Salih (AS) &amp; Thamud | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #5: Prophet Salih (AS) &amp; Thamud (The Miraculous Sign) — The stone-carving tribe of Thamud demanded a sign, received the miraculous She-Camel of Allah, defied the covenant of shared water, and faced the Blast. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/5.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #5 — Prophet Salih (AS) & Thamud","description":"Interactive study companion for Stories of the Prophets #5: Prophet Salih (AS) & Thamud (The Miraculous Sign) — The stone-carving tribe of Thamud demanded a sign, received the miraculous She-Camel of Allah, defied the covenant of shared water, and faced the Blast. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/5.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p5';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-5.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (5/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="4.html" title="Prophet Hud (AS) &amp; ’Ad">&#8592; #4</a>
+    <a class="mi-sb-btn" href="6.html" title="Prophet Ibrahim — Abraham (AS)">#6 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="kicker-row">
+        <span class="kicker">Chapter 5 · Interactive Narrative &amp; Mastery Guide</span>
+        <span class="badge-emerald">Al-Hijr · Stories of the Prophets</span>
+      </div>
+
+      <h1 class="title">Prophet Salih and the <em>She-Camel</em> of Thamud</h1>
+
+      <div class="ornament-rule" aria-hidden="true">◆ Prosperity · Sign · Conspiracy · Reckoning ◆</div>
+
+      <p class="hero-lede">
+        After the destruction of the people of Ad, the tribe of Thamud rose to power in the rocky tract of Al-Hijr—erecting palaces across the plains and carving homes into the mountains. When Prophet Salih called them back to monotheism, they demanded an unmistakable miracle from solid stone, sealed their own vow, and ultimately brought ruin upon themselves within three days of defiance.
+      </p>
+
+      <nav class="arch-grid" aria-label="Chapter Pillars">
+        <a href="#act-1" class="arch-card">
+          <span class="arch-label">Act I · Context</span>
+          <span class="arch-value">Ad → Thamud</span>
+          <span class="arch-caption">Plains &amp; mountain dwellings</span>
+        </a>
+        <a href="#act-2" class="arch-card is-featured">
+          <span class="arch-label">Act II · The Sign</span>
+          <span class="arch-value">10 Months</span>
+          <span class="arch-caption">Pregnant camel from split rock</span>
+        </a>
+        <a href="#act-3" class="arch-card">
+          <span class="arch-label">Act III · Conspiracy</span>
+          <span class="arch-value">9 Plotters</span>
+          <span class="arch-caption">Masrai, Qudar &amp; seven allies</span>
+        </a>
+        <a href="#act-4" class="arch-card">
+          <span class="arch-label">Act IV · Reckoning</span>
+          <span class="arch-value">3 Days</span>
+          <span class="arch-caption">Respite before the quake</span>
+        </a>
+      </nav>
+
+      <!-- Mastery Progress Strip -->
+      <div class="study-bar" role="region" aria-label="Study Mastery Progress">
+        <div class="study-bar-info">
+          <div class="study-bar-meta">
+            <span id="mastery-summary-label">Study Progress: 0 of 5 Acts Completed · Quiz 0/8</span>
+            <span id="mastery-percent" class="badge-terracotta">0% Mastered</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-progress-fill"></div>
+          </div>
+        </div>
+        <div class="study-bar-actions">
+          <a href="#mastery-studio" class="btn btn-primary">Open Mastery Quiz</a>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACT I: BACKGROUND OF THAMUD & SALIH'S CALL -->
+    <section id="act-1" class="narrative-section reveal">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Act I · Rise of Thamud &amp; Prophetic Call</p>
+          <h2 class="section-heading">Material Wealth Rose While <em>Virtue</em> Collapsed</h2>
+        </div>
+        <button type="button" class="check-toggle" id="btn-complete-act1" aria-pressed="false" onclick="toggleActComplete('act1', this)">
+          Mark Act I Read
+        </button>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            Following the destruction of the people of Ad, the tribe of <strong>Thamud</strong> succeeded them in power and glory. Like Ad before them, they possessed remarkable architectural skill: building vast palaces across the flat plains and carving intricate homes directly into the hills and mountains of Al-Hijr.
+          </p>
+          <p class="prose">
+            Yet as material wealth increased, moral restraint eroded. Idol-worship returned, evil rulers entrenched tyranny and oppression, and the community drifted far from gratitude for Allah's favors. Into this society Allah sent <strong>Salih (PBUH)</strong>, one of their own kinsmen—already widely admired for his wisdom, purity, and goodness before revelation arrived.
+          </p>
+
+          <div class="quran-quote">
+            <blockquote>“O my people! Worship Allah, you have no other Ilah (god) but Him.”</blockquote>
+            <cite>Quran · Surah Hud (11:61) &amp; Al-A'raf (7:73)</cite>
+          </div>
+
+          <p class="prose">
+            While a small group—often counted weak by the arrogant elite—accepted Salih's message, the majority clung blindly to ancestral custom with no reason, proof, or reflection. They accused him of being charmed and harmed him with words and deeds, dividing the city into two quarreling parties: believers and disbelievers.
+          </p>
+        </div>
+
+        <aside class="panel" aria-label="Prophet Salih Lineage and Argument Contrast">
+          <p class="kicker">Lineage &amp; Standing</p>
+          <h3 class="subhead">From Salih Back to Prophet Noah</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+            The source traces Salih's ancestry across eight named generations, underscoring that he was an honored insider among Thamud—not a stranger:
+          </p>
+          <ol class="lineage-list" aria-label="Salih's lineage">
+            <li class="lineage-node is-anchor">Salih (PBUH)</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Ubeid</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Maseh</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Ubeid</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Hader</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Thamud</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Ather</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node">Eram</li>
+            <li class="lineage-arrow" aria-hidden="true">→</li>
+            <li class="lineage-node is-anchor">Noah</li>
+          </ol>
+
+          <div class="ornament-rule" aria-hidden="true">◆ The Core Tension ◆</div>
+
+          <p class="kicker">Interactive Perspective Compare</p>
+          <div class="pill-group" role="tablist" aria-label="Compare Thamud and Salih positions">
+            <button type="button" class="pill-btn is-active" id="tab-elders" role="tab" aria-selected="true" onclick="selectDialogueMode('elders')">Thamud's Objection (11:62)</button>
+            <button type="button" class="pill-btn" id="tab-salih" role="tab" aria-selected="false" onclick="selectDialogueMode('salih')">Salih's Response (7:74)</button>
+          </div>
+          <div id="dialogue-detail" class="panel-highlighted" style="padding: var(--space-md);">
+            <strong style="display:block; margin-bottom: var(--space-xs); color: var(--on-primary-container);">“We wished for you to be our chief…”</strong>
+            <p style="margin:0; font-size: 0.94rem;">
+              Thamud admitted Salih had been a figure of good hope among them—until he forbade worshipping their fathers' idols. Their resistance rested on inherited habit and grave doubt toward monotheism, rather than any flaw in Salih's character.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT II: THE MIRACLE OF THE SHE-CAMEL -->
+    <section id="act-2" class="narrative-section section-band reveal">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Act II · The Living Sign from Solid Stone</p>
+          <h2 class="section-heading">A Ten-Month Pregnant <em>She-Camel</em> Emerges from the Rock</h2>
+        </div>
+        <button type="button" class="check-toggle" id="btn-complete-act2" aria-pressed="false" onclick="toggleActComplete('act2', this)">
+          Mark Act II Read
+        </button>
+      </div>
+
+      <p class="prose">
+        Fearing Salih's followers would multiply, the leaders gathered at their meeting place on a set day and attempted to dismiss him with an impossible test. Pointing toward a distant mountain rock, they demanded that Salih ask his Lord to bring forth a unique she-camel—<strong>ten months pregnant, tall, and attractive</strong>—straight out of the stone.
+      </p>
+      <p class="prose">
+        Salih extracted a binding <strong>vow</strong> from them: if Allah produced the exact sign they specified, would they believe his message? They answered <em>“Yes.”</em> Salih prayed, and Allah commanded the distant rock to split asunder. Out stepped a massive ten-month pregnant she-camel, followed in ancient accounts by her young offspring. Though many were astonished and a number believed, most persisted in stubborn denial.
+      </p>
+
+      <!-- Interactive Miracle Stepper -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+          <span class="kicker" style="margin:0;">Interactive Stage Walkthrough</span>
+          <span class="badge-emerald" id="miracle-stage-badge">Stage 1 of 4</span>
+        </div>
+
+        <div class="pill-group" role="tablist" aria-label="Miracle of the She-Camel stages">
+          <button type="button" class="pill-btn is-active" id="miracle-btn-0" onclick="setMiracleStage(0)">1. Demand &amp; Vow</button>
+          <button type="button" class="pill-btn" id="miracle-btn-1" onclick="setMiracleStage(1)">2. Rock Splits Open</button>
+          <button type="button" class="pill-btn" id="miracle-btn-2" onclick="setMiracleStage(2)">3. Water &amp; Milk Cycle</button>
+          <button type="button" class="pill-btn" id="miracle-btn-3" onclick="setMiracleStage(3)">4. Salih's Warning (11:64)</button>
+        </div>
+
+        <div class="split-grid" style="align-items: center;">
+          <div class="viz-frame" id="miracle-svg-container">
+            <!-- Dynamically updated clean architectural SVG -->
+          </div>
+          <div>
+            <h3 class="subhead" id="miracle-stage-title">The Gathering &amp; Binding Vow</h3>
+            <p id="miracle-stage-text" class="prose" style="font-size: 0.98rem;">
+              At Thamud's assembly, the disbelievers pointed to a rock and specified four conditions: a female camel, ten months pregnant, tall, and attractive. Before praying, Salih secured their explicit promise to embrace faith if Allah fulfilled their exact request.
+            </p>
+            <div id="miracle-stage-note" class="badge-terracotta">Key Source Detail: Pre-condition vow taken publicly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: THE CONSPIRACY & KILLING OF THE SHE-CAMEL -->
+    <section id="act-3" class="narrative-section reveal">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Act III · Resentment Turns to Assassination</p>
+          <h2 class="section-heading">How Two Temptations Mobilized a <em>Conspiracy</em> of Nine</h2>
+        </div>
+        <button type="button" class="check-toggle" id="btn-complete-act3" aria-pressed="false" onclick="toggleActComplete('act3', this)">
+          Mark Act III Read
+        </button>
+      </div>
+
+      <p class="prose">
+        Because the blessed she-camel drank all the water from the wells on her day—even though her milk nourished thousands of men, women, and children on that same day—hatred of Salih refocused onto the camel. Disbelievers complained she frightened their cattle and consumed their water, and secretly plotted to kill her.
+      </p>
+
+      <div class="card-grid" style="margin: var(--space-lg) 0;">
+        <article class="actor-card">
+          <span class="actor-role">Instigator · Noble Family</span>
+          <h3 class="actor-name">Saduq bint of Mahya</h3>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+            From a rich and noble household, Saduq offered herself in marriage to <strong>Masrai Ibn Mahraj</strong> on the strict condition that he hamstring the she-camel.
+          </p>
+        </article>
+
+        <article class="actor-card">
+          <span class="actor-role">Instigator · Matriarch</span>
+          <h3 class="actor-name">Aniza</h3>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+            An older woman who tempted <strong>Qudar Ibn Saluf</strong> by offering one of her daughters to him in exchange for slaying the camel.
+          </p>
+        </article>
+
+        <article class="actor-card">
+          <span class="actor-role">First Strike · The Arrow</span>
+          <h3 class="actor-name">Masrai Ibn Mahraj</h3>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+            Tracking the camel to the well, Masrai shot her in the leg with an arrow, crippling her attempt to escape.
+          </p>
+        </article>
+
+        <article class="actor-card">
+          <span class="actor-role">Fatal Blow · The Sword</span>
+          <h3 class="actor-name">Qudar Ibn Saluf</h3>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+            Recruited <strong>seven others</strong> alongside Masrai (nine chiefs' sons total, Quran 27:48). Qudar struck her other leg with a sword and pierced her as she fell.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Sequence Inspector -->
+      <div class="panel">
+        <p class="kicker">Crime &amp; Aftermath Sequence</p>
+        <div class="pill-group" role="tablist" aria-label="Stages of the conspiracy">
+          <button type="button" class="pill-btn is-active" id="plot-btn-0" onclick="setPlotStep(0)">1. Pretext &amp; Grievance</button>
+          <button type="button" class="pill-btn" id="plot-btn-1" onclick="setPlotStep(1)">2. The Nine-Man Pact</button>
+          <button type="button" class="pill-btn" id="plot-btn-2" onclick="setPlotStep(2)">3. Ambush at the Well</button>
+          <button type="button" class="pill-btn" id="plot-btn-3" onclick="setPlotStep(3)">4. Hero's Welcome</button>
+        </div>
+        <div id="plot-detail" style="padding: var(--space-sm) 0 0;">
+          <h3 class="subhead" id="plot-title">Manufactured Complaints Over Water &amp; Cattle</h3>
+          <p id="plot-text" class="prose" style="font-size: 0.96rem;">
+            Disbelievers ignored the abundant milk that fed thousands and framed the camel as a burden—complaining that she drank most of the well water and frightened their livestock. Their hostility toward Salih's growing following crystallized into a plot against the sign itself.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: THREE-DAY WARNING, NIGHT PLOT & DESTRUCTION -->
+    <section id="act-4" class="narrative-section section-band reveal">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Act IV · The Final Respite &amp; Divine Reckoning</p>
+          <h2 class="section-heading">Three Days to Repent, Answered by a <em>Night Plot</em></h2>
+        </div>
+        <button type="button" class="check-toggle" id="btn-complete-act4" aria-pressed="false" onclick="toggleActComplete('act4', this)">
+          Mark Act IV Read
+        </button>
+      </div>
+
+      <p class="prose">
+        When the killers were celebrated with songs and praise poetry, Salih gave one last window of mercy: <strong>“Enjoy life for three more days, then the punishment will descend upon you.”</strong> Rather than repenting, the people mocked the delay, demanded the torment come immediately, and blamed Salih and the believers as an “ill omen.”
+      </p>
+
+      <div class="countdown-grid" role="tablist" aria-label="Three-day countdown explorer">
+        <button type="button" class="day-btn is-active" id="day-btn-0" onclick="setCountdownPhase(0)">
+          <span class="day-btn-kicker">Day 0 · Immediately After</span>
+          <span class="day-btn-title">Mockery &amp; “Ill Omen”</span>
+        </button>
+        <button type="button" class="day-btn" id="day-btn-1" onclick="setCountdownPhase(1)">
+          <span class="day-btn-kicker">Days 1–3 · The Secret Oath</span>
+          <span class="day-btn-title">Night Attack Plot (27:48–50)</span>
+        </button>
+        <button type="button" class="day-btn" id="day-btn-2" onclick="setCountdownPhase(2)">
+          <span class="day-btn-kicker">After Day 3 · Reckoning</span>
+          <span class="day-btn-title">Thunderbolts, Quake &amp; Cry</span>
+        </button>
+      </div>
+
+      <div class="panel" id="countdown-panel">
+        <div class="split-grid">
+          <div>
+            <span class="badge-terracotta" id="countdown-badge">Phase 1 · Missed Mercy</span>
+            <h3 class="subhead" id="countdown-title" style="margin-top: var(--space-sm);">Hastening Evil Instead of Pardon</h3>
+            <p id="countdown-desc" class="prose" style="font-size: 0.97rem;">
+              Salih pleaded with them: “Why do you seek to hasten the evil before the good? Why seek you not the forgiveness of Allah, that you may receive mercy?” (27:46). Instead of humility, they replied that his presence and his followers brought ill fortune—to which Salih answered that their outcome lay with Allah and they were being tested.
+            </p>
+          </div>
+          <div class="panel-highlighted">
+            <p class="kicker" id="countdown-side-kicker">Contrast of Two Parties</p>
+            <p id="countdown-side-text" style="margin:0; font-size: 0.94rem;">
+              <strong>Arrogant Leaders:</strong> Celebrated the slaying with poetry and dared Salih to prove his prophethood by bringing the promised punishment.<br><br>
+              <strong>Salih's Hope:</strong> Issued the 3-day respite specifically hoping they would recognize their folly and turn back before doom arrived.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: QURANIC CONCORDANCE & TABUK LESSONS -->
+    <section id="act-5" class="narrative-section reveal">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Act V · Scriptural Evidence &amp; Prophetic Guidance</p>
+          <h2 class="section-heading">Ruins in Al-Hijr and the Warning on the Road to <em>Tabuk</em></h2>
+        </div>
+        <button type="button" class="check-toggle" id="btn-complete-act5" aria-pressed="false" onclick="toggleActComplete('act5', this)">
+          Mark Act V Read
+        </button>
+      </div>
+
+      <div class="split-grid" style="margin-bottom: var(--space-xl);">
+        <div class="panel">
+          <span class="badge-emerald">Hadith Narration · Ibn Umar</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Why Prophet Muhammad (PBUH) Emptied the Water Skins</h3>
+          <p class="prose" style="font-size: 0.96rem;">
+            Centuries later, while passing Thamud's ruined dwellings on the expedition to <strong>Tabuk</strong>, the companions stopped, drew water from Thamud's old wells, kneaded dough for baking, and filled their water skins.
+          </p>
+          <p class="prose" style="font-size: 0.96rem;">
+            Prophet Muhammad (PBUH) immediately commanded them to <strong>empty the water skins</strong> and <strong>feed the prepared dough to their camels</strong>. Moving onward, he halted at the specific well from which Salih's she-camel used to drink, warning them: <em>“I fear that you may be affected by what afflicted them; so do not enter upon them.”</em>
+          </p>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="card-inner">
+            <div class="actor-card">
+              <span class="actor-role">Lesson 01</span>
+              <h3 class="actor-name">Prosperity Is Not Protection</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                Palaces on the plains and homes carved inside mountains offered zero shelter once tyranny replaced gratitude.
+              </p>
+            </div>
+            <div class="actor-card">
+              <span class="actor-role">Lesson 02</span>
+              <h3 class="actor-name">Miracles Demand Sincerity</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                Even seeing a 10-month pregnant camel step from split stone did not convert hearts hardened by pride.
+              </p>
+            </div>
+            <div class="actor-card">
+              <span class="actor-role">Lesson 03</span>
+              <h3 class="actor-name">Shared Guilt of Silence</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                Nine conspirators struck the blow, yet the society cheered them with poetry—sharing the downfall when torment arrived.
+              </p>
+            </div>
+            <div class="actor-card">
+              <span class="actor-role">Lesson 04</span>
+              <h3 class="actor-name">Reverence at Sites of Ruin</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                The Tabuk directive turns ancient ruins into spaces of sober reflection rather than casual tourism or consumption.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Quranic Concordance -->
+      <p class="kicker">Quranic Reference Explorer</p>
+      <div class="pill-group" role="tablist" aria-label="Filter Quranic references">
+        <button type="button" class="pill-btn is-active" id="filter-all" onclick="filterVerses('all', this)">All Passages (5)</button>
+        <button type="button" class="pill-btn" id="filter-call" onclick="filterVerses('call', this)">Monotheism &amp; Doubt</button>
+        <button type="button" class="pill-btn" id="filter-sign" onclick="filterVerses('sign', this)">The She-Camel Sign</button>
+        <button type="button" class="pill-btn" id="filter-doom" onclick="filterVerses('doom', this)">Plot &amp; Destruction</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Surah &amp; Verses</th>
+              <th>Core Narrative Focus</th>
+              <th>Key Passage from Chapter 5</th>
+            </tr>
+          </thead>
+          <tbody id="verse-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MASTERY STUDIO: INTERACTIVE QUIZ & STUDY NOTES -->
+    <section id="mastery-studio" class="narrative-section reveal">
+      <div class="ornament-rule" aria-hidden="true">◆ Mastery Studio · Verify Your Understanding ◆</div>
+
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Interactive Knowledge Check</p>
+          <h2 class="section-heading">Test &amp; Consolidate Your <em>Mastery</em></h2>
+        </div>
+        <span class="badge-emerald" id="quiz-score-pill">Score: 0 / 8</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+          <span class="kicker" id="quiz-question-counter" style="margin:0;">Question 1 of 8</span>
+          <span class="status-note" id="quiz-save-status"></span>
+        </div>
+
+        <h3 class="subhead" id="quiz-question-text">Loading question…</h3>
+
+        <div class="quiz-options" id="quiz-options-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="feedback-box" id="quiz-feedback" role="status" aria-live="polite"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="navigateQuiz(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="navigateQuiz(1)">Next Question</button>
+          </div>
+          <button type="button" class="btn btn-emerald" onclick="exportStudySummary()">Export Study Summary (.txt)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="study-notes-input" class="field-label">Personal Reflection &amp; Study Notes (Saved Automatically)</label>
+          <textarea id="study-notes-input" class="field-textarea" placeholder="Write key takeaways, Quranic cross-references, or reflections from Prophet Salih's story…" oninput="handleNotesInput(this.value)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>Source Attribution:</strong> Grounded in Chapter 5: <em>Prophet Salih and the Thamud's She-Camel</em>, incorporating referenced passages from the Quran (Surahs Al-A'raf 7:73–79, Hud 11:61–64, Al-Hijr 15:80–81, Al-Isra 17:59, and An-Naml 27:45–53) and the narration of Ibn Umar regarding the expedition to Tabuk.
+      </div>
+      <div>
+        <span id="persistence-indicator">Session persistence ready</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const miracleStages = [
+      {
+        badge: `Stage 1 of 4`,
+        title: `The Gathering & Binding Vow`,
+        text: `At Thamud's assembly, the disbelievers pointed to a rock and specified four conditions: a female camel, ten months pregnant, tall, and attractive. Before praying, Salih secured their explicit promise to embrace faith if Allah fulfilled their exact request.`,
+        note: `Key Source Detail: Public vow taken prior to the prayer`,
+        svg: `<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="504" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="M40 175 L155 62 L245 175 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M120 175 L205 92 L290 175 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="385" cy="110" r="38" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="385" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">4 DEMANDS</text>
+          <text x="385" y="122" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">10-mo pregnant</text>
+          <line x1="255" y1="115" x2="340" y2="115" stroke="var(--secondary)" stroke-width="2"/>
+          <polygon points="340,115 332,110 332,120" fill="var(--secondary)"/>
+          <text x="145" y="192" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Solid Mountain Rock Pointed Out</text>
+          <text x="385" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--tertiary)">Public Vow: “Yes”</text>
+        </svg>`
+      },
+      {
+        badge: `Stage 2 of 4`,
+        title: `The Rock Splits Asunder`,
+        text: `Allah ordered the distant rock to cleave open, and out walked a great ten-month pregnant she-camel exactly as they had described—followed in ancient accounts by her young offspring. The crowd marveled at the dazzling sight, yet most refused to abandon stubborn disbelief.`,
+        note: `Quran 17:59 · “We sent the she camel to Thamud as a clear sign”`,
+        svg: `<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="504" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="M40 175 L125 55 L172 175 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M210 175 L252 60 L325 175 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M170 175 L191 82 L212 175 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <rect x="332" y="88" width="128" height="62" rx="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="396" y="114" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600" fill="var(--on-tertiary-container)">Living Sign</text>
+          <text x="396" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-tertiary-container)">Camel + Young Offspring</text>
+          <line x1="215" y1="120" x2="324" y2="120" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="324,120 316,115 316,125" fill="var(--primary)"/>
+          <text x="191" y="193" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">Rock Split Open</text>
+        </svg>`
+      },
+      {
+        badge: `Stage 3 of 4`,
+        title: `The Daily Water & Milk Miracle`,
+        text: `Ancient accounts record an extraordinary exchange: on her drinking day, the she-camel drank all the water in the wells while other animals kept away—yet on that very same day she yielded abundant milk sufficient to satisfy thousands of men, women, and children.`,
+        note: `Abundant milk for thousands on the very day she drank the wells`,
+        svg: `<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="504" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <rect x="34" y="45" width="180" height="118" rx="10" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="124" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">WELL WATER CONSUMED</text>
+          <rect x="64" y="92" width="120" height="36" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="124" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">All wells in 1 day</text>
+          <text x="124" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">No cattle approached</text>
+
+          <line x1="224" y1="104" x2="296" y2="104" stroke="var(--tertiary)" stroke-width="2"/>
+          <polygon points="296,104 288,99 288,109" fill="var(--tertiary)"/>
+
+          <rect x="306" y="45" width="180" height="118" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="396" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">MILK PROVIDED</text>
+          <text x="396" y="108" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="var(--on-tertiary-container)">Thousands Fed</text>
+          <text x="396" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-tertiary-container)">Men, women &amp; children</text>
+          <text x="396" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-tertiary-container)">On that very same day</text>
+        </svg>`
+      },
+      {
+        badge: `Stage 4 of 4`,
+        title: `Salih's Explicit Protection Warning`,
+        text: `Sensing the growing animosity of the disbelievers as more citizens embraced monotheism, Prophet Salih warned them clearly: “Leave her to feed on Allah's earth, and touch her not with evil lest a near torment will seize you.” (Quran 11:64).`,
+        note: `Quran 11:64 · “Touch her not with evil lest a near torment seize you”`,
+        svg: `<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="504" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <rect x="44" y="34" width="432" height="142" rx="12" fill="var(--primary-container)" stroke="var(--featured-border)" stroke-width="1.5"/>
+          <text x="260" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="var(--primary)">PROPHETIC BOUNDARY · SURAH HUD 11:64</text>
+          <text x="260" y="103" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-style="italic" font-weight="600" fill="var(--on-surface)">“Leave her to feed on Allah's earth…”</text>
+          <text x="260" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-primary-container)">“…and touch her not with evil lest a near torment seize you.”</text>
+          <text x="260" y="158" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">For a time she grazed freely, while hatred simmered in secret</text>
+        </svg>`
+      }
+    ];
+
+    const plotSteps = [
+      {
+        title: `Manufactured Complaints Over Water & Cattle`,
+        text: `Disbelievers ignored the abundant milk that fed thousands and framed the camel as a burden—complaining that she drank most of the well water and frightened their livestock. Their hostility toward Salih's growing following crystallized into a plot against the sign itself.`
+      },
+      {
+        title: `Two Women Tempt Two Young Men, Plus Seven Allies`,
+        text: `Saduq bint of Mahya offered herself to Masrai Ibn Mahraj if he hamstrung the camel; Aniza offered one of her daughters to Qudar Ibn Saluf for killing it. Masrai and Qudar then recruited seven others—forming the nine chiefs' sons who spread mischief in the land (Quran 27:48).`
+      },
+      {
+        title: `Coordinated Ambush at the Well`,
+        text: `Watching all her movements closely, they struck when she came to drink. Masrai shot her in the leg with an arrow. Hampered as she tried to flee, Qudar pursued her, struck her other leg with a sword, and pierced her as she collapsed.`
+      },
+      {
+        title: `A Hero's Welcome & Public Mockery`,
+        text: `Instead of remorse, the city's disbelievers greeted the killers as heroes—cheering them with songs and poetry composed in their praise, then arrogantly mocking Salih to bring on his warnings.`
+      }
+    ];
+
+    const countdownPhases = [
+      {
+        badge: `Phase 1 · Missed Mercy`,
+        title: `Hastening Evil Instead of Pardon`,
+        desc: `Salih pleaded with them: “Why do you seek to hasten the evil before the good? Why seek you not the forgiveness of Allah, that you may receive mercy?” (27:46). Instead of humility, they replied that his presence and his followers brought ill fortune—to which Salih answered that their outcome lay with Allah and they were being tested.`,
+        sideKicker: `Contrast of Two Parties`,
+        sideHtml: `<strong>Arrogant Leaders:</strong> Celebrated the slaying with poetry and dared Salih to prove his prophethood by bringing the promised punishment.<br><br><strong>Salih's Hope:</strong> Issued the 3-day respite specifically hoping they would recognize their folly and turn back before doom arrived.`
+      },
+      {
+        badge: `Phase 2 · Conspiracy of Nine`,
+        title: `The Secret Night Attack on Salih's Household`,
+        desc: `During the respite, the nine mischievous men swore an oath by Allah: “We shall make a secret night attack on him and his household, and afterwards we will surely say to his near relatives: ‘We witnessed not the destruction of his household, and verily! We are telling the truth.’” (Quran 27:49).`,
+        sideKicker: `Divine Counter-Plan (27:50)`,
+        sideHtml: `<strong>“So they plotted a plot, and We planned a plan, while they perceived not.”</strong><br><br>Allah protected Salih and his followers from the ambush. Heavy-hearted at their people's refusal to repent, the believers departed the city and moved to safety before the third day closed.`
+      },
+      {
+        badge: `Phase 3 · After Three Days`,
+        title: `Thunderbolts, Violent Earthquakes & One Terrific Cry`,
+        desc: `Three days after Salih's warning, thunderbolts filled the air, followed by severe earthquakes that shook the land violently and destroyed every living creature in it. A single terrific cry had scarcely ended when every disbeliever was struck dead simultaneously—prostrate inside their ruined homes (Quran 7:78).`,
+        sideKicker: `Aftermath (7:79 & 27:52–53)`,
+        sideHtml: `<strong>Neither Stronghold Saved Them:</strong> Palaces on the plains and rock-hewn mountain homes alike stood in utter ruin.<br><br><strong>Salih's Farewell:</strong> “O my people! I have indeed conveyed to you the Message of my Lord, and have given you good advice, but you like not good advisers.”`
+      }
+    ];
+
+    const quranicPassages = [
+      {
+        ref: `Surah Hud (11:61–62)`,
+        category: `call`,
+        focus: `Call to monotheism & Thamud's ancestral objection`,
+        quote: `“O my people! Worship Allah, you have no other Ilah (god) but Him.” … They said: “O Salih! You have been among us as a figure of good hope and we wished for you to be our chief, till this new thing…”`
+      },
+      {
+        ref: `Surah Hud (11:64)`,
+        category: `sign`,
+        focus: `Protection command for the She-Camel`,
+        quote: `“O my people! This she camel of Allah is a sign to you, leave her to feed on Allah's earth, and touch her not with evil lest a near torment will seize you.”`
+      },
+      {
+        ref: `Surah Al-Hijr (15:80–81)`,
+        category: `sign`,
+        focus: `Dwellers of Al-Hijr rejecting clear signs`,
+        quote: `“Verily the dwellers of Al Hijr (the rocky tract) denied the Messengers. We gave them Our Signs, but they were averse to them.”`
+      },
+      {
+        ref: `Surah Al-Isra (17:59)`,
+        category: `sign`,
+        focus: `Clear miracle wronged by Thamud`,
+        quote: `“We sent the she camel to Thamud as a clear sign, but they did her wrong.”`
+      },
+      {
+        ref: `Surah An-Naml (27:45–53)`,
+        category: `doom`,
+        focus: `Two parties, ill-omen taunt, 9-man night plot & rescue of believers`,
+        quote: `“And there were in the city nine men (from the sons of their chiefs), who made mischief in the land… So they plotted a plot, and We planned a plan, while they perceived not. … We saved those who believed, and used to fear and obey Allah.”`
+      },
+      {
+        ref: `Surah Al-A'raf (7:73–79)`,
+        category: `doom`,
+        focus: `Plains palaces, mountain homes, slaying the camel & earthquake`,
+        quote: `“So the earthquakes seized them and they lay dead, prostrate in their homes. Then he (Salih) turned from them, and said: ‘O my people! I have indeed conveyed to you the Message of my Lord…’”`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        question: `Which earlier civilization did the tribe of Thamud succeed in power, wealth, and architectural skill?`,
+        options: [
+          `The people of Ad, who likewise built monumental structures before their destruction`,
+          `The dwellers of Madyan under Prophet Shu'ayb`,
+          `The people of Saba in southern Arabia`,
+          `The companions of the Garden`
+        ],
+        correct: 0,
+        explanation: `Source grounded (Ch 5 & Quran 7:74): Thamud succeeded the people of Ad in power and glory, and like Ad, erected huge buildings on the plains and carved homes out of the mountains.`
+      },
+      {
+        question: `How did Thamud view Prophet Salih (PBUH) before Allah's revelation came to him?`,
+        options: [
+          `As an outsider who had recently migrated from another land`,
+          `As a figure of good hope known for wisdom, purity, and goodness whom they wished to make their chief`,
+          `As an outcast who opposed all architectural work in Al-Hijr`,
+          `As a silent shepherd unknown to the elders`
+        ],
+        correct: 1,
+        explanation: `Source grounded (Quran 11:62): They told Salih, “You have been among us as a figure of good hope and we wished for you to be our chief,” before rejecting his call to leave their fathers' idols.`
+      },
+      {
+        question: `What exact miracle did the leaders demand at their gathering to test Salih's prophethood?`,
+        options: [
+          `A dry river valley suddenly flooding with sweet water`,
+          `A mountain palace appearing overnight without human tools`,
+          `A tall, attractive, 10-month pregnant she-camel issuing out of a distant rock`,
+          `Thunderbolts striking the idols inside their temple`
+        ],
+        correct: 2,
+        explanation: `Source grounded: Pointing at a rock, they demanded a she-camel “10 months pregnant, tall and attractive” to issue from the rock—and Salih took a vow from them before praying.`
+      },
+      {
+        question: `According to ancient accounts, what extraordinary daily provision accompanied the she-camel's water consumption?`,
+        options: [
+          `She carried gold from the mountains each evening`,
+          `On the same day she drank all the well water, she produced enough milk for thousands of people`,
+          `She dug seven new springs across the plains`,
+          `She sheltered travelers inside the split rock`
+        ],
+        correct: 1,
+        explanation: `Source grounded: While the she-camel drank all the water in the wells in one day, she yielded milk sufficient for thousands of men, women, and children on that very same day.`
+      },
+      {
+        question: `Who carried out the physical attack on the she-camel at the well, and how many allies joined them?`,
+        options: [
+          `Qudar struck first with a spear and Masrai finished with an axe, aided by five allies`,
+          `Masrai Ibn Mahraj shot her leg with an arrow, Qudar Ibn Saluf struck her with a sword, aided by seven others (nine total)`,
+          `Nine archers fired simultaneously from the cliffs above Al-Hijr`,
+          `Two unnamed guards poisoned the well water at night`
+        ],
+        correct: 1,
+        explanation: `Source grounded: Tempted by Saduq and Aniza respectively, Masrai Ibn Mahraj shot her leg with an arrow, Qudar Ibn Saluf struck the other leg and pierced her with his sword, assisted by seven others—matching the nine mischievous men in Quran 27:48.`
+      },
+      {
+        question: `What secret plan did the nine conspirators swear to execute during the three-day warning?`,
+        options: [
+          `To flee Al-Hijr quietly before the third sunset`,
+          `To repair the split rock and conceal the camel's body`,
+          `To launch a secret night attack on Salih and his household, then deny witnessing it to his relatives`,
+          `To bribe Salih's followers to return to idol-worship`
+        ],
+        correct: 2,
+        explanation: `Source grounded (Quran 27:49–50): The nine swore to make a secret night attack on Salih and his household and claim ignorance afterward—but Allah countered their plot and saved the believers.`
+      },
+      {
+        question: `What forces struck Thamud after the three-day respite expired?`,
+        options: [
+          `A forty-day flood followed by seven years of drought`,
+          `Thunderbolts filling the air, severe earthquakes, and one terrific cry striking all disbelievers dead simultaneously`,
+          `A silent sandstorm that drove them out of the mountains alive`,
+          `A civil war between the plains dwellers and hill dwellers`
+        ],
+        correct: 1,
+        explanation: `Source grounded: Three days after Salih's warning, thunderbolts filled the air, followed by severe earthquakes and one terrific cry—leaving all disbelievers struck dead inside their palaces and rock-hewn homes.`
+      },
+      {
+        question: `When Prophet Muhammad (PBUH) passed Thamud's ruins on the way to Tabuk, what did he instruct his companions to do with the well water and prepared dough?`,
+        options: [
+          `Boil the water twice and bake the dough before sunset`,
+          `Preserve the water in sealed skins as a souvenir of Al-Hijr`,
+          `Empty the water skins, feed the dough to the camels, stop at the she-camel's well, and not enter upon the punished dwellings`,
+          `Divide the dough among the poor and camp inside the rock-hewn homes`
+        ],
+        correct: 2,
+        explanation: `Source grounded (Ibn Umar's narration): Prophet Muhammad (PBUH) ordered them to empty the water skins, feed the dough to the camels, stopped at the she-camel's well, and warned them not to enter upon those who were punished.`
+      }
+    ];
+
+    const appState = {
+      completedActs: [],
+      quizAnswers: {},
+      currentQuizIdx: 0,
+      studyNotes: ``
+    };
+
+    let notesSaveTimer = null;
+
+    function selectDialogueMode(mode) {
+      const tabElders = document.getElementById('tab-elders');
+      const tabSalih = document.getElementById('tab-salih');
+      const detail = document.getElementById('dialogue-detail');
+      if (!tabElders || !tabSalih || !detail) return;
+
+      if (mode === 'elders') {
+        tabElders.classList.add('is-active');
+        tabElders.setAttribute('aria-selected', 'true');
+        tabSalih.classList.remove('is-active');
+        tabSalih.setAttribute('aria-selected', 'false');
+        detail.innerHTML = `<strong style="display:block; margin-bottom: var(--space-xs); color: var(--on-primary-container);">“We wished for you to be our chief…”</strong><p style="margin:0; font-size: 0.94rem;">Thamud admitted Salih had been a figure of good hope among them—until he forbade worshipping their fathers' idols. Their resistance rested on inherited habit and grave doubt toward monotheism, rather than any flaw in Salih's character.</p>`;
+      } else {
+        tabSalih.classList.add('is-active');
+        tabSalih.setAttribute('aria-selected', 'true');
+        tabElders.classList.remove('is-active');
+        tabElders.setAttribute('aria-selected', 'false');
+        detail.innerHTML = `<strong style="display:block; margin-bottom: var(--space-xs); color: var(--on-primary-container);">“Remember the graces bestowed upon you…”</strong><p style="margin:0; font-size: 0.94rem;">Salih reminded Thamud that Allah made them successors after Ad and gave them palaces on the plains and mountain-carved homes (Quran 7:74). True leadership meant gratitude and justice—never worshipping stone or spreading mischief.</p>`;
+      }
+    }
+
+    function setMiracleStage(index) {
+      const stage = miracleStages[index];
+      if (!stage) return;
+
+      for (let i = 0; i < miracleStages.length; i++) {
+        const btn = document.getElementById(`miracle-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+
+      const badgeEl = document.getElementById('miracle-stage-badge');
+      const titleEl = document.getElementById('miracle-stage-title');
+      const textEl = document.getElementById('miracle-stage-text');
+      const noteEl = document.getElementById('miracle-stage-note');
+      const svgEl = document.getElementById('miracle-svg-container');
+
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (textEl) textEl.textContent = stage.text;
+      if (noteEl) noteEl.textContent = stage.note;
+      if (svgEl) svgEl.innerHTML = stage.svg;
+    }
+
+    function setPlotStep(index) {
+      const step = plotSteps[index];
+      if (!step) return;
+
+      for (let i = 0; i < plotSteps.length; i++) {
+        const btn = document.getElementById(`plot-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+
+      const titleEl = document.getElementById('plot-title');
+      const textEl = document.getElementById('plot-text');
+      if (titleEl) titleEl.textContent = step.title;
+      if (textEl) textEl.textContent = step.text;
+    }
+
+    function setCountdownPhase(index) {
+      const phase = countdownPhases[index];
+      if (!phase) return;
+
+      for (let i = 0; i < countdownPhases.length; i++) {
+        const btn = document.getElementById(`day-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+
+      const badgeEl = document.getElementById('countdown-badge');
+      const titleEl = document.getElementById('countdown-title');
+      const descEl = document.getElementById('countdown-desc');
+      const sideKickerEl = document.getElementById('countdown-side-kicker');
+      const sideTextEl = document.getElementById('countdown-side-text');
+
+      if (badgeEl) badgeEl.textContent = phase.badge;
+      if (titleEl) titleEl.textContent = phase.title;
+      if (descEl) descEl.textContent = phase.desc;
+      if (sideKickerEl) sideKickerEl.textContent = phase.sideKicker;
+      if (sideTextEl) sideTextEl.innerHTML = phase.sideHtml;
+    }
+
+    function filterVerses(category, btnEl) {
+      const filterButtons = document.querySelectorAll('#filter-all, #filter-call, #filter-sign, #filter-doom');
+      filterButtons.forEach((b) => b.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const tbody = document.getElementById('verse-table-body');
+      if (!tbody) return;
+
+      const rows = category === 'all'
+        ? quranicPassages
+        : quranicPassages.filter((item) => item.category === category);
+
+      tbody.innerHTML = rows.map((item) => `
+        <tr>
+          <td class="tabular-ref">${item.ref}</td>
+          <td><strong>${item.focus}</strong></td>
+          <td><em>${item.quote}</em></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderQuizQuestion() {
+      const idx = appState.currentQuizIdx;
+      const q = quizQuestions[idx];
+      if (!q) return;
+
+      const counterEl = document.getElementById('quiz-question-counter');
+      const textEl = document.getElementById('quiz-question-text');
+      const optionsEl = document.getElementById('quiz-options-container');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (counterEl) counterEl.textContent = `Question ${idx + 1} of ${quizQuestions.length}`;
+      if (textEl) textEl.textContent = q.question;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.textContent = idx === quizQuestions.length - 1 ? `Review Question 1` : `Next Question`;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const hasAnswered = typeof chosen === 'number';
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map((optText, optIdx) => {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectQuizOption(${optIdx})">
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isRight = chosen === q.correct;
+          feedbackEl.className = `feedback-box is-visible ${isRight ? 'is-correct' : 'is-wrong'}`;
+          feedbackEl.textContent = `${isRight ? 'Correct.' : 'Not quite.'} ${q.explanation}`;
+        } else {
+          feedbackEl.className = `feedback-box`;
+          feedbackEl.textContent = ``;
+        }
+      }
+    }
+
+    async function selectQuizOption(optIdx) {
+      appState.quizAnswers[String(appState.currentQuizIdx)] = optIdx;
+      renderQuizQuestion();
+      updateMasteryUI();
+      await persistAppState(`Quiz answer saved`);
+    }
+
+    function navigateQuiz(delta) {
+      let nextIdx = appState.currentQuizIdx + delta;
+      if (nextIdx >= quizQuestions.length) nextIdx = 0;
+      if (nextIdx < 0) nextIdx = 0;
+      appState.currentQuizIdx = nextIdx;
+      renderQuizQuestion();
+    }
+
+    async function toggleActComplete(actId, btnEl) {
+      const idx = appState.completedActs.indexOf(actId);
+      if (idx === -1) {
+        appState.completedActs.push(actId);
+      } else {
+        appState.completedActs.splice(idx, 1);
+      }
+      syncActButtons();
+      updateMasteryUI();
+      await persistAppState(`Progress saved`);
+    }
+
+    function syncActButtons() {
+      const acts = [
+        { id: 'act1', label: 'Act I' },
+        { id: 'act2', label: 'Act II' },
+        { id: 'act3', label: 'Act III' },
+        { id: 'act4', label: 'Act IV' },
+        { id: 'act5', label: 'Act V' }
+      ];
+      acts.forEach((act) => {
+        const btn = document.getElementById(`btn-complete-${act.id}`);
+        if (!btn) return;
+        const done = appState.completedActs.includes(act.id);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        btn.textContent = done ? `${act.label} Completed ✓` : `Mark ${act.label} Read`;
+      });
+    }
+
+    function computeQuizScore() {
+      let correctCount = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (appState.quizAnswers[String(idx)] === q.correct) correctCount++;
+      });
+      return correctCount;
+    }
+
+    function updateMasteryUI() {
+      const actsDone = appState.completedActs.length;
+      const quizCorrect = computeQuizScore();
+      const totalItems = 5 + quizQuestions.length;
+      const pct = Math.round(((actsDone + quizCorrect) / totalItems) * 100);
+
+      const summaryEl = document.getElementById('mastery-summary-label');
+      const pctEl = document.getElementById('mastery-percent');
+      const fillEl = document.getElementById('mastery-progress-fill');
+      const scorePillEl = document.getElementById('quiz-score-pill');
+
+      if (summaryEl) {
+        summaryEl.textContent = `Study Progress: ${actsDone} of 5 Acts Completed · Quiz ${quizCorrect}/${quizQuestions.length}`;
+      }
+      if (pctEl) pctEl.textContent = `${pct}% Mastered`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (scorePillEl) scorePillEl.textContent = `Score: ${quizCorrect} / ${quizQuestions.length}`;
+    }
+
+    function handleNotesInput(val) {
+      appState.studyNotes = val;
+      const statusEl = document.getElementById('quiz-save-status');
+      if (statusEl) statusEl.textContent = `Saving notes…`;
+      clearTimeout(notesSaveTimer);
+      notesSaveTimer = setTimeout(async () => {
+        await persistAppState(`Notes saved`);
+      }, 350);
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+
+      appState.completedActs = [];
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      appState.studyNotes = ``;
+
+      const notesEl = document.getElementById('study-notes-input');
+      if (notesEl) notesEl.value = ``;
+
+      syncActButtons();
+      renderQuizQuestion();
+      updateMasteryUI();
+      await persistAppState(`Progress reset`);
+    }
+
+    function exportStudySummary() {
+      const score = computeQuizScore();
+      const lines = [
+        `CHAPTER 5 STUDY SUMMARY: PROPHET SALIH AND THE SHE-CAMEL OF THAMUD`,
+        `====================================================================`,
+        `Acts Completed: ${appState.completedActs.length} / 5 (${appState.completedActs.join(', ') || 'None'})`,
+        `Mastery Quiz Score: ${score} / ${quizQuestions.length}`,
+        ``,
+        `KEY TIMELINE`,
+        `1. Thamud succeeded Ad in power; built plains palaces and carved mountain homes in Al-Hijr.`,
+        `2. Prophet Salih (Ibn Ubeid... back to Noah) called them to worship Allah alone (11:61).`,
+        `3. Thamud demanded a tall, attractive, 10-month pregnant she-camel from a rock and gave a vow.`,
+        `4. Rock split open; camel drank well water in one day and gave milk enough for thousands.`,
+        `5. Saduq tempted Masrai Ibn Mahraj (arrow); Aniza tempted Qudar Ibn Saluf (sword); 7 allies joined (9 total).`,
+        `6. Salih warned of 3 days; 9 men plotted a secret night attack; Allah saved Salih and believers (27:48-53).`,
+        `7. Thunderbolts, severe earthquakes, and one terrific cry struck disbelievers dead.`,
+        `8. On the road to Tabuk, Prophet Muhammad (PBUH) ordered emptying water skins, feeding dough to camels, and avoiding punished dwellings.`,
+        ``,
+        `PERSONAL STUDY NOTES`,
+        appState.studyNotes.trim() || `(No personal notes entered.)`
+      ];
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-5-prophet-salih-study-summary.txt`
+        });
+      }
+    }
+
+    async function persistAppState(statusLabel) {
+      const statusEl = document.getElementById('quiz-save-status');
+      const footerEl = document.getElementById('persistence-indicator');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            completedActs: appState.completedActs,
+            quizAnswers: appState.quizAnswers,
+            currentQuizIdx: appState.currentQuizIdx,
+            studyNotes: appState.studyNotes
+          });
+          if (statusEl && statusLabel) statusEl.textContent = statusLabel;
+          if (footerEl) footerEl.textContent = `Progress synced`;
+        } catch (err) {
+          if (footerEl) footerEl.textContent = `Local view only`;
+        }
+      }
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      setMiracleStage(0);
+      setPlotStep(0);
+      setCountdownPhase(0);
+      filterVerses('all', document.getElementById('filter-all'));
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedActs)) appState.completedActs = saved.completedActs;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.currentQuizIdx === 'number' && saved.currentQuizIdx >= 0 && saved.currentQuizIdx < quizQuestions.length) {
+              appState.currentQuizIdx = saved.currentQuizIdx;
+            }
+            if (typeof saved.studyNotes === 'string') {
+              appState.studyNotes = saved.studyNotes;
+              const notesEl = document.getElementById('study-notes-input');
+              if (notesEl) notesEl.value = saved.studyNotes;
+            }
+          }
+        } catch (err) {
+          const footerEl = document.getElementById('persistence-indicator');
+          if (footerEl) footerEl.textContent = `Session initialized`;
+        }
+      }
+
+      syncActButtons();
+      renderQuizQuestion();
+      updateMasteryUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

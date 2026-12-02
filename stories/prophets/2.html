@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Prophet Idris (Enoch): Truth, Migration, and Wisdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Atelier) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Semantic tokens */
+      --positive: #2d5a43;
+      --positive-container: #e4ede7;
+      --warning: #7c561c;
+      --warning-container: #f2eadc;
+      --error-container: #f5e5e4;
+      --focus: #111111;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.5rem);
+      --lede-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+      --touch-target: 2.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, h2 em { font-style: italic; }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      font-optical-sizing: auto;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: var(--lede-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 60ch;
+      margin-top: var(--space-lg);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      display: block;
+    }
+
+    .prose-measure {
+      max-width: 65ch;
+    }
+
+    /* Navigation bar */
+    .edition-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid transparent;
+      min-height: var(--touch-target);
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Title block with gallery margins */
+    .title-block {
+      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Mastery telemetry strip */
+    .mastery-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+    }
+
+    .mastery-track {
+      width: 100%;
+      height: var(--space-xs);
+      background-color: var(--outline-variant);
+      position: relative;
+      margin-top: var(--space-sm);
+    }
+
+    .mastery-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Ruled-top key figures */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .ruled-top .note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Sections */
+    .chapter {
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-xl);
+      border-top: var(--rule-stone);
+    }
+
+    .chapter-head {
+      margin-bottom: var(--space-xl);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .asymmetric-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    /* Stone plate (for distinct objects/excerpts) */
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+    }
+
+    .quote-plate {
+      background-color: var(--surface-container-low);
+      padding: var(--space-xl);
+      border-left: 2px solid var(--outline);
+      margin: var(--space-lg) 0;
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      min-height: var(--touch-target);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+    }
+
+    .btn-secondary:hover:not(:disabled),
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--rule-stone);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Lineage interactive diagram */
+    .lineage-svg-wrap {
+      background-color: var(--background);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0;
+    }
+
+    .lineage-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .lineage-node {
+      cursor: pointer;
+    }
+
+    .lineage-node-rect {
+      fill: var(--background);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .lineage-node:hover .lineage-node-rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+    }
+
+    .lineage-node.active .lineage-node-rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+
+    .lineage-node-title {
+      font-family: var(--font-headline);
+      font-size: 16px;
+      fill: var(--on-surface);
+    }
+
+    .lineage-node-sub {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      fill: var(--secondary);
+    }
+
+    .lineage-node.active .lineage-node-title,
+    .lineage-node.active .lineage-node-sub {
+      fill: var(--on-primary);
+    }
+
+    .lineage-connector {
+      stroke: var(--outline);
+      stroke-width: 1;
+      fill: none;
+    }
+
+    .lineage-step-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Map figure & caption */
+    figure {
+      margin: 0;
+    }
+
+    .map-stage {
+      width: 100%;
+      min-height: 400px;
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-stage svg {
+      width: 100%;
+      height: 400px;
+      display: block;
+    }
+
+    .map-ocean {
+      fill: var(--surface-container-low);
+    }
+
+    .map-graticule {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 0.6;
+      stroke-dasharray: 2 3;
+    }
+
+    .map-land {
+      fill: var(--background);
+      stroke: var(--data-context);
+      stroke-width: 0.8;
+    }
+
+    .map-land-focus {
+      fill: var(--surface-container);
+      stroke: var(--secondary);
+      stroke-width: 1;
+    }
+
+    .map-route {
+      fill: none;
+      stroke: var(--data-1);
+      stroke-width: 1.75;
+      stroke-dasharray: 5 4;
+    }
+
+    .map-city-dot {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+
+    .map-city-dot.active {
+      fill: var(--primary);
+    }
+
+    .map-city-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      fill: var(--on-surface);
+    }
+
+    .map-sub-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-style: italic;
+      fill: var(--secondary);
+    }
+
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Four Pillars Matrix */
+    .pillars-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pillar-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: var(--rule-stone);
+      padding: var(--space-md) 0;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: var(--touch-target);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pillar-btn:hover {
+      background-color: var(--surface-container-low);
+      padding-inline: var(--space-sm);
+    }
+
+    .pillar-btn.active {
+      border-top: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      padding-inline: var(--space-md);
+    }
+
+    .pillar-num {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+    }
+
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      display: block;
+    }
+
+    /* Maxims Studio */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+      margin-bottom: var(--space-xl);
+    }
+
+    .maxims-grid {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+
+    .maxim-entry {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .maxim-entry.is-filtered-out {
+      display: none;
+    }
+
+    .maxim-quote {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    .maxim-meta-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .maxim-studio-panel {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-stone);
+    }
+
+    .maxim-studio-panel.is-mastered {
+      border-top: 2px solid var(--positive);
+    }
+
+    /* Inputs with always-visible labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+
+    .atelier-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      border-radius: 0;
+      min-height: var(--touch-target);
+    }
+
+    .atelier-input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-sm);
+    }
+
+    .input-row .field-group {
+      flex: 1 1 auto;
+      margin-top: 0;
+    }
+
+    .status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+
+    .status-badge.mastered {
+      color: var(--positive);
+    }
+
+    /* Synthesis Table */
+    .atelier-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .question-block {
+      border-top: var(--rule-ink);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: transparent;
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      min-height: var(--touch-target);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-btn.selected-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .option-btn.selected-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      font-size: 0.96875rem;
+      display: none;
+    }
+
+    .feedback-note.visible {
+      display: block;
+    }
+
+    .feedback-note.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .feedback-note.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .source-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Container queries for plates */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    .quiz-aside {
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    @media (max-width: 640px) {
+      .quiz-aside {
+        position: static;
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .asymmetric-grid,
+      .asymmetric-grid-reverse,
+      .maxim-entry,
+      .quiz-grid,
+      .mastery-strip {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .nav-links {
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #2: Prophet Idris — Enoch (AS) (Truth &amp; Wisdom) — Praised in the Qur’an as a man of truth raised to a high station—tracing his migration from Babylon to Egypt, steadfast devotion, and five enduring maxims. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/2.html">
+  <meta property="og:title" content="Stories of the Prophets #2: Prophet Idris — Enoch (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #2: Prophet Idris — Enoch (AS) (Truth &amp; Wisdom) — Praised in the Qur’an as a man of truth raised to a high station—tracing his migration from Babylon to Egypt, steadfast devotion, and five enduring maxims. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/2.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #2 — Prophet Idris — Enoch (AS)","description":"Interactive study companion for Stories of the Prophets #2: Prophet Idris — Enoch (AS) (Truth & Wisdom) — Praised in the Qur’an as a man of truth raised to a high station—tracing his migration from Babylon to Egypt, steadfast devotion, and five enduring maxims. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/2.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p2';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-2.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (2/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="1.html" title="Prophet Adam (AS)">&#8592; #1</a>
+    <a class="mi-sb-btn" href="3.html" title="Prophet Nuh — Noah (AS)">#3 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <div class="page-grid">
+
+    <!-- Minimalist Edition Navigation -->
+    <nav class="edition-nav" aria-label="Section navigation">
+      <span class="label">Monograph · Prophet Idris</span>
+      <div class="nav-links">
+        <a href="#section-lineage" class="nav-link">01 Lineage</a>
+        <a href="#section-migration" class="nav-link">02 Babylon to Egypt</a>
+        <a href="#section-maxims" class="nav-link">03 Five Maxims</a>
+        <a href="#section-mastery" class="nav-link">04 Mastery Check</a>
+      </div>
+    </nav>
+
+    <!-- Title Block -->
+    <header class="title-block">
+      <h1 class="display">Prophet Idris (Enoch): Truth, Migration, and <em>Wisdom</em></h1>
+      <span class="label kicker">Quran 19:56–57 · Fifth Generation from Adam · First to Invent Basic Writing</span>
+      <p class="lede">
+        Praised in the Quran as a man of truth raised to a high station, Prophet Enoch (Idris) carried the faith of Adam and Seth from Babylon to Egypt—uniting devotion, justice, and five enduring maxims on self-accountability and restraint.
+      </p>
+
+      <div class="figures-grid">
+        <div class="ruled-top">
+          <span class="label">Prophetic Lineage</span>
+          <div class="value">5th</div>
+          <p class="note">Generation of Prophet Adam (pbuh)</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Geographic Arc</span>
+          <div class="value">2 Lands</div>
+          <p class="note">Born in Babylon; mission in Egypt</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Recorded Milestone</span>
+          <div class="value">1st Writer</div>
+          <p class="note">Reported inventor of basic writing</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Moral Corpus</span>
+          <div class="value">5 Maxims</div>
+          <p class="note">Sayings on deeds, gratitude &amp; wisdom</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Mastery Ledger -->
+    <div class="mastery-strip" aria-live="polite">
+      <div>
+        <span class="label" id="mastery-summary-label">Study Progress: 0 of 5 Maxims Mastered · 0 of 6 Questions Answered</span>
+        <div class="mastery-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progressbar">
+          <div class="mastery-fill" id="mastery-fill"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">
+          <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+          Export Notes
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION I: QURANIC PRAISE & LINEAGE -->
+    <section id="section-lineage" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="label kicker">Section I · Prophetic Standing</span>
+        <h2>First After Adam and Seth to Receive <em>Prophethood</em></h2>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p>
+            Prophet Idris—known as Enoch—holds a distinct honour in the Quran, where Allah praises him explicitly for two intertwined qualities: unwavering truthfulness and prophetic mission.
+          </p>
+
+          <blockquote class="quote-plate">
+            <p class="quote-text">“Mention in the Book (Quran) Idris (Enoch). Verily! He was a man of truth (and) a prophet. We raised him to a high station.”</p>
+            <footer class="label">Quran · Chapter 19:56–57</footer>
+          </blockquote>
+
+          <div class="btn-row" style="margin: var(--space-md) 0 var(--space-lg);">
+            <span class="label" style="color: var(--on-surface);">Core Qualities:</span>
+            <span class="label" style="color: var(--secondary); border-bottom: var(--rule-stone);">Man of Truth</span>
+            <span class="label" style="color: var(--secondary); border-bottom: var(--rule-stone);">Prophet</span>
+            <span class="label" style="color: var(--secondary); border-bottom: var(--rule-stone);">High Station</span>
+          </div>
+
+          <p>
+            Born and raised in Babylon, Enoch grew up following the religion and teachings of Prophet Adam (peace be upon him) and his son Seth (peace be upon him). Sitting at the fifth generation from Adam, he became the first of the Children of Adam after Adam and Seth to be entrusted with prophethood.
+          </p>
+          <p>
+            It is also reported that he was the first human being to invent the basic form of writing—giving permanence to human knowledge and moral instruction.
+          </p>
+        </div>
+
+        <!-- Interactive Lineage Stepper -->
+        <div class="stone-plate card-wrapper">
+          <span class="label">Interactive Lineage Explorer</span>
+          <h3 style="margin-top: var(--space-xs);">Select a Stage in Succession</h3>
+
+          <div class="lineage-svg-wrap">
+            <svg class="lineage-svg" viewBox="0 0 420 290" role="img" aria-label="Interactive diagram of prophetic succession from Adam to Enoch">
+              <line x1="70" y1="54" x2="70" y2="236" class="lineage-connector" />
+
+              <g class="lineage-node active" id="node-adam" tabindex="0" role="button" aria-pressed="true" onclick="selectLineage('adam')" onkeydown="handleLineageKey(event, 'adam')">
+                <rect x="24" y="18" width="372" height="50" class="lineage-node-rect" />
+                <text x="42" y="40" class="lineage-node-sub">Generation 01 · Origin</text>
+                <text x="42" y="59" class="lineage-node-title">Prophet Adam (pbuh)</text>
+              </g>
+
+              <g class="lineage-node" id="node-seth" tabindex="0" role="button" aria-pressed="false" onclick="selectLineage('seth')" onkeydown="handleLineageKey(event, 'seth')">
+                <rect x="24" y="84" width="372" height="50" class="lineage-node-rect" />
+                <text x="42" y="106" class="lineage-node-sub">Generation 02 · Son &amp; Successor</text>
+                <text x="42" y="125" class="lineage-node-title">Prophet Seth (pbuh)</text>
+              </g>
+
+              <g class="lineage-node" id="node-forefathers" tabindex="0" role="button" aria-pressed="false" onclick="selectLineage('forefathers')" onkeydown="handleLineageKey(event, 'forefathers')">
+                <rect x="24" y="150" width="372" height="50" class="lineage-node-rect" />
+                <text x="42" y="172" class="lineage-node-sub">Generations 03–04 · Preservation</text>
+                <text x="42" y="191" class="lineage-node-title">Intervening Descendants</text>
+              </g>
+
+              <g class="lineage-node" id="node-enoch" tabindex="0" role="button" aria-pressed="false" onclick="selectLineage('enoch')" onkeydown="handleLineageKey(event, 'enoch')">
+                <rect x="24" y="216" width="372" height="56" class="lineage-node-rect" />
+                <text x="42" y="238" class="lineage-node-sub">Generation 05 · Babylon to Egypt</text>
+                <text x="42" y="259" class="lineage-node-title">Prophet Idris / Enoch (pbuh)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="lineage-detail" style="margin-top: var(--space-md);">
+            <span class="label kicker" id="lineage-kicker">Generation 01 · Forefathers' Foundation</span>
+            <h3 id="lineage-title" style="margin-top: var(--space-xs);">Prophet Adam (pbuh)</h3>
+            <p id="lineage-desc" style="margin-bottom: var(--space-md);">
+              The foundational prophet whose religion and teachings shaped the household in which Enoch was raised. Enoch later called the people of Babylon back to the religion of Adam and Seth.
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="stepLineage(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" onclick="stepLineage(1)">Next Generation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: BABYLON TO EGYPT & FOUR-FOLD MISSION -->
+    <section id="section-migration" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="label kicker">Section II · Exile &amp; Renewal</span>
+        <h2>From Rejection in Babylon to a Four-Fold Mission in <em>Egypt</em></h2>
+      </div>
+
+      <div class="asymmetric-grid-reverse">
+        <div>
+          <p>
+            In Babylon, Prophet Enoch called the people back to the faith of his forefathers, Adam and Seth. Yet only a few listened to his call, while the majority turned away.
+          </p>
+          <p>
+            Rather than abandon the mission, Enoch and his faithful followers departed Babylon and journeyed to Egypt. There, he established a comprehensive spiritual and civic way of life built around four pillars: justice, prayer, fasting, and care for the poor.
+          </p>
+
+          <!-- Four Pillars Interactive Explorer -->
+          <div style="margin-top: var(--space-xl);">
+            <span class="label">Inspect the Four Egyptian Teachings</span>
+            <div class="pillars-stack" style="margin-top: var(--space-sm);">
+              <button type="button" class="pillar-btn active" id="pillar-btn-0" onclick="selectPillar(0)">
+                <span class="pillar-num">01</span>
+                <span>
+                  <span class="pillar-title">Justice and Fairness</span>
+                  <span class="label">Civic &amp; Moral Conduct</span>
+                </span>
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" class="pillar-btn" id="pillar-btn-1" onclick="selectPillar(1)">
+                <span class="pillar-num">02</span>
+                <span>
+                  <span class="pillar-title">Certain Prayers</span>
+                  <span class="label">Structured Devotion</span>
+                </span>
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" class="pillar-btn" id="pillar-btn-2" onclick="selectPillar(2)">
+                <span class="pillar-num">03</span>
+                <span>
+                  <span class="pillar-title">Fasting on Certain Days</span>
+                  <span class="label">Discipline Over Excess</span>
+                </span>
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" class="pillar-btn" id="pillar-btn-3" onclick="selectPillar(3)">
+                <span class="pillar-num">04</span>
+                <span>
+                  <span class="pillar-title">Wealth for the Poor</span>
+                  <span class="label">Gratitude Through Sharing</span>
+                </span>
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="stone-plate" id="pillar-detail-panel" style="margin-top: var(--space-md);">
+              <span class="label kicker" id="pillar-detail-kicker">Pillar 01 · Social Ethics</span>
+              <h3 id="pillar-detail-title" style="margin-top: var(--space-xs);">Calling People to What Is Just and Fair</h3>
+              <p id="pillar-detail-body" style="margin-bottom: var(--space-sm);">
+                Upon reaching Egypt, Enoch anchored his prophetic mission in fairness between people—insisting that devotion to God requires uprightness in everyday dealings.
+              </p>
+              <p class="note" id="pillar-detail-link" style="color: var(--secondary); margin: 0;">
+                Echoed in Maxim 1: “Happy is he who looks at his own deeds and appoints them as pleaders to his Lord.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vector Migration Map -->
+        <div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" id="stage-btn-babylon" onclick="setMapStage('babylon')">
+              01 · Babylon
+            </button>
+            <button type="button" class="btn btn-secondary" id="stage-btn-egypt" onclick="setMapStage('egypt')">
+              02 · Migration to Egypt
+            </button>
+          </div>
+
+          <figure>
+            <div class="map-stage" id="migration-map" aria-label="Vector map showing Babylon and Egypt"></div>
+            <figcaption>
+              <span class="label" id="map-caption-title">Stage 01 · Babylon — Origin &amp; Forefathers' Call</span>
+              <span id="map-caption-text">
+                Born and raised in Babylon, Enoch called his people back to the religion of Adam and Seth. Only a few listened while the majority turned away, prompting his departure westward to Egypt. Boundaries: Natural Earth (public domain).
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: THE FIVE WISE SAYINGS -->
+    <section id="section-maxims" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="label kicker">Section III · Enduring Maxims</span>
+        <h2>Five Wise Sayings of Prophet <em>Enoch</em></h2>
+        <p class="prose-measure">
+          Alongside his distinction as the reported first inventor of basic writing, five concise sayings capture Enoch’s worldview: examine your own actions, share Allah’s blessings, refuse envy of fleeting wealth, shun excess, and prize wisdom above all else.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="btn-row" role="group" aria-label="Filter maxims by theme">
+          <button type="button" class="btn btn-secondary is-active" id="filter-all" onclick="filterMaxims('all')">All Five Sayings</button>
+          <button type="button" class="btn btn-secondary" id="filter-inner" onclick="filterMaxims('inner')">Inner Accountability &amp; Wisdom</button>
+          <button type="button" class="btn btn-secondary" id="filter-conduct" onclick="filterMaxims('conduct')">Gratitude &amp; Material Restraint</button>
+        </div>
+        <span class="label" id="maxim-count-label">Showing 5 of 5 Sayings</span>
+      </div>
+
+      <div class="maxims-grid" id="maxims-container">
+        <!-- Rendered by JS from verified source data -->
+      </div>
+
+      <!-- Synthesis Matrix Table -->
+      <div class="atelier-table-wrap">
+        <span class="label">Structural Synthesis</span>
+        <h3 style="margin-top: var(--space-xs);">How Enoch’s Sayings Connect to His Mission in Egypt</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Maxim</th>
+              <th>Core Principle</th>
+              <th>Egyptian Teaching Link</th>
+              <th>Moral Contrast</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maxim 01</td>
+              <td>Self-scrutiny of deeds</td>
+              <td>Justice, fairness &amp; certain prayers</td>
+              <td>Accountability over complacency</td>
+            </tr>
+            <tr>
+              <td>Maxim 02</td>
+              <td>Active gratitude via sharing</td>
+              <td>Giving a portion of wealth to the poor</td>
+              <td>Generosity over hoarding</td>
+            </tr>
+            <tr>
+              <td>Maxim 03</td>
+              <td>Impermanence of possessions</td>
+              <td>Shared community welfare</td>
+              <td>Contentment over envy</td>
+            </tr>
+            <tr>
+              <td>Maxim 04</td>
+              <td>Futility of indulgence</td>
+              <td>Fasting on certain days</td>
+              <td>Moderation over excess</td>
+            </tr>
+            <tr>
+              <td>Maxim 05</td>
+              <td>Supremacy of wisdom</td>
+              <td>Invention of basic writing &amp; prophetic instruction</td>
+              <td>Wisdom as true joy over fleeting pleasure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION IV: MASTERY ASSESSMENT -->
+    <section id="section-mastery" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="label kicker">Section IV · Recall &amp; Application</span>
+        <h2>Verify Your Mastery of Prophet Idris’s <em>Teachings</em></h2>
+        <p class="prose-measure">
+          Answer all six source-grounded questions below. Your responses, maxim reflections, and progress persist automatically across sessions.
+        </p>
+      </div>
+
+      <div class="quiz-grid">
+        <div id="quiz-questions-container">
+          <!-- Rendered by JS -->
+        </div>
+
+        <aside class="stone-plate quiz-aside">
+          <span class="label">Assessment Ledger</span>
+          <h3 style="margin-top: var(--space-xs);">Mastery Summary</h3>
+
+          <div class="ruled-top" style="margin-top: var(--space-md);">
+            <span class="label">Verified Score</span>
+            <div class="value" id="quiz-score-display">0 / 6</div>
+            <p class="note" id="quiz-status-note">Answer questions on the left to record mastery.</p>
+          </div>
+
+          <div style="margin-top: var(--space-lg);">
+            <span class="label">Maxims Studied</span>
+            <p id="studio-mastered-count" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">0 of 5 marked as mastered</p>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="exportStudySummary()">
+              <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+              Export Summary
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+              Reset Progress
+            </button>
+          </div>
+          <div class="inline-notice" id="action-notice" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Source Attribution Footer -->
+    <footer class="source-footer">
+      <span class="label" style="display: block; margin-bottom: var(--space-xs); color: var(--on-surface);">Source Attribution</span>
+      <p style="margin-bottom: var(--space-xs);">
+        All biographical details, Quranic citation (Chapter 19:56–57), Egyptian teachings, and the five wise sayings are drawn directly from excerpts of <em>“2. Prophet Enoch’s Wisdom and Teachings.”</em>
+      </p>
+      <p style="margin: 0;">
+        Geographic boundaries rendered from Natural Earth public-domain vector data (world-atlas 50m).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       SOURCE DATA (strictly grounded in provided source context, backticks)
+       ===================================================================== */
+    const LINEAGE_STAGES = {
+      adam: {
+        kicker: `Generation 01 · Forefathers' Foundation`,
+        title: `Prophet Adam (pbuh)`,
+        desc: `The first prophet and ancestor of humanity. Enoch was raised in the religion and teachings handed down from Prophet Adam (pbuh), and later called the people of Babylon back to this original faith.`
+      },
+      seth: {
+        kicker: `Generation 02 · Son & Successor`,
+        title: `Prophet Seth (pbuh)`,
+        desc: `Son of Prophet Adam (pbuh). Enoch followed the teachings and religion of both Adam and Seth, standing directly in their prophetic tradition before receiving revelation himself.`
+      },
+      forefathers: {
+        kicker: `Generations 03–04 · Continuity`,
+        title: `Intervening Generations`,
+        desc: `Enoch stood at the 5th generation of Prophet Adam. During these generations, the religion of Adam and Seth was preserved by faithful descendants, even as most people in Babylon drifted away.`
+      },
+      enoch: {
+        kicker: `Generation 05 · Quran 19:56–57`,
+        title: `Prophet Idris / Enoch (pbuh)`,
+        desc: `Born and raised in Babylon; the first of the Children of Adam given prophethood after Adam and Seth. Reported as the 1st to invent the basic form of writing, he migrated with his followers to Egypt and was praised in the Quran as a man of truth raised to a high station.`
+      }
+    };
+
+    const LINEAGE_ORDER = [`adam`, `seth`, `forefathers`, `enoch`];
+
+    const PILLARS = [
+      {
+        kicker: `Pillar 01 · Social Ethics`,
+        title: `Calling People to What Is Just and Fair`,
+        body: `Upon arriving in Egypt with his followers from Babylon, Enoch centered his public mission on equity and moral uprightness—calling people to what is just and fair in their conduct.`,
+        link: `Echoed in Maxim 1: “Happy is he who looks at his own deeds and appoints them as pleaders to his Lord.”`
+      },
+      {
+        kicker: `Pillar 02 · Devotional Practice`,
+        title: `Teaching Them Certain Prayers`,
+        body: `Alongside civic fairness, Prophet Enoch taught his followers specific prayers—grounding their daily lives in remembrance of Allah and accountability before their Lord.`,
+        link: `Connected to Quran 19:56–57: Praised as a man of truth and a prophet raised to a high station.`
+      },
+      {
+        kicker: `Pillar 03 · Self-Discipline`,
+        title: `Instructing Them to Fast on Certain Days`,
+        body: `Enoch prescribed fasting on designated days, training his community to curb bodily appetite and cultivate spiritual discipline rather than surrendering to unchecked desire.`,
+        link: `Echoed in Maxim 4: “He who indulges in excess will not benefit from it.”`
+      },
+      {
+        kicker: `Pillar 04 · Economic Solidarity`,
+        title: `Giving a Portion of Wealth to the Poor`,
+        body: `He instructed the community to set aside a portion of their wealth for those in need, turning private blessings into communal care and gratitude.`,
+        link: `Echoed in Maxim 2: “None can show better gratitude for Allah's favors than he who shares them with others.”`
+      }
+    ];
+
+    const MAXIMS = [
+      {
+        id: 1,
+        category: `inner`,
+        label: `Maxim 01 · Self-Accountability`,
+        quote: `“Happy is he who looks at his own deeds and appoints them as pleaders to his Lord.”`,
+        explanation: `True contentment comes not from judging others, but from examining one’s own actions so carefully that upright deeds stand as advocates before Allah.`,
+        connection: `Reflects his Egyptian call to what is just and fair, and his own Quranic title as “a man of truth.”`
+      },
+      {
+        id: 2,
+        category: `conduct`,
+        label: `Maxim 02 · Active Gratitude`,
+        quote: `“None can show better gratitude for Allah's favors than he who shares them with others.”`,
+        explanation: `Thankfulness is not merely verbal; the highest proof of gratitude for divine blessings is generosity toward fellow human beings.`,
+        connection: `Directly reinforces his instruction in Egypt to give a portion of one’s wealth to the poor.`
+      },
+      {
+        id: 3,
+        category: `conduct`,
+        label: `Maxim 03 · Freedom from Envy`,
+        quote: `“Do not envy people for what they have as they will only enjoy it for a short while.”`,
+        explanation: `Envy dissolves when measured against time. Because worldly possessions are temporary, coveting what others hold misses what endures.`,
+        connection: `Redirects attention from short-lived material display toward lasting moral truth.`
+      },
+      {
+        id: 4,
+        category: `conduct`,
+        label: `Maxim 04 · Discipline Over Excess`,
+        quote: `“He who indulges in excess will not benefit from it.”`,
+        explanation: `Overindulgence yields no lasting profit to the soul or body; restraint is the condition for clarity and spiritual benefit.`,
+        connection: `Pairs directly with his instruction to fast on certain days as a discipline of moderation.`
+      },
+      {
+        id: 5,
+        category: `inner`,
+        label: `Maxim 05 · Primacy of Wisdom`,
+        quote: `“The real joy of life is to have wisdom.”`,
+        explanation: `Genuine fulfillment lies in understanding truth and living rightly—surpassing fleeting possessions (Maxim 3) and excess (Maxim 4).`,
+        connection: `Resonates with the report that Enoch was the 1st to invent the basic form of writing to preserve knowledge.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `How does the Quran (Chapter 19:56–57) describe Prophet Idris (Enoch)?`,
+        options: [
+          `As a man of truth and a prophet whom Allah raised to a high station`,
+          `As a ruler of Babylon who built monuments along the Tigris`,
+          `As a messenger who remained solely in Babylon for his entire life`,
+          `As the fourth son of Prophet Seth`
+        ],
+        correctIndex: 0,
+        explanation: `Quran 19:56–57 states: “Verily! He was a man of truth (and) a prophet. We raised him to a high station.”`
+      },
+      {
+        id: `q2`,
+        prompt: `What is Prophet Enoch’s generational relationship to Prophet Adam (pbuh)?`,
+        options: [
+          `He was the immediate son of Adam`,
+          `He was the 5th generation of Prophet Adam and the first given prophethood after Adam and Seth`,
+          `He was the 12th generation after Noah`,
+          `He was the brother of Seth in the 2nd generation`
+        ],
+        correctIndex: 1,
+        explanation: `The source states Enoch was the 5th generation of Prophet Adam and the first of the Children of Adam given prophethood after Adam and Seth (peace upon them).`
+      },
+      {
+        id: `q3`,
+        prompt: `How did the people of Babylon respond when Enoch called them back to his forefathers’ religion?`,
+        options: [
+          `The entire city accepted his message immediately`,
+          `Only a few listened to him, while the majority turned away`,
+          `He never preached in Babylon`,
+          `They asked him to write laws for the king`
+        ],
+        correctIndex: 1,
+        explanation: `In Babylon, only a few listened to Prophet Enoch, while the majority turned away—leading him and his followers to leave for Egypt.`
+      },
+      {
+        id: `q4`,
+        prompt: `Which four practices did Prophet Enoch teach and instruct after arriving in Egypt?`,
+        options: [
+          `Trade regulation, architecture, astronomy, and poetry`,
+          `Calling people to what is just and fair, certain prayers, fasting on certain days, and giving a portion of wealth to the poor`,
+          `Building ships, farming grain, military defense, and taxation`,
+          `Silent seclusion without communal charity or prayer`
+        ],
+        correctIndex: 1,
+        explanation: `In Egypt, Enoch called people to what is just and fair, taught them certain prayers, and instructed them to fast on certain days and give a portion of their wealth to the poor.`
+      },
+      {
+        id: `q5`,
+        prompt: `What foundational human skill is Prophet Enoch reported to have been the first to invent?`,
+        options: [
+          `Iron forging`,
+          `Navigational compasses`,
+          `The basic form of writing`,
+          `Stone masonry`
+        ],
+        correctIndex: 2,
+        explanation: `The source notes: “It is reported that he was the 1st to invent the basic form of writing.”`
+      },
+      {
+        id: `q6`,
+        prompt: `According to Prophet Enoch’s wise sayings, what is the best way to show gratitude for Allah’s favors?`,
+        options: [
+          `Keeping blessings completely hidden from others`,
+          `Indulging in excess so blessings are fully consumed`,
+          `Sharing Allah’s favors with others`,
+          `Envying those who have more so one strives harder`
+        ],
+        correctIndex: 2,
+        explanation: `Enoch taught: “None can show better gratitude for Allah's favors than he who shares them with others.”`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE (persisted via window.notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      lineageStage: `adam`,
+      mapStage: `babylon`,
+      activePillar: 0,
+      maximFilter: `all`,
+      masteredMaxims: [],
+      maximNotes: {},
+      quizAnswers: {}
+    };
+
+    /* =====================================================================
+       PERSISTENCE HELPERS
+       ===================================================================== */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail gracefully in standalone preview */
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              lineageStage: loaded.lineageStage || `adam`,
+              mapStage: loaded.mapStage || `babylon`,
+              activePillar: typeof loaded.activePillar === `number` ? loaded.activePillar : 0,
+              maximFilter: loaded.maximFilter || `all`,
+              masteredMaxims: Array.isArray(loaded.masteredMaxims) ? loaded.masteredMaxims : [],
+              maximNotes: loaded.maximNotes && typeof loaded.maximNotes === `object` ? loaded.maximNotes : {},
+              quizAnswers: loaded.quizAnswers && typeof loaded.quizAnswers === `object` ? loaded.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        /* Start with clean default state */
+      }
+    }
+
+    /* =====================================================================
+       LINEAGE EXPLORER (Hoisted function declarations)
+       ===================================================================== */
+    function selectLineage(stageKey) {
+      if (!LINEAGE_STAGES[stageKey]) return;
+      appState.lineageStage = stageKey;
+
+      LINEAGE_ORDER.forEach(function(key) {
+        const node = document.getElementById(`node-` + key);
+        if (node) {
+          const isActive = key === stageKey;
+          node.classList.toggle(`active`, isActive);
+          node.setAttribute(`aria-pressed`, isActive ? `true` : `false`);
+        }
+      });
+
+      const data = LINEAGE_STAGES[stageKey];
+      const kickerEl = document.getElementById(`lineage-kicker`);
+      const titleEl = document.getElementById(`lineage-title`);
+      const descEl = document.getElementById(`lineage-desc`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+
+      saveAppState();
+    }
+
+    function stepLineage(delta) {
+      const idx = LINEAGE_ORDER.indexOf(appState.lineageStage);
+      const nextIdx = (idx + delta + LINEAGE_ORDER.length) % LINEAGE_ORDER.length;
+      selectLineage(LINEAGE_ORDER[nextIdx]);
+    }
+
+    function handleLineageKey(event, stageKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectLineage(stageKey);
+      }
+    }
+
+    /* =====================================================================
+       FOUR PILLARS EXPLORER
+       ===================================================================== */
+    function selectPillar(index) {
+      if (index < 0 || index >= PILLARS.length) return;
+      appState.activePillar = index;
+
+      for (let i = 0; i < PILLARS.length; i++) {
+        const btn = document.getElementById(`pillar-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === index);
+      }
+
+      const data = PILLARS[index];
+      const kickerEl = document.getElementById(`pillar-detail-kicker`);
+      const titleEl = document.getElementById(`pillar-detail-title`);
+      const bodyEl = document.getElementById(`pillar-detail-body`);
+      const linkEl = document.getElementById(`pillar-detail-link`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (linkEl) linkEl.textContent = data.link;
+
+      saveAppState();
+    }
+
+    /* =====================================================================
+       MIGRATION VECTOR MAP (D3 + Natural Earth 50m with offline fallback)
+       ===================================================================== */
+    let mapSvg = null;
+    let mapProjection = null;
+    let mapRoutePath = null;
+
+    function initMigrationMap() {
+      const container = document.getElementById(`migration-map`);
+      if (!container || typeof d3 === `undefined`) return;
+
+      container.innerHTML = ``;
+      const width = container.clientWidth || 540;
+      const height = 400;
+
+      mapSvg = d3.select(container)
+        .append(`svg`)
+        .attr(`viewBox`, `0 0 ` + width + ` ` + height)
+        .attr(`role`, `img`)
+        .attr(`aria-label`, `Map of Prophet Enoch's migration from Babylon to Egypt`);
+
+      mapSvg.append(`rect`)
+        .attr(`width`, width)
+        .attr(`height`, height)
+        .attr(`class`, `map-ocean`);
+
+      mapProjection = d3.geoMercator()
+        .center([37.8, 30.8])
+        .scale(width * 2.1)
+        .translate([width / 2, height / 2]);
+
+      const geoPath = d3.geoPath(mapProjection);
+      const graticule = d3.geoGraticule().step([5, 5]);
+
+      mapSvg.append(`path`)
+        .datum(graticule())
+        .attr(`d`, geoPath)
+        .attr(`class`, `map-graticule`);
+
+      const landGroup = mapSvg.append(`g`).attr(`id`, `map-land-layer`);
+      const routeGroup = mapSvg.append(`g`).attr(`id`, `map-route-layer`);
+
+      drawMigrationOverlay(routeGroup);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(function(res) {
+          if (!res.ok) throw new Error(`Map fetch failed`);
+          return res.json();
+        })
+        .then(function(topo) {
+          if (typeof topojson === `undefined`) return;
+          const countries = topojson.feature(topo, topo.objects.countries);
+          landGroup.selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, geoPath)
+            .attr(`class`, function(d) {
+              const n = d.properties && d.properties.name ? d.properties.name : ``;
+              return (n === `Iraq` || n === `Egypt`) ? `map-land-focus` : `map-land`;
+            });
+          updateMapVisualState();
+        })
+        .catch(function() {
+          /* Clean graticule schematic remains intact with Babylon & Egypt coordinates */
+          updateMapVisualState();
+        });
+    }
+
+    function drawMigrationOverlay(routeGroup) {
+      if (!mapProjection) return;
+
+      const babylonCoords = [44.42, 32.54];
+      const egyptCoords = [31.24, 30.04];
+
+      const routeLine = {
+        type: `LineString`,
+        coordinates: [babylonCoords, [38.0, 32.0], egyptCoords]
+      };
+
+      const routeGenerator = d3.geoPath(mapProjection);
+
+      mapRoutePath = routeGroup.append(`path`)
+        .datum(routeLine)
+        .attr(`d`, routeGenerator)
+        .attr(`class`, `map-route`);
+
+      const babylonXY = mapProjection(babylonCoords);
+      const egyptXY = mapProjection(egyptCoords);
+
+      const babylonG = routeGroup.append(`g`).attr(`transform`, `translate(` + babylonXY[0] + `,` + babylonXY[1] + `)`);
+      babylonG.append(`circle`).attr(`r`, 6).attr(`class`, `map-city-dot`).attr(`id`, `dot-babylon`);
+      babylonG.append(`text`).attr(`x`, -10).attr(`y`, -14).attr(`text-anchor`, `end`).attr(`class`, `map-city-label`).text(`Babylon`);
+      babylonG.append(`text`).attr(`x`, -10).attr(`y`, 18).attr(`text-anchor`, `end`).attr(`class`, `map-sub-label`).text(`Birthplace & early call`);
+
+      const egyptG = routeGroup.append(`g`).attr(`transform`, `translate(` + egyptXY[0] + `,` + egyptXY[1] + `)`);
+      egyptG.append(`circle`).attr(`r`, 6).attr(`class`, `map-city-dot`).attr(`id`, `dot-egypt`);
+      egyptG.append(`text`).attr(`x`, 12).attr(`y`, -12).attr(`text-anchor`, `start`).attr(`class`, `map-city-label`).text(`Egypt`);
+      egyptG.append(`text`).attr(`x`, 12).attr(`y`, 18).attr(`text-anchor`, `start`).attr(`class`, `map-sub-label`).text(`Mission of justice & prayer`);
+    }
+
+    function setMapStage(stage) {
+      appState.mapStage = stage === `egypt` ? `egypt` : `babylon`;
+      updateMapVisualState();
+      saveAppState();
+    }
+
+    function updateMapVisualState() {
+      const stage = appState.mapStage;
+      const btnBabylon = document.getElementById(`stage-btn-babylon`);
+      const btnEgypt = document.getElementById(`stage-btn-egypt`);
+      const capTitle = document.getElementById(`map-caption-title`);
+      const capText = document.getElementById(`map-caption-text`);
+      const dotBabylon = document.getElementById(`dot-babylon`);
+      const dotEgypt = document.getElementById(`dot-egypt`);
+
+      if (btnBabylon) btnBabylon.classList.toggle(`is-active`, stage === `babylon`);
+      if (btnEgypt) btnEgypt.classList.toggle(`is-active`, stage === `egypt`);
+      if (dotBabylon) dotBabylon.classList.toggle(`active`, stage === `babylon`);
+      if (dotEgypt) dotEgypt.classList.toggle(`active`, stage === `egypt`);
+
+      if (mapRoutePath) {
+        mapRoutePath.style(`opacity`, stage === `egypt` ? `1` : `0.35`);
+      }
+
+      if (capTitle && capText) {
+        if (stage === `babylon`) {
+          capTitle.textContent = `Stage 01 · Babylon — Origin & Forefathers' Call`;
+          capText.textContent = `Born and raised in Babylon, Enoch called his people back to the religion of Adam and Seth. Only a few listened while the majority turned away, prompting his departure westward to Egypt. Boundaries: Natural Earth (public domain).`;
+        } else {
+          capTitle.textContent = `Stage 02 · Egypt — Renewal & Four-Fold Teaching`;
+          capText.textContent = `Prophet Enoch and his followers left Babylon for Egypt, where he called people to what is just and fair, taught certain prayers, and instructed fasting on certain days and charity to the poor. Boundaries: Natural Earth (public domain).`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       MAXIMS STUDIO (Filter, Mastery Toggle, Personal Reflection)
+       ===================================================================== */
+    function renderMaxims() {
+      const container = document.getElementById(`maxims-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let visibleCount = 0;
+
+      MAXIMS.forEach(function(maxim) {
+        const matchesFilter = appState.maximFilter === `all` || appState.maximFilter === maxim.category;
+        if (matchesFilter) visibleCount++;
+
+        const isMastered = appState.masteredMaxims.indexOf(maxim.id) !== -1;
+        const savedNote = appState.maximNotes[String(maxim.id)] || ``;
+
+        const article = document.createElement(`article`);
+        article.className = `maxim-entry` + (matchesFilter ? `` : ` is-filtered-out`);
+        article.id = `maxim-entry-` + maxim.id;
+
+        const leftDiv = document.createElement(`div`);
+        const tagSpan = document.createElement(`span`);
+        tagSpan.className = `maxim-meta-tag`;
+        tagSpan.textContent = maxim.label;
+
+        const quoteP = document.createElement(`blockquote`);
+        quoteP.className = `maxim-quote`;
+        quoteP.textContent = maxim.quote;
+
+        const expP = document.createElement(`p`);
+        expP.textContent = maxim.explanation;
+
+        const connP = document.createElement(`p`);
+        connP.style.color = `var(--secondary)`;
+        connP.style.fontSize = `0.95rem`;
+        connP.style.marginBottom = `0`;
+        connP.textContent = maxim.connection;
+
+        leftDiv.appendChild(tagSpan);
+        leftDiv.appendChild(quoteP);
+        leftDiv.appendChild(expP);
+        leftDiv.appendChild(connP);
+
+        const rightDiv = document.createElement(`div`);
+        rightDiv.className = `maxim-studio-panel card-wrapper` + (isMastered ? ` is-mastered` : ``);
+
+        const statusRow = document.createElement(`div`);
+        statusRow.style.display = `flex`;
+        statusRow.style.justifyContent = `space-between`;
+        statusRow.style.alignItems = `center`;
+        statusRow.style.gap = `var(--space-sm)`;
+        statusRow.style.flexWrap = `wrap`;
+
+        const statusSpan = document.createElement(`span`);
+        statusSpan.className = `status-badge` + (isMastered ? ` mastered` : ``);
+        statusSpan.textContent = isMastered ? `Mastered` : `In Study`;
+
+        const toggleBtn = document.createElement(`button`);
+        toggleBtn.type = `button`;
+        toggleBtn.className = isMastered ? `btn btn-primary` : `btn btn-secondary`;
+        toggleBtn.textContent = isMastered ? `Mastered ✓` : `Mark Mastered`;
+        toggleBtn.setAttribute(`onclick`, `toggleMaximMastery(` + maxim.id + `)`);
+
+        statusRow.appendChild(statusSpan);
+        statusRow.appendChild(toggleBtn);
+
+        const inputRow = document.createElement(`div`);
+        inputRow.className = `input-row`;
+
+        const fieldGroup = document.createElement(`div`);
+        fieldGroup.className = `field-group`;
+
+        const labelEl = document.createElement(`label`);
+        labelEl.className = `field-label`;
+        labelEl.setAttribute(`for`, `note-input-` + maxim.id);
+        labelEl.textContent = `Personal reflection on Maxim 0` + maxim.id;
+
+        const inputEl = document.createElement(`input`);
+        inputEl.type = `text`;
+        inputEl.id = `note-input-` + maxim.id;
+        inputEl.className = `atelier-input`;
+        inputEl.value = savedNote;
+        inputEl.setAttribute(`aria-describedby`, `note-status-` + maxim.id);
+
+        fieldGroup.appendChild(labelEl);
+        fieldGroup.appendChild(inputEl);
+
+        const saveBtn = document.createElement(`button`);
+        saveBtn.type = `button`;
+        saveBtn.className = `btn btn-secondary`;
+        saveBtn.textContent = `Save Note`;
+        saveBtn.setAttribute(`onclick`, `saveMaximNote(` + maxim.id + `)`);
+
+        inputRow.appendChild(fieldGroup);
+        inputRow.appendChild(saveBtn);
+
+        const noteStatus = document.createElement(`div`);
+        noteStatus.id = `note-status-` + maxim.id;
+        noteStatus.className = `inline-notice`;
+        noteStatus.textContent = savedNote ? `Reflection saved.` : ``;
+
+        rightDiv.appendChild(statusRow);
+        rightDiv.appendChild(inputRow);
+        rightDiv.appendChild(noteStatus);
+
+        article.appendChild(leftDiv);
+        article.appendChild(rightDiv);
+        container.appendChild(article);
+      });
+
+      const countLabel = document.getElementById(`maxim-count-label`);
+      if (countLabel) {
+        countLabel.textContent = `Showing ` + visibleCount + ` of ` + MAXIMS.length + ` Sayings`;
+      }
+    }
+
+    function filterMaxims(category) {
+      appState.maximFilter = category;
+      const btnAll = document.getElementById(`filter-all`);
+      const btnInner = document.getElementById(`filter-inner`);
+      const btnConduct = document.getElementById(`filter-conduct`);
+
+      if (btnAll) btnAll.classList.toggle(`is-active`, category === `all`);
+      if (btnInner) btnInner.classList.toggle(`is-active`, category === `inner`);
+      if (btnConduct) btnConduct.classList.toggle(`is-active`, category === `conduct`);
+
+      renderMaxims();
+      saveAppState();
+    }
+
+    function toggleMaximMastery(maximId) {
+      const idx = appState.masteredMaxims.indexOf(maximId);
+      if (idx === -1) {
+        appState.masteredMaxims.push(maximId);
+      } else {
+        appState.masteredMaxims.splice(idx, 1);
+      }
+      renderMaxims();
+      updateMasteryTelemetry();
+      saveAppState();
+    }
+
+    function saveMaximNote(maximId) {
+      const inputEl = document.getElementById(`note-input-` + maximId);
+      const statusEl = document.getElementById(`note-status-` + maximId);
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (!text) {
+        delete appState.maximNotes[String(maximId)];
+        if (statusEl) statusEl.textContent = `Empty note cleared. Enter a brief takeaway to save.`;
+      } else {
+        appState.maximNotes[String(maximId)] = text;
+        if (statusEl) statusEl.textContent = `Reflection saved to your study ledger.`;
+      }
+      saveAppState();
+    }
+
+    /* =====================================================================
+       MASTERY QUIZ
+       ===================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      QUIZ_QUESTIONS.forEach(function(q, qIdx) {
+        const block = document.createElement(`div`);
+        block.className = `question-block`;
+
+        const label = document.createElement(`span`);
+        label.className = `label`;
+        label.textContent = `Question 0` + (qIdx + 1) + ` of 0` + QUIZ_QUESTIONS.length;
+
+        const title = document.createElement(`h3`);
+        title.style.marginTop = `var(--space-xs)`;
+        title.textContent = q.prompt;
+
+        const optionsList = document.createElement(`div`);
+        optionsList.className = `options-list`;
+
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+
+        q.options.forEach(function(optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+
+          if (hasAnswered) {
+            if (optIdx === q.correctIndex) {
+              btn.classList.add(`selected-correct`);
+            } else if (optIdx === chosen && chosen !== q.correctIndex) {
+              btn.classList.add(`selected-wrong`);
+            }
+          }
+
+          const spanText = document.createElement(`span`);
+          spanText.textContent = optText;
+
+          const markSpan = document.createElement(`span`);
+          markSpan.className = `label`;
+          if (hasAnswered && optIdx === q.correctIndex) {
+            markSpan.textContent = `Verified`;
+          } else if (hasAnswered && optIdx === chosen) {
+            markSpan.textContent = `Incorrect`;
+          }
+
+          btn.appendChild(spanText);
+          btn.appendChild(markSpan);
+          btn.setAttribute(`onclick`, `answerQuestion('` + q.id + `', ` + optIdx + `)`);
+          optionsList.appendChild(btn);
+        });
+
+        const feedback = document.createElement(`div`);
+        feedback.className = `feedback-note`;
+        if (hasAnswered) {
+          const isRight = chosen === q.correctIndex;
+          feedback.classList.add(`visible`, isRight ? `is-correct` : `is-wrong`);
+          feedback.textContent = (isRight ? `Correct — ` : `Review — `) + q.explanation;
+        }
+
+        block.appendChild(label);
+        block.appendChild(title);
+        block.appendChild(optionsList);
+        block.appendChild(feedback);
+        container.appendChild(block);
+      });
+    }
+
+    function answerQuestion(questionId, optionIndex) {
+      appState.quizAnswers[questionId] = optionIndex;
+      renderQuiz();
+      updateMasteryTelemetry();
+      saveAppState();
+    }
+
+    function updateMasteryTelemetry() {
+      const masteredCount = appState.masteredMaxims.length;
+      const answeredIds = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      const totalSteps = MAXIMS.length + QUIZ_QUESTIONS.length;
+      const completedSteps = masteredCount + answeredIds.length;
+      const pct = Math.round((completedSteps / totalSteps) * 100);
+
+      const summaryLabel = document.getElementById(`mastery-summary-label`);
+      const progressFill = document.getElementById(`mastery-fill`);
+      const progressBar = document.getElementById(`mastery-progressbar`);
+      const scoreDisplay = document.getElementById(`quiz-score-display`);
+      const statusNote = document.getElementById(`quiz-status-note`);
+      const studioCount = document.getElementById(`studio-mastered-count`);
+
+      if (summaryLabel) {
+        summaryLabel.textContent = `Study Progress: ` + masteredCount + ` of ` + MAXIMS.length + ` Maxims Mastered · ` + answeredIds.length + ` of ` + QUIZ_QUESTIONS.length + ` Questions Answered (` + pct + `%)`;
+      }
+      if (progressFill) {
+        progressFill.style.width = pct + `%`;
+      }
+      if (progressBar) {
+        progressBar.setAttribute(`aria-valuenow`, String(pct));
+      }
+      if (scoreDisplay) {
+        scoreDisplay.textContent = correctCount + ` / ` + QUIZ_QUESTIONS.length;
+      }
+      if (statusNote) {
+        if (answeredIds.length === 0) {
+          statusNote.textContent = `Answer questions on the left to record mastery.`;
+        } else if (answeredIds.length < QUIZ_QUESTIONS.length) {
+          statusNote.textContent = answeredIds.length + ` of ` + QUIZ_QUESTIONS.length + ` answered (` + correctCount + ` verified correct).`;
+        } else if (correctCount === QUIZ_QUESTIONS.length) {
+          statusNote.textContent = `Complete mastery achieved across all 6 source questions.`;
+        } else {
+          statusNote.textContent = `All 6 questions answered. Review highlighted explanations to reach 6 / 6.`;
+        }
+      }
+      if (studioCount) {
+        studioCount.textContent = masteredCount + ` of ` + MAXIMS.length + ` marked as mastered`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      const notice = document.getElementById(`action-notice`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        if (notice) notice.textContent = `Click once more to clear saved reflections, maxim checks, and quiz answers.`;
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i> Reset Progress`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      appState.masteredMaxims = [];
+      appState.maximNotes = {};
+      appState.quizAnswers = {};
+
+      renderMaxims();
+      renderQuiz();
+      updateMasteryTelemetry();
+      saveAppState();
+
+      if (notice) notice.textContent = `Study progress has been reset.`;
+    }
+
+    function exportStudySummary() {
+      const notice = document.getElementById(`action-notice`);
+      let lines = [
+        `PROPHET IDRIS (ENOCH): TRUTH, MIGRATION, AND WISDOM`,
+        `Study & Mastery Summary`,
+        `====================================================`,
+        `Quranic Praise (Ch 19:56-57): "Mention in the Book (Quran) Idris (Enoch). Verily! He was a man of truth (and) a prophet. We raised him to a high station."`,
+        `Lineage: 5th generation of Prophet Adam (pbuh); first given prophethood after Adam and Seth (pbuh).`,
+        `Journey: Born and raised in Babylon; migrated with followers to Egypt.`,
+        `Egyptian Teachings: Justice and fairness, certain prayers, fasting on certain days, giving wealth to the poor.`,
+        `Reported Milestone: 1st to invent the basic form of writing.`,
+        ``,
+        `FIVE WISE SAYINGS & PERSONAL NOTES`,
+        `----------------------------------------------------`
+      ];
+
+      MAXIMS.forEach(function(m) {
+        const mastered = appState.masteredMaxims.indexOf(m.id) !== -1 ? `[MASTERED]` : `[IN STUDY]`;
+        const note = appState.maximNotes[String(m.id)] || `(No personal reflection saved)`;
+        lines.push(m.label + ` ` + mastered);
+        lines.push(m.quote);
+        lines.push(`Note: ` + note);
+        lines.push(``);
+      });
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correctIndex) correctCount++;
+      });
+
+      lines.push(`MASTERY ASSESSMENT SCORE: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `prophet-idris-enoch-study-notes.txt`
+        });
+        if (notice) notice.textContent = `Study summary exported as prophet-idris-enoch-study-notes.txt.`;
+      } else {
+        if (notice) notice.textContent = `Summary prepared (` + correctCount + ` / ` + QUIZ_QUESTIONS.length + ` quiz score).`;
+      }
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL OBSERVER
+       ===================================================================== */
+    function initScrollReveals() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        reveals.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function(el) { observer.observe(el); });
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      await loadAppState();
+
+      selectLineage(appState.lineageStage);
+      selectPillar(appState.activePillar);
+      filterMaxims(appState.maximFilter);
+      renderQuiz();
+      updateMasteryTelemetry();
+      initMigrationMap();
+      updateMapVisualState();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
