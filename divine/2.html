@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="haven">
+<title>Life Without God — Chapter 2 Interactive Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Haven style tokens */
+  --background: #f5f6f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #e3ebe2;
+  --surface-container-high: #dbe2dd;
+
+  --on-surface: #23272a;
+  --on-surface-variant: #5c6468;
+
+  --outline: #c9d0cc;
+  --outline-variant: #dde2df;
+
+  --primary: #3c5a6e;
+  --primary-hover: #2f4859;
+  --on-primary: #ffffff;
+  --primary-container: #e2e9ee;
+  --on-primary-container: #2a4152;
+  --secondary: #4f6b53;
+  --tertiary: #5f7c63;
+  --error: #a63d32;
+  --on-error: #ffffff;
+
+  --data-1: #3c5a6e;
+  --data-2: #5f7c63;
+  --data-3: #a8694a;
+  --data-4: #8a7a68;
+  --data-context: #c3cac6;
+
+  --font-headline: 'Outfit', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+  --font-label: 'Outfit', sans-serif;
+
+  --rounded: 0.375rem;
+  --rounded-lg: 0.5rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-control: 1px solid var(--outline);
+  --elevation: none;
+
+  /* 3. Shared tokens */
+  --positive: #3f6145;
+  --positive-surface: #e3ebe2;
+  --warning: #8c5a32;
+  --error-surface: #f6ebe9;
+  --focus: #3c5a6e;
+
+  --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Haven Typography */
+.display-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: var(--on-surface);
+  margin: 0;
+}
+.display-title strong { font-weight: 600; }
+
+.headline {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--on-surface);
+  margin: 0;
+}
+.headline strong { font-weight: 600; }
+
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: var(--on-surface-variant);
+}
+
+.caption-sage {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--secondary);
+  margin-top: var(--space-sm);
+  margin-bottom: 0;
+}
+
+.prose {
+  max-width: 64ch;
+  color: var(--on-surface);
+  margin: 0;
+}
+.prose + .prose {
+  margin-top: var(--space-md);
+}
+
+/* Haven Surfaces & Section Dividers */
+.panel {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--elevation);
+  padding: var(--space-lg);
+}
+
+.panel-sage {
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--elevation);
+  padding: var(--space-lg);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.section + .section {
+  border-top: var(--hairline);
+  padding-top: var(--space-2xl);
+  margin-top: var(--space-xl);
+}
+
+/* Top Navigation / Mastery Ribbon */
+.top-header {
+  display: grid;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--hairline);
+}
+
+.nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid transparent;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.nav-link.is-mastered {
+  color: var(--secondary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--rounded-full);
+  background: var(--outline);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.done {
+  background: var(--tertiary);
+}
+
+/* Tags & Badges */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--surface-container);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--rounded-full);
+}
+
+.tag-slate {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-primary:disabled {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--on-surface);
+  border: var(--hairline-control);
+}
+.btn-secondary:hover {
+  background: var(--surface-container-high);
+}
+.btn-secondary.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+
+.btn-sage {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+.btn-sage:hover {
+  background: var(--positive);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--on-surface-variant);
+  padding: 0.4rem 0.75rem;
+}
+.btn-ghost:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+/* Asymmetric Layouts */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.split-grid-reverse {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.metric-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  line-height: 1.1;
+  margin-top: var(--space-xs);
+}
+
+/* Progress Bar */
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.sage {
+  background: var(--tertiary);
+}
+
+/* Rule-separated list inside panels (avoiding nested panels) */
+.ruled-list {
+  display: grid;
+  gap: 0;
+}
+.ruled-item {
+  padding: var(--space-md) 0;
+  border-top: var(--hairline);
+}
+.ruled-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.ruled-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Segmented Controls & Tabs inside Labs */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Quotes */
+.quote-block {
+  border-left: 2px solid var(--primary);
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+  margin: var(--space-md) 0;
+}
+.quote-block.sage-quote {
+  border-left-color: var(--secondary);
+}
+.quote-text {
+  font-style: italic;
+  color: var(--on-surface);
+  margin: 0;
+}
+.quote-source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+  display: block;
+}
+
+/* Interactive Case Comparison */
+.compare-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.compare-col {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--hairline);
+  background: var(--background);
+}
+.compare-col.islam {
+  background: var(--primary-container);
+  border-color: var(--outline);
+}
+.compare-col h4 {
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.compare-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--on-surface);
+}
+
+/* Interactive Reductionism Probe */
+.probe-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.probe-chip {
+  background: var(--background);
+  border: var(--hairline-control);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+}
+.probe-chip:hover {
+  background: var(--surface-container-high);
+}
+.probe-chip.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.probe-output {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--hairline);
+}
+
+/* Slider Control with Always-Visible Label */
+.slider-field {
+  display: grid;
+  gap: var(--space-xs);
+}
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 32px;
+  cursor: pointer;
+}
+
+/* Check bar at bottom of sections */
+.section-check-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--hairline);
+  margin-top: var(--space-sm);
+}
+
+/* Tables (Haven style: no vertical lines, no zebra stripes) */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline-control);
+}
+td {
+  padding: var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+  color: var(--on-surface);
+}
+tbody tr:hover {
+  background: var(--surface-container-high);
+}
+
+/* Flashcards */
+.flashcard-stage {
+  display: grid;
+  gap: var(--space-md);
+}
+.flashcard-surface {
+  background: var(--surface-container-low);
+  border: var(--hairline-control);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  min-height: 220px;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.flashcard-surface:hover {
+  background: var(--primary-container);
+}
+
+/* Quiz Options */
+.quiz-question-card {
+  display: grid;
+  gap: var(--space-md);
+}
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+}
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  background: var(--background);
+  border: var(--hairline-control);
+  color: var(--on-surface);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.quiz-option:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.quiz-option.selected-correct {
+  background: var(--positive-surface);
+  border-color: var(--secondary);
+  color: var(--on-surface);
+  font-weight: 500;
+}
+.quiz-option.selected-wrong {
+  background: var(--error-surface);
+  border-color: var(--error);
+  color: var(--error);
+}
+.quiz-feedback {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.95rem;
+  border-left: 3px solid var(--primary);
+  background: var(--background);
+}
+.quiz-feedback.is-correct {
+  border-left-color: var(--positive);
+}
+.quiz-feedback.is-wrong {
+  border-left-color: var(--error);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SVG diagram styling */
+.formula-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .hero-grid,
+  .split-grid,
+  .split-grid-reverse,
+  .compare-columns {
+    grid-template-columns: 1fr;
+  }
+  .metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-md);
+  }
+  .panel, .panel-sage {
+    padding: var(--space-md);
+  }
+  .nav-links {
+    gap: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for The Divine Reality Chapter 2: Life Without God (Existential Meaning) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/divine/2.html">
+  <meta property="og:title" content="The Divine Reality Ch. 2: Life Without God | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for The Divine Reality Chapter 2: Life Without God (Existential Meaning) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/divine/2.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Divine Reality Chapter 2 — Life Without God","description":"Interactive study companion for The Divine Reality Chapter 2: Life Without God (Existential Meaning) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.","url":"https://muslimsinvite.com/divine/2.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced Islamic philosophy and Dawah study","author":{"@type":"Person","name":"Hamza Andreas Tzortzis"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_divine-2';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'divine-reality-ch-2.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=divine">&#8592; All 16 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Divine Reality (Ch. 2)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="1.html" title="Previous Chapter">&#8592; Ch. 1</a>
+    <a class="mi-sb-btn" href="3.html" title="Next Chapter">Ch. 3 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+
+<div class="page-grid">
+
+  <!-- TOP HEADER & MASTERY TRACKER -->
+  <header class="top-header">
+    <div class="nav-strip">
+      <nav class="nav-links" aria-label="Chapter sections">
+        <a href="#pillar-hope" class="nav-link" id="nav-hope"><span class="status-dot" id="dot-hope"></span>01 Hope</a>
+        <a href="#pillar-value" class="nav-link" id="nav-value"><span class="status-dot" id="dot-value"></span>02 Value</a>
+        <a href="#pillar-purpose" class="nav-link" id="nav-purpose"><span class="status-dot" id="dot-purpose"></span>03 Purpose</a>
+        <a href="#pillar-happiness" class="nav-link" id="nav-happiness"><span class="status-dot" id="dot-happiness"></span>04 Happiness</a>
+        <a href="#mastery-studio" class="nav-link" id="nav-mastery"><span class="status-dot" id="dot-mastery"></span>Mastery Check</a>
+      </nav>
+      <button type="button" class="btn-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">Reset progress</button>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="label">Chapter 2 · The Implications of Atheism</span>
+        <h1 class="display-title" style="margin-top: var(--space-xs);">Life <strong>Without God</strong></h1>
+        <p class="caption-sage" style="font-size: 1.125rem; max-width: 54ch;">
+          Tracing the rational and existential consequences of philosophical naturalism across hope, human value, purpose, and happiness.
+        </p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          Atheism does not exist in an intellectual vacuum. Most atheists adopt <strong>philosophical naturalism</strong>—the view that no supernatural reality exists and everything in the universe is reducible to blind physical processes. Chapter 2 argues that if this worldview is true, four inescapable existential conclusions follow.
+        </p>
+        <p class="prose">
+          <strong>Crucial distinction:</strong> Showing that life without God is bleak does <em>not</em> by itself prove God exists—that would be wishful thinking. Instead, examining these logical implications honestly prepares fertile ground for rational arguments for the Divine.
+        </p>
+      </div>
+
+      <!-- Visual Anchor: The Existential Equation -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <span class="label">Core logical equation</span>
+          <span class="tag">Naturalism vs. Fitrah</span>
+        </div>
+        <svg class="formula-svg" viewBox="0 0 420 278" role="img" aria-label="Diagram showing how No God and No Divine Accountability lead to No Ultimate Hope, No Ultimate Value, No Ultimate Purpose, and No Eternal Happiness" style="margin-top: var(--space-md);">
+          <!-- Top Premise Box -->
+          <rect x="16" y="10" width="388" height="54" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+          <text x="210" y="33" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="var(--on-primary-container)">No God + Philosophical Naturalism</text>
+          <text x="210" y="51" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">No supernatural, no Divine accountability, only physical matter</text>
+
+          <!-- Connector trunk and branches -->
+          <line x1="210" y1="64" x2="210" y2="88" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="60" y1="88" x2="360" y2="88" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="60" y1="88" x2="60" y2="108" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="160" y1="88" x2="160" y2="108" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="260" y1="88" x2="260" y2="108" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="360" y1="88" x2="360" y2="108" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- 4 Pillars -->
+          <rect x="14" y="108" width="92" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="60" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="500" fill="var(--on-surface-variant)">01</text>
+          <text x="60" y="149" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-surface)">No Ultimate</text>
+          <text x="60" y="166" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--primary)">Hope</text>
+          <text x="60" y="182" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface-variant)">No final justice</text>
+
+          <rect x="114" y="108" width="92" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="160" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="500" fill="var(--on-surface-variant)">02</text>
+          <text x="160" y="149" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-surface)">No Ultimate</text>
+          <text x="160" y="166" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--primary)">Value</text>
+          <text x="160" y="182" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface-variant)">Mere matter</text>
+
+          <rect x="214" y="108" width="92" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="260" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="500" fill="var(--on-surface-variant)">03</text>
+          <text x="260" y="149" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-surface)">No Ultimate</text>
+          <text x="260" y="166" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--primary)">Purpose</text>
+          <text x="260" y="182" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface-variant)">Cosmic drift</text>
+
+          <rect x="314" y="108" width="92" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="360" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="500" fill="var(--on-surface-variant)">04</text>
+          <text x="360" y="149" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-surface)">No Eternal</text>
+          <text x="360" y="166" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12.5" font-weight="600" fill="var(--primary)">Happiness</text>
+          <text x="360" y="182" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface-variant)">Unanswered soul</text>
+
+          <!-- Bottom Fitrah Note -->
+          <rect x="14" y="208" width="392" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="210" y="230" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="var(--secondary)">Why do atheists still act with hope and moral worth?</text>
+          <text x="210" y="249" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">They do not follow naturalism to its end, guided instead by their innate fitrah.</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Mastery Dashboard Metrics Row -->
+    <div class="metrics-row">
+      <div class="panel">
+        <span class="label">Chapter mastery</span>
+        <div class="metric-value" id="metric-pillars">0 / 4</div>
+        <p class="caption-sage" id="caption-pillars">Explore each pillar and mark it understood</p>
+        <div class="progress-track"><div class="progress-fill" id="bar-pillars" style="width: 0%;"></div></div>
+      </div>
+      <div class="panel">
+        <span class="label">Interactive thought labs</span>
+        <div class="metric-value" id="metric-labs">0 / 7</div>
+        <p class="caption-sage">Test arguments &amp; analogies hands-on</p>
+        <div class="progress-track"><div class="progress-fill sage" id="bar-labs" style="width: 0%;"></div></div>
+      </div>
+      <div class="panel">
+        <span class="label">Diagnostic check</span>
+        <div class="metric-value" id="metric-quiz">0 / 8</div>
+        <p class="caption-sage" id="caption-quiz">Begin the 8-question mastery check below</p>
+        <div class="progress-track"><div class="progress-fill" id="bar-quiz" style="width: 0%;"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PILLAR 1: NO ULTIMATE HOPE -->
+  <section id="pillar-hope" class="section reveal">
+    <div class="split-grid">
+      <div>
+        <span class="label">Pillar 01 · Suffering, Justice &amp; Permanence</span>
+        <h2 class="headline" style="margin-top: var(--space-xs);">Without an afterlife, there is <strong>no ultimate hope</strong></h2>
+        <p class="caption-sage">Why naturalism turns suffering into blind accident and justice into a mirage</p>
+
+        <p class="prose" style="margin-top: var(--space-md);">
+          Hope is the expectation and desire for something positive: good health, relief from suffering, ultimate justice where wrongs are righted, and the continuation of conscious joy. Because atheism denies the supernatural and rejects an afterlife, it closes off any light at the end of the dark tunnel.
+        </p>
+
+        <div class="quote-block">
+          <p class="quote-text">
+            “We are like lambs in a field, disporting themselves under the eye of the butcher, who chooses out first one and then another for his prey… Time is continually pressing upon us, never letting us take breath, but always coming after us, like a taskmaster with a whip… we might well consider the proper form of address to be… my fellow-sufferer, Socî malorum, compagnon de miseres!”
+          </p>
+          <span class="quote-source">— Arthur Schopenhauer, pessimist philosopher</span>
+        </div>
+
+        <div class="quote-block sage-quote">
+          <p class="quote-text">
+            “Certainly no one despairs of God’s Mercy, except the people who disbelieve.”
+          </p>
+          <span class="quote-source">— The Qur’an</span>
+        </div>
+
+        <p class="prose">
+          Even when someone enjoys wealth and pleasure, naturalism offers no permanence. Life becomes like a mother handing a child a toy only to snatch it back without reason—every act of love and moment of joy is permanently erased at death.
+        </p>
+      </div>
+
+      <!-- Interactive Lab 1: Hope Case Explorer -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Interactive Case Explorer</span>
+          <span class="tag" id="tag-lab-hope">Select a case to compare</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Three tests of ultimate hope</h3>
+        <p class="prose" style="font-size: 0.96rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Inspect how Philosophical Naturalism and Islam interpret each human scenario from Chapter 2.
+        </p>
+
+        <div class="control-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary is-active" id="case-btn-0" onclick="selectHopeCase(0)">1. Poverty &amp; Suffering</button>
+          <button type="button" class="btn-secondary" id="case-btn-1" onclick="selectHopeCase(1)">2. 1940s Nazi Justice</button>
+          <button type="button" class="btn-secondary" id="case-btn-2" onclick="selectHopeCase(2)">3. The Lost Toy</button>
+        </div>
+
+        <div id="hope-case-detail" style="margin-top: var(--space-md);">
+          <p class="prose" id="hope-case-scenario" style="font-weight: 500;"></p>
+          <div class="compare-columns">
+            <div class="compare-col">
+              <h4>Atheism &amp; Naturalism</h4>
+              <p id="hope-case-naturalism"></p>
+            </div>
+            <div class="compare-col islam">
+              <h4>Islamic Perspective</h4>
+              <p id="hope-case-islam"></p>
+            </div>
+          </div>
+          <p class="caption-sage" id="hope-case-verse" style="margin-top: var(--space-md); font-size: 0.94rem;"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-check-bar">
+      <span class="label">Key takeaway: Under naturalism, the virtuous victim and the unpunished oppressor share the same final erasure.</span>
+      <button type="button" class="btn-secondary" id="master-btn-hope" onclick="toggleSectionMastered('hope')">Mark Pillar 01 understood</button>
+    </div>
+  </section>
+
+  <!-- PILLAR 2: NO ULTIMATE VALUE -->
+  <section id="pillar-value" class="section reveal">
+    <div>
+      <span class="label">Pillar 02 · Dignity, Moral Worth &amp; Ephemerality</span>
+      <h2 class="headline" style="margin-top: var(--space-xs);">Why a human becomes indistinguishable from a <strong>chocolate bunny</strong></h2>
+      <p class="caption-sage">If everything is blind, lifeless matter, sentimental appeals to human dignity have no rational foundation</p>
+    </div>
+
+    <div class="split-grid-reverse">
+      <!-- Interactive Lab 2: Chocolate Bunny Reductionism Probe -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Thought Experiment Lab</span>
+          <span class="tag" id="tag-lab-bunny">Interactive probe</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Human vs. Chocolate Bunny</h3>
+        <p class="prose" style="font-size: 0.96rem; margin-top: var(--space-xs);">
+          If you smash a chocolate bunny with a hammer and then smash a human skull, naturalism sees only two rearrangements of the exact same physical stuff. Select a common humanist objection below to see how naturalistic reductionism responds:
+        </p>
+
+        <div class="probe-grid" style="margin-top: var(--space-md);">
+          <button type="button" class="probe-chip is-selected" id="probe-btn-0" onclick="selectBunnyProbe(0)">“We have feelings”</button>
+          <button type="button" class="probe-chip" id="probe-btn-1" onclick="selectBunnyProbe(1)">“We feel pain”</button>
+          <button type="button" class="probe-chip" id="probe-btn-2" onclick="selectBunnyProbe(2)">“We have an identity”</button>
+          <button type="button" class="probe-chip" id="probe-btn-3" onclick="selectBunnyProbe(3)">“Humans are more complex”</button>
+        </div>
+
+        <div class="probe-output">
+          <span class="label">Naturalistic reduction</span>
+          <p class="prose" id="bunny-probe-naturalism" style="margin-top: var(--space-xs);"></p>
+          <span class="label" style="display: block; margin-top: var(--space-md); color: var(--secondary);">Islamic grounding (Fitrah &amp; Divine Conferral)</span>
+          <p class="prose" id="bunny-probe-islam" style="margin-top: var(--space-xs);"></p>
+        </div>
+      </div>
+
+      <!-- Prose & Nasr + Same-Fate Argument -->
+      <div class="ruled-list">
+        <div class="ruled-item">
+          <h3 class="subhead">The Same-Fate Paradox: Hitler vs. Martin Luther King Jr.</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Because naturalism rejects the hereafter and Divine justice, the criminal and the peacemaker meet the exact same ultimate end: death and dissolution into lifeless matter. Islam sharply distinguishes them: those who obey God and embody compassion, honesty, and justice attain eternal bliss, while persistent evil leads to Divine alienation and spiritual torment.
+          </p>
+        </div>
+        <div class="ruled-item">
+          <h3 class="subhead">Why atheists still affirm human rights: The Fitrah</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Thankfully, most atheists do not follow their worldview to its bleak logical conclusion. In Islamic thought, God placed an innate disposition—the <strong>fitrah</strong>—within every human to recognize moral truth and human dignity, even when their explicit philosophy cannot justify it.
+          </p>
+          <div class="quote-block" style="margin-bottom: 0;">
+            <p class="quote-text">
+              “If the human being is nothing but the result of ‘blind forces’ acting upon the original cosmic soup of molecules, then is not the very statement of the sacredness of human life intellectually meaningless and nothing but a hollow sentimental expression? … And if we are nothing but highly organized inanimate particles, what is the basis for claims to ‘human rights’?”
+            </p>
+            <span class="quote-source">— Seyyed Hossein Nasr, Professor of Islamic Studies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objection & Rebuttal + 5 Minutes vs 75 Years Slider -->
+    <div class="split-grid">
+      <!-- Lab 3: Atheist Objections on Divine Value -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Dialectical Explorer</span>
+          <span class="tag" id="tag-lab-objections">2 objections examined</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Addressing objections to God-given value</h3>
+        <div class="control-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary is-active" id="obj-btn-0" onclick="selectValueObjection(0)">Objection 1: Why does God give value?</button>
+          <button type="button" class="btn-secondary" id="obj-btn-1" onclick="selectValueObjection(1)">Objection 2: Isn’t God’s view subjective?</button>
+        </div>
+        <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+          <span class="label">The challenge</span>
+          <p class="prose" id="obj-challenge" style="margin-top: var(--space-xs); font-weight: 500;"></p>
+          <span class="label" style="display: block; margin-top: var(--space-md); color: var(--secondary);">Chapter 2’s rational reply</span>
+          <p class="prose" id="obj-reply" style="margin-top: var(--space-xs);"></p>
+        </div>
+      </div>
+
+      <!-- Lab 4: 5 Minutes vs 75 Years -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">The Ephemeral World Scale</span>
+          <span class="tag" id="tag-lab-time">Adjust lifespan</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">We have value—what value does the world have?</h3>
+        <p class="prose" style="font-size: 0.96rem; margin-top: var(--space-xs);">
+          Imagine a room filled with your favorite gadgets, games, loved ones, and food—all to be obliterated shortly. Does stretching five minutes to 75 years create lasting value?
+        </p>
+
+        <div class="slider-field" style="margin-top: var(--space-md);">
+          <div class="slider-label-row">
+            <label for="slider-lifespan" class="label" style="color: var(--on-surface);">Time remaining before total annihilation</label>
+            <span class="label" id="readout-lifespan" style="color: var(--primary); font-variant-numeric: tabular-nums;">75 years (657,000 hrs)</span>
+          </div>
+          <input type="range" id="slider-lifespan" min="0" max="100" value="100" oninput="handleLifespanSlider(this.value)">
+        </div>
+
+        <div class="compare-columns" style="margin-top: var(--space-md);">
+          <div class="compare-col">
+            <h4>Intrinsic worldly value</h4>
+            <p id="time-intrinsic"></p>
+          </div>
+          <div class="compare-col islam">
+            <h4>Islamic relational value</h4>
+            <p id="time-islam"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-check-bar">
+      <span class="label">Key takeaway: Intrinsic worldly permanence is zero under both views—yet in Islam, the world gains eternal significance as a bridge to God.</span>
+      <button type="button" class="btn-secondary" id="master-btn-value" onclick="toggleSectionMastered('value')">Mark Pillar 02 understood</button>
+    </div>
+  </section>
+
+  <!-- PILLAR 3: NO ULTIMATE PURPOSE -->
+  <section id="pillar-purpose" class="section reveal">
+    <div class="split-grid">
+      <div>
+        <span class="label">Pillar 03 · Intention, Heat Death &amp; Made-Up Meaning</span>
+        <h2 class="headline" style="margin-top: var(--space-xs);">Why a chair has a clear purpose while naturalism denies <strong>your own</strong></h2>
+        <p class="caption-sage">From Wittgenstein and Camus to cosmic heat death and the sinking ship</p>
+
+        <p class="prose" style="margin-top: var(--space-md);">
+          Look at the chair you sit on and the clothes you wear. Even lifeless objects without minds or feelings exist for unmistakable reasons—supporting weight, keeping warm, covering nakedness, looking presentable. Yet naturalism claims conscious humans sprang from blind, random physical processes with no intention or objective at all.
+        </p>
+
+        <div class="quote-block">
+          <p class="quote-text">“I do not know why we are here, but I’m pretty sure that it is not in order to enjoy ourselves.”</p>
+          <span class="quote-source">— Ludwig Wittgenstein</span>
+        </div>
+
+        <div class="quote-block">
+          <p class="quote-text">“You will never live if you are looking for the meaning of life.”</p>
+          <span class="quote-source">— Albert Camus (advocating distraction over existential truth)</span>
+        </div>
+
+        <p class="prose">
+          Physicists project that the Sun will obliterate Earth and the universe itself is marching toward <strong>heat death</strong>. Under naturalism, humanity is riding on a sinking ship: what is the ultimate point of reshuffling the deck chairs or handing a glass of milk to an old lady if the vessel is doomed to vanish forever?
+        </p>
+      </div>
+
+      <!-- Interactive Lab 5: Purpose Counter-Argument Analyzer -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Counter-Proposal Analyzer</span>
+          <span class="tag" id="tag-lab-purpose">Compare 3 answers</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Can atheism rescue purpose without God?</h3>
+        <p class="prose" style="font-size: 0.96rem; margin-top: var(--space-xs);">
+          Inspect the two major secular proposals raised against Chapter 2—and compare them with the Islamic view.
+        </p>
+
+        <div class="control-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary is-active" id="purpose-btn-existentialism" onclick="selectPurposeLens('existentialism')">1. Existentialism</button>
+          <button type="button" class="btn-secondary" id="purpose-btn-darwinian" onclick="selectPurposeLens('darwinian')">2. Darwinian DNA</button>
+          <button type="button" class="btn-secondary" id="purpose-btn-islam" onclick="selectPurposeLens('islam')">3. Islamic Purpose</button>
+        </div>
+
+        <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+          <span class="label" id="purpose-lens-title"></span>
+          <p class="prose" id="purpose-lens-claim" style="margin-top: var(--space-xs); font-weight: 500;"></p>
+          <span class="label" style="display: block; margin-top: var(--space-md); color: var(--secondary);">Chapter 2’s logical assessment</span>
+          <p class="prose" id="purpose-lens-critique" style="margin-top: var(--space-xs);"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-check-bar">
+      <span class="label">Key takeaway: “Our Lord! You have not created all this without purpose.” — Elevating humans from chemical accidents to conscious seekers.</span>
+      <button type="button" class="btn-secondary" id="master-btn-purpose" onclick="toggleSectionMastered('purpose')">Mark Pillar 03 understood</button>
+    </div>
+  </section>
+
+  <!-- PILLAR 4: NO ETERNAL AND MEANINGFUL HAPPINESS -->
+  <section id="pillar-happiness" class="section reveal">
+    <div>
+      <span class="label">Pillar 04 · Inward Questions, Worship &amp; Freedom</span>
+      <h2 class="headline" style="margin-top: var(--space-xs);">Why luxury without answers yields only <strong>drunken happiness</strong></h2>
+      <p class="caption-sage">Happiness is an ultimate end—yet it collapses into illusion unless we know why we exist and where we are going</p>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <p class="prose">
+          Ask someone why they want a good job, and they answer: <em>“To live comfortably.”</em> Ask why they want comfort, and they say: <em>“To be happy.”</em> Ask why they want happiness, and the chain stops—happiness is an end in itself, not a means. Yet modern life often mistakes temporary distractions (degrees, gym routines, weekend parties, romantic upgrades) for true, meaningful happiness.
+        </p>
+
+        <!-- Lab 6: First-Class Plane Thought Experiment -->
+        <div class="panel" style="margin-top: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="label">Thought Experiment A</span>
+            <span class="tag" id="tag-lab-plane">Interactive scenario</span>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">The First-Class Plane</h3>
+          <p class="prose" style="font-size: 0.96rem; margin-top: var(--space-xs);">
+            You are sedated against your will and wake up in a luxury first-class suite: flatbed seat, heavenly meals, Belgian chocolate mousse, limitless entertainment. Choose your response:
+          </p>
+          <div class="control-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn-secondary is-active" id="plane-btn-distract" onclick="setPlaneMode('distract')">Ignore the questions &amp; eat mousse</button>
+            <button type="button" class="btn-secondary" id="plane-btn-inquire" onclick="setPlaneMode('inquire')">Demand to know why &amp; where</button>
+          </div>
+          <p class="prose" id="plane-outcome" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline); font-size: 0.97rem;"></p>
+        </div>
+
+        <!-- Lab 7: 50 Humans & 10 Loaves -->
+        <div class="panel" style="margin-top: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="label">Thought Experiment B</span>
+            <span class="tag" id="tag-lab-bread">Interactive scenario</span>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">50 People, 10 Loaves, 100 Days</h3>
+          <p class="prose" style="font-size: 0.96rem; margin-top: var(--space-xs);">
+            You are locked in a small room with 49 others, 10 loaves of bread, and no exit for 100 days. What separates human flourishing from animal survival?
+          </p>
+          <div class="control-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn-secondary is-active" id="bread-btn-instinct" onclick="setBreadMode('instinct')">Follow hormones &amp; instincts</button>
+            <button type="button" class="btn-secondary" id="bread-btn-reason" onclick="setBreadMode('reason')">Ask rational existential questions</button>
+          </div>
+          <p class="prose" id="bread-outcome" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline); font-size: 0.97rem;"></p>
+        </div>
+      </div>
+
+      <!-- Right Column: Worship, Many Masters, Mogahed, Dawkins -->
+      <div class="ruled-list">
+        <div class="ruled-item">
+          <h3 class="subhead">Why are we here? Worship as total liberation</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            In Islam, worship (<em>‘ibadah</em>) is not confined to prayer and fasting. It means loving, obeying, and knowing God most—transforming everyday speech and small acts of kindness into worship when done to please Him.
+          </p>
+          <div class="quote-block sage-quote">
+            <p class="quote-text">
+              “God puts forward this illustration: can a man who has for his masters several partners at odds with each other be considered equal to a man devoted wholly to one master?”
+            </p>
+            <span class="quote-source">— The Qur’an</span>
+          </div>
+          <p class="prose">
+            Without God, we end up serving conflicting “masters”—bosses, peers, advertisers, societal beauty standards, and our own fluctuating desires. Even choosing clothes often reduces to <em>“because other people think it looks nice.”</em>
+          </p>
+        </div>
+
+        <div class="ruled-item">
+          <div class="panel-sage">
+            <span class="label" style="color: var(--secondary);">On trade-ins &amp; stability</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-style: italic;">
+              “Every time you run after, seek, or petition something weak or feeble… you too become weak or feeble… That is why we live in a world of trade-ins and upgrades. Your phone, your car, your computer, your woman, your man, can always be traded in for a newer, better model. However, there is a freedom from that slavery. When the object upon which you place all your weight is unshaking, unbreakable, and unending, you cannot fall.”
+            </p>
+            <span class="quote-source">— Yasmin Mogahed, Reclaim Your Heart</span>
+          </div>
+        </div>
+
+        <div class="ruled-item">
+          <h3 class="subhead">Where are we going? Free will &amp; Dawkins’s admission</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Human beings possess free will: to embrace God’s unbounded mercy—leading to eternal happiness in Paradise—or to flee it into Divine alienation. As the Qur’an warns: <em>“And be not like those who forgot God, so He made them forget themselves.”</em>
+          </p>
+          <div class="quote-block" style="margin-bottom: 0;">
+            <p class="quote-text">
+              “In a universe of blind physical forces and genetic replication, some people are going to get hurt, other people are going to get lucky, and you won’t find any rhyme or reason in it, nor any justice. The universe we observe has precisely the properties we should expect if there is, at bottom, no design, no purpose, no evil and no good, nothing but blind, pitiless indifference.”
+            </p>
+            <span class="quote-source">— Richard Dawkins (quoted in Chapter 2’s conclusion)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-check-bar">
+      <span class="label">Key takeaway: Atheists may feel emotionally happy, yet intellectually their happiness lacks grounding whenever deep reflection sobers them up.</span>
+      <button type="button" class="btn-secondary" id="master-btn-happiness" onclick="toggleSectionMastered('happiness')">Mark Pillar 04 understood</button>
+    </div>
+  </section>
+
+  <!-- SYNTHESIS MATRIX & MASTERY STUDIO -->
+  <section id="mastery-studio" class="section reveal">
+    <div>
+      <span class="label">Synthesis &amp; Active Mastery</span>
+      <h2 class="headline" style="margin-top: var(--space-xs);">Complete framework &amp; <strong>mastery check</strong></h2>
+      <p class="caption-sage">Review the complete philosophical map, drill core terms, and test your mastery of Chapter 2</p>
+    </div>
+
+    <!-- Clean Minimalist Haven Synthesis Table -->
+    <div class="panel table-wrap">
+      <span class="label" style="display: block; margin-bottom: var(--space-sm);">Chapter 2 Master Comparison Matrix</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Naturalist Premise</th>
+            <th>Logical Implication</th>
+            <th>Key Analogy / Thinker</th>
+            <th>Islamic Grounding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01. Ultimate Hope</strong></td>
+            <td>No supernatural realm or afterlife</td>
+            <td>No recompense for suffering; no final justice; permanent loss of joy</td>
+            <td>Schopenhauer’s butchered lambs; 1940s Nazi victim; toy taken away</td>
+            <td>God’s mercy &amp; perfect justice to an atom’s weight; enhanced joy in Paradise</td>
+          </tr>
+          <tr>
+            <td><strong>02. Ultimate Value</strong></td>
+            <td>All reality reduces to lifeless, un-designed matter</td>
+            <td>Human dignity is an illusion; Hitler &amp; MLK Jr. share the same fate</td>
+            <td>Chocolate bunny vs. skull; Seyyed Hossein Nasr; Ibn Kathir’s pixel</td>
+            <td>God confers objective dignity (<em>fitrah</em>) &amp; values through unlimited perfection</td>
+          </tr>
+          <tr>
+            <td><strong>03. Worldly Value</strong></td>
+            <td>Universe ends in solar destruction &amp; heat death</td>
+            <td>No lasting worth regardless of 5 minutes or 75 years</td>
+            <td>Room of favorite possessions before annihilation</td>
+            <td>World is intrinsically fleeting, yet valuable as an abode for worship</td>
+          </tr>
+          <tr>
+            <td><strong>04. Ultimate Purpose</strong></td>
+            <td>Humans arise from blind particle collisions</td>
+            <td>No objective reason to exist; self-made meaning is “let’s pretend”</td>
+            <td>Chair &amp; clothes; sinking ship; Wittgenstein, Camus, Dawkins</td>
+            <td>Conscious relationship with the Creator; creation has purposeful design</td>
+          </tr>
+          <tr>
+            <td><strong>05. Eternal Happiness</strong></td>
+            <td>No answers to “Why am I here?” or “Where am I going?”</td>
+            <td>Escapist, “drunken” happiness; slavery to conflicting social masters</td>
+            <td>First-class plane; 50 people &amp; 10 loaves; Yasmin Mogahed</td>
+            <td>Liberating devotion to One Master; free choice to embrace eternal mercy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Active Recall Flashcards & 8-Question Diagnostic Split -->
+    <div class="split-grid">
+      <!-- Active Recall Deck -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Active Recall Cards</span>
+          <span class="tag" id="card-counter">Card 1 of 10</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Core Concepts &amp; Analogies</h3>
+        <p class="prose" style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Click the card to reveal the philosophical explanation, then mark whether you have mastered it.
+        </p>
+
+        <div class="flashcard-stage" style="margin-top: var(--space-md);">
+          <div class="flashcard-surface" id="flashcard-box" tabindex="0" role="button" aria-label="Flip study flashcard" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label" id="flashcard-side-label">Prompt</span>
+              <span class="tag tag-slate" id="flashcard-pillar-tag">Foundation</span>
+            </div>
+            <div id="flashcard-content" style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 500; line-height: 1.35;"></div>
+            <span class="label" id="flashcard-hint">Click card to reveal answer</span>
+          </div>
+
+          <div class="control-row" style="justify-content: space-between;">
+            <div class="control-row">
+              <button type="button" class="btn-secondary" onclick="prevFlashcard()">Previous</button>
+              <button type="button" class="btn-secondary" onclick="nextFlashcard()">Next</button>
+            </div>
+            <button type="button" class="btn-primary" id="btn-mark-card" onclick="toggleCardMastered()">Mark card mastered</button>
+          </div>
+          <span class="label" id="cards-mastered-readout">0 of 10 cards mastered</span>
+        </div>
+      </div>
+
+      <!-- 8-Question Mastery Diagnostic -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="label">Mastery Diagnostic</span>
+          <span class="tag" id="quiz-score-tag">0 / 8 answered</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">Test Your Understanding</h3>
+        <p class="prose" style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Select an answer for each question to receive immediate rational feedback grounded in Chapter 2.
+        </p>
+
+        <div id="quiz-container" style="margin-top: var(--space-md); display: grid; gap: var(--space-lg);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top: var(--hairline); padding-top: var(--space-lg); margin-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+    <span class="label">Source grounding: Chapter 2, “Life Without God: The Implications of Atheism”</span>
+    <span class="label">Thinkers cited: Schopenhauer · Ibn Kathir · Seyyed Hossein Nasr · Wittgenstein · Camus · Dawkins · Yasmin Mogahed</span>
+  
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Divine%20Reality%20%C2%B7%20Chapter%202%3A%20Life%20Without%20God">Report a content or citation typo</a></div>
+</footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const HOPE_CASES = [
+  {
+    scenario: `A person is born into severe poverty and starvation in the developing world, enduring lifelong hardship without relief.`,
+    naturalism: `They are merely destined for death. Their immense suffering and sacrifices are falling dominoes in an indifferent universe—as meaningless as any fleeting pleasure, occurring for no greater good or higher purpose.`,
+    islam: `All instances of suffering occur within a larger Divine wisdom for some greater good. God is fully aware of every hardship and will provide complete recompense in the hereafter.`,
+    verse: `Qur’anic anchor: “Certainly no one despairs of God’s Mercy, except the people who disbelieve.”`
+  },
+  {
+    scenario: `In 1940s Nazi Germany, an innocent Jewish mother watches her husband and children murdered before being led into a gas chamber.`,
+    naturalism: `Defeating the Nazis years later brings her zero justice. Under naturalism she has become nothing—just a lifeless rearrangement of matter—and you cannot grant reprieve to lifeless dust. Ultimate justice is a mirage.`,
+    islam: `Pure Divine justice reaches every soul without exception: no tyranny goes unaddressed and no sacrifice is lost.`,
+    verse: `Qur’anic anchor: “Whoever has done an atom’s weight of good will see it, but whoever has done an atom’s weight of evil will see that.”`
+  },
+  {
+    scenario: `Life is undeniably a wonderful gift filled with moments of joy, warmth, love, and beauty—yet death approaches.`,
+    naturalism: `Like a mother giving her child a toy only to snatch it back for no reason, every pleasure, bond of love, and moment of joy is permanently confiscated and lost forever.`,
+    islam: `Positive worldly experiences are not lost—they are preserved, purified, and multiplied eternally in Paradise.`,
+    verse: `Qur’anic anchor: “They will have therein whatever they desire and We have more than that for them.”`
+  }
+];
+
+const BUNNY_PROBES = [
+  {
+    naturalism: `Under philosophical naturalism, feelings and emotions are not transcendent realities—they are strictly reduced to physical neuro-chemical happenings inside a brain made of lifeless particles.`,
+    islam: `Feelings carry real moral significance because humans are purposefully created conscious beings, endowed with worth by the One who transcends physical matter.`
+  },
+  {
+    naturalism: `Pain signals are simply electrochemical impulses firing across carbon-based tissue. Why should one chemical reaction moving away from harm carry "ultimate value" over a melting chocolate bar?`,
+    islam: `Human suffering matters objectively because God conferred dignity on the children of Adam and judges every harm with perfect awareness and justice.`
+  },
+  {
+    naturalism: `Personal identity, memories, and selfhood reduce to transient patterns of matter shaped by blind physical causes—no more intrinsically sacred than any other accidental arrangement of molecules.`,
+    islam: `Identity is rooted in a purposeful soul and moral accountability; each individual is known, valued, and addressed personally by the Creator.`
+  },
+  {
+    naturalism: `Why would higher physical complexity automatically generate moral value? If nothing was designed or intended, a complex cluster of atoms has no more objective worth than a simple one.`,
+    islam: `Value does not emerge upward from accidental complexity; it is conferred downward by a maximally perfect, all-wise Creator who favored humanity above most of creation.`
+  }
+];
+
+const VALUE_OBJECTIONS = [
+  {
+    challenge: `“Why does God’s valuation give human beings ultimate, objective value?”`,
+    reply: `God created and transcends the universe, and possesses unlimited knowledge and wisdom—among His names are The-Knowing and The-Wise. Because God is the maximally perfect Being, free from any flaw or deficiency, what He values is universal, objective, and ultimate.`
+  },
+  {
+    challenge: `“Even if God values us, wouldn’t that still be subjective—just God’s personal perspective?”`,
+    reply: `This confuses human subjectivity with Divine knowledge. Subjectivity belongs to an individual’s limited mind and fluctuating feelings. As classical scholar Ibn Kathir explains, God possesses the totality of wisdom and knowledge while we only grasp its particulars—God has the whole picture, whereas we merely have a single pixel.`
+  }
+];
+
+const PURPOSE_LENSES = {
+  existentialism: {
+    title: `Existentialist Self-Creation`,
+    claim: `“If life has no inherent purpose, we are radically free to invent our own meaning out of nothingness.”`,
+    critique: `Chapter 2 argues we cannot escape real meaning through make-believe. Denying objective purpose while fabricating a personal purpose is self-delusion—saying “let’s pretend to have purpose,” no different from children playing doctors and nurses or cowboys and Indians. Life is not a game.`
+  },
+  darwinian: {
+    title: `Darwinian Propagation (Richard Dawkins, The Selfish Gene)`,
+    claim: `“Our biological purpose is simply to survive and propagate our DNA.”`,
+    critique: `Reducing human purpose to DNA replication turns humanity into a random by-product of lengthy physical processes—an incidental accident born from blind collisions of particles and rearrangements of molecules.`
+  },
+  islam: {
+    title: `The Islamic Resolution`,
+    claim: `“Our Lord! You have not created all this without purpose.”`,
+    critique: `Islam’s view is both intuitive and empowering: it elevates human beings from temporary products of matter and time to conscious moral agents who freely choose a relationship of love, knowledge, and worship with their Creator.`
+  }
+};
+
+const FLASHCARDS = [
+  {
+    pillar: `Foundation`,
+    prompt: `What is “philosophical naturalism,” and what is the logical caveat at the start of Chapter 2?`,
+    answer: `Philosophical naturalism holds that there is no supernatural and everything is explained by physical processes. Chapter 2 notes that bleakness under atheism does not by itself prove God exists—it prepares fertile ground for rational arguments.`
+  },
+  {
+    pillar: `01 Hope`,
+    prompt: `What does Schopenhauer’s metaphor of “lambs under the eye of the butcher” illustrate?`,
+    answer: `That even happy days under a godless worldview are shadowed by inevitable sickness, aging, boredom, and death—turning humans into “fellow-sufferers” without ultimate hope.`
+  },
+  {
+    pillar: `01 Hope`,
+    prompt: `What does the 1940s Nazi Germany scenario demonstrate about atheism?`,
+    answer: `That post-mortem human victory offers zero justice to an innocent mother murdered in a gas chamber if she is merely dissolved into lifeless matter; naturalism makes ultimate justice a mirage.`
+  },
+  {
+    pillar: `02 Value`,
+    prompt: `What is the point of the “Human vs. Chocolate Bunny” thought experiment?`,
+    answer: `Under strict naturalism, smashing a chocolate bunny or a human skull merely rearranges lifeless matter; feelings, pain, and complexity are reduced to un-designed neuro-chemical events.`
+  },
+  {
+    pillar: `02 Value`,
+    prompt: `What is the “fitrah,” and why does Chapter 2 invoke it?`,
+    answer: `Fitrah is the God-given innate disposition within humans to recognize moral truth, human dignity, and God. It explains why atheists still value human life despite naturalism’s inability to justify it.`
+  },
+  {
+    pillar: `02 Value`,
+    prompt: `How does Ibn Kathir’s “picture vs. pixel” analogy answer the charge that God’s values are subjective?`,
+    answer: `Subjectivity belongs to limited minds. God has the totality of wisdom and knowledge (the picture), whereas humans have only particulars (a pixel)—making Divine valuation objective.`
+  },
+  {
+    pillar: `02 Value`,
+    prompt: `What does the “5 minutes vs. 657,000 hours (75 years)” room analogy show?`,
+    answer: `If everything is annihilated, extra time adds zero lasting intrinsic value. Both naturalism and Islam view the material world as fleeting, but Islam gives it eternal value as a place of good deeds and closeness to God.`
+  },
+  {
+    pillar: `03 Purpose`,
+    prompt: `How do the “chair and clothes” and “sinking ship” analogies work together?`,
+    answer: `We effortlessly recognize purpose in lifeless objects (chairs, clothes), making human purposelessness absurd. Yet in a universe heading for cosmic heat death, naturalism turns moral effort into reshuffling deck chairs on a sinking ship.`
+  },
+  {
+    pillar: `04 Happiness`,
+    prompt: `What do the “First-Class Plane” and “50 People, 10 Loaves” scenarios teach?`,
+    answer: `Comfort and distraction cannot yield meaningful happiness without answering “Why am I here?” and “Where am I going?”—and unlike animals driven by instinct, humans flourish through rational existential inquiry.`
+  },
+  {
+    pillar: `04 Happiness`,
+    prompt: `How does Yasmin Mogahed’s “trade-ins and upgrades” insight connect to the Qur’anic parable of the masters?`,
+    answer: `Serving society, peers, and trends enslaves us to conflicting masters and fragile upgrades. Devotion to the One unshaking, unending Master frees us and grounds lasting contentment.`
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    q: `How does Chapter 2 frame the logical role of showing that life without God is bleak?`,
+    options: [
+      `It serves as a standalone deductive proof that God must exist.`,
+      `It does not prove God exists by itself, but exposes naturalism’s consequences to prepare fertile ground for rational arguments.`,
+      `It argues that emotional comfort is more important than rational truth.`,
+      `It claims every atheist personally feels depressed at all times.`
+    ],
+    correct: 1,
+    explanation: `Chapter 2 explicitly states that God does not exist merely because life without Him seems absurd; rather, tracing atheism’s implications clears the ground for the rational arguments that follow.`
+  },
+  {
+    q: `Why does the 1940s Nazi Germany example pose a problem for philosophical naturalism?`,
+    options: [
+      `Because historical records of the 1940s are incomplete.`,
+      `Because defeating the Nazis later does not deliver justice to a murdered mother if death reduces her to lifeless matter.`,
+      `Because atheism forbids punishing war criminals in human courts.`,
+      `Because justice only applies to economic inequality.`
+    ],
+    correct: 1,
+    explanation: `Post-mortem earthly victory arrives too late for the victim. Without an afterlife and Divine accountability, ultimate justice for innocent victims is unattainable.`
+  },
+  {
+    q: `In the “Human vs. Chocolate Bunny” argument, why does Chapter 2 reject “complexity” as a source of ultimate value under naturalism?`,
+    options: [
+      `Because chocolate is chemically more complex than human DNA.`,
+      `Because under atheism, physical complexity arises from blind, random, non-conscious processes without intentional design.`,
+      `Because scientists cannot measure neural complexity.`,
+      `Because only animals possess biological complexity.`
+    ],
+    correct: 1,
+    explanation: `Without purposeful design or an objective standard, arranging lifeless particles into a more complex pattern does not magically generate intrinsic moral value.`
+  },
+  {
+    q: `How does Chapter 2 refute the objection that “even if God gives us value, it is still subjective to His perspective”?`,
+    options: [
+      `By agreeing that God’s perspective is limited just like human opinion.`,
+      `By noting that subjectivity applies to limited minds, whereas God possesses unlimited knowledge and wisdom—the whole “picture” versus our “pixel.”`,
+      `By claiming humans can vote on what God should value.`,
+      `By arguing that objective value does not exist in Islam either.`
+    ],
+    correct: 1,
+    explanation: `Citing Ibn Kathir, Chapter 2 distinguishes limited human subjectivity from the maximally perfect Being’s totality of wisdom and knowledge.`
+  },
+  {
+    q: `What do naturalism and Islam agree on—and disagree on—in the “5 minutes vs. 657,000 hours (75 years)” analogy?`,
+    options: [
+      `Both agree the physical world is ephemeral and will be destroyed, but Islam gives the world value as an abode for worship leading to eternal paradise.`,
+      `Naturalism gives the world eternal value while Islam calls it meaningless.`,
+      `Both claim 75 years is long enough to create permanent value on its own.`,
+      `Islam claims the physical world will never end.`
+    ],
+    correct: 0,
+    explanation: `Because both worldviews recognize the physical world will end, its intrinsic permanence is zero; however, in Islam it gains profound purpose as the arena for good deeds and drawing close to God.`
+  },
+  {
+    q: `Why does Chapter 2 critique existentialist “self-created meaning” (creating purpose out of nothingness)?`,
+    options: [
+      `Because existentialists refuse to acknowledge human free will.`,
+      `Because pretending to have purpose while denying any basis for existence is self-delusion, akin to children playing make-believe.`,
+      `Because existentialism is identical to Darwinian genetics.`,
+      `Because human beings cannot make daily choices.`
+    ],
+    correct: 1,
+    explanation: `Denying foundational purpose while inventing a private purpose amounts to “let’s pretend”—which Chapter 2 compares to children playing doctors and nurses.`
+  },
+  {
+    q: `What is the central lesson of the “First-Class Plane” thought experiment?`,
+    options: [
+      `Luxury travel always causes existential anxiety.`,
+      `Enjoying pleasures while ignoring “Who put me here, why, and where am I going?” produces only escapist, drunken happiness.`,
+      `Happiness is impossible unless everyone lives in poverty.`,
+      `Only scientists can understand the purpose of a journey.`
+    ],
+    correct: 1,
+    explanation: `Just as Belgian chocolate mousse cannot satisfy someone who was sedated onto a mystery plane, worldly distractions cannot produce meaningful happiness without existential answers.`
+  },
+  {
+    q: `According to the Qur’anic parable of the masters and Yasmin Mogahed’s insight, what happens when we do not worship God?`,
+    options: [
+      `We become completely autonomous and free from all external influence.`,
+      `We inevitably serve conflicting “masters” (peers, trends, bosses, desires) and chase endless fragile upgrades.`,
+      `We automatically discover our fitrah without needing revelation.`,
+      `We stop caring about beauty or social norms.`
+    ],
+    correct: 1,
+    explanation: `Rejecting the One Master leaves us torn between rival worldly masters—social pressure, ads, and fleeting desires—whereas anchoring in the Unending brings true freedom.`
+  }
+];
+
+let appState = {
+  masteredSections: {
+    hope: false,
+    value: false,
+    purpose: false,
+    happiness: false
+  },
+  testedLabs: {
+    hopeCases: false,
+    bunnyProbe: false,
+    valueObjections: false,
+    timeScale: false,
+    purposeAnalyzer: false,
+    planeLab: false,
+    breadLab: false
+  },
+  quizAnswers: {},
+  masteredCards: [],
+  activeCaseIndex: 0,
+  activeBunnyIndex: 0,
+  activeObjectionIndex: 0,
+  activePurposeLens: `existentialism`,
+  yearsSliderValue: 100,
+  planeMode: `distract`,
+  breadMode: `instinct`,
+  currentCardIndex: 0,
+  isCardFlipped: false
+};
+
+async function saveAppState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Ignore storage error gracefully
+    }
+  }
+}
+
+function markLabTested(labKey) {
+  if (!appState.testedLabs[labKey]) {
+    appState.testedLabs[labKey] = true;
+    updateMetricsUI();
+    saveAppState();
+  }
+}
+
+function selectHopeCase(index) {
+  appState.activeCaseIndex = index;
+  renderHopeCase();
+  markLabTested(`hopeCases`);
+  const tag = document.getElementById(`tag-lab-hope`);
+  if (tag) tag.textContent = `Case ` + (index + 1) + ` of 3 active`;
+  saveAppState();
+}
+
+function renderHopeCase() {
+  const idx = appState.activeCaseIndex || 0;
+  const item = HOPE_CASES[idx] || HOPE_CASES[0];
+  for (let i = 0; i < 3; i++) {
+    const btn = document.getElementById(`case-btn-` + i);
+    if (btn) btn.classList.toggle(`is-active`, i === idx);
+  }
+  const scenEl = document.getElementById(`hope-case-scenario`);
+  const natEl = document.getElementById(`hope-case-naturalism`);
+  const islEl = document.getElementById(`hope-case-islam`);
+  const verseEl = document.getElementById(`hope-case-verse`);
+  if (scenEl) scenEl.textContent = item.scenario;
+  if (natEl) natEl.textContent = item.naturalism;
+  if (islEl) islEl.textContent = item.islam;
+  if (verseEl) verseEl.textContent = item.verse;
+}
+
+function selectBunnyProbe(index) {
+  appState.activeBunnyIndex = index;
+  renderBunnyProbe();
+  markLabTested(`bunnyProbe`);
+  const tag = document.getElementById(`tag-lab-bunny`);
+  if (tag) tag.textContent = `Reduction tested`;
+  saveAppState();
+}
+
+function renderBunnyProbe() {
+  const idx = appState.activeBunnyIndex || 0;
+  const item = BUNNY_PROBES[idx] || BUNNY_PROBES[0];
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`probe-btn-` + i);
+    if (btn) btn.classList.toggle(`is-selected`, i === idx);
+  }
+  const natEl = document.getElementById(`bunny-probe-naturalism`);
+  const islEl = document.getElementById(`bunny-probe-islam`);
+  if (natEl) natEl.textContent = item.naturalism;
+  if (islEl) islEl.textContent = item.islam;
+}
+
+function selectValueObjection(index) {
+  appState.activeObjectionIndex = index;
+  renderValueObjection();
+  markLabTested(`valueObjections`);
+  saveAppState();
+}
+
+function renderValueObjection() {
+  const idx = appState.activeObjectionIndex || 0;
+  const item = VALUE_OBJECTIONS[idx] || VALUE_OBJECTIONS[0];
+  for (let i = 0; i < 2; i++) {
+    const btn = document.getElementById(`obj-btn-` + i);
+    if (btn) btn.classList.toggle(`is-active`, i === idx);
+  }
+  const chalEl = document.getElementById(`obj-challenge`);
+  const repEl = document.getElementById(`obj-reply`);
+  if (chalEl) chalEl.textContent = item.challenge;
+  if (repEl) repEl.textContent = item.reply;
+}
+
+function handleLifespanSlider(val) {
+  appState.yearsSliderValue = Number(val);
+  renderLifespanView();
+  markLabTested(`timeScale`);
+  saveAppState();
+}
+
+function renderLifespanView() {
+  const sliderVal = Number(appState.yearsSliderValue);
+  const sliderEl = document.getElementById(`slider-lifespan`);
+  if (sliderEl && Number(sliderEl.value) !== sliderVal) {
+    sliderEl.value = sliderVal;
+  }
+
+  const readout = document.getElementById(`readout-lifespan`);
+  const intrinsicEl = document.getElementById(`time-intrinsic`);
+  const islamEl = document.getElementById(`time-islam`);
+
+  let labelText = ``;
+  let intrinsicText = ``;
+  let islamText = ``;
+
+  if (sliderVal < 15) {
+    labelText = `5 minutes (0.08 hrs)`;
+    intrinsicText = `Everything in the room—gadgets, food, loved ones—vanishes in 5 minutes. Possessing them holds zero lasting value.`;
+    islamText = `Even in brief moments, turning sincerely toward God and goodness carries weight into eternity.`;
+  } else if (sliderVal < 60) {
+    const yrs = Math.round((sliderVal / 100) * 75);
+    const hrs = (yrs * 8760).toLocaleString();
+    labelText = yrs + ` years (` + hrs + ` hrs)`;
+    intrinsicText = `Adding hours delays the end, yet total annihilation still awaits. Mere duration cannot manufacture permanent worth.`;
+    islamText = `Every year becomes an opportunity for worship, kindness, and seeking God’s forgiveness before returning to Him.`;
+  } else {
+    labelText = `75 years (657,000 hrs)`;
+    intrinsicText = `Whether 5 minutes or 657,000 hours, under naturalism it is mere time before total erasure—leaving the world intrinsically valueless.`;
+    islamText = `While the physical world will pass away, it gains profound value as the bridge to God’s approval and eternal Paradise.`;
+  }
+
+  if (readout) readout.textContent = labelText;
+  if (intrinsicEl) intrinsicEl.textContent = intrinsicText;
+  if (islamEl) islamEl.textContent = islamText;
+}
+
+function selectPurposeLens(lensKey) {
+  appState.activePurposeLens = lensKey;
+  renderPurposeLens();
+  markLabTested(`purposeAnalyzer`);
+  saveAppState();
+}
+
+function renderPurposeLens() {
+  const key = appState.activePurposeLens || `existentialism`;
+  const data = PURPOSE_LENSES[key] || PURPOSE_LENSES.existentialism;
+  const keys = [`existentialism`, `darwinian`, `islam`];
+  for (let i = 0; i < keys.length; i++) {
+    const btn = document.getElementById(`purpose-btn-` + keys[i]);
+    if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+  }
+  const titleEl = document.getElementById(`purpose-lens-title`);
+  const claimEl = document.getElementById(`purpose-lens-claim`);
+  const critEl = document.getElementById(`purpose-lens-critique`);
+  if (titleEl) titleEl.textContent = data.title;
+  if (claimEl) claimEl.textContent = data.claim;
+  if (critEl) critEl.textContent = data.critique;
+}
+
+function setPlaneMode(mode) {
+  appState.planeMode = mode;
+  renderPlaneLab();
+  markLabTested(`planeLab`);
+  saveAppState();
+}
+
+function renderPlaneLab() {
+  const mode = appState.planeMode || `distract`;
+  const btnD = document.getElementById(`plane-btn-distract`);
+  const btnI = document.getElementById(`plane-btn-inquire`);
+  const out = document.getElementById(`plane-outcome`);
+  if (btnD) btnD.classList.toggle(`is-active`, mode === `distract`);
+  if (btnI) btnI.classList.toggle(`is-active`, mode === `inquire`);
+  if (out) {
+    if (mode === `distract`) {
+      out.textContent = `A frothy Belgian chocolate mousse cannot silence the mystery of who sedated you or where the plane is headed. Calling this “happiness” is delusion—like a drunken person who only seems happy while temporarily forgetting life’s realities.`;
+    } else {
+      out.textContent = `True, meaningful happiness requires inward honesty: asking “Who brought me here? What is the purpose of my life? Where am I heading after death?” Without real answers to those critical questions, luxury remains hollow.`;
+    }
+  }
+}
+
+function setBreadMode(mode) {
+  appState.breadMode = mode;
+  renderBreadLab();
+  markLabTested(`breadLab`);
+  saveAppState();
+}
+
+function renderBreadLab() {
+  const mode = appState.breadMode || `instinct`;
+  const btnI = document.getElementById(`bread-btn-instinct`);
+  const btnR = document.getElementById(`bread-btn-reason`);
+  const out = document.getElementById(`bread-outcome`);
+  if (btnI) btnI.classList.toggle(`is-active`, mode === `instinct`);
+  if (btnR) btnR.classList.toggle(`is-active`, mode === `reason`);
+  if (out) {
+    if (mode === `instinct`) {
+      out.textContent = `If everyone reacts purely to hormones and animalistic survival instincts, there will be bloodshed. Similarly, chasing careers, PhDs, or romance without existential reflection still collapses into mere survival and procreation.`;
+    } else {
+      out.textContent = `By asking “How can we all survive?”, humans transcend brute impulse and devise cooperative solutions. Real flourishing demands stepping above instinct to ask and answer life’s deepest existential questions.`;
+    }
+  }
+}
+
+function toggleSectionMastered(sectionKey) {
+  appState.masteredSections[sectionKey] = !appState.masteredSections[sectionKey];
+  renderSectionMasterButtons();
+  updateMetricsUI();
+  saveAppState();
+}
+
+function renderSectionMasterButtons() {
+  const keys = [`hope`, `value`, `purpose`, `happiness`];
+  const labels = {
+    hope: `Pillar 01`,
+    value: `Pillar 02`,
+    purpose: `Pillar 03`,
+    happiness: `Pillar 04`
+  };
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const done = Boolean(appState.masteredSections[k]);
+    const btn = document.getElementById(`master-btn-` + k);
+    const dot = document.getElementById(`dot-` + k);
+    const nav = document.getElementById(`nav-` + k);
+    if (btn) {
+      btn.className = done ? `btn-sage` : `btn-secondary`;
+      btn.textContent = done ? labels[k] + ` understood` : `Mark ` + labels[k] + ` understood`;
+    }
+    if (dot) dot.classList.toggle(`done`, done);
+    if (nav) nav.classList.toggle(`is-mastered`, done);
+  }
+}
+
+function flipFlashcard() {
+  appState.isCardFlipped = !appState.isCardFlipped;
+  renderFlashcard();
+}
+
+function handleFlashcardKey(e) {
+  if (e.key === `Enter` || e.key === ` `) {
+    e.preventDefault();
+    flipFlashcard();
+  }
+}
+
+function prevFlashcard() {
+  appState.currentCardIndex = (appState.currentCardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  appState.isCardFlipped = false;
+  renderFlashcard();
+  saveAppState();
+}
+
+function nextFlashcard() {
+  appState.currentCardIndex = (appState.currentCardIndex + 1) % FLASHCARDS.length;
+  appState.isCardFlipped = false;
+  renderFlashcard();
+  saveAppState();
+}
+
+function toggleCardMastered() {
+  const idx = appState.currentCardIndex;
+  const pos = appState.masteredCards.indexOf(idx);
+  if (pos === -1) {
+    appState.masteredCards.push(idx);
+  } else {
+    appState.masteredCards.splice(pos, 1);
+  }
+  renderFlashcard();
+  saveAppState();
+}
+
+function renderFlashcard() {
+  const idx = appState.currentCardIndex || 0;
+  const card = FLASHCARDS[idx] || FLASHCARDS[0];
+  const flipped = Boolean(appState.isCardFlipped);
+  const isMastered = appState.masteredCards.indexOf(idx) !== -1;
+
+  const counterEl = document.getElementById(`card-counter`);
+  const sideEl = document.getElementById(`flashcard-side-label`);
+  const tagEl = document.getElementById(`flashcard-pillar-tag`);
+  const contentEl = document.getElementById(`flashcard-content`);
+  const hintEl = document.getElementById(`flashcard-hint`);
+  const markBtn = document.getElementById(`btn-mark-card`);
+  const readout = document.getElementById(`cards-mastered-readout`);
+
+  if (counterEl) counterEl.textContent = `Card ` + (idx + 1) + ` of ` + FLASHCARDS.length;
+  if (sideEl) sideEl.textContent = flipped ? `Answer & Explanation` : `Prompt`;
+  if (tagEl) tagEl.textContent = card.pillar;
+  if (contentEl) {
+    contentEl.textContent = flipped ? card.answer : card.prompt;
+    contentEl.style.fontFamily = flipped ? `var(--font-body)` : `var(--font-headline)`;
+    contentEl.style.fontSize = flipped ? `1.04rem` : `1.22rem`;
+    contentEl.style.fontWeight = flipped ? `400` : `500`;
+  }
+  if (hintEl) hintEl.textContent = flipped ? `Click card to return to prompt` : `Click card to reveal answer`;
+  if (markBtn) {
+    markBtn.className = isMastered ? `btn-sage` : `btn-primary`;
+    markBtn.textContent = isMastered ? `Card mastered` : `Mark card mastered`;
+  }
+  if (readout) {
+    readout.textContent = appState.masteredCards.length + ` of ` + FLASHCARDS.length + ` cards mastered`;
+  }
+}
+
+function selectQuizOption(qIndex, optIndex) {
+  appState.quizAnswers[qIndex] = optIndex;
+  renderQuiz();
+  updateMetricsUI();
+  saveAppState();
+}
+
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+
+  let html = ``;
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const item = QUIZ_QUESTIONS[i];
+    const chosen = appState.quizAnswers[i];
+    const hasAnswered = chosen !== undefined && chosen !== null;
+    const isCorrect = hasAnswered && chosen === item.correct;
+
+    html += `<div class="quiz-question-card" style="padding-top: var(--space-md); border-top: var(--hairline);">`;
+    html += `<span class="label">Question ` + (i + 1) + ` of ` + QUIZ_QUESTIONS.length + `</span>`;
+    html += `<p class="prose" style="font-weight: 500;">` + item.q + `</p>`;
+    html += `<div class="quiz-options">`;
+
+    for (let j = 0; j < item.options.length; j++) {
+      let cls = `quiz-option`;
+      if (hasAnswered) {
+        if (j === item.correct) {
+          cls += ` selected-correct`;
+        } else if (j === chosen) {
+          cls += ` selected-wrong`;
+        }
+      }
+      html += `<button type="button" class="` + cls + `" onclick="selectQuizOption(` + i + `, ` + j + `)">` + item.options[j] + `</button>`;
+    }
+
+    html += `</div>`;
+    if (hasAnswered) {
+      const fbCls = isCorrect ? `quiz-feedback is-correct` : `quiz-feedback is-wrong`;
+      const prefix = isCorrect ? `Correct. ` : `Not quite. `;
+      html += `<div class="` + fbCls + `"><strong>` + prefix + `</strong>` + item.explanation + `</div>`;
+    }
+    html += `</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function updateMetricsUI() {
+  const secKeys = [`hope`, `value`, `purpose`, `happiness`];
+  let secCount = 0;
+  for (let i = 0; i < secKeys.length; i++) {
+    if (appState.masteredSections[secKeys[i]]) secCount++;
+  }
+
+  const labKeys = [`hopeCases`, `bunnyProbe`, `valueObjections`, `timeScale`, `purposeAnalyzer`, `planeLab`, `breadLab`];
+  let labCount = 0;
+  for (let i = 0; i < labKeys.length; i++) {
+    if (appState.testedLabs[labKeys[i]]) labCount++;
+  }
+
+  let answeredCount = 0;
+  let correctCount = 0;
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const ans = appState.quizAnswers[i];
+    if (ans !== undefined && ans !== null) {
+      answeredCount++;
+      if (ans === QUIZ_QUESTIONS[i].correct) correctCount++;
+    }
+  }
+
+  const mPillars = document.getElementById(`metric-pillars`);
+  const bPillars = document.getElementById(`bar-pillars`);
+  const cPillars = document.getElementById(`caption-pillars`);
+  if (mPillars) mPillars.textContent = secCount + ` / 4`;
+  if (bPillars) bPillars.style.width = Math.round((secCount / 4) * 100) + `%`;
+  if (cPillars) {
+    cPillars.textContent = secCount === 4
+      ? `All 4 logical pillars marked understood`
+      : `Explore each pillar and mark it understood`;
+  }
+
+  const mLabs = document.getElementById(`metric-labs`);
+  const bLabs = document.getElementById(`bar-labs`);
+  if (mLabs) mLabs.textContent = labCount + ` / 7`;
+  if (bLabs) bLabs.style.width = Math.round((labCount / 7) * 100) + `%`;
+
+  const mQuiz = document.getElementById(`metric-quiz`);
+  const bQuiz = document.getElementById(`bar-quiz`);
+  const cQuiz = document.getElementById(`caption-quiz`);
+  const tagQuiz = document.getElementById(`quiz-score-tag`);
+  const dotMastery = document.getElementById(`dot-mastery`);
+  if (mQuiz) mQuiz.textContent = correctCount + ` / 8`;
+  if (bQuiz) bQuiz.style.width = Math.round((correctCount / 8) * 100) + `%`;
+  if (tagQuiz) tagQuiz.textContent = answeredCount + ` / 8 answered (` + correctCount + ` correct)`;
+  if (cQuiz) {
+    if (answeredCount === 0) {
+      cQuiz.textContent = `Begin the 8-question mastery check below`;
+    } else if (correctCount === 8) {
+      cQuiz.textContent = `Complete mastery achieved across Chapter 2`;
+    } else {
+      cQuiz.textContent = answeredCount + ` answered · ` + correctCount + ` accurate`;
+    }
+  }
+  if (dotMastery) dotMastery.classList.toggle(`done`, correctCount === 8);
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to reset`;
+    setTimeout(function () {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset progress`;
+      }
+    }, 4000);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset progress`;
+  appState = {
+    masteredSections: { hope: false, value: false, purpose: false, happiness: false },
+    testedLabs: { hopeCases: false, bunnyProbe: false, valueObjections: false, timeScale: false, purposeAnalyzer: false, planeLab: false, breadLab: false },
+    quizAnswers: {},
+    masteredCards: [],
+    activeCaseIndex: 0,
+    activeBunnyIndex: 0,
+    activeObjectionIndex: 0,
+    activePurposeLens: `existentialism`,
+    yearsSliderValue: 100,
+    planeMode: `distract`,
+    breadMode: `instinct`,
+    currentCardIndex: 0,
+    isCardFlipped: false
+  };
+  renderAll();
+  saveAppState();
+}
+
+function renderAll() {
+  renderHopeCase();
+  renderBunnyProbe();
+  renderValueObjection();
+  renderLifespanView();
+  renderPurposeLens();
+  renderPlaneLab();
+  renderBreadLab();
+  renderSectionMasterButtons();
+  renderFlashcard();
+  renderQuiz();
+  updateMetricsUI();
+}
+
+function initScrollReveals() {
+  const els = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    for (let i = 0; i < els.length; i++) {
+      els[i].classList.add(`is-visible`);
+    }
+    return;
+  }
+  const observer = new IntersectionObserver(function (entries, obs) {
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add(`is-visible`);
+        obs.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.1 });
+
+  for (let i = 0; i < els.length; i++) {
+    observer.observe(els[i]);
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.masteredSections) appState.masteredSections = Object.assign(appState.masteredSections, saved.masteredSections);
+        if (saved.testedLabs) appState.testedLabs = Object.assign(appState.testedLabs, saved.testedLabs);
+        if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+        if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+        if (typeof saved.activeCaseIndex === `number`) appState.activeCaseIndex = saved.activeCaseIndex;
+        if (typeof saved.activeBunnyIndex === `number`) appState.activeBunnyIndex = saved.activeBunnyIndex;
+        if (typeof saved.activeObjectionIndex === `number`) appState.activeObjectionIndex = saved.activeObjectionIndex;
+        if (typeof saved.activePurposeLens === `string`) appState.activePurposeLens = saved.activePurposeLens;
+        if (typeof saved.yearsSliderValue === `number`) appState.yearsSliderValue = saved.yearsSliderValue;
+        if (typeof saved.planeMode === `string`) appState.planeMode = saved.planeMode;
+        if (typeof saved.breadMode === `string`) appState.breadMode = saved.breadMode;
+        if (typeof saved.currentCardIndex === `number`) appState.currentCardIndex = saved.currentCardIndex;
+        if (typeof saved.isCardFlipped === `boolean`) appState.isCardFlipped = saved.isCardFlipped;
+      }
+    } catch (e) {
+      // Proceed with default state
+    }
+  }
+
+  renderAll();
+  initScrollReveals();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

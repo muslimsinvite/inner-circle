@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Denying God, Denying You: The Argument from Consciousness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Haven style tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* 2. Shared foundation tokens */
+      --positive: #4f6b53;
+      --warning: #a8694a;
+      --focus: #3c5a6e;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Haven Typography Treatments */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display strong {
+      font-weight: 600;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .prose {
+      max-width: 65ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Haven Containers */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-sage {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .section {
+      padding-top: var(--space-xl);
+    }
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+
+    /* Header / Opener */
+    .opener {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .opener-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 58ch;
+      line-height: 1.55;
+    }
+
+    /* Chapter Index Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chapter-nav-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-nav-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .chapter-nav-num {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.5rem;
+    }
+
+    /* Pull Quotes */
+    .quote-block {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    .quote-text {
+      font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .quote-attr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag-slate {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-brick {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Key Figure Row */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Asymmetric Layout Grids */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .split-layout-wide-left {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container-queried inner comparison */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .dual-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    @container (max-width: 540px) {
+      .dual-compare {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .sub-box {
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+    }
+    .sub-box-tint {
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Meter Bar */
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill-rose {
+      background-color: var(--error);
+    }
+
+    /* Strategy Step List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .step-btn.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    /* Mary's Room SVG styling */
+    .mary-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      min-height: 240px;
+      transition: background-color var(--dur-long) var(--ease-out);
+    }
+    .rose-petal {
+      fill: var(--on-surface-variant);
+      stroke: var(--on-surface);
+      transition: fill var(--dur-long) var(--ease-out), stroke var(--dur-long) var(--ease-out);
+    }
+    .rose-stem {
+      stroke: var(--on-surface-variant);
+      fill: none;
+      transition: stroke var(--dur-long) var(--ease-out);
+    }
+    .rose-leaf {
+      fill: var(--outline);
+      stroke: var(--on-surface-variant);
+      transition: fill var(--dur-long) var(--ease-out), stroke var(--dur-long) var(--ease-out);
+    }
+    .mary-stage.is-outside .rose-petal {
+      fill: var(--error);
+      stroke: var(--on-surface);
+    }
+    .mary-stage.is-outside .rose-stem {
+      stroke: var(--secondary);
+    }
+    .mary-stage.is-outside .rose-leaf {
+      fill: var(--tertiary);
+      stroke: var(--secondary);
+    }
+
+    /* Car & Driver SVG */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-stroke-primary { stroke: var(--primary); fill: none; }
+    .svg-stroke-ink { stroke: var(--on-surface); fill: none; }
+    .svg-stroke-muted { stroke: var(--on-surface-variant); fill: none; }
+    .svg-fill-sage { fill: var(--surface-container); stroke: var(--secondary); }
+    .svg-fill-slate { fill: var(--primary-container); stroke: var(--primary); }
+    .svg-fill-error { fill: var(--error); }
+    .svg-text {
+      font-family: var(--font-label);
+      fill: var(--on-surface);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .svg-text-muted {
+      font-family: var(--font-body);
+      fill: var(--on-surface-variant);
+      font-size: 11px;
+    }
+
+    /* Theory Matrix Cards */
+    .theory-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      padding: var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theory-card:hover {
+      background-color: var(--surface-container-high);
+    }
+    .theory-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .theory-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .theory-motto {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    /* Data Table */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .clean-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .clean-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .clean-table tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-option.is-correct {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background-color: var(--surface-container-low);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+    }
+    .feedback-box.is-correct {
+      border-color: var(--secondary);
+      background-color: var(--surface-container);
+    }
+    .feedback-box.is-wrong {
+      border-color: var(--error);
+    }
+
+    /* Collapsible details */
+    details.inline-note {
+      border-top: var(--hairline);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    details.inline-note summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .opener-grid,
+      .split-layout,
+      .split-layout-wide-left {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      body {
+        padding: 0;
+      }
+      .panel, .panel-sage {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for The Divine Reality Chapter 7: Denying God, Denying You: The Argument from Consciousness (Philosophy of Mind) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/divine/7.html">
+  <meta property="og:title" content="The Divine Reality Ch. 7: Denying God, Denying You: The Argument from Consciousness | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for The Divine Reality Chapter 7: Denying God, Denying You: The Argument from Consciousness (Philosophy of Mind) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/divine/7.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Divine Reality Chapter 7 — Denying God, Denying You: The Argument from Consciousness","description":"Interactive study companion for The Divine Reality Chapter 7: Denying God, Denying You: The Argument from Consciousness (Philosophy of Mind) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.","url":"https://muslimsinvite.com/divine/7.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced Islamic philosophy and Dawah study","author":{"@type":"Person","name":"Hamza Andreas Tzortzis"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_divine-7';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'divine-reality-ch-7.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=divine">&#8592; All 16 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Divine Reality (Ch. 7)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="6.html" title="Previous Chapter">&#8592; Ch. 6</a>
+    <a class="mi-sb-btn" href="8.html" title="Next Chapter">Ch. 8 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- SECTION 0: OPENER -->
+    <header class="opener">
+      <div class="opener-grid">
+        <div>
+          <span class="label">Chapter 7 Interactive Study Guide</span>
+          <h1 class="display" style="margin-top: var(--space-xs);">Denying God, <strong>Denying You</strong></h1>
+          <p class="lede">
+            An interactive exploration of the Argument from Consciousness: why first-person subjective experience cannot emerge from blind, non-conscious matter—and why the hard problem of consciousness points toward an All-Aware Creator.
+          </p>
+          <div class="quote-block">
+            <p class="quote-text">“If you reject God, you deny yourself.”</p>
+            <span class="quote-attr">Spoken at Speakers Corner, London — the opening premise of Chapter 7</span>
+          </div>
+        </div>
+
+        <nav class="panel" aria-label="Chapter sections">
+          <div class="label" style="margin-bottom: var(--space-sm);">Guided Arc (7 Modules)</div>
+          <div class="chapter-nav">
+            <a class="chapter-nav-link" href="#sec-qualia"><span class="chapter-nav-num">01</span>Qualia &amp; the Hard Problem</a>
+            <a class="chapter-nav-link" href="#sec-biology"><span class="chapter-nav-num">02</span>Why Biological Theories Stall</a>
+            <a class="chapter-nav-link" href="#sec-mary"><span class="chapter-nav-num">03</span>Mary’s Black-and-White Room</a>
+            <a class="chapter-nav-link" href="#sec-zombies"><span class="chapter-nav-num">04</span>Philosophical Zombies &amp; Materialism</a>
+            <a class="chapter-nav-link" href="#sec-nonmat"><span class="chapter-nav-num">05</span>Non-Materialist Alternatives</a>
+            <a class="chapter-nav-link" href="#sec-theism"><span class="chapter-nav-num">06</span>Theistic Dualism &amp; the Soul</a>
+            <a class="chapter-nav-link" href="#sec-mastery"><span class="chapter-nav-num">07</span>Mastery Self-Check</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="key-figures">
+        <div class="panel">
+          <div class="label">The core distinction</div>
+          <div class="figure-value">Epistemic vs. Ontological</div>
+          <div class="caption-sage">Not merely missing brain data—a difference in fundamental nature</div>
+        </div>
+        <div class="panel">
+          <div class="label">Materialist &amp; non-theistic models tested</div>
+          <div class="figure-value">8 Approaches</div>
+          <div class="caption-sage">5 materialist and 3 non-materialist theories examined</div>
+        </div>
+        <div class="panel">
+          <div class="label">Central explanatory thesis</div>
+          <div class="figure-value">Theistic Dualism</div>
+          <div class="caption-sage">Preserves neuroscience while grounding subjective reality</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: QUALIA & THE HARD PROBLEM -->
+    <section id="sec-qualia" class="section reveal">
+      <div class="label">01 · Phenomenal Consciousness</div>
+      <h2 class="headline">Neuroscience correlates brain activity, yet never captures <strong>what it is like</strong> to be you</h2>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            At London’s Speakers Corner, amidst heated debates on politics and theology, the author’s father interrupted a crowd arguing over God’s existence with a single remark: <em>“If you reject God, you deny yourself.”</em>
+          </p>
+          <p>
+            He was pointing to <strong>phenomenal consciousness</strong>—the undeniable, first-person fact that we possess inner subjective experiences. When you eat a strawberry, listen to a recitation of the Qur’an, drink orange juice, watch a sunset, or fall in love, there is an irreducible <em>what-it-is-like</em> quality inside your awareness. No outside observer can access it.
+          </p>
+          <p>
+            Neuroscience excels as a science of <strong>correlations</strong>: it tracks when neural activity occurs alongside a participant’s report. Yet words like “cold”, “painful”, “sweet”, “beautiful”, or “sad” are merely vehicles for meaning—they cannot transmit the lived sensation. As research fellow Daniel Bor asks, how does 1,300 grams of nerve cells conjure up the seamless kaleidoscope of sensations, thoughts, memories, and emotions?
+          </p>
+          <p>
+            Why does any physical event produce an interior perspective at all? That is what David Chalmers named <strong>the hard problem of consciousness</strong>. It is not merely an epistemic gap (needing better brain scanners), but an <strong>ontological problem</strong>: cold, blind, non-conscious matter has a completely different nature from subjective awareness. You cannot give someone £10 if you do not have it—and adding one non-conscious physical process to another still yields two non-conscious processes, just as manipulating iron can never turn it into wood.
+          </p>
+
+          <div class="quote-block">
+            <p class="quote-text">“How the brain converts bioelectrical activity into subjective states, how photons reflected off water are magically transformed into the percept of an iridescent aquamarine mountain tarn is a puzzle.”</p>
+            <span class="quote-attr">Christof Koch — Consciousness: Confessions of a Romantic Reductionist</span>
+          </div>
+        </div>
+
+        <div class="lab-wrapper">
+          <div class="panel">
+            <div class="label">Interactive Lab · Qualia vs. Neural Correlation</div>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Inspect the explanatory gap across four experiences</h3>
+            <p class="caption-sage" style="margin-bottom: var(--space-md);">Select an experience from Chapter 7 to compare what third-person science records against first-person reality.</p>
+
+            <div class="btn-row" role="group" aria-label="Choose conscious experience">
+              <button type="button" class="btn btn-active" id="exp-btn-strawberry" onclick="selectExperience('strawberry')">Eating a Strawberry</button>
+              <button type="button" class="btn" id="exp-btn-tarn" onclick="selectExperience('tarn')">Mountain Tarn</button>
+              <button type="button" class="btn" id="exp-btn-quran" onclick="selectExperience('quran')">Qur’an Recitation</button>
+              <button type="button" class="btn" id="exp-btn-keyboard" onclick="selectExperience('keyboard')">Typing &amp; Screen</button>
+            </div>
+
+            <div class="dual-compare" id="exp-output">
+              <div class="sub-box">
+                <div class="label">3rd-Person Science (Correlations)</div>
+                <p id="exp-third" style="margin: var(--space-sm) 0 0 0;"></p>
+              </div>
+              <div class="sub-box-tint">
+                <div class="label" style="color: var(--on-primary-container);">1st-Person Reality (Qualia)</div>
+                <p id="exp-first" style="margin: var(--space-sm) 0 0 0;"></p>
+              </div>
+            </div>
+
+            <div style="border-top: var(--hairline); margin-top: var(--space-lg); padding-top: var(--space-md);">
+              <div class="label">Analogy Explorer · The Car &amp; the Driver</div>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.9375rem;">
+                Correlation proves relationship, not identity. Toggle the state of the physical brain (“the car”) and consciousness (“the driver”).
+              </p>
+              <div class="btn-row" role="group" aria-label="Car and driver state">
+                <button type="button" class="btn btn-active" id="car-btn-intact" onclick="setCarState('intact')">Intact Car &amp; Driver</button>
+                <button type="button" class="btn" id="car-btn-damaged" onclick="setCarState('damaged')">Damaged Car (Brain Injury)</button>
+                <button type="button" class="btn" id="car-btn-nodriver" onclick="setCarState('nodriver')">Car Without Driver</button>
+              </div>
+              <div class="sub-box" style="margin-top: var(--space-sm);">
+                <div id="car-status-label" class="label" style="color: var(--primary);"></div>
+                <p id="car-status-desc" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHY BIOLOGICAL APPROACHES STALL -->
+    <section id="sec-biology" class="section reveal">
+      <div class="label">02 · Empirical Theories &amp; Hidden Premises</div>
+      <h2 class="headline">Biological models map brain mechanisms by adopting <strong>five perilous strategies</strong></h2>
+
+      <div class="split-layout-wide-left">
+        <div class="panel">
+          <div class="label">Interactive Diagnostic · Chalmers’s 5 Perilous Strategies</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Click each strategy to uncover why biological models leave the hard problem untouched</h3>
+
+          <div class="step-list" style="margin-top: var(--space-md);">
+            <button type="button" class="step-btn is-selected" id="strat-btn-1" onclick="selectStrategy(1)">
+              <span>1. Explain something else</span>
+              <span class="tag">Evasion</span>
+            </button>
+            <button type="button" class="step-btn" id="strat-btn-2" onclick="selectStrategy(2)">
+              <span>2. Deny the hard problem exists</span>
+              <span class="tag">Redefinition</span>
+            </button>
+            <button type="button" class="step-btn" id="strat-btn-3" onclick="selectStrategy(3)">
+              <span>3. Claim physical processes explain experience</span>
+              <span class="tag">Unexplained Leap</span>
+            </button>
+            <button type="button" class="step-btn" id="strat-btn-4" onclick="selectStrategy(4)">
+              <span>4. Explain the structure of experience</span>
+              <span class="tag">Form vs. Origin</span>
+            </button>
+            <button type="button" class="step-btn" id="strat-btn-5" onclick="selectStrategy(5)">
+              <span>5. Isolate the neural substrate</span>
+              <span class="tag">Location ≠ Qualia</span>
+            </button>
+          </div>
+
+          <div class="sub-box" style="margin-top: var(--space-md);" id="strat-detail">
+            <div class="label" id="strat-tag" style="color: var(--primary);"></div>
+            <h4 class="subhead" id="strat-title" style="margin-top: var(--space-xs);"></h4>
+            <p id="strat-desc" style="margin: 0 0 var(--space-sm) 0;"></p>
+            <div class="caption-sage" id="strat-gap"></div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Many prominent neurobiological models attempt to account for consciousness: Francis Crick and Christof Koch’s neurobiological theory, Bernard Baars’s Global Workplace theory, Gerald Elderman and Giulio Tononi’s Dynamic Core theory, Rodolfo Llinas’s Thalamocortical Binding theory, Victor Lamme’s Recurrent Processing theory, Semir Zeki’s Microconsciousness theory, and Antonio Damasio’s <em>The Feeling of What Happens</em>.
+          </p>
+          <p>
+            Yet none of them resolves the hard problem. Worse, scientists often assume their empirical data speaks for itself without philosophy. As Professor Antti Revonsuo emphasizes, every empirical theory carries <strong>implicit philosophical commitments</strong> about the nature of science and consciousness. Professors Ricardo Manzotti and Paolo Moderato likewise warn that neuroscience is <em>“not metaphysically innocent”</em>—empirical data is always interpreted from a prior premise.
+          </p>
+          <p>
+            In <em>The Character of Consciousness</em>, David Chalmers catalogs the five strategies researchers repeatedly fall back on when trying to bridge neurons and inner experience—none of which actually crosses the gap.
+          </p>
+
+          <div class="quote-block">
+            <p class="quote-text">“Well, let’s first forget about the real difficult aspects, like subjective feelings, because they may not have a scientific solution. The subjective state of play, of pain, of pleasure, of seeing blue, of smelling a rose—there seems to be a huge jump between the materialistic level, of explaining molecules and neurons, and the subjective level.”</p>
+            <span class="quote-attr">Christof Koch — admitting Strategy 1 in a published interview</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MARY THE SUPER-SCIENTIST -->
+    <section id="sec-mary" class="section reveal">
+      <div class="label">03 · The Knowledge Argument</div>
+      <h2 class="headline">Mary knows every physical fact about colour—yet learns <strong>something new</strong> outside her room</h2>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            Proposed by philosopher Frank Jackson, the <strong>Mary argument</strong> directly undermines physicalism and materialism (used interchangeably here to mean the view that consciousness can be fully explained by the physical sciences).
+          </p>
+          <p>
+            Mary has lived her entire life inside a black-and-white room, studying the world exclusively through black-and-white computers and televisions. Inside that room, she masters <em>all</em> scientific, physical, and neurobiological facts about human colour vision—wavelengths, retinal cones, optic nerve signals, and visual cortex activity. Yet she has never seen colour.
+          </p>
+          <p>
+            One day, Mary opens the door and sees a <strong>red rose</strong> for the first time. At that exact moment, she learns what it is like to experience redness—something none of her complete physical textbooks ever told her.
+          </p>
+
+          <div class="panel" style="margin: var(--space-lg) 0;">
+            <div class="label">Chalmers’s Deductive Formalization</div>
+            <ol style="margin: var(--space-sm) 0 0 0; padding-left: 1.25rem;">
+              <li>Mary knows all the physical facts.</li>
+              <li>Mary does <em>not</em> know all the facts (she did not know what seeing red is like).</li>
+              <li><strong>Therefore:</strong> Physical facts do not exhaust all the facts.</li>
+            </ol>
+            <div style="border-top: var(--hairline); margin-top: var(--space-md); padding-top: var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Generalised: If there are truths about consciousness not deducible from physical truths, then <strong>materialism is false</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="label">Interactive Experiment · Step Outside Mary’s Room</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Test what changes when physical knowledge meets lived qualia</h3>
+
+          <div class="mary-stage" id="mary-stage" style="margin-top: var(--space-md);">
+            <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+              <path class="rose-stem" stroke-width="3" stroke-linecap="round" d="M70 72 C70 92, 68 112, 70 130" />
+              <path class="rose-leaf" stroke-width="1.5" d="M70 104 C54 96, 46 104, 52 114 C60 116, 66 110, 70 104 Z" />
+              <path class="rose-leaf" stroke-width="1.5" d="M70 94 C86 86, 94 94, 88 104 C80 106, 74 100, 70 94 Z" />
+              <path class="rose-petal" stroke-width="1.5" d="M70 28 C52 28, 44 44, 52 60 C58 70, 82 70, 88 60 C96 44, 88 28, 70 28 Z" />
+              <path class="rose-petal" stroke-width="1.5" d="M70 34 C58 34, 54 48, 62 56 C66 60, 74 60, 78 56 C86 48, 82 34, 70 34 Z" />
+              <circle class="rose-petal" stroke-width="1.5" cx="70" cy="45" r="7" />
+            </svg>
+            <div id="mary-stage-caption" class="label" style="margin-top: var(--space-sm); color: var(--on-surface);">State: Inside Black-and-White Room</div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-active" id="mary-btn-inside" onclick="setMaryState('inside')">Stay Inside Room</button>
+            <button type="button" class="btn btn-primary" id="mary-btn-outside" onclick="setMaryState('outside')">Open Door &amp; See Rose</button>
+          </div>
+
+          <div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="label">Physical &amp; Neurobiological Facts Known</span>
+                <span class="label" id="mary-phys-pct">100%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="width: 100%;"></div></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="label">Phenomenal Fact (What Red Looks Like)</span>
+                <span class="label" id="mary-qual-pct">0%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill meter-fill-rose" id="mary-qual-bar" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="sub-box" style="margin-top: var(--space-md);" id="mary-telemetry"></div>
+        </div>
+      </div>
+
+      <!-- Objections to Mary -->
+      <div class="panel" style="margin-top: var(--space-xl);">
+        <div class="label">Philosophical Stress-Test · Three Objections &amp; Chapter 7 Rebuttals</div>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">How materialists challenge Mary—and why the argument holds</h3>
+        <div class="btn-row" style="margin-top: var(--space-sm);" role="group" aria-label="Mary objections">
+          <button type="button" class="btn btn-active" id="obj-btn-1" onclick="selectMaryObjection(1)">1. “What would knowing all physical facts feel like?”</button>
+          <button type="button" class="btn" id="obj-btn-2" onclick="selectMaryObjection(2)">2. The Ability Hypothesis (Bike Riding)</button>
+          <button type="button" class="btn" id="obj-btn-3" onclick="selectMaryObjection(3)">3. Brian Loar’s Phenomenal Concepts</button>
+        </div>
+        <div class="dual-compare" style="margin-top: var(--space-md);">
+          <div class="sub-box">
+            <div class="label">The Materialist Objection</div>
+            <p id="obj-claim" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+          <div class="sub-box-tint">
+            <div class="label" style="color: var(--on-primary-container);">Chapter 7 Rebuttal</div>
+            <p id="obj-rebuttal" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PHILOSOPHICAL ZOMBIES & MATERIALIST THEORIES -->
+    <section id="sec-zombies" class="section reveal">
+      <div class="label">04 · Materialist Approaches &amp; Philosophical Zombies</div>
+      <h2 class="headline">Denying qualia reduces humans to <strong>biological robots</strong> with the illusion of mind</h2>
+
+      <div class="split-layout-wide-left">
+        <div class="panel">
+          <div class="label">Interactive Comparison · Conscious Person vs. Philosophical Zombie</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Eliminative materialism claims we have no genuine inner subjectivity</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md) 0;">
+            Toggle between a conscious human and the “zombie” implied by Daniel Dennett’s Multiple Drafts theory (in <em>Consciousness Explained</em>) and Patricia Churchland’s eliminative materialism.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Toggle human or zombie">
+            <button type="button" class="btn btn-active" id="zom-btn-human" onclick="setZombieMode('human')">Conscious Human (First-Person Fact)</button>
+            <button type="button" class="btn" id="zom-btn-zombie" onclick="setZombieMode('zombie')">Philosophical Zombie (Biological Robot)</button>
+          </div>
+
+          <div class="dual-compare" style="margin-top: var(--space-md);">
+            <div class="sub-box">
+              <div class="label">External Behaviour &amp; Neurons</div>
+              <p id="zom-outer" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;"></p>
+            </div>
+            <div class="sub-box" id="zom-inner-box">
+              <div class="label">Interior Reality</div>
+              <p id="zom-inner" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+
+          <div class="quote-block" style="margin-bottom: 0;">
+            <p class="quote-text">“Dennet’s famous 1991 book is titled ‘Consciousness Explained’, but many felt it should have been called ‘Consciousness Explained Away’. What most people wanted to find an explanation for is phenomenal consciousness, qualia and subjectivity, but Dennet dismisses them as mere illusions.”</p>
+            <span class="quote-attr">Antti Revonsuo — Consciousness: The Science of Subjectivity</span>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Beyond eliminative materialism, four other materialist schools try to rescue a physical-only worldview—and each collapses before the hard problem:
+          </p>
+          <p>
+            <strong>Reductive materialism</strong> admits subjective consciousness exists, but claims it is identical to neurochemical activity—just as “heat” was reduced to mean kinetic energy of molecules. Yet as Revonsuo notes, talking about neural firings and oscillatory synchrony is never the same as talking about feelings of pain, sensations of colour, or love.
+          </p>
+          <p>
+            <strong>Behaviourism</strong> defines consciousness purely by outward action: Susan is in pain only if she cries “ouch!” As David Lund counters, humans regularly have mental states without outward behaviour—and it is the conscious state of pain that <em>causes</em> Susan to cry out.
+          </p>
+          <p>
+            <strong>Functionalism</strong> treats the mind as software: relations of inputs (seeing a dangerous dog, or seeing your bus arrive), mental states (fear, worry), and outputs (running). Knowing the causal wiring tells you nothing about what fear or worry actually feels like.
+          </p>
+          <p>
+            <strong>Emergent materialism</strong> appeals to complexity. Its <em>weak</em> form promises we will understand subjectivity once all brain complexity is mapped—reprising reductive materialism’s blind spot. Its <em>strong</em> form admits human intellect can never understand how consciousness emerges from matter—which Revonsuo likens to placing Darwin’s <em>Origin of Species</em> in a hamster cage.
+          </p>
+          <p>
+            Relying on future science to solve an ontological impossibility commits the <strong>“science of the gaps”</strong> fallacy—what neurophysiologist John C. Eccles dismissed as <em>“promissory materialism.”</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NON-MATERIALIST APPROACHES & TAXONOMY EXPLORER -->
+    <section id="sec-nonmat" class="section reveal">
+      <div class="label">05 · Complete Taxonomy of 8 Secular Theories</div>
+      <h2 class="headline">Non-materialist philosophies accept more than matter, yet still stall <strong>without God</strong></h2>
+
+      <div class="prose" style="margin-bottom: var(--space-lg);">
+        <p>
+          Recognizing that matter alone cannot explain consciousness, three non-materialist (but non-theistic) alternatives step forward: <strong>Substance Dualism</strong>, <strong>Epiphenomenalism</strong>, and <strong>Panpsychism</strong>. Explore all eight competing theories below to compare their claims, Chapter 7 examples, and fatal flaws.
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Filter theories">
+        <button type="button" class="btn btn-active" id="filter-all" onclick="filterTheories('all')">All Theories (8)</button>
+        <button type="button" class="btn" id="filter-mat" onclick="filterTheories('materialist')">Materialist (5)</button>
+        <button type="button" class="btn" id="filter-nonmat" onclick="filterTheories('non-materialist')">Non-Materialist (3)</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="card-grid" id="theory-grid"></div>
+
+        <div class="panel" id="theory-detail-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="tag" id="td-category"></span>
+            <span class="label" id="td-thinkers"></span>
+          </div>
+          <h3 class="subhead" id="td-name" style="margin-top: var(--space-sm);"></h3>
+          <p id="td-claim" style="margin: 0 0 var(--space-md) 0;"></p>
+          <div class="sub-box" style="margin-bottom: var(--space-md);">
+            <div class="label">Chapter 7 Example</div>
+            <p id="td-example" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;"></p>
+          </div>
+          <div class="sub-box" style="border-color: var(--error);">
+            <div class="label" style="color: var(--error);">Why It Fails the Hard Problem</div>
+            <p id="td-flaw" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-block" style="margin-top: var(--space-xl);">
+        <p class="quote-text">“The experience has a coherent significance or meaning, and significance or meaning for a single subject of experience. You are not only aware of the shape, texture, colors, etc. as separate elements, but are aware of them as a book; and it is you who are aware of them, rather than myriad neural events somehow each being ‘aware’ of one particular aspect of the book.”</p>
+        <span class="quote-attr">Edward Feser — refuting Panpsychism’s inability to account for unified experience</span>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GOD IS THE BEST EXPLANATION -->
+    <section id="sec-theism" class="section reveal">
+      <div class="label">06 · Theistic Dualism &amp; Islamic Theology</div>
+      <h2 class="headline">An All-Aware Creator provides the coherent ground for <strong>mind, matter, and interaction</strong></h2>
+
+      <div class="prose" style="margin-bottom: var(--space-lg);">
+        <p>
+          If non-conscious matter cannot manufacture consciousness, and non-theistic dualism leaves the origin and interaction of immaterial mind unexplained, what is the most rational inference? An <strong>All-Aware, conscious Being</strong> with volition and purpose is the author of all consciousness.
+        </p>
+      </div>
+
+      <div class="panel" style="margin-bottom: var(--space-xl);">
+        <div class="label">Three Pillars of the Theistic Explanation</div>
+        <div class="btn-row" style="margin: var(--space-sm) 0 var(--space-md);" role="group" aria-label="Three pillars of theism">
+          <button type="button" class="btn btn-active" id="pillar-btn-1" onclick="selectPillar(1)">1. Origin of Consciousness</button>
+          <button type="button" class="btn" id="pillar-btn-2" onclick="selectPillar(2)">2. Mind-Body Interaction</button>
+          <button type="button" class="btn" id="pillar-btn-3" onclick="selectPillar(3)">3. Capacity for Inner Awareness</button>
+        </div>
+
+        <div class="dual-compare">
+          <div class="sub-box">
+            <div class="label">Non-Theistic Impasse</div>
+            <p id="pillar-impasse" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+          <div class="sub-box-tint">
+            <div class="label" style="color: var(--on-primary-container);">Theistic Coherence</div>
+            <p id="pillar-answer" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+        </div>
+        <div class="quote-block" style="margin-bottom: 0;" id="pillar-quote-wrap">
+          <p class="quote-text" id="pillar-quote"></p>
+          <span class="quote-attr" id="pillar-attr"></span>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel">
+          <div class="label">Integrative / Theistic Dualism</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Does theism impede neuroscience?</h3>
+          <p style="margin: 0 0 var(--space-md) 0;">
+            Not at all. Theistic dualism does not deny the usefulness of neurobiology in discovering psycho-physical correlations. As Charles Taliaferro explains, refusing to equate consciousness metaphysically with brain states does not hinder brain science for a nanosecond—integrative dualism is a thesis in metaphysics, not a rival scientific hypothesis.
+          </p>
+          <div style="overflow-x: auto;">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Role in Theistic Dualism</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Neuroscience</strong></td>
+                  <td>Maps physical correlations, timing, and biological mechanisms of the brain (“the car”).</td>
+                </tr>
+                <tr>
+                  <td><strong>Metaphysics</strong></td>
+                  <td>Explains the existence, unity, and source of phenomenal awareness (“the driver”) via God’s will.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-sage">
+          <div class="label" style="color: var(--secondary);">Theological Harmony · Understanding the Soul (Rooh)</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Reconciling with the Qur’anic verse on the soul</h3>
+          <p style="margin: 0 0 var(--space-md) 0;">
+            A common question asks whether analysing consciousness contradicts the Qur’anic statement: <em>“And they ask you, [O Muhammad], about the soul. Say, ‘The soul is of the affair of my Lord. And you have not been given of knowledge except a little.’”</em>
+          </p>
+          <p style="margin: 0;">
+            The reconciliation is clear: the verse restricts human knowledge of the <strong>essence</strong> of the <em>rooh</em> (soul/consciousness), not its <strong>existence</strong>. In fact, the verse affirms an immaterial reality created by God that animates the body as a unified “I”—precisely what the Argument from Consciousness establishes. As the Qur’an invites: <em>“Do they not reflect within themselves?”</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: MASTERY CHECK -->
+    <section id="sec-mastery" class="section reveal">
+      <div class="label">07 · Chapter 7 Mastery Check</div>
+      <h2 class="headline">Verify your command of the <strong>Argument from Consciousness</strong></h2>
+
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="label">Mastery Progress</div>
+            <div class="figure-value" id="quiz-score-readout" style="margin: 0;">0 / 7 Answered</div>
+          </div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Mastery Check</button>
+        </div>
+
+        <div class="meter-track" style="margin-bottom: var(--space-lg);">
+          <div class="meter-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>Source Grounding:</strong> All arguments, analogies, scholar citations, and scriptural references are drawn directly from Chapter 7, <em>Denying God, Denying You: The Argument from Consciousness</em> (citing Daniel Bor, Christof Koch, David Chalmers, Torin Alter, Antti Revonsuo, Ricardo Manzotti &amp; Paolo Moderato, Frank Jackson, Brian Loar, Patricia Churchland, Daniel Dennett, David Lund, John C. Eccles, Edward Feser, J. P. Moreland, Charles Taliaferro, and the Qur’an).
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Divine%20Reality%20%C2%B7%20Chapter%207%3A%20Denying%20God%2C%20Denying%20You%3A%20The%20Argument%20from%20Consciousness">Report a content or citation typo</a></div>
+</footer>
+
+  </div>
+
+  <script>
+    // Data: Qualia Explorer
+    const experiencesData = {
+      strawberry: {
+        third: `Neuroimaging detects gustatory cortex activation, sweetness-receptor signalling, and motor responses—indicating that fruit is being eaten and whether the subject reports liking it.`,
+        first: `The unmistakable, private felt sweetness and flavour of tasting a strawberry—what it is actually like for you inside your awareness, inaccessible to any scanner or word.`
+      },
+      tarn: {
+        third: `Photons reflect off mountain water, strike retinal photoreceptors, and trigger bioelectrical cascades across the optic nerve and visual cortex.`,
+        first: `Christof Koch’s puzzle: the vivid, unified interior perception of an “iridescent aquamarine mountain tarn”—completely distinct in nature from raw bioelectricity.`
+      },
+      quran: {
+        third: `Auditory cortex oscillations track acoustic frequencies, rhythm, and linguistic processing while limbic regions show correlated emotional arousal.`,
+        first: `The deeply personal, inward resonance and felt spiritual beauty of hearing the recitation—an interior perspective no second person can share.`
+      },
+      keyboard: {
+        third: `Torin Alter’s observation: cognitive and motor systems process finger strokes, auditory vibrations, and visual letter-recognition tasks.`,
+        first: `Why those physical tasks are accompanied by the felt auditory “tap-tap-tap” and visual experience of letters appearing at all, rather than occurring in inner darkness.`
+      }
+    };
+
+    function selectExperience(key) {
+      const keys = [`strawberry`, `tarn`, `quran`, `keyboard`];
+      keys.forEach((k) => {
+        const b = document.getElementById(`exp-btn-${k}`);
+        if (b) b.classList.toggle(`btn-active`, k === key);
+      });
+      const item = experiencesData[key];
+      if (!item) return;
+      const tEl = document.getElementById(`exp-third`);
+      const fEl = document.getElementById(`exp-first`);
+      if (tEl) tEl.textContent = item.third;
+      if (fEl) fEl.textContent = item.first;
+    }
+
+    // Data: Car & Driver
+    const carStates = {
+      intact: {
+        label: `State: Intact Car + Driver Present`,
+        desc: `Both the physical brain (the car) and consciousness (the driver) function in harmony. Correlations are observable in brain scans, yet correlation reflects interaction—not that the driver is identical to the car.`
+      },
+      damaged: {
+        label: `State: Damaged Car (Brain Injury)`,
+        desc: `If the car is damaged or broken, the driver cannot steer or use it properly. Likewise, physical brain damage impairs conscious expression without proving that consciousness is merely brain tissue.`
+      },
+      nodriver: {
+        label: `State: Car Without a Driver`,
+        desc: `An unpiloted vehicle will not drive itself. Cold, blind physical components arranged together still remain non-conscious unless a distinct conscious reality animates and experiences them.`
+      }
+    };
+
+    function setCarState(state) {
+      [`intact`, `damaged`, `nodriver`].forEach((s) => {
+        const b = document.getElementById(`car-btn-${s}`);
+        if (b) b.classList.toggle(`btn-active`, s === state);
+      });
+      const data = carStates[state];
+      if (!data) return;
+      const lEl = document.getElementById(`car-status-label`);
+      const dEl = document.getElementById(`car-status-desc`);
+      if (lEl) lEl.textContent = data.label;
+      if (dEl) dEl.textContent = data.desc;
+    }
+
+    // Data: Chalmers's 5 Perilous Strategies
+    const strategiesData = {
+      1: {
+        tag: `Strategy 1 · Evasion`,
+        title: `Explain something else`,
+        desc: `Researchers solve easier cognitive or behavioural puzzles—attention, memory, or neural signalling—and openly set subjective experience aside as too difficult for science.`,
+        gap: `Gap untouched: As Christof Koch confessed, skipping subjective feelings leaves the huge jump from molecules to seeing blue or smelling a rose untouched.`
+      },
+      2: {
+        tag: `Strategy 2 · Redefinition`,
+        title: `Deny the hard problem exists`,
+        desc: `Declares that humans are essentially biological machines or zombies with only an illusion of free will and no genuine inner subjectivity.`,
+        gap: `Gap untouched: Ignores the very first-person fact that requires explanation and redefines what it means to be human.`
+      },
+      3: {
+        tag: `Strategy 3 · Unexplained Leap`,
+        title: `Claim physical processes explain experience`,
+        desc: `Asserts that once we map enough neural mechanisms, subjective awareness is thereby explained—without showing how matter produces felt experience.`,
+        gap: `Gap untouched: Sounds like magic. Knowing physical processes never reveals how they generate qualia or what it feels like inside.`
+      },
+      4: {
+        tag: `Strategy 4 · Form vs. Existence`,
+        title: `Explain the structure of experience`,
+        desc: `Charts how sensory perceptions are organised, bound together, or structured in cognitive space.`,
+        gap: `Gap untouched: Mapping the structure of experience says nothing about why conscious experience exists in the first place.`
+      },
+      5: {
+        tag: `Strategy 5 · Location vs. Qualia`,
+        title: `Isolate the neural substrate`,
+        desc: `Identifies the specific brain regions or neural circuits active during conscious states (the underlying layer).`,
+        gap: `Gap untouched: Pinpointing where neural activity correlates with pain or vision still fails to explain why or how experience emerges from that tissue.`
+      }
+    };
+
+    function selectStrategy(num) {
+      [1, 2, 3, 4, 5].forEach((n) => {
+        const b = document.getElementById(`strat-btn-${n}`);
+        if (b) b.classList.toggle(`is-selected`, n === num);
+      });
+      const item = strategiesData[num];
+      if (!item) return;
+      const tag = document.getElementById(`strat-tag`);
+      const title = document.getElementById(`strat-title`);
+      const desc = document.getElementById(`strat-desc`);
+      const gap = document.getElementById(`strat-gap`);
+      if (tag) tag.textContent = item.tag;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (gap) gap.textContent = item.gap;
+    }
+
+    // Mary's Room Interactive Experiment
+    function setMaryState(mode) {
+      const stage = document.getElementById(`mary-stage`);
+      const cap = document.getElementById(`mary-stage-caption`);
+      const bar = document.getElementById(`mary-qual-bar`);
+      const pct = document.getElementById(`mary-qual-pct`);
+      const tel = document.getElementById(`mary-telemetry`);
+      const btnIn = document.getElementById(`mary-btn-inside`);
+      const btnOut = document.getElementById(`mary-btn-outside`);
+
+      if (btnIn) btnIn.classList.toggle(`btn-active`, mode === `inside`);
+      if (btnOut) {
+        btnOut.classList.toggle(`btn-primary`, mode !== `outside`);
+        btnOut.classList.toggle(`btn-active`, mode === `outside`);
+      }
+
+      if (mode === `inside`) {
+        if (stage) stage.classList.remove(`is-outside`);
+        if (cap) cap.textContent = `State: Inside Black-and-White Room`;
+        if (bar) bar.style.width = `0%`;
+        if (pct) pct.textContent = `0%`;
+        if (tel) {
+          tel.innerHTML = `<div class="label">Telemetry Readout</div><p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">Mary knows every physical fact: 620–750 nm light wavelengths, L-cone retinal stimulation, optic tract firing, and V4 cortex processing—yet zero awareness of what redness actually looks like.</p>`;
+        }
+      } else {
+        if (stage) stage.classList.add(`is-outside`);
+        if (cap) cap.textContent = `State: Outside Room — First Red Rose`;
+        if (bar) bar.style.width = `100%`;
+        if (pct) pct.textContent = `100% (New Fact)`;
+        if (tel) {
+          tel.innerHTML = `<div class="label" style="color: var(--error);">New Non-Physical Fact Acquired</div><p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">Seeing the rose gives Mary genuine new knowledge—what it is like to experience red. Because she already knew 100% of physical facts, physical facts cannot exhaust reality.</p>`;
+        }
+      }
+    }
+
+    // Mary's Room Objections
+    const maryObjections = {
+      1: {
+        claim: `We cannot even imagine or identify what Mary would know if she truly possessed all the physical facts about vision.`,
+        rebuttal: `This misunderstands the argument. The proof does not depend on what it feels like to know every physical fact—it focuses strictly on what Mary lacks before seeing red and gains the instant she sees the rose.`
+      },
+      2: {
+        claim: `The Ability Hypothesis: Mary gains no new factual knowledge outside the room—only new practical abilities (to imagine, recognise, or remember red), just like learning to ride a bike.`,
+        rebuttal: `Even acquiring an ability involves learning new facts. When you learn to ride a bike downhill fast, you also learn the fact not to hold the brakes continuously (or the rims overheat) and instead pulse them gently every two seconds.`
+      },
+      3: {
+        claim: `Brian Loar’s Phenomenal Concept Strategy: Red is a single physical property conceptualised in two ways—a physical-functional concept inside the room and a new phenomenal concept outside it.`,
+        rebuttal: `This begs the question: how can a purely physical brain, while observing a physical property, generate a subjective phenomenal concept in the first place? Non-physicalism explains this cleanly because reality includes both physical and phenomenal properties.`
+      }
+    };
+
+    function selectMaryObjection(idx) {
+      [1, 2, 3].forEach((i) => {
+        const b = document.getElementById(`obj-btn-${i}`);
+        if (b) b.classList.toggle(`btn-active`, i === idx);
+      });
+      const item = maryObjections[idx];
+      if (!item) return;
+      const c = document.getElementById(`obj-claim`);
+      const r = document.getElementById(`obj-rebuttal`);
+      if (c) c.textContent = item.claim;
+      if (r) r.textContent = item.rebuttal;
+    }
+
+    // Philosophical Zombie Toggle
+    const zombieModes = {
+      human: {
+        outer: `Identical neurochemistry: nociceptors fire on contact with heat, motor neurons pull the hand away, and vocal cords utter “ouch!” or describe chocolate as “sweet.”`,
+        inner: `Vivid inner reality: genuine felt pain, real subjective sweetness, self-awareness, and unified conscious thought. First-person subjectivity is an undeniable fact.`,
+        tint: false
+      },
+      zombie: {
+        outer: `Identical physical machinery: the exact same neurons fire, the hand pulls back, and the mouth utters “ouch!”—completely indistinguishable from the outside.`,
+        inner: `Total interior darkness: zero qualia, zero felt pain or sweetness, no “you” home inside. Eliminative materialism effectively claims we are these biological robots.`,
+        tint: true
+      }
+    };
+
+    function setZombieMode(mode) {
+      const btnH = document.getElementById(`zom-btn-human`);
+      const btnZ = document.getElementById(`zom-btn-zombie`);
+      if (btnH) btnH.classList.toggle(`btn-active`, mode === `human`);
+      if (btnZ) btnZ.classList.toggle(`btn-active`, mode === `zombie`);
+
+      const data = zombieModes[mode];
+      if (!data) return;
+      const o = document.getElementById(`zom-outer`);
+      const i = document.getElementById(`zom-inner`);
+      const box = document.getElementById(`zom-inner-box`);
+      if (o) o.textContent = data.outer;
+      if (i) i.textContent = data.inner;
+      if (box) {
+        box.style.backgroundColor = data.tint ? `var(--surface-container-high)` : `var(--surface-container)`;
+      }
+    }
+
+    // 8 Competing Theories Taxonomy
+    const theoriesData = [
+      {
+        id: `elim`,
+        category: `materialist`,
+        name: `Eliminative Materialism`,
+        motto: `“Let’s ignore the problem”`,
+        thinkers: `Patricia Churchland, Daniel Dennett`,
+        claim: `Assumes everything reduces to physical and chemical neural processes and rejects subjective conscious states as mere “folk psychology” or illusions that mature neuroscience will discard.`,
+        example: `Dennett’s Multiple Drafts theory in Consciousness Explained portrays humans as biological robots—zombies with only the illusion of subjective experience.`,
+        flaw: `Denies the very first-person reality requiring explanation. Non-conscious matter cannot generate subjective awareness, and dismissing subjectivity as an illusion is absurd.`
+      },
+      {
+        id: `reduct`,
+        category: `materialist`,
+        name: `Reductive Materialism`,
+        motto: `“Subjectivity exists, but it’s just matter”`,
+        thinkers: `Identity / Neuro-reductionist theorists`,
+        claim: `Accepts that subjective conscious experience exists, but argues it is literally identical to neurochemical brain activity—just as “heat” was reduced to mean kinetic energy of molecules.`,
+        example: `Expects words like “love” to eventually be replaced by exact neurochemical equivalents.`,
+        flaw: `Observing neurons firing never tells us what it is like to feel pain, colour, or love. As Revonsuo notes, neural oscillatory synchrony is not and will never be the same as felt emotion.`
+      },
+      {
+        id: `behav`,
+        category: `materialist`,
+        name: `Behaviourism`,
+        motto: `“It’s what you do”`,
+        thinkers: `Critiqued by David Lund`,
+        claim: `Defines conscious states strictly in terms of verifiable outward behaviour rather than private inner experience.`,
+        example: `Claims Susan is in pain only in virtue of crying “ouch!” after being struck.`,
+        flaw: `Confuses effect with cause: humans experience inner states without displaying behaviour, and it is the felt pain that provokes Susan to say “ouch!”—so pain and saying “ouch!” cannot be identical.`
+      },
+      {
+        id: `func`,
+        category: `materialist`,
+        name: `Functionalism`,
+        motto: `“Just inputs, mental states, and outputs”`,
+        thinkers: `Computational mind theorists`,
+        claim: `Defines consciousness by functional roles—relations between sensory inputs, internal states, and behavioural outputs, analogous to a computer program running on brain hardware.`,
+        example: `Seeing a bus arrive (input) → worrying about being late (mental state) → running to the stop (output); or seeing a dangerous dog → fear → fleeing.`,
+        flaw: `Knowing every input-output relation never reveals what it is like to feel fear or worry, nor explains how or why subjective feelings arise from functional wiring.`
+      },
+      {
+        id: `emerg`,
+        category: `materialist`,
+        name: `Emergent Materialism`,
+        motto: `“It’s in the complexity”`,
+        thinkers: `Weak & Strong Emergence`,
+        claim: `Holds that consciousness emerges as a novel phenomenon when physical entities form highly complex causal arrangements.`,
+        example: `Weak emergence promises full brain knowledge will close the gap; strong emergence admits human intellect can never grasp how X emerges from Y (like hamsters trying to read Darwin’s Origin of Species).`,
+        flaw: `Weak emergence collapses into reductive materialism’s blind spot; strong emergence amounts to saying “it just happens—no one knows,” offering no rational explanation at all.`
+      },
+      {
+        id: `dual`,
+        category: `non-materialist`,
+        name: `Substance Dualism (Non-Theistic)`,
+        motto: `“They’re different, but we don’t know how”`,
+        thinkers: `Non-theistic dualists`,
+        claim: `Affirms two fundamentally distinct substances—material brain and immaterial consciousness—that exist independently yet interact.`,
+        example: `Sadness (conscious state) triggers frowning or crying (physical state); bumping your head (physical) triggers felt pain (conscious).`,
+        flaw: `The interactionist objection does not refute dualism (we often know X causes Y without knowing how), yet without God, non-theistic dualism cannot explain where immaterial consciousness came from or how interaction is grounded.`
+      },
+      {
+        id: `epi`,
+        category: `non-materialist`,
+        name: `Epiphenomenalism`,
+        motto: `“It’s a lucky accident”`,
+        thinkers: `One-way causal dualists`,
+        claim: `Maintains that physical states produce conscious states, but conscious states are causally impotent—unable to influence physical behaviour.`,
+        example: `Touch a hot flame or face a drunkard throwing a broken bottle: your felt pain or fear plays zero causal role in pulling your hand back or ducking; your protective move is an accident of physics.`,
+        flaw: `Shatters human psychology and everyday experience: a depressed patient’s inner depression genuinely triggers anxiety attacks and physical choices.`
+      },
+      {
+        id: `pan`,
+        category: `non-materialist`,
+        name: `Panpsychism`,
+        motto: `“Everything is conscious”`,
+        thinkers: `David Chalmers, Thomas Nagel`,
+        claim: `Treats consciousness (or protoconsciousness) as an intrinsic causal property embedded in all physical matter, accumulating into brain consciousness.`,
+        example: `Protons, electrons, quarks, and atoms supposedly harbour primitive units of subjectivity.`,
+        flaw: `Four flaws: (1) zero evidence that quarks or electrons have subjectivity; (2) no explanation of how matter acquired consciousness; (3) pain or thought makes no sense without a unified “I”; (4) Edward Feser’s unity critique—reading a book feels unified to one subject, not a sum of microscopic neural awarenesses.`
+      }
+    ];
+
+    let activeTheoryFilter = `all`;
+    let selectedTheoryId = `elim`;
+
+    function filterTheories(cat) {
+      activeTheoryFilter = cat;
+      [`all`, `mat`, `nonmat`].forEach((k) => {
+        const b = document.getElementById(`filter-${k}`);
+        if (b) {
+          const match = (k === `all` && cat === `all`) || (k === `mat` && cat === `materialist`) || (k === `nonmat` && cat === `non-materialist`);
+          b.classList.toggle(`btn-active`, match);
+        }
+      });
+      const visible = theoriesData.filter((t) => cat === `all` || t.category === cat);
+      if (visible.length > 0 && !visible.some((t) => t.id === selectedTheoryId)) {
+        selectedTheoryId = visible[0].id;
+      }
+      renderTheoryGrid();
+      renderTheoryDetail();
+    }
+
+    function selectTheory(id) {
+      selectedTheoryId = id;
+      renderTheoryGrid();
+      renderTheoryDetail();
+    }
+
+    function renderTheoryGrid() {
+      const grid = document.getElementById(`theory-grid`);
+      if (!grid) return;
+      const visible = theoriesData.filter((t) => activeTheoryFilter === `all` || t.category === activeTheoryFilter);
+      grid.innerHTML = visible.map((t) => `
+        <button type="button" class="theory-card ${t.id === selectedTheoryId ? `is-selected` : ``}" onclick="selectTheory('${t.id}')">
+          <span class="tag ${t.category === `materialist` ? `tag-slate` : ``}">${t.category === `materialist` ? `Materialist` : `Non-Materialist`}</span>
+          <span class="theory-title">${t.name}</span>
+          <span class="theory-motto">${t.motto}</span>
+        </button>
+      `).join(``);
+    }
+
+    function renderTheoryDetail() {
+      const item = theoriesData.find((t) => t.id === selectedTheoryId);
+      if (!item) return;
+      const catEl = document.getElementById(`td-category`);
+      const thEl = document.getElementById(`td-thinkers`);
+      const nameEl = document.getElementById(`td-name`);
+      const claimEl = document.getElementById(`td-claim`);
+      const exEl = document.getElementById(`td-example`);
+      const flawEl = document.getElementById(`td-flaw`);
+
+      if (catEl) {
+        catEl.textContent = item.category === `materialist` ? `Materialist Approach` : `Non-Materialist Approach`;
+        catEl.className = item.category === `materialist` ? `tag tag-slate` : `tag`;
+      }
+      if (thEl) thEl.textContent = item.thinkers;
+      if (nameEl) nameEl.textContent = `${item.name} — ${item.motto}`;
+      if (claimEl) claimEl.textContent = item.claim;
+      if (exEl) exEl.textContent = item.example;
+      if (flawEl) flawEl.textContent = item.flaw;
+    }
+
+    // Three Pillars of Theism
+    const pillarsData = {
+      1: {
+        impasse: `Physicalism cannot explain how irreducible mental properties ever appeared from geometrically rearranged inert matter. You cannot get wood from iron, or £10 from someone who has none.`,
+        answer: `If matter and consciousness are distinct, consciousness requires an intentional, All-Aware conscious Author. Postulating God explains the origin of irreducible mental properties far more coherently than blind matter.`,
+        quote: `“Our knowledge of the natural world would give us positive reasons for not believing that irreducible consciousness would appear in it, e.g., the geometrical rearrangement of inert physical entities into different spatial structures hardly seems sufficient to explain the appearance of consciousness.”`,
+        attr: `J. P. Moreland`
+      },
+      2: {
+        impasse: `In a strictly materialist cosmology, consciousness popping out of non-conscious matter looks like claiming “then a miracle happens.” Non-theistic dualism likewise cannot ground how mind and body interact.`,
+        answer: `God’s comprehensive will and abiding Divine activity establish a cosmos where physical and non-physical realities naturally interact. Because a conscious Creator preceded the material world, mind-body interaction is woven into reality’s structure.`,
+        quote: `“Consciousness emerges from the physical cosmos through an abiding comprehensive will of God that there be a world of physical and non-physical objects, properties, and relations.”`,
+        attr: `Charles Taliaferro`
+      },
+      3: {
+        impasse: `Neither unguided physics nor scattered proto-conscious particles can explain why there is a unified conscious self experiencing tastes, sounds, textures, and meaning.`,
+        answer: `Because the universe was created by an Ever-Living, All-Subtle, All-Aware Being, it coherently follows that He endowed conscious creatures with first-person subjective awareness of themselves and their experiences.`,
+        quote: `“God, there is no god except Him, the Ever Living.” / “And He is the All-subtle, the All-aware.”`,
+        attr: `The Qur’an — cited in Chapter 7`
+      }
+    };
+
+    function selectPillar(num) {
+      [1, 2, 3].forEach((n) => {
+        const b = document.getElementById(`pillar-btn-${n}`);
+        if (b) b.classList.toggle(`btn-active`, n === num);
+      });
+      const item = pillarsData[num];
+      if (!item) return;
+      const imp = document.getElementById(`pillar-impasse`);
+      const ans = document.getElementById(`pillar-answer`);
+      const q = document.getElementById(`pillar-quote`);
+      const a = document.getElementById(`pillar-attr`);
+      if (imp) imp.textContent = item.impasse;
+      if (ans) ans.textContent = item.answer;
+      if (q) q.textContent = item.quote;
+      if (a) a.textContent = item.attr;
+    }
+
+    // Mastery Quiz
+    const quizQuestions = [
+      {
+        q: `1. Why does Chapter 7 describe the hard problem of consciousness as an ontological problem rather than merely an epistemic one?`,
+        options: [
+          `Because brain scanners currently lack the resolution to see individual synapses firing.`,
+          `Because physical neurobiology and subjective consciousness are fundamentally different in nature, so even complete brain knowledge cannot bridge what it is like to feel an experience.`,
+          `Because participants are unable to use descriptive words like “sweet” or “cold” during experiments.`
+        ],
+        correct: 1,
+        explanation: `Correct. Even if neuroscience mapped every neurochemical event in the brain, it would only establish correlations (“when” it occurs), never the ontological source or first-person nature of subjective experience.`
+      },
+      {
+        q: `2. What does the Car & Driver analogy demonstrate about the relationship between the brain and consciousness?`,
+        options: [
+          `That consciousness and the physical brain are identical, just viewed from two angles.`,
+          `That the brain and consciousness depend on each other functionally while remaining distinct realities.`,
+          `That brain injury has no effect on how consciousness manifests in the physical world.`
+        ],
+        correct: 1,
+        explanation: `Correct. Just as a driver cannot operate a damaged car properly and a car will not move without a driver, interaction and dependence do not prove that the car and the driver are the same thing.`
+      },
+      {
+        q: `3. In Frank Jackson’s Mary thought experiment, how does Chapter 7 rebut Brian Loar’s Phenomenal Concept Strategy?`,
+        options: [
+          `By claiming Mary actually remained inside the black-and-white room the entire time.`,
+          `By pointing out that Loar begs the question: how can a physical brain observing a physical property ever generate a subjective phenomenal concept in the first place?`,
+          `By arguing that Mary only learns a motor skill, similar to riding a bicycle downhill.`
+        ],
+        correct: 1,
+        explanation: `Correct. Loar assumes physical brains can produce phenomenal concepts when encountering physical properties, leaving the very origin of subjective phenomenal concepts unexplained.`
+      },
+      {
+        q: `4. Which theory effectively treats humans as “philosophical zombies” or biological robots whose subjective awareness is an illusion?`,
+        options: [
+          `Eliminative materialism (e.g., Dennett’s Multiple Drafts theory & Churchland)`,
+          `Epiphenomenalism`,
+          `Integrative theistic dualism`
+        ],
+        correct: 0,
+        explanation: `Correct. Eliminative materialism dismisses subjective conscious states as obsolete “folk psychology” or mere illusions—leading Antti Revonsuo to remark that Dennett’s book should have been called “Consciousness Explained Away.”`
+      },
+      {
+        q: `5. Why does Chapter 7 reject Behaviourism using the example of Susan crying “ouch!”?`,
+        options: [
+          `Because Susan might not know how to speak English.`,
+          `Because inner pain causes Susan to cry “ouch!”—and humans can experience inner mental states without showing outward behaviour.`,
+          `Because crying “ouch!” is purely a functionalist input rather than an output.`
+        ],
+        correct: 1,
+        explanation: `Correct. David Lund highlights that mental states exist without outward behaviour, and the subjective feeling of pain causes the verbal reaction rather than being identical to it.`
+      },
+      {
+        q: `6. How does Edward Feser’s example of reading a book undermine Panpsychism?`,
+        options: [
+          `It shows that books themselves possess protoconsciousness.`,
+          `It demonstrates that conscious experience has unified meaning for a single subject (“you”), rather than being an incoherent sum of tiny conscious particles.`,
+          `It proves that protons and quarks feel sadness independently.`
+        ],
+        correct: 1,
+        explanation: `Correct. When you read a book, you experience shapes, textures, and colours together as one unified book for a single “I”—something scattered proto-conscious bits of matter cannot explain.`
+      },
+      {
+        q: `7. How does Chapter 7 reconcile the Argument from Consciousness with the Qur’anic verse stating humanity has been given “little” knowledge of the soul (rooh)?`,
+        options: [
+          `The verse forbids all philosophical reasoning about consciousness and mind.`,
+          `The verse limits knowledge of the essence of the soul, not its existence—in fact affirming an immaterial, unified soul created by God that animates the body.`,
+          `The verse teaches that the soul is purely neurochemical activity inside the brain.`
+        ],
+        correct: 1,
+        explanation: `Correct. Distinguishing essence from existence reconciles the two: the Qur’an affirms that the rooh exists as a non-material reality created by God, while human intellect does not grasp its inner essence.`
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function saveCh7State() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try { window.notebookAppApi.setAppState({ quizAnswers: quizAnswers }); } catch (e) {}
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveCh7State();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Mastery Check`;
+      quizAnswers = {};
+      renderQuiz();
+      saveCh7State();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const readout = document.getElementById(`quiz-score-readout`);
+      const bar = document.getElementById(`quiz-progress-bar`);
+      if (!container) return;
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      let correctCount = 0;
+      quizQuestions.forEach((item, idx) => {
+        if (quizAnswers[idx] === item.correct) correctCount++;
+      });
+
+      if (readout) {
+        readout.textContent = `${correctCount} / ${quizQuestions.length} Mastered (${answeredCount} Answered)`;
+      }
+      if (bar) {
+        bar.style.width = `${Math.round((correctCount / quizQuestions.length) * 100)}%`;
+      }
+
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        const isRight = chosen === item.correct;
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let cls = `quiz-option`;
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="label" style="min-width: 1.5rem; color: var(--primary);">${String.fromCharCode(65 + oIdx)}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = isAnswered ? `
+          <div class="feedback-box ${isRight ? `is-correct` : `is-wrong`}">
+            <div class="label" style="color: ${isRight ? `var(--secondary)` : `var(--error)`};">${isRight ? `Mastered` : `Review Explanation`}</div>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">${item.explanation}</p>
+          </div>
+        ` : ``;
+
+        return `
+          <div class="sub-box" style="background-color: var(--surface-container-low);">
+            <p style="font-weight: 500; margin: 0 0 var(--space-sm) 0;">${item.q}</p>
+            <div style="display: grid; gap: var(--space-xs);">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // Scroll Reveal Observer
+    function initReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => obs.observe(el));
+    }
+
+    // Initialize interactive sections
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+            quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {}
+      }
+      selectExperience(`strawberry`);
+      setCarState(`intact`);
+      selectStrategy(1);
+      setMaryState(`inside`);
+      selectMaryObjection(1);
+      setZombieMode(`human`);
+      renderTheoryGrid();
+      renderTheoryDetail();
+      selectPillar(1);
+      renderQuiz();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
