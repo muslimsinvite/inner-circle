@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Prophet Abraham — Chapter 6 Interactive Study Monograph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Atelier) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #3b5e46;
+      --warning: #8c6239;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.75rem, 1.5rem + 4.5vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main container with Atelier gallery margins */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography roles */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, .section-title em {
+      font-style: italic;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin: var(--space-lg) 0 0 0;
+    }
+
+    .prose {
+      max-width: 64ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 64ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+
+    /* Ruled top treatment */
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .ruled-top .note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .divider {
+      border-top: var(--rule-stone);
+      margin: var(--space-xl) 0;
+    }
+
+    /* Header / Title block */
+    .title-block {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--rule-ink);
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+
+    /* Contents navigation */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      align-items: center;
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover, .toc-link.active {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Mastery tracker strip */
+    .mastery-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mastery-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .meter-track {
+      width: 112px;
+      height: 4px;
+      background-color: var(--surface-container);
+      position: relative;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-ink);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--rule-stone);
+    }
+    .btn-quiet:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Grids & asymmetric layouts */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section framing */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .chapter-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .chapter-section.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .chapter-toggle {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: var(--rule-stone);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-toggle:hover {
+      border-color: var(--outline);
+    }
+    .chapter-toggle.completed {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    /* Rare stone plate for standalone interactive exhibits */
+    .exhibit-plate {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+    }
+    .exhibit-plate-plain {
+      padding: var(--space-md) 0;
+      border-top: var(--rule-ink);
+    }
+
+    /* Pull quote / Quranic or Hadith excerpt */
+    .scripture-quote {
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 60ch;
+    }
+    .scripture-quote p {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.5;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .scripture-quote cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Exhibition-label figcaption */
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Stepper / Stage controls */
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Tables */
+    .atelier-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+    .atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .atelier-table thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .atelier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .atelier-table tbody tr:hover td {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Container query wrapper for adaptive detail cards */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 520px) {
+      .card-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Interactive D3 Map container */
+    #migration-map {
+      width: 100%;
+      min-height: 430px;
+      height: 430px;
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      position: relative;
+    }
+
+    .itinerary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .itinerary-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: var(--rule-stone);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 48px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .itinerary-btn:last-child {
+      border-bottom: var(--rule-stone);
+    }
+    .itinerary-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .itinerary-btn.active {
+      background-color: var(--surface-container-high);
+      border-top-color: var(--outline);
+    }
+    .itinerary-btn .stop-num {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .itinerary-btn .stop-name {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      display: block;
+      color: var(--on-surface);
+    }
+    .itinerary-btn .stop-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Quiz styles */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-option.selected-correct {
+      border-color: var(--positive);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-option.selected-wrong {
+      border-color: var(--error);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-feedback {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .feedback-status-ok {
+      color: var(--positive);
+    }
+    .feedback-status-err {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .monograph-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+
+    /* Responsive mobile adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-lg) 0 var(--space-md);
+      }
+      .asymmetric-split,
+      .asymmetric-split-reverse {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      #migration-map {
+        min-height: 320px;
+        height: 320px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #6: Prophet Ibrahim — Abraham (AS) (Khalilullah · Monotheism) — From questioning the stars, moon, and sun to shattering Babylon’s idols, surviving Nimrod’s fire, and laying the enduring covenant of pure monotheism. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/6.html">
+  <meta property="og:title" content="Stories of the Prophets #6: Prophet Ibrahim — Abraham (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #6: Prophet Ibrahim — Abraham (AS) (Khalilullah · Monotheism) — From questioning the stars, moon, and sun to shattering Babylon’s idols, surviving Nimrod’s fire, and laying the enduring covenant of pure monotheism. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/6.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #6 — Prophet Ibrahim — Abraham (AS)","description":"Interactive study companion for Stories of the Prophets #6: Prophet Ibrahim — Abraham (AS) (Khalilullah · Monotheism) — From questioning the stars, moon, and sun to shattering Babylon’s idols, surviving Nimrod’s fire, and laying the enduring covenant of pure monotheism. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/6.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p6';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-6.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (6/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="5.html" title="Prophet Salih (AS) &amp; Thamud">&#8592; #5</a>
+    <a class="mi-sb-btn" href="7.html" title="Prophet Lut — Lot (AS)">#7 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <div class="page-grid">
+    <header class="title-block">
+      <div class="tag">Chapter VI · Study Monograph</div>
+      <h1 class="display">Prophet <em>Abraham</em></h1>
+      <p class="label kicker">Babylonia to Egypt · Quest for Truth, Confrontation &amp; Deliverance</p>
+      <p class="lede">
+        Born into a Babylonian household of idol-sculptors, Abraham stood alone against three systems of false worship: carved stone and wood, transient stars and sun, and the self-proclaimed divinity of King Namrud. This study guide traces his life, reasoning, miracles, and emigration across the ancient Near East.
+      </p>
+
+      <div class="header-meta-row">
+        <nav class="toc-nav" aria-label="Study Sections">
+          <a class="toc-link" href="#sec-lineage">I. Lineage &amp; Youth</a>
+          <a class="toc-link" href="#sec-celestial">II. Night Sky</a>
+          <a class="toc-link" href="#sec-debates">III. Confrontations</a>
+          <a class="toc-link" href="#sec-fire">IV. Cool Fire</a>
+          <a class="toc-link" href="#sec-emigration">V. Emigration &amp; Birds</a>
+          <a class="toc-link" href="#sec-mastery">VI. Mastery Check</a>
+        </nav>
+
+        <div class="mastery-status">
+          <div class="mastery-meter">
+            <span class="label" id="mastery-label">0 / 6 Mastered</span>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill" id="mastery-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Key Figures Row -->
+    <section aria-label="Chapter Overview Figures">
+      <div class="metrics-grid">
+        <div class="ruled-top">
+          <span class="label">Lineage Span</span>
+          <div class="value">10 Generations</div>
+          <p class="note">From Prophet Noah through Tarikh in the land of the Chaldeans</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Early Awakening</span>
+          <div class="value">Age 7</div>
+          <p class="note">Questioned Mardukh’s oversized ears and lifeless nature</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Indirect Words</span>
+          <div class="value">3 Occasions</div>
+          <p class="note">Recorded in Abu Hurairah’s Hadith during his trials</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Resurrection Sign</span>
+          <div class="value">4 Hills</div>
+          <p class="note">Mingled birds restored alive at Abraham’s call (Quran 2:260)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: LINEAGE & CHILDHOOD -->
+    <section id="sec-lineage" class="chapter-section" data-section-id="lineage">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section I · Origins in Babylonia</span>
+          <h2 class="section-title">Born Inside the <em>Maker’s</em> House</h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-lineage" onclick="toggleSectionMastered('lineage')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p class="prose">
+            According to narrations from the People of the Book, Abraham’s lineage descends through ten generations from Noah: Abraham ibn Tarikh, ibn Nahur, ibn Sarough, ibn Raghu, ibn Phaligh, ibn Aher, ibn Shalih, ibn Arfghshand, ibn Sam, ibn Noah. When Tarikh was seventy-five years old, he had three sons—Abraham, Nahor (Nohour), and Haran—with Abraham as the middle child. Haran died during his father’s lifetime in Babylonia (the land of the Chaldeans, or <em>Al Kaldanieen</em>), leaving behind a son named Lot.
+          </p>
+          <p class="prose">
+            Babylonian society was divided across three forms of polytheism: statues of wood and stone, celestial bodies (planets, stars, sun, and moon), and human kings or rulers. Abraham’s own household stood at the center of the first system. Whether raised directly by a living father named Azer or by an uncle whom he called father after his own father’s early death, the head of his family not only rejected Allah but carved and sold idols by hand—and hoped Abraham would grow up to serve as a temple priest.
+          </p>
+          <p class="prose">
+            Yet Allah endowed Abraham with spiritual insight from early childhood. Watching his father sculpt statues, the young boy played with them, riding on their backs like donkeys and mules. At seven years old, caught riding the statue of <em>Mardukh</em>—revered as the “god of gods” whose giant ears supposedly signified deep knowledge—Abraham laughed aloud. Inside the grand temple’s central niche, he marveled that grown people bowed and wept before blocks of stone and wood that could neither eat, drink, speak, nor right themselves if turned upside down.
+          </p>
+
+          <blockquote class="scripture-quote">
+            <p>“Indeed We bestowed aforetime on Abraham his (portion of) guidance, and We were Well Acquainted with him.”</p>
+            <cite>Quran · Chapter 21, Verse 51</cite>
+          </blockquote>
+        </div>
+
+        <figure>
+          <div class="exhibit-plate">
+            <span class="label">Genealogical &amp; Social Schematic</span>
+            <svg viewBox="0 0 560 410" width="100%" aria-hidden="true" style="display:block; margin-top: var(--space-md);">
+              <!-- Lineage chain -->
+              <line x1="60" y1="36" x2="500" y2="36" stroke="var(--outline-variant)" stroke-width="1"/>
+              <rect x="34" y="20" width="84" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="76" y="40" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">NOAH</text>
+
+              <rect x="148" y="20" width="168" height="32" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="232" y="40" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Sam → … → Nahur</text>
+
+              <rect x="346" y="20" width="180" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="436" y="40" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1" fill="var(--on-surface)">TARIKH (AGE 75)</text>
+
+              <!-- Vertical drop from Tarikh -->
+              <line x1="436" y1="52" x2="436" y2="86" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="115" y1="86" x2="470" y2="86" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="115" y1="86" x2="115" y2="110" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="292" y1="86" x2="292" y2="110" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="470" y1="86" x2="470" y2="110" stroke="var(--outline)" stroke-width="1"/>
+
+              <!-- Three Sons -->
+              <rect x="52" y="110" width="126" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="115" y="130" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">NAHOR</text>
+              <text x="115" y="145" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" fill="var(--on-surface-variant)">Brother</text>
+
+              <rect x="220" y="110" width="144" height="44" fill="var(--primary)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="292" y="130" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="15" font-style="italic" fill="var(--on-primary)">Abraham</text>
+              <text x="292" y="146" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" fill="var(--on-primary)">Middle Child · Prophet</text>
+
+              <rect x="404" y="110" width="132" height="44" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="470" y="130" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">HARAN</text>
+              <text x="470" y="145" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" fill="var(--on-surface-variant)">Died in Babylonia</text>
+
+              <!-- Lot beneath Haran -->
+              <line x1="470" y1="154" x2="470" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+              <rect x="404" y="180" width="132" height="38" fill="var(--background)" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="470" y="198" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.2" fill="var(--secondary)">LOT (NEPHEW)</text>
+              <text x="470" y="211" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" fill="var(--on-surface-variant)">Believed &amp; Emigrated</text>
+
+              <!-- Divider rule inside diagram -->
+              <line x1="34" y1="244" x2="526" y2="244" stroke="var(--outline)" stroke-width="1"/>
+              <text x="34" y="268" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="var(--secondary)">THREE IDOLATROUS SYSTEMS IN BABYLONIA</text>
+
+              <!-- Three systems -->
+              <rect x="34" y="286" width="150" height="96" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="46" y="308" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">01 · CARVED FORM</text>
+              <text x="46" y="330" font-family="Bodoni Moda, serif" font-size="15" fill="var(--on-surface)">Stone &amp; Wood</text>
+              <text x="46" y="350" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Mardukh &amp; temple</text>
+              <text x="46" y="366" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">statues carved by Azer</text>
+
+              <rect x="205" y="286" width="150" height="96" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="217" y="308" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">02 · HEAVENS</text>
+              <text x="217" y="330" font-family="Bodoni Moda, serif" font-size="15" fill="var(--on-surface)">Celestial Bodies</text>
+              <text x="217" y="350" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Stars, planets, moon,</text>
+              <text x="217" y="366" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">and rising sun</text>
+
+              <rect x="376" y="286" width="150" height="96" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="388" y="308" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">03 · SOVEREIGNTY</text>
+              <text x="388" y="330" font-family="Bodoni Moda, serif" font-size="15" fill="var(--on-surface)">Kings &amp; Rulers</text>
+              <text x="388" y="350" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Royal claims of life</text>
+              <text x="388" y="366" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">and death (Namrud)</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="label">Figure 1 · Lineage &amp; Context</span>
+            Abraham’s family position in the Chaldean city of Babylonia and the three spheres of worship he was called to refute.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION II: MOUNTAIN CAVE & CELESTIAL LOGIC -->
+    <section id="sec-celestial" class="chapter-section" data-section-id="celestial">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section II · The Cave &amp; The Heavens</span>
+          <h2 class="section-title">“I Like Not Those Who <em>Set</em>”</h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-celestial" onclick="toggleSectionMastered('celestial')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <p class="prose">
+        One night Abraham left his home alone in the dark and climbed to a mountain cave. Leaning against its wall and looking out at the night sky, his heart ached at the thought that people worshipped planets and stars which themselves obeyed an unseen Creator—appearing and vanishing on command. Using their own sky as the arena of proof, Abraham reasoned step by step with the celestial worshippers.
+      </p>
+
+      <div class="exhibit-plate" aria-label="Interactive Celestial Dialectic">
+        <div class="step-controls" role="tablist" aria-label="Celestial Reasoning Stages">
+          <button type="button" class="btn btn-secondary is-active" id="cel-btn-0" onclick="selectCelestialStep(0)">01 · The Star</button>
+          <button type="button" class="btn btn-secondary" id="cel-btn-1" onclick="selectCelestialStep(1)">02 · The Moon</button>
+          <button type="button" class="btn btn-secondary" id="cel-btn-2" onclick="selectCelestialStep(2)">03 · The Sun</button>
+          <button type="button" class="btn btn-secondary" id="cel-btn-3" onclick="selectCelestialStep(3)">04 · Security &amp; Proof</button>
+        </div>
+
+        <div class="asymmetric-split-reverse">
+          <div>
+            <span class="label kicker" id="cel-kicker">Stage 01 · Quran 6:76</span>
+            <h3 class="subhead" id="cel-title" style="margin-top: var(--space-xs);">A Bright Star Appears in Darkness</h3>
+            <p class="prose" id="cel-text"></p>
+            <blockquote class="scripture-quote" style="margin-bottom: var(--space-md);">
+              <p id="cel-quote"></p>
+              <cite id="cel-cite"></cite>
+            </blockquote>
+            <div class="ruled-top">
+              <span class="label">Logical Principle</span>
+              <p class="note" id="cel-principle" style="margin-top: var(--space-xs); color: var(--on-surface);"></p>
+            </div>
+          </div>
+
+          <figure style="margin: 0;">
+            <svg id="celestial-svg" viewBox="0 0 460 300" width="100%" aria-hidden="true" style="display:block; background: var(--background); border: var(--rule-stone);"></svg>
+            <figcaption>
+              <span class="label">Observatory Diagram · Transient Signs vs. The Everlasting</span>
+              <span id="cel-caption">A created body rises, travels an appointed arc, and disappears below the horizon—proving it is governed, not sovereign.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: THREE CONFRONTATIONS -->
+    <section id="sec-debates" class="chapter-section" data-section-id="debates">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section III · Dialectic &amp; Courage</span>
+          <h2 class="section-title">Three Confrontations With <em>Power</em></h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-debates" onclick="toggleSectionMastered('debates')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <p class="prose">
+        Abraham never relied on a single rigid script. Whether speaking gently to an aging father, mocking silent statues in an empty temple, or confronting an autocratic king, he calibrated his argument to dismantle each opponent’s exact claim. Select a confrontation below to examine his strategy, or review the comparative synthesis table beneath.
+      </p>
+
+      <div class="step-controls" role="tablist" aria-label="Select Confrontation">
+        <button type="button" class="btn btn-secondary is-active" id="deb-btn-0" onclick="selectDebate(0)">1. Father Azer</button>
+        <button type="button" class="btn btn-secondary" id="deb-btn-1" onclick="selectDebate(1)">2. Town &amp; Temple Idols</button>
+        <button type="button" class="btn btn-secondary" id="deb-btn-2" onclick="selectDebate(2)">3. King Namrud</button>
+      </div>
+
+      <div class="card-wrapper exhibit-plate" id="debate-panel">
+        <div class="card-inner">
+          <div>
+            <span class="label kicker" id="deb-kicker"></span>
+            <h3 class="subhead" id="deb-title" style="margin-top: var(--space-xs);"></h3>
+            <p class="prose" id="deb-narrative"></p>
+            <blockquote class="scripture-quote" style="margin-bottom: 0;">
+              <p id="deb-quote"></p>
+              <cite id="deb-cite"></cite>
+            </blockquote>
+          </div>
+          <div>
+            <div class="ruled-top" style="margin-bottom: var(--space-lg);">
+              <span class="label">Opponent’s Premise</span>
+              <p class="prose" id="deb-premise" style="margin: var(--space-xs) 0 0 0;"></p>
+            </div>
+            <div class="ruled-top" style="margin-bottom: var(--space-lg);">
+              <span class="label">Abraham’s Turning Point</span>
+              <p class="prose" id="deb-turn" style="margin: var(--space-xs) 0 0 0;"></p>
+            </div>
+            <div class="ruled-top">
+              <span class="label">Outcome</span>
+              <p class="note" id="deb-outcome" style="margin-top: var(--space-xs); color: var(--on-surface);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="atelier-table-wrap">
+        <table class="atelier-table">
+          <thead>
+            <tr>
+              <th>Audience</th>
+              <th>Basis of False Worship</th>
+              <th>Abraham’s Method</th>
+              <th>Quranic Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Celestial Worshippers</td>
+              <td>Brightness and apparent majesty of stars, moon, and sun</td>
+              <td>Adopted their premise momentarily, then rejected each body upon its setting</td>
+              <td>Ch 6:75–83; Ch 41:37</td>
+            </tr>
+            <tr>
+              <td>Father (Azer)</td>
+              <td>Craft livelihood and loyalty to ancestral statues</td>
+              <td>Tender filial appeal (“O my father…”) warning against Satan; answered threats with peace</td>
+              <td>Ch 19:43–48</td>
+            </tr>
+            <tr>
+              <td>Town &amp; Temple Priests</td>
+              <td>Blind imitation (“We found our fathers worshipping them”)</td>
+              <td>Smashed lesser idols, left the axe on the chief idol’s neck to force public admission</td>
+              <td>Ch 21:52–67; Ch 26:69–82; Ch 37:89–92</td>
+            </tr>
+            <tr>
+              <td>King Namrud</td>
+              <td>Political authority over execution and pardon</td>
+              <td>Shifted from courtroom power to solar sunrise—challenging him to bring the sun from the west</td>
+              <td>Ch 2:258</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION IV: THE COOL FIRE -->
+    <section id="sec-fire" class="chapter-section" data-section-id="fire">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section IV · Deliverance in the Pit</span>
+          <h2 class="section-title">The Miracle of the <em>Cool</em> Fire</h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-fire" onclick="toggleSectionMastered('fire')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p class="prose">
+            Unable to refute Abraham’s courtroom demonstration, the chiefs and priests resorted to tyranny. They kept him in chains and ordered every citizen to collect firewood in service of their gods; even ignorant sick women vowed donations of wood if cured. After days of gathering fuel, they dug a deep pit, ignited an inferno whose heat kept onlookers back, and bound Abraham’s hands and feet onto a catapult.
+          </p>
+          <p class="prose">
+            Step through the five moments of this trial to trace how complete reliance upon Allah transformed an instrument of execution into a cool garden.
+          </p>
+
+          <div class="step-controls" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-secondary is-active" id="fire-btn-0" onclick="selectFireStep(0)">1. Pit &amp; Wood</button>
+            <button type="button" class="btn btn-secondary" id="fire-btn-1" onclick="selectFireStep(1)">2. Gabriel</button>
+            <button type="button" class="btn btn-secondary" id="fire-btn-2" onclick="selectFireStep(2)">3. Command</button>
+            <button type="button" class="btn btn-secondary" id="fire-btn-3" onclick="selectFireStep(3)">4. Garden</button>
+            <button type="button" class="btn btn-secondary" id="fire-btn-4" onclick="selectFireStep(4)">5. Exit</button>
+          </div>
+
+          <div class="exhibit-plate-plain">
+            <span class="label kicker" id="fire-kicker"></span>
+            <h3 class="subhead" id="fire-title" style="margin-top: var(--space-xs);"></h3>
+            <p class="prose" id="fire-desc" style="margin-bottom: var(--space-sm);"></p>
+            <blockquote class="scripture-quote" id="fire-quote-wrap" style="margin: var(--space-md) 0 0 0;">
+              <p id="fire-quote"></p>
+              <cite id="fire-cite"></cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <figure>
+          <div class="exhibit-plate">
+            <span class="label">Trial Sequence Diagram</span>
+            <svg id="fire-svg" viewBox="0 0 460 360" width="100%" aria-hidden="true" style="display:block; margin-top: var(--space-md); background: var(--background); border: var(--rule-stone);"></svg>
+          </div>
+          <figcaption>
+            <span class="label">Figure 2 · Selective Submission of Fire</span>
+            At Allah’s command (Quran 21:69), the flame retained its light while losing its harm—burning only Abraham’s ropes and leaving his heart at peace.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION V: EMIGRATION, SARAH & HAJAR, AND THE FOUR BIRDS -->
+    <section id="sec-emigration" class="chapter-section" data-section-id="emigration">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section V · Journey &amp; Certitude</span>
+          <h2 class="section-title">Emigration, <em>Hajar</em> &amp; the Four Birds</h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-emigration" onclick="toggleSectionMastered('emigration')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <p class="prose">
+        Even after witnessing Abraham emerge unharmed and hearing him silence King Namrud, his people turned angry and deserted him. Only one woman, Sarah—who became his wife—and one man, his nephew Lot—who became a prophet—openly shared his faith. Realizing no one else in Babylonia would accept his call, Abraham resolved to emigrate for the sake of his Lord (Quran 29:26).
+      </p>
+
+      <div class="asymmetric-split-reverse" style="margin-top: var(--space-lg);">
+        <div>
+          <div id="migration-map" role="region" aria-label="Vector map of Abraham's emigration route from Babylonia to Egypt"></div>
+          <figcaption>
+            <span class="label">Figure 3 · Emigration Itinerary (Natural Earth Vector Geometry)</span>
+            <span id="map-caption-text">Click any stop along the route to inspect the events recorded at that station. Boundaries: Natural Earth (public domain).</span>
+          </figcaption>
+        </div>
+
+        <div>
+          <span class="label kicker">Five Stations of the Journey</span>
+          <div class="itinerary-list" style="margin-top: var(--space-sm);">
+            <button type="button" class="itinerary-btn active" id="stop-btn-0" onclick="selectStop(0)">
+              <span class="stop-num">01</span>
+              <span>
+                <span class="stop-name">Babylonia (Chaldeans)</span>
+                <span class="stop-sub">Birth, Idols, Cool Fire &amp; Namrud</span>
+              </span>
+            </button>
+            <button type="button" class="itinerary-btn" id="stop-btn-1" onclick="selectStop(1)">
+              <span class="stop-num">02</span>
+              <span>
+                <span class="stop-name">Ur</span>
+                <span class="stop-sub">First Emigration Stop with Sarah &amp; Lot</span>
+              </span>
+            </button>
+            <button type="button" class="itinerary-btn" id="stop-btn-2" onclick="selectStop(2)">
+              <span class="stop-num">03</span>
+              <span>
+                <span class="stop-name">Haran</span>
+                <span class="stop-sub">Northern Mesopotamian Stage</span>
+              </span>
+            </button>
+            <button type="button" class="itinerary-btn" id="stop-btn-3" onclick="selectStop(3)">
+              <span class="stop-num">04</span>
+              <span>
+                <span class="stop-name">Palestine</span>
+                <span class="stop-sub">Judging Fairly &amp; Calling to Truth</span>
+              </span>
+            </button>
+            <button type="button" class="itinerary-btn" id="stop-btn-4" onclick="selectStop(4)">
+              <span class="stop-num">05</span>
+              <span>
+                <span class="stop-name">Egypt &amp; The Tyrant</span>
+                <span class="stop-sub">Sarah’s Protection, Hajar &amp; Birth of Ishmael</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="ruled-top" style="margin-top: var(--space-lg);">
+            <span class="label" id="stop-detail-kicker">Station 01 · Babylonia</span>
+            <p class="prose" id="stop-detail-text" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- The Hadith of Three Indirect Statements & The Four Birds -->
+      <div class="card-grid">
+        <div class="ruled-top">
+          <span class="label">Abu Hurairah’s Hadith · Three Occasions</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Sarah, the Tyrant &amp; Hajar</h3>
+          <p class="prose">
+            Abu Hurairah narrated that Abraham never spoke an untruth except on three occasions: twice directly for Allah’s sake—saying <em>“I am sick”</em> before the idol festival (Quran 37:89) and attributing the broken statues to <em>“the big idol”</em>—and thirdly when passing through a tyrant’s land where he called Sarah his sister because they were the only two believers on earth.
+          </p>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            Twice the tyrant reached out to seize Sarah, and twice his hand stiffened until Sarah prayed for his release. Shaken, he gave her the Egyptian woman <strong>Hajar</strong> as a servant. Because Sarah was sterile, she later offered Hajar to Abraham in marriage, and Hajar gave birth to Abraham’s firstborn son, <strong>Ishmael (Isma‘il)</strong>, when Abraham had grown old and gray.
+          </p>
+        </div>
+
+        <div class="ruled-top">
+          <span class="label">Quran 2:260 · Proof of Resurrection</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">The Four Mingled Birds</h3>
+          <p class="prose">
+            Knowing his earthly journey was finite and would culminate in resurrection, Abraham asked Allah to show him how He restores the dead—not from doubt, as he affirmed, <em>“Yes I believe, but to be stronger in Faith.”</em>
+          </p>
+          <div class="step-controls" style="margin: var(--space-md) 0;">
+            <button type="button" class="btn btn-quiet is-active" id="bird-btn-0" onclick="selectBirdStep(0)">I. Take Four</button>
+            <button type="button" class="btn btn-quiet" id="bird-btn-1" onclick="selectBirdStep(1)">II. Mingle</button>
+            <button type="button" class="btn btn-quiet" id="bird-btn-2" onclick="selectBirdStep(2)">III. Four Hills</button>
+            <button type="button" class="btn btn-quiet" id="bird-btn-3" onclick="selectBirdStep(3)">IV. Return</button>
+          </div>
+          <p class="prose-muted" id="bird-step-text" style="margin-bottom: 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION VI: MASTERY CHECK -->
+    <section id="sec-mastery" class="chapter-section" data-section-id="mastery">
+      <div class="section-header-bar">
+        <div>
+          <span class="tag">Section VI · Recall &amp; Verification</span>
+          <h2 class="section-title">Mastery <em>Assessment</em></h2>
+        </div>
+        <button type="button" class="chapter-toggle" id="toggle-mastery" onclick="toggleSectionMastered('mastery')">
+          <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+          <span>Mark Studied</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p class="prose">
+            Verify your command of Chapter 6 across eight grounded questions covering Abraham’s lineage, childhood insights, celestial reasoning, courtroom and royal debates, the cool fire, emigration, and the four-birds miracle. Your score and progress are saved automatically.
+          </p>
+          <div class="ruled-top" style="margin-top: var(--space-lg);">
+            <span class="label">Assessment Standing</span>
+            <div class="value" id="quiz-score-display">0 / 8</div>
+            <p class="note" id="quiz-progress-note">Question 1 of 8 · Select an answer to receive immediate grounding feedback.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuestion()">Previous</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()">Next Question</button>
+            <button type="button" class="btn btn-quiet" id="quiz-retry-btn" onclick="retryQuiz(this)">Clear Answers</button>
+          </div>
+        </div>
+
+        <div class="exhibit-plate" id="quiz-container">
+          <span class="label kicker" id="quiz-q-label">Question 01 of 08</span>
+          <h3 class="subhead" id="quiz-q-text" style="margin-top: var(--space-xs);"></h3>
+          <div class="quiz-options" id="quiz-options-list"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box" hidden>
+            <span class="label" id="quiz-feedback-status"></span>
+            <p class="prose" id="quiz-feedback-text" style="margin: var(--space-xs) 0 0 0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCE SCOPE -->
+    <footer class="monograph-footer">
+      <div class="asymmetric-split">
+        <div>
+          <span class="label">Source Grounding</span>
+          <p class="prose-muted" style="margin-top: var(--space-xs);">
+            All biographical episodes, dialogues, Quranic citations, and Hadith narrations in this interactive guide are drawn directly from the provided excerpts of Chapter 6: <em>Prophet Ibrahim (Abraham)</em> (islambasics.com).
+          </p>
+        </div>
+        <div>
+          <span class="label">Scope Note on Later Episodes</span>
+          <p class="prose-muted" style="margin-top: var(--space-xs);">
+            The provided Chapter 6 excerpts conclude with Abraham’s emigration through Egypt, the marriage to Hajar and birth of Ishmael, and the four-birds proof of resurrection (Quran 2:260). Later episodes of Abraham’s life—specifically the trials of sacrifice and the building of the Kaaba—do not appear in the provided Chapter 6 source excerpts and are therefore omitted here to preserve strict source accuracy.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CELESTIAL_STEPS = [
+      {
+        kicker: `Stage 01 · Quran 6:76`,
+        title: `The Star Appears in Darkness`,
+        text: `When night covered Abraham over with darkness in the mountain cave, he observed a shining star and addressed the star-worshippers on their own terms: “This is my lord.” He waited until the star sank below the horizon, exposing its dependence on a greater command.`,
+        quote: `“When the night covered him over with darkness he saw a star. He said: ‘This is my lord.’ But when it set, he said: ‘I like not those who set.’”`,
+        cite: `Quran · Chapter 6, Verse 76`,
+        principle: `Anything that vanishes or passes out of sight is subject to regulation and time. A true Lord cannot be absent or governed.`,
+        body: `star`
+      },
+      {
+        kicker: `Stage 02 · Quran 6:77`,
+        title: `The Rising Moon`,
+        text: `As the moon rose—far larger and brighter than any star—Abraham pointed to it next. Yet when the moon likewise set, he turned the lesson toward humility and divine guidance, warning that human intellect alone needs Allah’s light to stay upright.`,
+        quote: `“When he saw the moon rising up he said: ‘This is my lord.’ But when it set he said: ‘Unless my Lord guides me, I shall surely be among the erring people.’”`,
+        cite: `Quran · Chapter 6, Verse 77`,
+        principle: `Greater visibility or splendor does not equal divinity; the moon, too, obeys an appointed cycle of rising and disappearance.`,
+        body: `moon`
+      },
+      {
+        kicker: `Stage 03 · Quran 6:78–79 & 41:37`,
+        title: `The Sun & The Turn to Hanif Monotheism`,
+        text: `When dawn brought the sun—“This is greater”—its eventual sunset completed the public proof. Abraham declared total dissociation from every partner ascribed to Allah, turning his face exclusively toward the Creator of the heavens and the earth.`,
+        quote: `“Prostrate not to the sun nor to the moon, but prostrate to Allah Who created them if you really worship Him.”`,
+        cite: `Quran · Chapter 41, Verse 37`,
+        principle: `Celestial bodies are created signs made to serve, not deities to be worshipped. True worship belongs to their Creator alone.`,
+        body: `sun`
+      },
+      {
+        kicker: `Stage 04 · Quran 6:80–83`,
+        title: `Who Has More Right to Security?`,
+        text: `Rather than standing mute, the star-worshippers began arguing and threatening Abraham. Unafraid, he posed a razor-sharp question: why should he fear powerless partners when they did not fear associating things with Allah without any revealed authority?`,
+        quote: `“It is those who believe (in the Oneness of Allah and worship none but Him Alone) and confuse not their belief with Zulm (wrong), for them only there is security and they are the guided.”`,
+        cite: `Quran · Chapter 6, Verse 82`,
+        principle: `Inner security belongs exclusively to pure monotheism untainted by polytheism (Zulm); nothing can be hidden from the Everlasting Allah.`,
+        body: `all`
+      }
+    ];
+
+    const DEBATE_CASES = [
+      {
+        kicker: `Confrontation 01 · Private Filial Counsel`,
+        title: `Speaking Gently to His Father Azer`,
+        narrative: `Because his father (or uncle) sculpted and sold idols himself, Abraham approached him not with mockery or public humiliation, but with filial tenderness. Hoping to awaken a father’s love, he warned him that worship of lifeless stone was obedience to Satan—and risked torment in the Hereafter.`,
+        quote: `“Peace be on you! I will ask Forgiveness of my Lord for you. Verily! He is unto me, Ever Most Gracious.”`,
+        cite: `Quran · Chapter 19, Verse 47`,
+        premise: `Devotion to ancestral statues that served as both family religion and livelihood; he threatened to stone Abraham unless he fell silent.`,
+        turn: `Abraham separated truth from harshness: he refused to compromise on monotheism while still responding to threats of stoning with peace and prayer.`,
+        outcome: `Abraham withdrew from his father’s household and turned away from the idols they invoked besides Allah (Quran 19:48).`
+      },
+      {
+        kicker: `Confrontation 02 · Public Demonstration in the Temple`,
+        title: `The Broken Idols & The Axe on the Chief Statue`,
+        narrative: `When the townspeople left for a festival across the river—Abraham excusing himself by saying “I am sick” (Quran 37:89)—he entered the deserted temple with a sharp axe. Offering food to the rigid statues and mocking their silence, he smashed every idol except the largest, hanging the axe around its neck.`,
+        quote: `“Abraham said: ‘Nay, this one, the biggest of them (idols) did it. Ask them, if they can speak!’ … ‘Indeed you know well that these idols speak not?’”`,
+        cite: `Quran · Chapter 21, Verses 63–65`,
+        premise: `Blind appeal to tradition (“We found our fathers doing so”), while simultaneously demanding Abraham’s trial for assaulting helpless gods.`,
+        turn: `By telling his accusers to interrogate the intact giant statue holding the axe, Abraham trapped them into confessing aloud that their gods cannot even speak or defend themselves.`,
+        outcome: `Exposed in public yet too arrogant to repent, the leaders placed Abraham in chains and plotted to burn him alive.`
+      },
+      {
+        kicker: `Confrontation 03 · Royal Palace Debate`,
+        title: `Silencing King Namrud’s Claim of Godhood`,
+        narrative: `Alarmed by news of Abraham’s survival in the fire, King Namrud summoned him to the palace to defend his self-proclaimed godhead. Abraham declared that his Lord gives life and causes death; Namrud countered by claiming he too could execute one prisoner and spare another.`,
+        quote: `“Abraham said: ‘Verily, Allah causes the sun to rise from the east; then cause it you to rise from the west.’ So the disbeliever was utterly defeated.”`,
+        cite: `Quran · Chapter 2, Verse 258`,
+        premise: `Equating arbitrary royal power over life and death (pardon and execution) with divine creation of life itself.`,
+        turn: `Instead of arguing over semantics, Abraham shifted immediately to an undeniable cosmic law—the daily eastward rising of the sun—which no earthly king could reverse.`,
+        outcome: `Namrud was left utterly speechless, and Abraham’s fame spread throughout the kingdom.`
+      }
+    ];
+
+    const FIRE_STEPS = [
+      {
+        kicker: `Moment 01 · Gathering the Fuel`,
+        title: `A Deep Pit Ignited to the Sky`,
+        desc: `Burning with anger, the people were ordered to gather firewood for several days as a service to their gods—even sick women vowed wood donations in hopes of healing. A deep pit was dug and set ablaze so fiercely that onlookers had to stand far back from the scorching heat.`,
+        quote: `“They wanted to harm him, but We made them the worst losers.”`,
+        cite: `Quran · Chapter 21, Verse 70`
+      },
+      {
+        kicker: `Moment 02 · The Catapult & Gabriel`,
+        title: `“Nothing From You”`,
+        desc: `Abraham’s hands and feet were bound and placed upon a catapult. As the chief priest gave the command to launch him, the angel Gabriel came near Abraham’s head and asked: “O Abraham do you wish for anything?” Abraham replied simply: “Nothing from you”—placing his entire need in Allah alone.`,
+        quote: `“Allah Alone is Sufficient for us, and He is the Best Disposer of affairs for us.”`,
+        cite: `Quran · Chapter 3, Verse 173`
+      },
+      {
+        kicker: `Moment 03 · The Divine Command`,
+        title: `Fire Submits to Its Creator`,
+        desc: `Launched into the towering blaze, Abraham descended as though walking down steps into a cool garden. The flames remained visible to the crowd, yet they lost all power to scorch because Allah issued an immediate decree over the element itself.`,
+        quote: `“O fire! Be you coolness and safety for Abraham.”`,
+        cite: `Quran · Chapter 21, Verse 69`
+      },
+      {
+        kicker: `Moment 04 · Inside the Pit`,
+        title: `Only the Bonds Were Burned`,
+        desc: `Inside the blaze, the fire burned away only the ropes tying Abraham’s hands and feet. Free of fear, awe, or worry, Abraham sat amidst the flames glorifying and praising Allah, his heart filled solely with love.`,
+        quote: `“So fear them not but fear Me if you are true believers.”`,
+        cite: `Quran · Chapter 3, Verse 175`
+      },
+      {
+        kicker: `Moment 05 · The Emergence`,
+        title: `Radiant Amidst Blackened Faces`,
+        desc: `The fire burned so long the disbelievers thought it would never go out. When it finally subsided, their faces were blackened by smoke and near suffocation—yet Abraham walked out untouched, his face bright with the light and grace of Allah. Many believed quietly afterwards despite fear of the rulers.`,
+        quote: `“No harm touched them; and they followed the good Pleasure of Allah.”`,
+        cite: `Quran · Chapter 3, Verse 174`
+      }
+    ];
+
+    const MIGRATION_STOPS = [
+      {
+        name: `Babylonia (Chaldeans)`,
+        coords: [44.42, 32.54],
+        kicker: `Station 01 · Land of the Chaldeans`,
+        text: `Abraham’s birthplace, where his father/uncle carved idols including Mardukh. Here Abraham reasoned with celestial worshippers, broke the temple statues, survived the cool fire, and defeated King Namrud in debate. Only Sarah and Lot believed openly.`
+      },
+      {
+        name: `Ur`,
+        coords: [46.10, 30.96],
+        kicker: `Station 02 · Ur`,
+        text: `Realizing his people had rejected his call, Abraham departed Babylonia accompanied by his wife Sarah and his nephew Prophet Lot, traveling first to the city of Ur.`
+      },
+      {
+        name: `Haran`,
+        coords: [39.03, 36.86],
+        kicker: `Station 03 · Haran`,
+        text: `From Ur, Abraham’s party journeyed northward to Haran before turning southwest—fulfilling his declaration in Quran 29:26: “I will emigrate for the sake of my Lord. Verily, He is the All Mighty, the All Wise.”`
+      },
+      {
+        name: `Palestine`,
+        coords: [35.10, 31.53],
+        kicker: `Station 04 · Palestine`,
+        text: `Continuing from Haran, Abraham settled in Palestine, calling people to believe in Allah, judging fairly between them, and guiding communities toward truth and righteousness.`
+      },
+      {
+        name: `Egypt`,
+        coords: [31.25, 30.04],
+        kicker: `Station 05 · Egypt & The Gift of Hajar`,
+        text: `In Egypt, a tyrant learned of Sarah’s beauty; Abraham asked her to affirm they were brother and sister in faith. Twice the tyrant reached for Sarah and twice his hand stiffened until she prayed for him. Recognizing divine protection, he gave Sarah the Egyptian maidservant Hajar—who later married Abraham and bore Ishmael (Isma‘il) in Abraham’s old age.`
+      }
+    ];
+
+    const BIRD_STEPS = [
+      `Allah instructed Abraham: “Take four birds, then cause them to incline towards you”—so he grew familiar with their distinct features before carrying out the command.`,
+      `Abraham slaughtered the four birds, cut them into pieces, and thoroughly mingled their body parts together so they were no longer separated.`,
+      `He divided the mingled parts into four portions and placed one portion on top of each of four different hills.`,
+      `Calling the birds in Allah’s name, Abraham watched as every mingled part separated immediately to rejoin its original body, and the four birds flew back to him in haste—demonstrating Allah’s power over resurrection.`
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `According to Chapter 6, why did the seven-year-old Abraham laugh when his father explained the statue of Mardukh?`,
+        options: [
+          `His father claimed Mardukh’s oversized ears represented “deep knowledge,” though the statue was lifeless`,
+          `Mardukh was smaller than all the other statues in the niche`,
+          `His father dropped the statue while carrying it into the temple`,
+          `The priests forbade children from entering the temple`
+        ],
+        correct: 0,
+        explanation: `Abraham’s father told him Mardukh was “the god of gods” whose big ears showed deep knowledge—irony that made the seven-year-old laugh because he saw the idols could neither hear, eat, nor right themselves.`
+      },
+      {
+        q: `What was Abraham’s decisive criterion for rejecting the star, the moon, and the sun as objects of worship in Quran 6:76–79?`,
+        options: [
+          `They were too distant to be seen from the cave`,
+          `Each of them set and disappeared on command, proving they are created and governed`,
+          `They only appeared during winter months in Babylonia`,
+          `His father had never carved statues representing them`
+        ],
+        correct: 1,
+        explanation: `When the star set, Abraham said, “I like not those who set.” Their cyclical appearance and disappearance proved they are created signs governed by an Everlasting Creator.`
+      },
+      {
+        q: `How did Abraham respond when his father threatened to stone him in Quran 19:46–47?`,
+        options: [
+          `He challenged his father to a public debate before the king`,
+          `He immediately fled to Egypt without speaking`,
+          `He said, “Peace be on you! I will ask Forgiveness of my Lord for you,” and turned away`,
+          `He promised to carve smaller statues instead`
+        ],
+        correct: 2,
+        explanation: `Acting as a wise and gentle son, Abraham met his father’s threat of stoning with peace and a promise to ask Allah’s forgiveness for him before withdrawing.`
+      },
+      {
+        q: `Why did Abraham leave the largest statue intact and hang the axe on its neck?`,
+        options: [
+          `The axe broke before he could strike the final statue`,
+          `To force the idolaters at his trial to admit aloud that idols cannot speak or act`,
+          `Because the largest statue was made of solid iron`,
+          `To worship the largest statue as a symbol of unity`
+        ],
+        correct: 1,
+        explanation: `When he told the crowd to ask the biggest idol who had broken the others, they admitted, “Indeed you know well that these idols speak not”—exposing their own senselessness.`
+      },
+      {
+        q: `When Abraham was bound on the catapult and the angel Gabriel asked if he wished for anything, what did Abraham reply?`,
+        options: [
+          `“Carry me safely to Palestine”`,
+          `“Extinguish the fire before I fall”`,
+          `“Nothing from you”`,
+          `“Strike the priests who built this pit”`
+        ],
+        correct: 2,
+        explanation: `Abraham replied “Nothing from you,” directing his trust solely to Allah—who then commanded the fire, “O fire! Be you coolness and safety for Abraham” (Quran 21:69).`
+      },
+      {
+        q: `What was the only thing consumed by the blaze inside the fiery pit?`,
+        options: [
+          `The edges of Abraham’s cloak`,
+          `The wooden catapult frame that fell in with him`,
+          `The bonds tying Abraham’s hands and feet`,
+          `Nothing at all—even the ropes stayed intact`
+        ],
+        correct: 2,
+        explanation: `The fire submitted to Allah’s will, becoming cool and pleasant like a garden and burning only the ropes that bound Abraham.`
+      },
+      {
+        q: `How did Abraham decisively defeat King Namrud when the king claimed “I give life and cause death”?`,
+        options: [
+          `He challenged Namrud to cause the sun to rise from the west instead of the east`,
+          `He revived a dead bird inside the royal throne room`,
+          `He reminded Namrud of the flood of Prophet Noah`,
+          `He asked Namrud to survive a smaller pit of fire`
+        ],
+        correct: 0,
+        explanation: `In Quran 2:258, Abraham answered Namrud’s claim over prisoners by citing Allah’s unchanging cosmic law: “Verily, Allah causes the sun to rise from the east; then cause it you to rise from the west.”`
+      },
+      {
+        q: `According to Abu Hurairah’s Hadith, what were the three occasions on which Abraham spoke indirect words—and what resulted from the third?`,
+        options: [
+          `Before Namrud, before his father, and in Ur—resulting in Lot’s prophethood`,
+          `Saying “I am sick,” blaming the big idol, and calling Sarah his sister—resulting in the tyrant giving Hajar to Sarah`,
+          `Asking for fire, asking for rain, and asking for birds—resulting in the four hills`,
+          `Refusing food, leaving Haran, and entering Egypt—resulting in the temple’s collapse`
+        ],
+        correct: 1,
+        explanation: `The three occasions were “I am sick” (Quran 37:89), blaming the big idol (Quran 21:63), and calling Sarah his sister before the tyrant, who then gave Hajar as a maidservant to Sarah.`
+      }
+    ];
+
+    const SECTION_IDS = [`lineage`, `celestial`, `debates`, `fire`, `emigration`, `mastery`];
+
+    let appState = {
+      completedSections: [],
+      celestialStep: 0,
+      debateIndex: 0,
+      fireStep: 0,
+      stopIndex: 0,
+      birdStep: 0,
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    let mapGeoRendered = false;
+    let mapSvg = null;
+    let mapProjection = null;
+    let mapStopGroups = [];
+
+    function renderCelestial() {
+      const step = CELESTIAL_STEPS[appState.celestialStep] || CELESTIAL_STEPS[0];
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`cel-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.celestialStep);
+      }
+      const kickerEl = document.getElementById(`cel-kicker`);
+      const titleEl = document.getElementById(`cel-title`);
+      const textEl = document.getElementById(`cel-text`);
+      const quoteEl = document.getElementById(`cel-quote`);
+      const citeEl = document.getElementById(`cel-cite`);
+      const prinEl = document.getElementById(`cel-principle`);
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (titleEl) titleEl.textContent = step.title;
+      if (textEl) textEl.textContent = step.text;
+      if (quoteEl) quoteEl.textContent = step.quote;
+      if (citeEl) citeEl.textContent = step.cite;
+      if (prinEl) prinEl.textContent = step.principle;
+
+      const svg = document.getElementById(`celestial-svg`);
+      if (!svg) return;
+      const b = step.body;
+      let bodyMarkup = ``;
+      if (b === `star`) {
+        bodyMarkup = `
+          <path d="M 80 230 Q 230 35 380 230" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="170" cy="112" r="5" fill="var(--on-surface)"/>
+          <line x1="170" y1="98" x2="170" y2="126" stroke="var(--on-surface)" stroke-width="1"/>
+          <line x1="156" y1="112" x2="184" y2="112" stroke="var(--on-surface)" stroke-width="1"/>
+          <circle cx="380" cy="230" r="4" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="170" y="84" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">STAR RISES</text>
+          <text x="380" y="254" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">SETS BELOW HORIZON</text>
+        `;
+      } else if (b === `moon`) {
+        bodyMarkup = `
+          <path d="M 70 230 Q 230 25 390 230" fill="none" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M 225 65 A 20 20 0 1 0 245 92 A 15 15 0 1 1 225 65 Z" fill="var(--on-surface)"/>
+          <circle cx="390" cy="230" r="4" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="230" y="42" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">MOON AT ZENITH</text>
+          <text x="390" y="254" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">SETS &amp; VANISHES</text>
+        `;
+      } else if (b === `sun`) {
+        bodyMarkup = `
+          <path d="M 50 230 Q 230 15 410 230" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="230" cy="70" r="24" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <circle cx="230" cy="70" r="10" fill="var(--secondary)"/>
+          <circle cx="410" cy="230" r="5" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="230" y="34" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface)">SUN · “THIS IS GREATER”</text>
+          <text x="405" y="254" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">SETS AT DUSK</text>
+        `;
+      } else {
+        bodyMarkup = `
+          <path d="M 80 230 Q 230 95 380 230" fill="none" stroke="var(--data-context)" stroke-width="1"/>
+          <path d="M 60 230 Q 230 55 400 230" fill="none" stroke="var(--data-context)" stroke-width="1"/>
+          <path d="M 40 230 Q 230 20 420 230" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+          <line x1="230" y1="22" x2="230" y2="230" stroke="var(--on-surface)" stroke-width="1"/>
+          <rect x="130" y="138" width="200" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="230" y="158" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" font-style="italic" fill="var(--on-surface)">Everlasting Creator</text>
+          <text x="230" y="174" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">NEVER SETS · ZERO ZULM</text>
+        `;
+      }
+      svg.innerHTML = `
+        <line x1="28" y1="230" x2="432" y2="230" stroke="var(--outline)" stroke-width="1"/>
+        <text x="32" y="274" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--on-surface-variant)">HORIZON LINE (CREATED REALM)</text>
+        ${bodyMarkup}
+      `;
+    }
+
+    function selectCelestialStep(idx) {
+      appState.celestialStep = idx;
+      renderCelestial();
+      saveState();
+    }
+
+    function renderDebate() {
+      const d = DEBATE_CASES[appState.debateIndex] || DEBATE_CASES[0];
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`deb-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.debateIndex);
+      }
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`deb-kicker`, d.kicker);
+      setTxt(`deb-title`, d.title);
+      setTxt(`deb-narrative`, d.narrative);
+      setTxt(`deb-quote`, d.quote);
+      setTxt(`deb-cite`, d.cite);
+      setTxt(`deb-premise`, d.premise);
+      setTxt(`deb-turn`, d.turn);
+      setTxt(`deb-outcome`, d.outcome);
+    }
+
+    function selectDebate(idx) {
+      appState.debateIndex = idx;
+      renderDebate();
+      saveState();
+    }
+
+    function renderFire() {
+      const f = FIRE_STEPS[appState.fireStep] || FIRE_STEPS[0];
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`fire-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.fireStep);
+      }
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`fire-kicker`, f.kicker);
+      setTxt(`fire-title`, f.title);
+      setTxt(`fire-desc`, f.desc);
+      setTxt(`fire-quote`, f.quote);
+      setTxt(`fire-cite`, f.cite);
+
+      const svg = document.getElementById(`fire-svg`);
+      if (!svg) return;
+      const stepIdx = appState.fireStep;
+
+      let stateLayer = ``;
+      if (stepIdx === 0) {
+        stateLayer = `
+          <path d="M 165 290 L 205 160 L 230 220 L 255 140 L 295 290 Z" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <path d="M 190 290 L 218 195 L 234 240 L 250 180 L 272 290 Z" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <text x="230" y="120" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.8" fill="var(--on-surface)">DAYS OF WOOD GATHERING</text>
+          <text x="230" y="330" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">DEEP PIT IGNITED · CROWDS KEPT BACK BY HEAT</text>
+        `;
+      } else if (stepIdx === 1) {
+        stateLayer = `
+          <line x1="60" y1="240" x2="145" y2="140" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="115" cy="175" r="14" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="103" y1="175" x2="127" y2="175" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <path d="M 115 158 Q 160 80 230 140" fill="none" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="115" y="128" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--on-surface)">CATAPULT &amp; BONDS</text>
+          <text x="255" y="90" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" font-style="italic" fill="var(--secondary)">“Nothing from you.”</text>
+          <text x="255" y="108" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.4" fill="var(--on-surface-variant)">GABRIEL AT ABRAHAM’S HEAD</text>
+        `;
+      } else if (stepIdx === 2) {
+        stateLayer = `
+          <path d="M 165 290 L 205 170 L 230 225 L 255 155 L 295 290 Z" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="1.2"/>
+          <line x1="230" y1="45" x2="230" y2="155" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="92" y="54" width="276" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="230" y="75" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" font-style="italic" fill="var(--on-surface)">“O fire! Be you coolness and safety”</text>
+          <text x="230" y="91" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">DIVINE DECREE · QURAN 21:69</text>
+        `;
+      } else if (stepIdx === 3) {
+        stateLayer = `
+          <path d="M 165 290 L 200 185 L 230 235 L 260 185 L 295 290 Z" fill="none" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="230" cy="240" r="38" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="230" y="236" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" font-style="italic" fill="var(--on-surface)">Cool Garden</text>
+          <text x="230" y="252" text-anchor="middle" font-family="Jost, sans-serif" font-size="9" letter-spacing="1.4" fill="var(--secondary)">BONDS CHARRED ONLY</text>
+          <text x="230" y="130" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.6" fill="var(--on-surface)">NO FEAR OR WORRY · PRAISING ALLAH</text>
+        `;
+      } else {
+        stateLayer = `
+          <rect x="140" y="245" width="180" height="45" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="230" y1="245" x2="230" y2="155" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <circle cx="230" cy="142" r="14" fill="var(--primary)"/>
+          <text x="230" y="114" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="15" font-style="italic" fill="var(--on-surface)">Unharmed &amp; Radiant</text>
+          <text x="230" y="330" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.5" fill="var(--secondary)">TYRANTS SHAMED · MANY BELIEVE QUIETLY</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="35" y1="290" x2="145" y2="290" stroke="var(--outline)" stroke-width="1.5"/>
+        <polyline points="145,290 145,305 315,305 315,290" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+        <line x1="315" y1="290" x2="425" y2="290" stroke="var(--outline)" stroke-width="1.5"/>
+        ${stateLayer}
+      `;
+    }
+
+    function selectFireStep(idx) {
+      appState.fireStep = idx;
+      renderFire();
+      saveState();
+    }
+
+    function renderStopDetails() {
+      const stop = MIGRATION_STOPS[appState.stopIndex] || MIGRATION_STOPS[0];
+      for (let i = 0; i < MIGRATION_STOPS.length; i++) {
+        const btn = document.getElementById(`stop-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === appState.stopIndex);
+      }
+      const kEl = document.getElementById(`stop-detail-kicker`);
+      const tEl = document.getElementById(`stop-detail-text`);
+      const cEl = document.getElementById(`map-caption-text`);
+      if (kEl) kEl.textContent = stop.kicker;
+      if (tEl) tEl.textContent = stop.text;
+      if (cEl) cEl.textContent = `Focused Station: ${stop.name}. Boundaries: Natural Earth (public domain).`;
+
+      if (mapGeoRendered && mapStopGroups.length > 0) {
+        mapStopGroups.forEach(function(g, idx) {
+          const isActive = idx === appState.stopIndex;
+          g.select(`circle.stop-dot`)
+            .attr(`r`, isActive ? 7 : 4.5)
+            .attr(`fill`, isActive ? `var(--primary)` : `var(--background)`)
+            .attr(`stroke`, isActive ? `var(--primary)` : `var(--secondary)`)
+            .attr(`stroke-width`, isActive ? 2 : 1.5);
+          g.select(`circle.stop-halo`)
+            .attr(`opacity`, isActive ? 1 : 0);
+          g.select(`text.stop-label`)
+            .attr(`font-weight`, isActive ? `500` : `400`)
+            .attr(`fill`, isActive ? `var(--on-surface)` : `var(--on-surface-variant)`);
+        });
+      }
+    }
+
+    function selectStop(idx) {
+      appState.stopIndex = idx;
+      renderStopDetails();
+      saveState();
+    }
+
+    function initMigrationMap() {
+      const container = document.getElementById(`migration-map`);
+      if (!container || typeof d3 === `undefined` || typeof topojson === `undefined`) return;
+
+      const width = container.clientWidth || 560;
+      const height = 430;
+      container.innerHTML = ``;
+
+      mapSvg = d3.select(container)
+        .append(`svg`)
+        .attr(`viewBox`, `0 0 ${width} ${height}`)
+        .attr(`width`, `100%`)
+        .attr(`height`, height)
+        .style(`display`, `block`);
+
+      const regionBounds = {
+        type: `Feature`,
+        geometry: {
+          type: `Polygon`,
+          coordinates: [[[27.5, 26.5], [49.0, 26.5], [49.0, 39.2], [27.5, 39.2], [27.5, 26.5]]]
+        }
+      };
+
+      mapProjection = d3.geoMercator().fitExtent([[26, 26], [width - 26, height - 26]], regionBounds);
+      const path = d3.geoPath(mapProjection);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(function(r) { return r.json(); })
+        .then(function(topo) {
+          const countries = topojson.feature(topo, topo.objects.countries);
+
+          mapSvg.append(`rect`)
+            .attr(`width`, width)
+            .attr(`height`, height)
+            .attr(`fill`, `var(--surface-container-low)`);
+
+          mapSvg.append(`path`)
+            .datum(d3.geoGraticule().step([5, 5])())
+            .attr(`d`, path)
+            .attr(`fill`, `none`)
+            .attr(`stroke`, `var(--outline-variant)`)
+            .attr(`stroke-width`, 0.5)
+            .attr(`opacity`, 0.7);
+
+          mapSvg.append(`g`)
+            .selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, path)
+            .attr(`fill`, `var(--background)`)
+            .attr(`stroke`, `var(--tertiary)`)
+            .attr(`stroke-width`, 0.85);
+
+          const routeLine = {
+            type: `LineString`,
+            coordinates: MIGRATION_STOPS.map(function(s) { return s.coords; })
+          };
+
+          mapSvg.append(`path`)
+            .datum(routeLine)
+            .attr(`d`, path)
+            .attr(`fill`, `none`)
+            .attr(`stroke`, `var(--secondary)`)
+            .attr(`stroke-width`, 1.75)
+            .attr(`stroke-dasharray`, `5 4`);
+
+          mapStopGroups = [];
+          const labelOffsets = [
+            [10, 4],
+            [10, 12],
+            [0, -14],
+            [-12, -12],
+            [-10, 16]
+          ];
+
+          MIGRATION_STOPS.forEach(function(stop, idx) {
+            const pt = mapProjection(stop.coords);
+            if (!pt) return;
+            const g = mapSvg.append(`g`)
+              .attr(`transform`, `translate(${pt[0]}, ${pt[1]})`)
+              .style(`cursor`, `pointer`)
+              .on(`click`, function() { selectStop(idx); });
+
+            g.append(`circle`)
+              .attr(`class`, `stop-halo`)
+              .attr(`r`, 13)
+              .attr(`fill`, `none`)
+              .attr(`stroke`, `var(--outline)`)
+              .attr(`stroke-width`, 1)
+              .attr(`opacity`, 0);
+
+            g.append(`circle`)
+              .attr(`class`, `stop-dot`)
+              .attr(`r`, 5)
+              .attr(`fill`, `var(--background)`)
+              .attr(`stroke`, `var(--secondary)`)
+              .attr(`stroke-width`, 1.5);
+
+            const off = labelOffsets[idx] || [8, -8];
+            const anchor = off[0] < 0 ? `end` : (off[0] === 0 ? `middle` : `start`);
+            g.append(`text`)
+              .attr(`class`, `stop-label`)
+              .attr(`x`, off[0])
+              .attr(`y`, off[1])
+              .attr(`text-anchor`, anchor)
+              .attr(`font-family`, `Jost, sans-serif`)
+              .attr(`font-size`, `11px`)
+              .attr(`letter-spacing`, `0.08em`)
+              .attr(`fill`, `var(--on-surface)`)
+              .text(`${idx + 1}. ${stop.name.split(` (`)[0]}`);
+
+            mapStopGroups.push(g);
+          });
+
+          mapGeoRendered = true;
+          renderStopDetails();
+        })
+        .catch(function() {
+          container.innerHTML = `<div style="padding: var(--space-lg);"><span class="label">Vector Route Summary</span><p class="prose-muted" style="margin-top: var(--space-sm);">Babylonia → Ur → Haran → Palestine → Egypt. Use the five station buttons adjacent to inspect each stage.</p></div>`;
+        });
+    }
+
+    function renderBirdStep() {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`bird-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.birdStep);
+      }
+      const el = document.getElementById(`bird-step-text`);
+      if (el) el.textContent = BIRD_STEPS[appState.birdStep] || BIRD_STEPS[0];
+    }
+
+    function selectBirdStep(idx) {
+      appState.birdStep = idx;
+      renderBirdStep();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const labelEl = document.getElementById(`quiz-q-label`);
+      const textEl = document.getElementById(`quiz-q-text`);
+      const listEl = document.getElementById(`quiz-options-list`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbStatus = document.getElementById(`quiz-feedback-status`);
+      const fbText = document.getElementById(`quiz-feedback-text`);
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const progNote = document.getElementById(`quiz-progress-note`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (labelEl) labelEl.textContent = `Question 0${idx + 1} of 0${QUIZ_QUESTIONS.length}`;
+      if (textEl) textEl.textContent = q.q;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const answered = chosen !== undefined;
+
+      if (listEl) {
+        listEl.innerHTML = ``;
+        q.options.forEach(function(opt, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option`;
+          if (answered) {
+            btn.disabled = true;
+            if (optIdx === q.correct) btn.classList.add(`selected-correct`);
+            else if (optIdx === chosen) btn.classList.add(`selected-wrong`);
+          }
+          const spanText = document.createElement(`span`);
+          spanText.textContent = opt;
+          const spanTag = document.createElement(`span`);
+          spanTag.className = `label`;
+          if (answered && optIdx === q.correct) spanTag.textContent = `Correct`;
+          else if (answered && optIdx === chosen) spanTag.textContent = `Selected`;
+          else spanTag.textContent = String.fromCharCode(65 + optIdx);
+
+          btn.appendChild(spanText);
+          btn.appendChild(spanTag);
+          btn.onclick = function() { answerQuiz(idx, optIdx); };
+          listEl.appendChild(btn);
+        });
+      }
+
+      if (fbBox && fbStatus && fbText) {
+        if (answered) {
+          fbBox.hidden = false;
+          const isRight = chosen === q.correct;
+          fbStatus.textContent = isRight ? `Verified · Correct` : `Review · Incorrect`;
+          fbStatus.className = `label ${isRight ? `feedback-status-ok` : `feedback-status-err`}`;
+          fbText.textContent = q.explanation;
+        } else {
+          fbBox.hidden = true;
+        }
+      }
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function(item, qIdx) {
+        const ans = appState.quizAnswers[String(qIdx)];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === item.correct) correctCount++;
+        }
+      });
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (progNote) progNote.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length} · ${answeredCount} answered so far.`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function retryQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Clear`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Answers`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderMasteryProgress() {
+      const done = appState.completedSections.length;
+      const total = SECTION_IDS.length;
+      const labelEl = document.getElementById(`mastery-label`);
+      const fillEl = document.getElementById(`mastery-fill`);
+      if (labelEl) labelEl.textContent = `${done} / ${total} Mastered`;
+      if (fillEl) fillEl.style.width = `${Math.round((done / total) * 100)}%`;
+
+      SECTION_IDS.forEach(function(id) {
+        const btn = document.getElementById(`toggle-${id}`);
+        if (!btn) return;
+        const isDone = appState.completedSections.indexOf(id) !== -1;
+        btn.classList.toggle(`completed`, isDone);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = isDone ? `Studied` : `Mark Studied`;
+      });
+    }
+
+    function toggleSectionMastered(id) {
+      const idx = appState.completedSections.indexOf(id);
+      if (idx === -1) appState.completedSections.push(id);
+      else appState.completedSections.splice(idx, 1);
+      renderMasteryProgress();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Progress`;
+      }
+      appState = {
+        completedSections: [],
+        celestialStep: 0,
+        debateIndex: 0,
+        fireStep: 0,
+        stopIndex: 0,
+        birdStep: 0,
+        quizIndex: 0,
+        quizAnswers: {}
+      };
+      renderAll();
+      saveState();
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    function renderAll() {
+      renderMasteryProgress();
+      renderCelestial();
+      renderDebate();
+      renderFire();
+      renderStopDetails();
+      renderBirdStep();
+      renderQuiz();
+    }
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll(`.chapter-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`reveal-pending`);
+            entry.target.classList.add(`revealed`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(sec) {
+        obs.observe(sec);
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              completedSections: Array.isArray(saved.completedSections) ? saved.completedSections : [],
+              celestialStep: typeof saved.celestialStep === `number` ? saved.celestialStep : 0,
+              debateIndex: typeof saved.debateIndex === `number` ? saved.debateIndex : 0,
+              fireStep: typeof saved.fireStep === `number` ? saved.fireStep : 0,
+              stopIndex: typeof saved.stopIndex === `number` ? saved.stopIndex : 0,
+              birdStep: typeof saved.birdStep === `number` ? saved.birdStep : 0,
+              quizIndex: typeof saved.quizIndex === `number` ? saved.quizIndex : 0,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        } catch (e) {
+          /* start with fresh state */
+        }
+      }
+
+      renderAll();
+      initMigrationMap();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Prophet Adam — Story, Lessons, and Interactive Study Folio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic & focus */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-style: normal;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Title block with vertical cinnabar seal stamp */
+    .title-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .title-lede {
+      max-width: 62ch;
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      user-select: none;
+      align-self: start;
+    }
+
+    /* Key figures row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.35rem + 0.9vw, 2.125rem);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Study Index & Progress Strip */
+    .study-index {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .study-index-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .index-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .index-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .index-link.is-done {
+      border-left: var(--rule-moss-left);
+    }
+
+    .index-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .index-link.is-done .index-status {
+      color: var(--secondary);
+    }
+
+    /* Major Sections */
+    .chapter-section {
+      padding-top: var(--space-2xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .chapter-head-text {
+      max-width: 65ch;
+    }
+
+    /* Two-column editorial layout inside chapters */
+    .chapter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chapter-layout-balanced {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-complete {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+    }
+    .btn-complete:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-complete.is-completed {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Verse & Hadith Quote Blocks */
+    .scripture-quote {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: 0;
+    }
+    .scripture-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .scripture-quote figcaption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Interactive Stepper (Creation Sequencer) */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .step-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .step-stage-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .step-insight {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline SVG Diagram container */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    /* Tables (Kiln specification: 1px sumi top/bottom header, linen row dividers) */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.kiln-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    /* Comparison cards (Clay vs Fire, Cain vs Abel) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .compare-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .compare-card.is-moss {
+      border-left: var(--rule-moss-left);
+    }
+    .compare-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .trait-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .trait-list li {
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-linen);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+    .trait-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Collapsible details */
+    details.folio-details {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.folio-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.folio-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.folio-details[open] summary {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Lineage Chain */
+    .lineage-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .lineage-node {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .lineage-node:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .lineage-node.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lineage-arrow {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Mastery Studio (Quiz + Flashcards) */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--surface-container);
+      border-color: var(--positive);
+      border-left: var(--rule-moss-left);
+    }
+    .quiz-option.is-wrong {
+      background: var(--surface-container);
+      border-color: var(--error);
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .quiz-options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .flashcard.is-mastered {
+      border-left: var(--rule-moss-left);
+    }
+    .flashcard-term {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Footer */
+    .folio-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .chapter-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .title-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #1: Prophet Adam (AS) (Creation &amp; Vicegerency) — Creation from clay, the prostration of the angels, Iblis’s arrogance, the test in Paradise, repentance, and humanity’s noble trust on earth. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/1.html">
+  <meta property="og:title" content="Stories of the Prophets #1: Prophet Adam (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #1: Prophet Adam (AS) (Creation &amp; Vicegerency) — Creation from clay, the prostration of the angels, Iblis’s arrogance, the test in Paradise, repentance, and humanity’s noble trust on earth. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/1.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #1 — Prophet Adam (AS)","description":"Interactive study companion for Stories of the Prophets #1: Prophet Adam (AS) (Creation & Vicegerency) — Creation from clay, the prostration of the angels, Iblis’s arrogance, the test in Paradise, repentance, and humanity’s noble trust on earth. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/1.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p1';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-1.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (1/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    
+    <a class="mi-sb-btn" href="2.html" title="Prophet Idris — Enoch (AS)">#2 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- TITLE BLOCK -->
+    <header class="title-header">
+      <div>
+        <span class="label">Interactive Narrative &amp; Study Folio</span>
+        <h1 class="display">Prophet Adam</h1>
+        <p class="subhead-moss">Creation, Vicegerency, and the First Lessons of Humanity</p>
+        <p class="title-lede">
+          An ordered study through the Qur’anic revelation, prophetic Hadith, and classical commentary on the first human being and first messenger — from a handful of multicolored earth to the covenant of humanity, the three formative lessons in Paradise, the tragedy of his sons, and his final bequest.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">Folio · 01</div>
+    </header>
+
+    <!-- KEY FIGURES ROW -->
+    <section aria-label="Core Study Metrics">
+      <div class="figures-grid">
+        <div class="washi-card">
+          <span class="label">Formative Clay</span>
+          <div class="value">40 Years</div>
+          <p class="note">Shaped like sounding pottery before Allah breathed His spirit into him</p>
+        </div>
+        <div class="washi-card">
+          <span class="label">Foundational Lessons</span>
+          <div class="value">3 Pillars</div>
+          <p class="note">Absolute free will, the gift of knowledge, and enmity with Iblis</p>
+        </div>
+        <div class="washi-card">
+          <span class="label">Prophetic Legacy</span>
+          <div class="value">50 Psalms</div>
+          <p class="note">Sent down to his successor Seth out of 104 divine psalms</p>
+        </div>
+        <div class="washi-card">
+          <span class="label">Study Mastery</span>
+          <div class="value" id="metric-mastery">0 / 6</div>
+          <p class="note" id="metric-quiz-note">Chapters marked complete · Quiz ready</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY INDEX & PROGRESS -->
+    <nav class="study-index" aria-label="Chapters and Mastery Index">
+      <div class="study-index-top">
+        <div>
+          <span class="label">Curriculum Map</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Six Chapters &amp; Active Recall Studio</strong>
+        </div>
+        <span class="inline-feedback" id="overall-progress-label">0% completed</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+        <div class="progress-fill" id="overall-progress-fill"></div>
+      </div>
+      <div class="index-links" id="index-links">
+        <a href="#chapter-1" class="index-link" data-chapter-link="1"><span>I. Dust, Spirit &amp; Covenant</span><span class="index-status" id="status-ch-1">Unread</span></a>
+        <a href="#chapter-2" class="index-link" data-chapter-link="2"><span>II. Prostration &amp; Free Will</span><span class="index-status" id="status-ch-2">Unread</span></a>
+        <a href="#chapter-3" class="index-link" data-chapter-link="3"><span>III. Knowledge &amp; Eve</span><span class="index-status" id="status-ch-3">Unread</span></a>
+        <a href="#chapter-4" class="index-link" data-chapter-link="4"><span>IV. The Tree &amp; Descent</span><span class="index-status" id="status-ch-4">Unread</span></a>
+        <a href="#chapter-5" class="index-link" data-chapter-link="5"><span>V. Cain, Abel &amp; Burial</span><span class="index-status" id="status-ch-5">Unread</span></a>
+        <a href="#chapter-6" class="index-link" data-chapter-link="6"><span>VI. Death &amp; Succession</span><span class="index-status" id="status-ch-6">Unread</span></a>
+      </div>
+    </nav>
+
+    <!-- CHAPTER I -->
+    <section id="chapter-1" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter I · Creation &amp; The Covenant</span>
+          <h2 class="section-heading">Why the Angels Questioned Vicegerency — And How Mixed Clay Shaped Humanity</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-1" onclick="toggleChapterComplete(1)">Mark Chapter Studied</button>
+      </div>
+
+      <div class="chapter-layout">
+        <div>
+          <p class="prose">
+            Allah did not consult the angels when announcing He would place a vicegerent (<em>khalifah</em>) on earth; rather, He informed them of His decree. Knowing from earlier traditions—or from the jinn who had inhabited the earth for roughly 2,000 years before shedding blood and being driven to the depths of the seas—that earthly beings could spread mischief, the angels asked in astonishment why such creatures would be placed there while angels ceaselessly glorified Him. Allah answered simply: “I know that which you do not know.”
+          </p>
+          <p class="prose">
+            To fashion Adam, Allah sent Gabriel and then Michael to gather earth, yet each returned empty-handed when the earth sought refuge in Allah against having its substance diminished. Finally, the Angel of Death went forth; when the earth sought refuge, he replied that he too sought refuge in Allah from returning without fulfilling His command. Gathering white, red, and black clay from diverse lands, he ascended with it so that mankind would inherit both the varied hues and the contrasting temperaments of the earth.
+          </p>
+          <figure class="scripture-quote" style="margin-top: var(--space-md);">
+            <blockquote>
+              “Allah created Adam from a handful of dust taken from different lands, so the children of Adam have been created according to the composition of the land. Therefore from mankind we have white, red, black and yellow ones; we have good and evil, ease and sorrow, and what comes in between them.”
+            </blockquote>
+            <figcaption>Hadith narrated by Abi Musa al-Sha’arai · Sahih al-Bukhari</figcaption>
+          </figure>
+        </div>
+
+        <!-- Interactive Creation & Covenant Stepper -->
+        <div class="interactive-panel" aria-label="Interactive Creation Sequencer">
+          <div>
+            <span class="label">Interactive Sequence · 6 Stages</span>
+            <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">From Multicolored Clay to Living Witness</h3>
+          </div>
+          <div class="step-tabs" role="tablist" aria-label="Creation Stages">
+            <button type="button" class="step-pill is-active" role="tab" aria-selected="true" onclick="selectCreationStep(0)" data-step="0">01 Decree</button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" onclick="selectCreationStep(1)" data-step="1">02 Clay</button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" onclick="selectCreationStep(2)" data-step="2">03 Pottery</button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" onclick="selectCreationStep(3)" data-step="3">04 Spirit</button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" onclick="selectCreationStep(4)" data-step="4">05 Salam</button>
+            <button type="button" class="step-pill" role="tab" aria-selected="false" onclick="selectCreationStep(5)" data-step="5">06 Covenant</button>
+          </div>
+          <div class="step-stage-box" id="creation-stage-box" aria-live="polite"></div>
+
+          <!-- Clean minimalist schematic of the 6 stages -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 540 90" width="100%" aria-hidden="true" style="display: block;">
+              <line x1="35" y1="36" x2="505" y2="36" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <g id="svg-creation-nodes">
+                <circle cx="35" cy="36" r="10" fill="var(--on-surface)"/><text x="35" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">01</text>
+                <circle cx="129" cy="36" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="129" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">02</text>
+                <circle cx="223" cy="36" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="223" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">03</text>
+                <circle cx="317" cy="36" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="317" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">04</text>
+                <circle cx="411" cy="36" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="411" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">05</text>
+                <circle cx="505" cy="36" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/><text x="505" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">06</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER II -->
+    <section id="chapter-2" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter II · Lesson One: Free Will</span>
+          <h2 class="section-heading">Why Iblis Refused to Prostrate — And What Clay Teaches Over Fire</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-2" onclick="toggleChapterComplete(2)">Mark Chapter Studied</button>
+      </div>
+
+      <p class="prose">
+        When Adam opened his eyes, all the angels prostrated before him—not in worship, which belongs exclusively to Allah, but in honor and respect as commanded. Yet one being stood apart in pride: Iblis. Though classical traditions note he had once been learned and pious among the keepers of Paradise (named Azazil or Al-Harith in narrations), he was a jinn, not an angel. Commanded alongside the angels, he refused, becoming the first creature to rely on flawed comparative reasoning over divine command: “I am better than him; You created me from fire and him You created from clay.”
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card is-moss">
+          <span class="label">Adam’s Origin</span>
+          <h3 style="font-size: 1.35rem;">Qualities of Clay</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            In classical commentary, clay surpasses fire in its foundational nature:
+          </p>
+          <ul class="trait-list">
+            <li><span>Calmness</span><span class="tag">Steadiness</span></li>
+            <li><span>Clemency</span><span class="tag">Forbearance</span></li>
+            <li><span>Perseverance</span><span class="tag">Endurance</span></li>
+            <li><span>Growth</span><span class="tag">Nurturing Life</span></li>
+          </ul>
+        </div>
+
+        <div class="compare-card is-cinnabar">
+          <span class="label">Iblis’s Origin</span>
+          <h3 style="font-size: 1.35rem;">Qualities of Fire</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Iblis mistook intensity for superiority, blind to fire’s destructive traits:
+          </p>
+          <ul class="trait-list">
+            <li><span>Heedlessness</span><span class="tag">Recklessness</span></li>
+            <li><span>Insignificance</span><span class="tag">Fleeting</span></li>
+            <li><span>Haste</span><span class="tag">Impulsiveness</span></li>
+            <li><span>Incineration</span><span class="tag">Destruction</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="label">Deepen Understanding · Lesson 1</span>
+            <h3 style="font-size: 1.25rem;">Why Did Allah Grant Iblis Respite Instead of Annihilating Him?</h3>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" aria-pressed="true" id="btn-lesson1-freewill" onclick="selectLesson1Lens('freewill')">Divine Freedom</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" id="btn-lesson1-vow" onclick="selectLesson1Lens('vow')">Iblis’s Four-Front Vow</button>
+          </div>
+        </div>
+        <div class="step-stage-box" id="lesson1-lens-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER III -->
+    <section id="chapter-3" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter III · Lesson Two: Knowledge &amp; Companionship</span>
+          <h2 class="section-heading">The Gift of Naming All Things — And the Creation of Eve (Hawa)</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-3" onclick="toggleChapterComplete(3)">Mark Chapter Studied</button>
+      </div>
+
+      <div class="chapter-layout">
+        <div>
+          <p class="prose">
+            Having witnessed the clash between good (the angels) and evil (Iblis), Adam next discovered the secret of his own honor: knowledge. Allah taught him “all the names of everything”—the natures, properties, and uses of stars, birds, and trees—and implanted in him a love of learning and a desire to pass knowledge to his descendants. When Allah presented those creations to the angels, they humbly confessed: “Glory be to You, we have no knowledge except what You have taught us.” Adam then informed the angels of their names, demonstrating both his capacity to master the earth and Allah’s knowledge of what the angels had wondered and what Iblis had concealed.
+          </p>
+          <p class="prose">
+            Yet even surrounded by angels—who were continuously occupied with worship—Adam felt lonely in Paradise. One day while he slept, Allah created Eve (<em>Hawa</em>) from his shortest left rib and clothed her in flesh. When he awoke and saw her gazing tenderly at him, the angels tested his knowledge by asking her name. He answered “Eve”—meaning a living thing—because she had been created from him, a living being, so that he might find tranquility in her.
+          </p>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <figure class="scripture-quote">
+            <blockquote>
+              “It is He Who has created you from a single person (Adam) and then He created from him his wife (Eve), in order that he might enjoy the pleasure of living with her.”
+            </blockquote>
+            <figcaption>Qur’an · Chapter 7:189 (See also 4:1)</figcaption>
+          </figure>
+          <div class="washi-card">
+            <span class="label">Prophetic Counsel · Sahih al-Bukhari</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem;">
+              Abu Hurairah narrated that Prophet Muhammad (peace be upon him) advised: “O Muslims! I advise you to be gentle with women, for they are created from a rib, and the most crooked portion of the rib is its upper part. If you try to straighten it, it will break and if you leave it, it will remain crooked, so I urge you to take care of the women.”
+            </p>
+          </div>
+          <div class="washi-card">
+            <span class="label">Progeny’s Richness &amp; Diversity</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem;">
+              When Allah showed Adam his future offspring, Adam noticed some were rich and some poor, some of fine form and others not, and wished Allah had made them equal. Allah replied: “I love being thanked.” Among his descendants, Adam beheld the prophets shining like lamps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER IV -->
+    <section id="chapter-4" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter IV · Lesson Three: Deception, Repentance &amp; Descent</span>
+          <h2 class="section-heading">Why Leaving Paradise Was a Dignified Descent — Not an Accident</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-4" onclick="toggleChapterComplete(4)">Mark Chapter Studied</button>
+      </div>
+
+      <p class="prose">
+        Allah invited Adam and Eve to dwell in Paradise and enjoy everything freely, forbidding only one tree. Over the years, Iblis exploited human forgetfulness and longing, whispering persistently and swearing by Allah that he was a sincere well-wisher, claiming the tree would make them angels or immortals. When they ate of it, their garments of light vanished and their nakedness became manifest, so they covered themselves with leaves of Paradise. Unlike the Old Testament account of a serpent tempting Eve alone, the Qur’an places responsibility on both and highlights their immediate, sincere remorse: “Our Lord! We have wronged ourselves. If You forgive us not, and bestow not upon us Your Mercy, we shall certainly be of the losers.”
+      </p>
+
+      <div class="chapter-layout-balanced">
+        <!-- Interactive Explorer A: Paradise & Descent Traditions -->
+        <div class="interactive-panel">
+          <div>
+            <span class="label">Scholarly Traditions Explorer</span>
+            <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">Where Was Paradise &amp; Where Did They Descend?</h3>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" aria-pressed="true" id="btn-loc-paradise" onclick="selectLocationTab('paradise')">5 Views on Paradise</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" id="btn-loc-earth" onclick="selectLocationTab('earth')">Earthly Descent Sites</button>
+          </div>
+          <div id="location-explorer-content"></div>
+        </div>
+
+        <!-- Interactive Explorer B: Adam & Moses + Free Will Commentary -->
+        <div class="interactive-panel">
+          <div>
+            <span class="label">Hadith Dialogue &amp; Theology</span>
+            <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">The Encounter Between Adam and Moses (PBUT)</h3>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" aria-pressed="true" id="btn-moses-hadith" onclick="selectMosesTab('hadith')">The Hadith Debate</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" id="btn-moses-commentary" onclick="selectMosesTab('commentary')">Foreknowledge vs. Free Will</button>
+          </div>
+          <div class="step-stage-box" id="moses-content" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <details class="folio-details">
+        <summary>Why Adam’s Descent Was Purposeful Vicegerency (Key Commentary)</summary>
+        <p class="prose">
+          The source clarifies a widespread misconception: mankind does not live on earth merely because Adam slipped. Before creating Adam, Allah declared to the angels, “I shall make a vicegerent on the earth”—not in Paradise. Adam’s descent was therefore dignified and purposeful. By experiencing Iblis’s deception firsthand, seeking forgiveness, and receiving guidance from Allah, Adam learned his third foundational lesson: that Satan is humanity’s open enemy, and the path back to Paradise lies strictly in obedience to Allah and sincere repentance.
+        </p>
+      </details>
+    </section>
+
+    <!-- CHAPTER V -->
+    <section id="chapter-5" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter V · The Divided Human Heart</span>
+          <h2 class="section-heading">Cain, Abel, the First Death, and the Raven’s Lesson in Dignity</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-5" onclick="toggleChapterComplete(5)">Mark Chapter Studied</button>
+      </div>
+
+      <p class="prose">
+        On earth, Adam toiled for food, shelter, and protection from wild beasts while contending continually with Satan. Joy arrived with two sets of twins: Cain (<em>Qabil</em>) and his twin sister, followed by Abel (<em>Habil</em>) and his twin sister. Under Allah’s early law to multiply humanity, each brother was instructed to marry the twin sister of the other. Cain rebelled because his own twin sister was more beautiful. To resolve the dispute, Adam instructed them to offer a sacrifice—whereupon fire descended and accepted Abel’s sincere offering while leaving Cain’s untouched.
+      </p>
+
+      <div class="kiln-table-wrap">
+        <table class="kiln-table" aria-label="Comparison of Cain and Abel">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Abel (Habil)</th>
+              <th>Cain (Qabil)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Livelihood</strong></td>
+              <td>Shepherd who raised cattle</td>
+              <td>Farmer who tilled the land</td>
+            </tr>
+            <tr>
+              <td><strong>Sacrifice Offered</strong></td>
+              <td>His best camel / a fat lamb, offered with piety</td>
+              <td>A bundle of his worst grain, offered insincerely</td>
+            </tr>
+            <tr>
+              <td><strong>Response to Conflict</strong></td>
+              <td>Refused to raise his hand in violence: “Verily Allah accepts only from those who are Al-Muttaqeen (the pious)”</td>
+              <td>Consumed by envy and arrogance; struck and killed his brother with a stone or piece of iron</td>
+            </tr>
+            <tr>
+              <td><strong>Moral Significance</strong></td>
+              <td>Embodies compassion, submission to Allah’s will, and moral courage</td>
+              <td>Illustrates humanity’s divided nature when greed and self-satisfaction override conscience</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chapter-layout">
+        <div class="washi-card">
+          <span class="label">The First Burial · Qur’an 5:31</span>
+          <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">How Allah Taught Humanity to Honor the Dead</h3>
+          <p style="margin: var(--space-sm) 0 0;">
+            After killing Abel, Cain wandered carrying his brother’s corpse on his back, weighed down by guilt and the stench of decay. In mercy—and to show that dignity remains even in death—Allah sent two ravens that fought until one killed the other. The living raven scratched a hole in the ground with its beak and claws and covered the dead bird with sand. Overcome with shame, Cain cried, “Woe unto me! Am I not even able to be as this raven?” and buried Abel.
+          </p>
+        </div>
+
+        <div class="washi-card" style="border-left: var(--rule-moss-left);">
+          <span class="label">Commentary · Harnessing the Baser Self</span>
+          <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">Why Cain’s Rebellion Matters</h3>
+          <p style="margin: var(--space-sm) 0 0;">
+            Though human nature is created pure, it carries a potential dichotomy—capable of nobility or of greed, envy, and destructiveness. The path to goodness lies in harnessing the inner enemy (the baser self) through self-restraint and moderation. When Adam asked where Abel was and Cain insolently replied he was not his brother’s keeper, Adam understood his loss and grieved deeply—losing one son to death and the other to Satan’s temptation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER VI -->
+    <section id="chapter-6" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Chapter VI · Legacy, Death &amp; Succession</span>
+          <h2 class="section-heading">Adam’s Dying Bequest — And the Prophetic Chain Through Seth to Idris</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-complete-6" onclick="toggleChapterComplete(6)">Mark Chapter Studied</button>
+      </div>
+
+      <p class="prose">
+        For the rest of his life, Adam served as a prophet to his children and grandchildren, warning them against Iblis through his own experience in Paradise and Cain’s tragedy. As his death approached, he longed for the fruits of Paradise. When his children went searching, they met angels carrying his shroud and embalming materials, who sent them back saying their father’s time had come. Seeing the angels, Eve tried to hide behind Adam, who gently told her: “I came before you; do not go between me and the angels of my Lord.”
+      </p>
+      <p class="prose">
+        Before closing his eyes, Adam reassured his children that Allah would never abandon humanity on earth, but would send prophets differing in names, traits, and miracles—yet completely united in one call: to worship Allah alone. Recognizing the Angel of Death among the angels, Adam’s heart smiled peacefully. The angels took his soul, embalmed and wrapped him, dug his grave, prayed over him, and laid him to rest, telling his descendants: “O Children of Adam, this is your tradition at the time of death.”
+      </p>
+
+      <div class="interactive-panel">
+        <div>
+          <span class="label">Interactive Prophetic &amp; Historical Lineage</span>
+          <h3 style="font-size: 1.2rem; margin-top: var(--space-xs);">Select a Generation to Inspect Its Recorded Legacy</h3>
+        </div>
+        <div class="lineage-chain" role="tablist" aria-label="Lineage from Adam to Idris">
+          <button type="button" class="lineage-node is-selected" role="tab" aria-selected="true" onclick="selectLineage(0)" data-lineage="0">Adam</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(1)" data-lineage="1">Seth (Shiith)</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(2)" data-lineage="2">Anoush</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(3)" data-lineage="3">Qinan</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(4)" data-lineage="4">Mahlabeel</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(5)" data-lineage="5">Yard</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" role="tab" aria-selected="false" onclick="selectLineage(6)" data-lineage="6">Khonoukh (Idris)</button>
+        </div>
+        <div class="step-stage-box" id="lineage-detail-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MASTERY STUDIO -->
+    <section id="mastery-studio" class="chapter-section reveal">
+      <div class="chapter-head">
+        <div class="chapter-head-text">
+          <span class="label">Active Recall &amp; Concept Mastery</span>
+          <h2 class="section-heading">Test Your Understanding of Prophet Adam’s Story and Lessons</h2>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">Export Study Notes</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="resetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="chapter-layout">
+        <!-- Interactive Quiz -->
+        <div class="interactive-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <span class="label" id="quiz-counter">Question 1 of 8</span>
+              <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Source Mastery Check</h3>
+            </div>
+            <span class="tag" id="quiz-score-badge">Score: 0 / 8</span>
+          </div>
+
+          <div class="step-stage-box" id="quiz-stage" aria-live="polite"></div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="btn-quiz-prev" onclick="navigateQuiz(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="navigateQuiz(1)">Next Question</button>
+          </div>
+        </div>
+
+        <!-- Concept Recall Flashcards -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="label">Key Terms &amp; Lessons Recall</span>
+            <h3 style="font-size: 1.25rem; margin-top: var(--space-xs);">Reveal and Mark Core Concepts Mastered</h3>
+          </div>
+          <div class="flashcard-grid" id="flashcard-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="folio-footer">
+      <div>
+        <span class="label">Primary Sources Grounding This Folio</span>
+        <p style="margin: var(--space-xs) 0 0; max-width: 65ch;">
+          Qur’anic Chapters 2:30–39, 3:59, 4:1, 5:27–31, 7:11–27, 7:172–174, 7:189, 15:28–35, 17:62, 20:115–127, 21:37, 30:30, 33:7, 38:71–85, and 55; Hadith from Sahih al-Bukhari (narrated by Abu Hurairah, Abi Musa al-Sha’arai, and Abu Dhar); and classical scholarly narrations from the provided Prophet Adam study source.
+        </p>
+      </div>
+      <div style="text-align: left;">
+        <span class="label">Session Persistence</span>
+        <p style="margin: var(--space-xs) 0 0;" id="persistence-status">Ready · Progress saved automatically</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CREATION_STEPS = [
+      {
+        code: `01 · Announcement`,
+        title: `Informing the Angels of Earthly Vicegerency`,
+        text: `Allah revealed to the angels: “Verily, I am going to place mankind generations after generations on earth.” The angels asked why He would place beings who would cause mischief and shed blood while they glorified Him. Traditions (Ibn Qatadah and Abdullah Ibn Umar) explain that jinn had lived on earth for roughly 2,000 years before Adam, shed blood, and were driven to the depths of the seas by angels.`,
+        insight: `Core Takeaway: Allah did not seek the angels’ permission—He declared His decree and replied, “I know that which you do not know,” setting the stage for humanity’s distinct moral and intellectual purpose.`,
+        source: `Qur’an 2:30 · Ibn Qatadah & Ibn Umar narrations`
+      },
+      {
+        code: `02 · Gathering the Clay`,
+        title: `Three Messengers & Multicolored Earth`,
+        text: `Allah sent Gabriel and then Michael to gather clay from the earth, yet both returned empty-handed after the earth sought refuge in Allah against being diminished. Finally, the Angel of Death was sent; when the earth sought refuge, he declared he also sought refuge in Allah from failing His command. He mixed white, red, and black clay from diverse places across the earth.`,
+        insight: `Core Takeaway: Because Adam’s clay came from different lands, his descendants span white, red, black, and yellow complexions as well as a spectrum of good and evil, ease and sorrow.`,
+        source: `Abi Musa al-Sha’arai (Sahih al-Bukhari) · Ibn Mas’ud narrations`
+      },
+      {
+        code: `03 · Forty Years of Pottery`,
+        title: `Shaped Into Sounding Clay`,
+        text: `Allah soaked the dust until it became sticky mud, fashioned Adam’s noble human form with His own hands, and left the hollow clay figure for forty years until it became sounding clay like pottery. Angels passed by in awe and fear, and Iblis felt fear most—walking past, buffeting the clay, and remarking, “You have been created for a great purpose.”`,
+        insight: `Core Takeaway: Adam’s physical form was crafted deliberately before his spiritual animation, signaling his unique rank among creation.`,
+        source: `Qur’an 38:71–72 & 55 · Abu Hurairah (Sahih al-Bukhari)`
+      },
+      {
+        code: `04 · Breathing the Spirit`,
+        title: `Gratitude, Mercy, and Human Haste`,
+        text: `When Allah breathed His spirit into Adam, it first reached his head and nose, causing him to sneeze. The angels prompted him to say “All praise belongs to Allah,” and Allah replied, “Your Lord has granted you mercy.” As the spirit reached his eyes, he gazed at Paradise’s fruits; reaching his abdomen, he felt hunger and jumped hurriedly before it reached his legs.`,
+        insight: `Core Takeaway: This moment gave rise to the Qur’anic observation, “Man is created of haste” (21:37), showing human eagerness as an innate trait to be disciplined.`,
+        source: `Qur’an 21:37 & 15:31–32 · Sahih al-Bukhari`
+      },
+      {
+        code: `05 · The Islamic Greeting`,
+        title: `Peace Upon Adam and His Offspring`,
+        text: `Allah instructed Adam to go to a group of angels and listen to their reply. When Adam greeted them, they responded: “Peace be upon you and the mercy and blessings of Allah.” Allah then told Adam: “O Adam! This is your greeting and that of your offspring.”`,
+        insight: `Core Takeaway: The greeting of peace (salam) was established at the very dawn of human consciousness as the shared salutation of Adam’s family.`,
+        source: `Abu Hurairah · Sahih al-Bukhari`
+      },
+      {
+        code: `06 · The Loins Covenant`,
+        title: `All Humanity Testifies to One Lord`,
+        text: `Allah brought forth Adam’s future offspring from his loins and made them testify to themselves: “Am I not your Lord?” They replied: “Yes! We testify.” Raised up to view them, Adam saw rich and poor, varied forms, and prophets shining like lamps. When Adam wished his servants had been made equal, Allah answered: “I love being thanked.”`,
+        insight: `Core Takeaway: Pure monotheism (Fitrah) is woven into human origin so none can claim unawareness on the Day of Resurrection.`,
+        source: `Qur’an 7:172–174, 30:30, 33:7`
+      }
+    ];
+
+    const LESSON1_LENSES = {
+      freewill: {
+        title: `Absolute Freedom Granted to Commissioned Creatures`,
+        body: `Allah knew in advance that Iblis would refuse to prostrate. He could have annihilated Iblis instantly, turned him back to dust, or stifled the refusal in his mouth. Instead, Allah granted His commissioned creatures complete freedom—even the freedom to deny, disobey, and disagree with His command. Allah’s kingdom neither diminishes when disbelievers reject Him nor expands when believers obey; rather, the disobedient harm only themselves while believers attain grace.`,
+        source: `Source Commentary · Meaning of the Angels’ Prostration`
+      },
+      vow: {
+        title: `Iblis’s Respite and Four-Front Ambush`,
+        body: `Expelled as “Rajim” (accursed outcast), Iblis asked for respite until the Day of Resurrection and received it. He then vowed to sit in wait against mankind on Allah’s Straight Path—approaching them from before them, behind them, from their right, and from their left—boasting that most would not be found thankful. Allah warned that Hell would be filled with Iblis and whoever among mankind chooses to follow him.`,
+        source: `Qur’an 7:14–18 & 17:62`
+      }
+    };
+
+    const LOCATION_DATA = {
+      paradise: [
+        { label: `View 1`, text: `It was the eternal Paradise of refuge located in heaven.` },
+        { label: `View 2`, text: `Others rejected View 1 because Iblis and disobedience could not enter the eternal Paradise of refuge.` },
+        { label: `View 3`, text: `It was a distinct Paradise specifically created by Allah for Adam and Eve.` },
+        { label: `View 4`, text: `It was a garden-paradise situated on an elevated place on earth.` },
+        { label: `View 5 (Endorsed)`, text: `Accept what the Qur’an revealed without disputing the coordinates—the spiritual lesson of what occurred there far outweighs its physical location.` }
+      ],
+      earth: [
+        { label: `Ibn Abbas (via Ibn Abi Hatim)`, text: `Adam descended on the land of Dihna, between Mecca and Taif.` },
+        { label: `Al-Hassan & Ass’ady`, text: `Adam descended in India (carrying the Black Stone and seeds of Paradise that grew into fragrant trees), Eve in Jeddah (Saudi Arabia), Iblis in Bodistiman (Iraq), and the serpent in Ashahan (Iran).` },
+        { label: `Ibn Umar`, text: `Adam descended on Mount As-Safa and Eve on Mount Al-Marwa near the Sacred House in Mecca.` },
+        { label: `Day of Creation & Descent`, text: `Abu Hurairah narrated in Sahih al-Bukhari that Friday is the best day on which the sun has risen: on Friday Adam was created, and on Friday he descended to earth.` }
+      ]
+    };
+
+    const MOSES_DATA = {
+      hadith: {
+        title: `“Adam Outclassed Moses” (Twice Affirmed by the Prophet)`,
+        body: `In Sahih al-Bukhari (narrated by Abu Hurairah and Umar Ibn Al-Khattab), Moses asked Allah to let him see Adam, who had removed himself and humanity from Paradise. Moses asked: “Were you the one in whom Allah breathed His spirit, before whom He bowed His angels, and to whom He taught the names of all things? What made you remove us and yourself from Paradise?” Adam replied: “You are Moses whom Allah selected as His messenger and spoke to directly—why do you blame me for a matter which Allah had predestined and written in my fate before my creation?” Prophet Muhammad (peace be upon him) said twice: “So Adam outclassed Moses.”`,
+        source: `Sahih al-Bukhari`
+      },
+      commentary: {
+        title: `Distinguishing Divine Foreknowledge from Human Free Will`,
+        body: `The source stresses that Adam and mankind were NOT forced to sin. Adam possessed complete free will and bore the real consequence of eating from the forbidden tree by leaving Paradise. At the same time, Allah always knows outcomes before events unfold. His foreknowledge does not negate human choice; rather, He bases His supreme wisdom—populating the earth and establishing human vicegerents—upon the genuine free choices of His creatures, paired with His mercy when they repent.`,
+        source: `Source Commentary · Adam’s Free Will`
+      }
+    };
+
+    const LINEAGE_DATA = [
+      {
+        name: `Prophet Adam (pbuh)`,
+        role: `First Human & First Messenger`,
+        details: `Created from mixed clay on a Friday; taught the names of all things; pardoned after sincere repentance; sent to earth as Allah’s first messenger to warn his progeny against Iblis and call them to pure monotheism. Buried by the angels, establishing the burial tradition for his children.`
+      },
+      {
+        name: `Seth (Shiith)`,
+        role: `Appointed Successor & Prophet`,
+        details: `Before his death, Adam appointed his son Seth as his successor, taught him the hours of the day and night with their appropriate acts of worship, and foretold the coming flood. According to a Sahih al-Bukhari hadith narrated by Abu Dhar, Allah sent down 104 psalms in total—50 of which were revealed to Seth.`
+      },
+      {
+        name: `Anoush`,
+        role: `Successor to Seth`,
+        details: `When Seth’s time of death approached, his son Anoush succeeded him in carrying forward the responsibilities of guidance and leadership among Adam’s expanding descendants.`
+      },
+      {
+        name: `Qinan`,
+        role: `Successor to Anoush`,
+        details: `Succeeded his father Anoush in the patriarchal chain preserving the call to worship Allah alone.`
+      },
+      {
+        name: `Mahlabeel`,
+        role: `Successor & Builder of Cities`,
+        details: `Succeeded his father Qinan. According to Persian traditions noted in the source, Mahlabeel was called the King of the Seven Regions, reigned for forty years, and was the first to cut down trees to construct large forts and cities, including the cities of Babylonia.`
+      },
+      {
+        name: `Yard`,
+        role: `Successor to Mahlabeel`,
+        details: `Took over the duties upon Mahlabeel’s death and later bequeathed those responsibilities to his son.`
+      },
+      {
+        name: `Khonoukh — Prophet Idris (pbuh)`,
+        role: `Prophet & Scholarly Consensus`,
+        details: `Son of Yard, whom the majority of scholars identify as Prophet Idris (peace be upon him), continuing the unbroken prophetic mission of calling humanity to worship Allah alone.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Why did the Angel of Death succeed in gathering clay from the earth after Gabriel and Michael returned empty-handed?`,
+        options: [
+          `He took clay only from Paradise instead of the earth`,
+          `When the earth sought refuge in Allah, he also sought refuge in Allah from returning without carrying out His command`,
+          `He waited forty years until the earth gave permission`,
+          `He was accompanied by Iblis to overcome the earth’s refusal`
+        ],
+        correct: 1,
+        explanation: `Both Gabriel and Michael honored the earth’s plea for refuge, whereas the Angel of Death sought refuge in Allah from disobeying His command and gathered white, red, and black clay from across the earth.`
+      },
+      {
+        question: `According to the hadith of Abi Musa al-Sha’arai in Sahih al-Bukhari, why do Adam’s children have diverse skin colors and temperaments?`,
+        options: [
+          `Because they descended onto different continents after leaving Paradise`,
+          `Because Allah created Adam from a handful of dust taken from different lands`,
+          `Because of the forty years Adam spent in Paradise`,
+          `Because Seth and his brothers settled different regions`
+        ],
+        correct: 1,
+        explanation: `Adam was formed from mixed dust gathered from diverse lands—white, red, black, and yellow—so his children reflect the varied composition, colors, and temperaments of the earth.`
+      },
+      {
+        question: `When the angels prostrated before Adam, what was the meaning of that prostration?`,
+        options: [
+          `Worshipping Adam as an equal partner`,
+          `Seeking Adam’s forgiveness for questioning his creation`,
+          `Showing honor and respect, as prostration of worship belongs to Allah alone`,
+          `Acknowledging that Adam was created from fire`
+        ],
+        correct: 2,
+        explanation: `The source explicitly clarifies that this prostration was to show respect and honor at Allah’s command—it was never worship, which is reserved strictly for Allah.`
+      },
+      {
+        question: `In the source commentary comparing clay and fire, which four qualities belong to clay?`,
+        options: [
+          `Calmness, clemency, perseverance, and growth`,
+          `Haste, heat, radiance, and pride`,
+          `Strength, speed, incineration, and invisibility`,
+          `Silence, heaviness, forgetfulness, and sorrow`
+        ],
+        correct: 0,
+        explanation: `Clay embodies calmness, clemency, perseverance, and growth—whereas fire is marked by heedlessness, insignificance, haste, and incineration.`
+      },
+      {
+        question: `What did Adam’s second major lesson in Paradise center upon?`,
+        options: [
+          `Building shelters and farming wheat`,
+          `Knowledge—knowing the names, properties, and uses of everything`,
+          `Counting the stars to predict the seasons`,
+          `Memorizing the 104 psalms before leaving Paradise`
+        ],
+        correct: 1,
+        explanation: `After learning about free will through Iblis’s refusal, Adam learned his second lesson: that his capacity for knowledge (knowing the names and natures of all things, Qur’an 2:31) was the secret of his honor.`
+      },
+      {
+        question: `Why does the source state that Adam’s descent to earth was a “dignified descent” rather than an accidental fall?`,
+        options: [
+          `Because Adam asked to leave Paradise after 60 years`,
+          `Because Allah had already declared before creating Adam that He would place a vicegerent on the earth`,
+          `Because Paradise was physically located in India`,
+          `Because Eve had never been forbidden from the tree`
+        ],
+        correct: 1,
+        explanation: `Allah initially told the angels, “I shall make a vicegerent on the earth” (2:30). Earthly vicegerency—armed with the lived lesson that Iblis is an enemy and obedience leads back to Paradise—was always part of Allah’s plan.`
+      },
+      {
+        question: `Why did Cain’s sacrifice get rejected while Abel’s was accepted?`,
+        options: [
+          `Cain offered his sacrifice at night instead of Friday`,
+          `Abel offered his best camel/fat lamb sincerely, while Cain offered his worst grain in disobedience and insincerity`,
+          `Cain refused to travel to Mecca with Adam`,
+          `Abel was the older twin brother`
+        ],
+        correct: 1,
+        explanation: `Allah accepts only from the pious (Al-Muttaqeen). Abel sincerely offered his best animal, whereas Cain offered his worst grain while rebelling against Allah’s command.`
+      },
+      {
+        question: `How many psalms were revealed to Adam’s appointed successor Seth (Shiith), according to the hadith narrated by Abu Dhar?`,
+        options: [
+          `10 out of 104`,
+          `40 out of 104`,
+          `50 out of 104`,
+          `70 out of 104`
+        ],
+        correct: 2,
+        explanation: `Prophet Muhammad (peace be upon him) stated in a hadith narrated by Abu Dhar that Allah sent down 104 psalms, of which 50 were sent down to Seth.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        term: `Lesson 1: Free Will`,
+        prompt: `What did Iblis’s unpunished refusal teach Adam immediately after his creation?`,
+        answer: `Allah grants His commissioned creatures absolute freedom—even to disobey—because His dominion neither gains by belief nor loses by denial.`
+      },
+      {
+        id: `fc-2`,
+        term: `Lesson 2: Knowledge`,
+        prompt: `What is the secret of Adam’s honor above the angels?`,
+        answer: `The capacity to learn the names, properties, and uses of everything (Qur’an 2:31), uniting faith in the Creator with worldly stewardship.`
+      },
+      {
+        id: `fc-3`,
+        term: `Lesson 3: Enmity & Repentance`,
+        prompt: `What practical lesson did the forbidden tree and descent cement?`,
+        answer: `That Iblis is humanity’s sworn enemy, disobedience brings distress, and the way back to Paradise is sincere repentance and submission to Allah.`
+      },
+      {
+        id: `fc-4`,
+        term: `Hawa (Eve)`,
+        prompt: `Why was Eve given her name and created from Adam’s shortest left rib?`,
+        answer: `“Hawa” signifies living things because she was created from a living being (Adam), so he would find tranquility and companionship in her (Qur’an 7:189).`
+      },
+      {
+        id: `fc-5`,
+        term: `Al-Muttaqeen`,
+        prompt: `What principle did Abel state before his murder?`,
+        answer: `“Verily Allah accepts only from those who are Al-Muttaqeen (the pious)”—sincere devotion, not mere outward ritual, earns Allah’s acceptance (Qur’an 5:27).`
+      },
+      {
+        id: `fc-6`,
+        term: `Adam’s Final Bequest`,
+        prompt: `What united all the future prophets Adam promised his children?`,
+        answer: `Though future prophets would differ in names, traits, and miracles, every single one would be united in one call: to worship Allah alone.`
+      }
+    ];
+
+    let appState = {
+      creationStep: 0,
+      lesson1Lens: 'freewill',
+      locationTab: 'paradise',
+      mosesTab: 'hadith',
+      lineageIndex: 0,
+      completedChapters: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      revealedCards: {},
+      masteredCards: {}
+    };
+
+    async function persistState() {
+      const statusEl = document.getElementById('persistence-status');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Saved · ${appState.completedChapters.length}/6 chapters completed`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Active session (local memory)`;
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.creationStep === 'number') appState.creationStep = saved.creationStep;
+      if (saved.lesson1Lens === 'freewill' || saved.lesson1Lens === 'vow') appState.lesson1Lens = saved.lesson1Lens;
+      if (saved.locationTab === 'paradise' || saved.locationTab === 'earth') appState.locationTab = saved.locationTab;
+      if (saved.mosesTab === 'hadith' || saved.mosesTab === 'commentary') appState.mosesTab = saved.mosesTab;
+      if (typeof saved.lineageIndex === 'number') appState.lineageIndex = saved.lineageIndex;
+      if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+      if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+      if (saved.revealedCards && typeof saved.revealedCards === 'object') appState.revealedCards = saved.revealedCards;
+      if (saved.masteredCards && typeof saved.masteredCards === 'object') appState.masteredCards = saved.masteredCards;
+    }
+
+    function selectCreationStep(index) {
+      if (index < 0 || index >= CREATION_STEPS.length) return;
+      appState.creationStep = index;
+      renderCreationStep();
+      persistState();
+    }
+
+    function renderCreationStep() {
+      const step = CREATION_STEPS[appState.creationStep];
+      const box = document.getElementById('creation-stage-box');
+      if (box && step) {
+        box.innerHTML = `
+          <span class="label">${step.code}</span>
+          <div class="step-title">${step.title}</div>
+          <p style="margin: 0; font-size: 0.96rem;">${step.text}</p>
+          <div class="step-insight">
+            <strong style="color: var(--on-surface);">${step.insight}</strong>
+            <div style="margin-top: var(--space-xs); font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondary);">${step.source}</div>
+          </div>
+        `;
+      }
+      const tabs = document.querySelectorAll('[data-step]');
+      tabs.forEach(function (tab) {
+        const idx = Number(tab.getAttribute('data-step'));
+        const active = idx === appState.creationStep;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const svgGroup = document.getElementById('svg-creation-nodes');
+      if (svgGroup) {
+        const circles = svgGroup.querySelectorAll('circle');
+        circles.forEach(function (circle, idx) {
+          if (idx === appState.creationStep) {
+            circle.setAttribute('fill', 'var(--tertiary)');
+            circle.setAttribute('r', '10');
+            circle.setAttribute('stroke', 'var(--outline)');
+            circle.setAttribute('stroke-width', '1.5');
+          } else if (idx < appState.creationStep) {
+            circle.setAttribute('fill', 'var(--secondary)');
+            circle.setAttribute('r', '8');
+            circle.setAttribute('stroke', 'var(--secondary)');
+          } else {
+            circle.setAttribute('fill', 'var(--surface-container-low)');
+            circle.setAttribute('r', '8');
+            circle.setAttribute('stroke', 'var(--outline)');
+          }
+        });
+      }
+    }
+
+    function selectLesson1Lens(lens) {
+      appState.lesson1Lens = lens;
+      renderLesson1Lens();
+      persistState();
+    }
+
+    function renderLesson1Lens() {
+      const data = LESSON1_LENSES[appState.lesson1Lens] || LESSON1_LENSES.freewill;
+      const box = document.getElementById('lesson1-lens-box');
+      if (box) {
+        box.innerHTML = `
+          <div class="step-title">${data.title}</div>
+          <p style="margin: 0; font-size: 0.96rem;">${data.body}</p>
+          <span class="label" style="margin-top: var(--space-xs);">${data.source}</span>
+        `;
+      }
+      const btnFree = document.getElementById('btn-lesson1-freewill');
+      const btnVow = document.getElementById('btn-lesson1-vow');
+      if (btnFree) btnFree.setAttribute('aria-pressed', appState.lesson1Lens === 'freewill' ? 'true' : 'false');
+      if (btnVow) btnVow.setAttribute('aria-pressed', appState.lesson1Lens === 'vow' ? 'true' : 'false');
+    }
+
+    function selectLocationTab(tab) {
+      appState.locationTab = tab;
+      renderLocationExplorer();
+      persistState();
+    }
+
+    function renderLocationExplorer() {
+      const items = LOCATION_DATA[appState.locationTab] || LOCATION_DATA.paradise;
+      const container = document.getElementById('location-explorer-content');
+      if (container) {
+        const listHtml = items.map(function (item) {
+          return `
+            <div class="step-stage-box" style="padding: var(--space-md);">
+              <span class="label">${item.label}</span>
+              <p style="margin: 0; font-size: 0.94rem;">${item.text}</p>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML = `<div style="display: grid; gap: var(--space-sm);">${listHtml}</div>`;
+      }
+      const btnP = document.getElementById('btn-loc-paradise');
+      const btnE = document.getElementById('btn-loc-earth');
+      if (btnP) btnP.setAttribute('aria-pressed', appState.locationTab === 'paradise' ? 'true' : 'false');
+      if (btnE) btnE.setAttribute('aria-pressed', appState.locationTab === 'earth' ? 'true' : 'false');
+    }
+
+    function selectMosesTab(tab) {
+      appState.mosesTab = tab;
+      renderMosesExplorer();
+      persistState();
+    }
+
+    function renderMosesExplorer() {
+      const data = MOSES_DATA[appState.mosesTab] || MOSES_DATA.hadith;
+      const box = document.getElementById('moses-content');
+      if (box) {
+        box.innerHTML = `
+          <div class="step-title">${data.title}</div>
+          <p style="margin: 0; font-size: 0.95rem;">${data.body}</p>
+          <span class="label" style="margin-top: var(--space-xs);">${data.source}</span>
+        `;
+      }
+      const btnH = document.getElementById('btn-moses-hadith');
+      const btnC = document.getElementById('btn-moses-commentary');
+      if (btnH) btnH.setAttribute('aria-pressed', appState.mosesTab === 'hadith' ? 'true' : 'false');
+      if (btnC) btnC.setAttribute('aria-pressed', appState.mosesTab === 'commentary' ? 'true' : 'false');
+    }
+
+    function selectLineage(index) {
+      if (index < 0 || index >= LINEAGE_DATA.length) return;
+      appState.lineageIndex = index;
+      renderLineage();
+      persistState();
+    }
+
+    function renderLineage() {
+      const node = LINEAGE_DATA[appState.lineageIndex];
+      const box = document.getElementById('lineage-detail-box');
+      if (box && node) {
+        box.innerHTML = `
+          <span class="label">Generation ${appState.lineageIndex + 1} of ${LINEAGE_DATA.length} · ${node.role}</span>
+          <div class="step-title">${node.name}</div>
+          <p style="margin: 0; font-size: 0.96rem;">${node.details}</p>
+        `;
+      }
+      const btns = document.querySelectorAll('[data-lineage]');
+      btns.forEach(function (btn) {
+        const idx = Number(btn.getAttribute('data-lineage'));
+        const selected = idx === appState.lineageIndex;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+    }
+
+    function toggleChapterComplete(chapterNum) {
+      const idx = appState.completedChapters.indexOf(chapterNum);
+      if (idx === -1) {
+        appState.completedChapters.push(chapterNum);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderProgress();
+      persistState();
+    }
+
+    function renderProgress() {
+      const total = 6;
+      const doneCount = appState.completedChapters.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const metricEl = document.getElementById('metric-mastery');
+      if (metricEl) metricEl.textContent = `${doneCount} / ${total}`;
+
+      const pctLabel = document.getElementById('overall-progress-label');
+      if (pctLabel) pctLabel.textContent = `${pct}% completed`;
+
+      const bar = document.getElementById('overall-progress-bar');
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+      const fill = document.getElementById('overall-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+
+      for (let i = 1; i <= total; i++) {
+        const isDone = appState.completedChapters.indexOf(i) !== -1;
+        const btn = document.getElementById(`btn-complete-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-completed', isDone);
+          btn.textContent = isDone ? `Studied ✓` : `Mark Chapter Studied`;
+        }
+        const statusEl = document.getElementById(`status-ch-${i}`);
+        if (statusEl) {
+          statusEl.textContent = isDone ? `Studied` : `Unread`;
+        }
+        const linkEl = document.querySelector(`[data-chapter-link="${i}"]`);
+        if (linkEl) {
+          linkEl.classList.toggle('is-done', isDone);
+        }
+      }
+
+      const quizNote = document.getElementById('metric-quiz-note');
+      if (quizNote) {
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        const correctCount = computeQuizScore();
+        quizNote.textContent = answeredCount > 0
+          ? `Quiz: ${correctCount}/${QUIZ_QUESTIONS.length} correct (${answeredCount} answered)`
+          : `Chapters marked complete · Quiz ready`;
+      }
+    }
+
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function answerQuiz(optionIndex) {
+      const qIdx = appState.quizIndex;
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = optionIndex;
+      renderQuiz();
+      renderProgress();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const stage = document.getElementById('quiz-stage');
+      const counter = document.getElementById('quiz-counter');
+      const badge = document.getElementById('quiz-score-badge');
+      const btnPrev = document.getElementById('btn-quiz-prev');
+      const btnNext = document.getElementById('btn-quiz-next');
+
+      if (counter) counter.textContent = `Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (badge) badge.textContent = `Score: ${computeQuizScore()} / ${QUIZ_QUESTIONS.length}`;
+      if (btnPrev) btnPrev.disabled = qIdx === 0;
+      if (btnNext) {
+        btnNext.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+        btnNext.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `End of Quiz` : `Next Question`;
+      }
+
+      if (!stage || !q) return;
+      const chosen = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof chosen === 'number';
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const optionsHtml = q.options.map(function (opt, idx) {
+        let cls = `quiz-option`;
+        if (hasAnswered) {
+          if (idx === q.correct) cls += ` is-correct`;
+          else if (idx === chosen) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" onclick="answerQuiz(${idx})" ${hasAnswered ? 'disabled' : ''}>
+            <span style="font-family: var(--font-label); font-weight: 500; color: var(--secondary);">${letters[idx]}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isCorrect = chosen === q.correct;
+        feedbackHtml = `
+          <div class="step-insight">
+            <span class="label" style="color: ${isCorrect ? 'var(--positive)' : 'var(--error)'};">
+              ${isCorrect ? `Correct Answer` : `Incorrect — Review Source`}
+            </span>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface);">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="step-title" style="font-size: 1.15rem;">${q.question}</div>
+        <div class="quiz-options-list">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function toggleFlashcardReveal(cardId) {
+      appState.revealedCards[cardId] = !appState.revealedCards[cardId];
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcardMastered(cardId) {
+      appState.masteredCards[cardId] = !appState.masteredCards[cardId];
+      renderFlashcards();
+      persistState();
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcard-grid');
+      if (!grid) return;
+
+      grid.innerHTML = FLASHCARDS.map(function (card) {
+        const revealed = Boolean(appState.revealedCards[card.id]);
+        const mastered = Boolean(appState.masteredCards[card.id]);
+        return `
+          <article class="flashcard ${mastered ? 'is-mastered' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="label">${mastered ? `Mastered` : `Concept Card`}</span>
+            </div>
+            <div class="flashcard-term">${card.term}</div>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">${card.prompt}</p>
+            ${revealed ? `<div class="flashcard-answer">${card.answer}</div>` : ``}
+            <div class="flashcard-actions">
+              <button type="button" class="btn btn-secondary" onclick="toggleFlashcardReveal('${card.id}')">
+                ${revealed ? `Hide Answer` : `Reveal Answer`}
+              </button>
+              <button type="button" class="btn btn-complete ${mastered ? 'is-completed' : ''}" onclick="toggleFlashcardMastered('${card.id}')">
+                ${mastered ? `Mastered ✓` : `Mark Mastered`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Progress`;
+      }
+      appState = {
+        creationStep: 0,
+        lesson1Lens: 'freewill',
+        locationTab: 'paradise',
+        mosesTab: 'hadith',
+        lineageIndex: 0,
+        completedChapters: [],
+        quizIndex: 0,
+        quizAnswers: {},
+        revealedCards: {},
+        masteredCards: {}
+      };
+      renderAll();
+      persistState();
+    }
+
+    function exportStudySummary() {
+      const score = computeQuizScore();
+      const lines = [
+        `PROPHET ADAM — STUDY FOLIO SUMMARY`,
+        `===================================`,
+        `Chapters Studied: ${appState.completedChapters.length} / 6`,
+        `Quiz Score: ${score} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `THREE FOUNDATIONAL LESSONS IN PARADISE:`,
+        `1. Absolute Free Will: Allah did not annihilate Iblis for refusing to prostrate; commissioned beings possess true moral choice.`,
+        `2. Knowledge & Stewardship: Allah taught Adam the names, natures, and uses of everything (Qur'an 2:31), honoring human intellect and faith.`,
+        `3. Purposeful Descent & Repentance: Leaving Paradise fulfilled Allah's original plan to place a vicegerent on earth (2:30), teaching that Iblis is an open enemy and repentance restores grace (7:23).`,
+        ``,
+        `EARTHLY LESSONS & LEGACY:`,
+        `- Cain & Abel (Qur'an 5:27-31): Sincere devotion (Al-Muttaqeen) vs. envy; the two ravens teaching human dignity in burial.`,
+        `- Succession: Seth (Shiith) received 50 of 104 psalms -> Anoush -> Qinan -> Mahlabeel -> Yard -> Khonoukh (Idris).`,
+        `- Final Bequest: Every prophet shares one central call — to worship Allah alone.`
+      ];
+      const textContent = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'prophet-adam-study-summary.txt'
+        });
+      }
+    }
+
+    function renderAll() {
+      renderCreationStep();
+      renderLesson1Lens();
+      renderLocationExplorer();
+      renderMosesExplorer();
+      renderLineage();
+      renderProgress();
+      renderQuiz();
+      renderFlashcards();
+    }
+
+    function initScrollReveals() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with initial default state
+      }
+      renderAll();
+      initScrollReveals();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

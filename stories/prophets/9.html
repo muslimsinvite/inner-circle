@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Isaac’s Legacy: Sons, Strife, and Succession — Interactive Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Semantic */
+      --positive: #3b5938;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 2px solid var(--secondary);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.8vw, 4.125rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .display {
+      font-size: var(--display-size);
+      line-height: 1.1;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      font-weight: 500;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 60ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .label-moss {
+      color: var(--secondary);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Header / Title block */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .title-kicker {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      color: var(--secondary);
+    }
+
+    /* Defining treatment 1: Vertical cinnabar seal stamp */
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      user-select: none;
+      line-height: 1.2;
+      justify-self: end;
+    }
+
+    /* Study Progress Bar & Quick Jump Strip */
+    .study-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .mastery-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    /* Defining treatment 2: Washi-stone panel with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section Structure */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-armed {
+      background: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Interactive Genealogy Explorer */
+    .genealogy-wrap {
+      container-type: inline-size;
+    }
+
+    .genealogy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node {
+      cursor: pointer;
+    }
+
+    .svg-node rect {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-node:hover rect {
+      fill: var(--surface-container-high);
+    }
+
+    .person-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .person-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .person-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .person-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .dossier-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Comparison Table & Tradition Filter */
+    .tradition-table-wrap {
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+
+    .kiln-table tr.row-hidden {
+      display: none;
+    }
+
+    .source-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .source-badge.badge-people {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--background);
+    }
+
+    /* Stage Stepper & Chronology SVG */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-btn {
+      text-align: left;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .stage-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+
+    .stage-btn .stage-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .stage-btn[aria-pressed="true"] .stage-num {
+      color: var(--tertiary);
+    }
+
+    .stage-btn .stage-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .chronology-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Spiritual Lessons Cards */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .lesson-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lesson-card.is-mastered {
+      border-left-color: var(--secondary);
+      background: var(--surface-container);
+    }
+
+    .lesson-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .note-field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .note-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      resize: vertical;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--outline);
+    }
+
+    /* Mastery Quiz */
+    .quiz-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-option.opt-selected {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .quiz-option.opt-correct {
+      border-color: var(--secondary);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+
+    .quiz-option.opt-wrong {
+      border-color: var(--tertiary);
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 1.5rem;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-moss);
+      background: var(--background);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-feedback.is-incorrect {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-lg);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Container and mobile breakpoints */
+    @container (max-width: 680px) {
+      .genealogy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .split-layout,
+      .genealogy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #9: Prophet Ishaq — Isaac (AS) (Covenant &amp; Lineage) — Glad tidings to Ibrahim and Sarah, the birth of twins Esau and Jacob, family strife and reconciliation in Hebron, and the continuation of prophetic lineage. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/9.html">
+  <meta property="og:title" content="Stories of the Prophets #9: Prophet Ishaq — Isaac (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #9: Prophet Ishaq — Isaac (AS) (Covenant &amp; Lineage) — Glad tidings to Ibrahim and Sarah, the birth of twins Esau and Jacob, family strife and reconciliation in Hebron, and the continuation of prophetic lineage. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/9.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #9 — Prophet Ishaq — Isaac (AS)","description":"Interactive study companion for Stories of the Prophets #9: Prophet Ishaq — Isaac (AS) (Covenant & Lineage) — Glad tidings to Ibrahim and Sarah, the birth of twins Esau and Jacob, family strife and reconciliation in Hebron, and the continuation of prophetic lineage. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/9.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p9';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-9.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (9/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="8.html" title="Prophet Ismail (AS)">&#8592; #8</a>
+    <a class="mi-sb-btn" href="10.html" title="Prophet Yaqub — Jacob (AS)">#10 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <span class="label title-kicker">Chapter 9 Study Guide · Prophet Ishaq</span>
+        <h1 class="display">Isaac’s Legacy: Sons, Strife, and Succession</h1>
+        <p class="subhead-moss">
+          From Abraham’s search for a faithful bride in Haran to the twin rivalry of Esau and Jacob, prophetic succession, and final reconciliation in Hebron.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">CH. 09 · ISHAQ</div>
+    </header>
+
+    <!-- Study Navigation & Progress -->
+    <nav class="study-bar" aria-label="Chapter sections">
+      <div class="jump-nav">
+        <a class="jump-link" href="#sec-lineage">01 Lineage</a>
+        <a class="jump-link" href="#sec-traditions">02 Sources</a>
+        <a class="jump-link" href="#sec-strife">03 Strife &amp; Chronology</a>
+        <a class="jump-link" href="#sec-lessons">04 Lessons</a>
+        <a class="jump-link" href="#sec-mastery">05 Mastery Check</a>
+      </div>
+      <div class="mastery-summary" id="mastery-summary" aria-live="polite">
+        Lessons reviewed: 0/5 · Quiz: 0/6
+      </div>
+    </nav>
+
+    <!-- Key Figures Strip -->
+    <section aria-label="Key historical figures and milestones">
+      <div class="kpi-grid">
+        <div class="washi-card">
+          <div class="label">Age at Marriage</div>
+          <div class="value">40 Years</div>
+          <div class="note">Isaac wed Rebekah Bint Bethuel during Abraham’s lifetime (People of the Book).</div>
+        </div>
+        <div class="washi-card">
+          <div class="label">Abraham’s Lifespan</div>
+          <div class="value">175 Years</div>
+          <div class="note">Abraham Al Khalil died in Canaan, buried in the cave he had purchased.</div>
+        </div>
+        <div class="washi-card">
+          <div class="label">Isaac’s Lifespan</div>
+          <div class="value">180 Years</div>
+          <div class="note">Both Esau and Jacob united in Hebron to lay their father beside Abraham.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Marriage Covenant & Genealogy -->
+    <section id="sec-lineage" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="label label-moss">Part I · Kinship &amp; Covenant</span>
+        <h2 class="section-title">Abraham safeguarded Isaac’s household by seeking a bride from Haran rather than Canaan</h2>
+      </div>
+
+      <p>
+        Although the Quran does not record biographical details of Prophet Ishaq’s life, reliable Quranic commentators explain that as Abraham felt his earthly life drawing to a close, he wished to see his son Isaac settled in marriage. Determined that Isaac should not marry into the pagan Canaanite tribes around them, Abraham dispatched a trustworthy servant on a journey to Haran in Iraq.
+      </p>
+      <p>
+        There, the servant’s choice fell upon <strong>Rebekah Bint Bethuel, Ibn Nahor</strong>—granddaughter of Abraham’s own brother, Nahor. Through this union, the monotheistic heritage of Abraham’s household continued, eventually giving rise to twin sons whose divergent paths would shape generations: <strong>Esau (Al-Eis)</strong> and <strong>Jacob (Yaqub)</strong>.
+      </p>
+
+      <!-- Interactive Genealogy Explorer -->
+      <div class="genealogy-wrap">
+        <div class="genealogy-grid">
+          <div class="diagram-panel">
+            <div class="label" style="margin-bottom: var(--space-sm);">Interactive Family Map — Select a Figure</div>
+            <svg class="diagram-svg" viewBox="0 0 540 310" role="img" aria-label="Interactive genealogy schematic from Abraham and Nahor through Isaac and Rebekah to Esau and Jacob">
+              <!-- Connector Lines -->
+              <g stroke="var(--outline)" stroke-width="1.25" fill="none">
+                <!-- Abraham to Isaac -->
+                <path d="M 140 66 L 140 132" />
+                <!-- Nahor to Bethuel to Rebekah -->
+                <path d="M 380 66 L 380 86" />
+                <path d="M 380 120 L 380 132" />
+                <!-- Brotherhood link Abraham -- Nahor -->
+                <line x1="205" y1="45" x2="315" y2="45" stroke-dasharray="4 4" stroke="var(--secondary)" />
+                <!-- Marriage union Isaac -- Rebekah -->
+                <line x1="205" y1="154" x2="315" y2="154" stroke-width="1.5" />
+                <circle cx="260" cy="154" r="4" fill="var(--tertiary)" stroke="none" />
+                <!-- Descent to Twins -->
+                <path d="M 260 158 L 260 202" />
+                <path d="M 140 202 L 380 202" />
+                <path d="M 140 202 L 140 226" />
+                <path d="M 380 202 L 380 226" />
+              </g>
+
+              <!-- Label: Brothers -->
+              <text x="260" y="37" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">BROTHERS</text>
+              <text x="260" y="143" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">MARRIAGE</text>
+              <text x="260" y="194" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">TWINS AFTER PRAYER</text>
+
+              <!-- Node: Abraham -->
+              <g class="svg-node" data-person="abraham" tabindex="0" role="button" aria-label="Inspect Abraham Al Khalil" onclick="selectPerson('abraham')" onkeydown="handleNodeKey(event, 'abraham')">
+                <rect id="node-rect-abraham" x="65" y="22" width="150" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="140" y="42" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Abraham</text>
+                <text x="140" y="57" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">AL KHALIL · 175 YRS</text>
+              </g>
+
+              <!-- Node: Nahor -->
+              <g class="svg-node" data-person="nahor" tabindex="0" role="button" aria-label="Inspect Nahor and Bethuel in Haran" onclick="selectPerson('nahor')" onkeydown="handleNodeKey(event, 'nahor')">
+                <rect id="node-rect-nahor" x="305" y="22" width="150" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="380" y="42" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Nahor</text>
+                <text x="380" y="57" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">HARAN IN IRAQ</text>
+              </g>
+
+              <!-- Static intermediary: Bethuel -->
+              <rect x="320" y="86" width="120" height="34" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="380" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Bethuel (Ibn Nahor)</text>
+
+              <!-- Node: Isaac -->
+              <g class="svg-node" data-person="isaac" tabindex="0" role="button" aria-label="Inspect Prophet Ishaq (Isaac)" onclick="selectPerson('isaac')" onkeydown="handleNodeKey(event, 'isaac')">
+                <rect id="node-rect-isaac" x="65" y="132" width="150" height="44" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="140" y="152" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Isaac (Ishaq)</text>
+                <text x="140" y="167" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">180 YRS · HEBRON</text>
+              </g>
+
+              <!-- Node: Rebekah -->
+              <g class="svg-node" data-person="rebekah" tabindex="0" role="button" aria-label="Inspect Rebekah Bint Bethuel" onclick="selectPerson('rebekah')" onkeydown="handleNodeKey(event, 'rebekah')">
+                <rect id="node-rect-rebekah" x="305" y="132" width="150" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="380" y="152" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Rebekah</text>
+                <text x="380" y="167" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">BINT BETHUEL</text>
+              </g>
+
+              <!-- Node: Esau -->
+              <g class="svg-node" data-person="esau" tabindex="0" role="button" aria-label="Inspect Esau (Al-Eis)" onclick="selectPerson('esau')" onkeydown="handleNodeKey(event, 'esau')">
+                <rect id="node-rect-esau" x="60" y="226" width="160" height="52" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="140" y="248" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Esau (Al-Eis)</text>
+                <text x="140" y="264" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">FIRSTBORN · FATHER OF RUM</text>
+              </g>
+
+              <!-- Node: Jacob -->
+              <g class="svg-node" data-person="jacob" tabindex="0" role="button" aria-label="Inspect Jacob (Yaqub / Israel)" onclick="selectPerson('jacob')" onkeydown="handleNodeKey(event, 'jacob')">
+                <rect id="node-rect-jacob" x="300" y="226" width="160" height="52" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="380" y="248" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Jacob (Yaqub)</text>
+                <text x="380" y="264" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">ISRAEL · PROPHETHOOD</text>
+              </g>
+            </svg>
+
+            <div class="person-pill-row" role="group" aria-label="Select family member">
+              <button type="button" class="person-btn" id="btn-person-abraham" aria-pressed="false" onclick="selectPerson('abraham')">Abraham</button>
+              <button type="button" class="person-btn" id="btn-person-nahor" aria-pressed="false" onclick="selectPerson('nahor')">Nahor</button>
+              <button type="button" class="person-btn" id="btn-person-isaac" aria-pressed="true" onclick="selectPerson('isaac')">Isaac</button>
+              <button type="button" class="person-btn" id="btn-person-rebekah" aria-pressed="false" onclick="selectPerson('rebekah')">Rebekah</button>
+              <button type="button" class="person-btn" id="btn-person-esau" aria-pressed="false" onclick="selectPerson('esau')">Esau</button>
+              <button type="button" class="person-btn" id="btn-person-jacob" aria-pressed="false" onclick="selectPerson('jacob')">Jacob</button>
+            </div>
+          </div>
+
+          <aside class="dossier-panel washi-card" id="person-dossier" aria-live="polite">
+            <div class="label label-moss" id="dossier-kicker">Prophetic Patriarch · Second Generation</div>
+            <h3 class="section-title" id="dossier-name" style="font-size: 1.75rem;">Prophet Ishaq (Isaac)</h3>
+            <div class="tag-row" id="dossier-tags">
+              <span class="tag">Married at 40</span>
+              <span class="tag">Died at 180</span>
+              <span class="tag">Hebron</span>
+            </div>
+            <p id="dossier-summary">
+              Son of Abraham Al Khalil. When Rebekah was sterile, Isaac prayed to Allah, and she conceived twin boys, Esau and Jacob. He favoured Jacob, who also received prophethood. After falling ill, Isaac died at 180 and was buried beside Abraham in the cave at Hebron.
+            </p>
+            <div class="muted-note" id="dossier-source">
+              Sources: Quranic Commentators, People of the Book, and Isaac’s Death account.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Tradition Comparison -->
+    <section id="sec-traditions" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="label label-moss">Part II · Historiography &amp; Sources</span>
+        <h2 class="section-title">Commentators and the People of the Book illuminate different facets of the same family story</h2>
+      </div>
+
+      <p>
+        Chapter 9 explicitly distinguishes what the Quran leaves unspoken from the details preserved by <strong>reliable Quranic commentators</strong> and the <strong>People of the Book</strong>. Filtering the evidence below reveals how the two accounts complement one another without contradiction.
+      </p>
+
+      <div class="button-row" role="group" aria-label="Filter source traditions">
+        <button type="button" class="btn btn-secondary btn-tab" id="filter-all" aria-pressed="true" onclick="filterTraditions('all')">All Details (6)</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="filter-commentators" aria-pressed="false" onclick="filterTraditions('commentators')">Quranic Commentators</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="filter-book" aria-pressed="false" onclick="filterTraditions('book')">People of the Book</button>
+        <button type="button" class="btn btn-secondary btn-tab" id="filter-both" aria-pressed="false" onclick="filterTraditions('both')">Closing Account</button>
+      </div>
+
+      <div class="tradition-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>Narrative Element</th>
+              <th>Source Lens</th>
+              <th>Recorded Detail in Chapter 9</th>
+            </tr>
+          </thead>
+          <tbody id="tradition-tbody">
+            <tr data-tradition="commentators">
+              <td><strong>Rejection of Canaanite Marriage</strong></td>
+              <td><span class="source-badge">Commentators</span></td>
+              <td>Abraham did not want Isaac to marry pagan Canaanites, so he sent a trustworthy servant to Haran in Iraq to select Rebekah Bint Bethuel, Ibn Nahor.</td>
+            </tr>
+            <tr data-tradition="book">
+              <td><strong>Age &amp; Timing of Marriage</strong></td>
+              <td><span class="source-badge badge-people">People of the Book</span></td>
+              <td>Isaac was forty years old when he married Rebekah Bint Bethuel, while his father Abraham was still alive.</td>
+            </tr>
+            <tr data-tradition="book">
+              <td><strong>Sterility &amp; Answered Prayer</strong></td>
+              <td><span class="source-badge badge-people">People of the Book</span></td>
+              <td>Rebekah was sterile; Isaac prayed to Allah, after which she conceived and gave birth to twin boys.</td>
+            </tr>
+            <tr data-tradition="book">
+              <td><strong>Names &amp; Nations of the Twins</strong></td>
+              <td><span class="source-badge badge-people">People of the Book</span></td>
+              <td>The firstborn was Esau (called <em>Al-Eis</em> by the Arabs), father of Rum. The second was Jacob (<em>Yaqub</em>), meaning Israel—belonging to the people of Israel.</td>
+            </tr>
+            <tr data-tradition="commentators">
+              <td><strong>Root of Fraternal Strife</strong></td>
+              <td><span class="source-badge">Commentators</span></td>
+              <td>In manhood, Esau resented that Jacob was favoured by his father Isaac and chosen by Allah with prophethood, escalating to a threat to kill him.</td>
+            </tr>
+            <tr data-tradition="both">
+              <td><strong>Return, Death, and Burial</strong></td>
+              <td><span class="source-badge">Isaac’s Death</span></td>
+              <td>Jacob returned to settle with Isaac in Hebron (Canaan). Isaac died at 180; Esau and Jacob buried him with Abraham (who died at 175) in the cave Abraham bought.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Familial Dynamics, Blessing, and Chronology -->
+    <section id="sec-strife" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="label label-moss">Part III · Favour, Strife, and Succession</span>
+        <h2 class="section-title">The blessing of prophethood split the brothers in youth—yet shared grief reunited them in Hebron</h2>
+      </div>
+
+      <p>
+        In Chapter 9, succession is not merely an earthly inheritance—it centers on <strong>paternal favour and divine prophethood</strong>. As twins, Esau was born first and became the ancestor of Rum, while Jacob was born second yet carried the spiritual mantle of prophethood and the name <em>Israel</em>. Step through the five turning points below to see how spiritual selection tested every member of the family.
+      </p>
+
+      <div class="stepper-layout">
+        <div class="stage-tabs" role="group" aria-label="Narrative stages">
+          <button type="button" class="stage-btn" id="stage-btn-0" aria-pressed="true" onclick="selectStage(0)">
+            <span class="stage-num">STAGE 01</span>
+            <span class="stage-name">Covenant Marriage</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-1" aria-pressed="false" onclick="selectStage(1)">
+            <span class="stage-num">STAGE 02</span>
+            <span class="stage-name">Prayer &amp; Twin Birth</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-2" aria-pressed="false" onclick="selectStage(2)">
+            <span class="stage-num">STAGE 03</span>
+            <span class="stage-name">Envy Over Blessing</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-3" aria-pressed="false" onclick="selectStage(3)">
+            <span class="stage-num">STAGE 04</span>
+            <span class="stage-name">Flight &amp; Return</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-4" aria-pressed="false" onclick="selectStage(4)">
+            <span class="stage-num">STAGE 05</span>
+            <span class="stage-name">Burial in Hebron</span>
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <div class="washi-card" id="stage-detail-card" aria-live="polite">
+            <div class="label label-moss" id="stage-kicker">Stage 01 · Abraham’s Final Care</div>
+            <h3 class="section-title" id="stage-title" style="font-size: 1.5rem; margin: var(--space-xs) 0 var(--space-sm);">Protecting Faith Through Marriage</h3>
+            <p id="stage-body">
+              Sensing his own life nearing its end, Abraham prioritized his son’s spiritual environment over local alliances. Rather than allowing Isaac to marry into pagan Canaanite society, he entrusted a loyal servant to bring Rebekah from his brother Nahor’s family in Haran, Iraq. Isaac was forty years old when the marriage took place during Abraham’s lifetime.
+            </p>
+            <div class="muted-note" id="stage-dynamic">
+              <strong>Familial Dynamic:</strong> Elder foresight establishing a monotheistic household before generational transition.
+            </div>
+            <div class="button-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary" id="stage-prev-btn" onclick="stepStage(-1)" disabled>Previous</button>
+              <button type="button" class="btn btn-primary" id="stage-next-btn" onclick="stepStage(1)">Next Stage</button>
+            </div>
+          </div>
+
+          <div class="chronology-box">
+            <div class="label" style="margin-bottom: var(--space-sm);">Proportional Lifespan &amp; Succession Timeline</div>
+            <svg viewBox="0 0 460 190" class="diagram-svg" role="img" aria-label="Comparison of Abraham's 175-year lifespan and Isaac's 180-year lifespan with marriage at age 40">
+              <!-- Baseline grid -->
+              <line x1="30" y1="150" x2="430" y2="150" stroke="var(--outline)" stroke-width="1" />
+              <line x1="30" y1="30" x2="30" y2="150" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="230" y1="30" x2="230" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="430" y1="30" x2="430" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Axis Ticks -->
+              <text x="30" y="168" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">0 YRS</text>
+              <text x="230" y="168" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">90 YRS</text>
+              <text x="430" y="168" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">180 YRS</text>
+
+              <!-- Abraham bar: 175/180 * 400 = 388.9 -->
+              <text x="30" y="42" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">ABRAHAM AL KHALIL — 175 YEARS</text>
+              <rect x="30" y="50" width="389" height="16" fill="var(--data-4)" />
+              <circle cx="419" cy="58" r="4" fill="var(--outline)" />
+
+              <!-- Isaac bar: 180/180 * 400 = 400 -->
+              <text x="30" y="96" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)">PROPHET ISHAQ (ISAAC) — 180 YEARS</text>
+              <rect x="30" y="104" width="400" height="16" fill="var(--data-1)" />
+
+              <!-- Marker: Marriage at 40 => 30 + (40/180)*400 = 118.9 -->
+              <line x1="119" y1="98" x2="119" y2="136" stroke="var(--tertiary)" stroke-width="2" />
+              <circle cx="119" cy="112" r="4" fill="var(--tertiary)" />
+              <text x="125" y="136" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">MARRIED REBEKAH (AGE 40)</text>
+
+              <!-- Marker: Death at 180 -->
+              <circle cx="430" cy="112" r="4" fill="var(--tertiary)" />
+              <text x="424" y="96" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">BURIED AT HEBRON</text>
+            </svg>
+            <p class="muted-note" style="margin-top: var(--space-sm);">
+              Note: Bars illustrate total recorded lifespans (175 vs. 180 years) and Isaac’s marriage milestone at age 40 during his father’s lifetime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Spiritual Lessons -->
+    <section id="sec-lessons" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="label label-moss">Part IV · Spiritual Reflection</span>
+        <h2 class="section-title">Five enduring spiritual lessons drawn directly from Chapter 9</h2>
+      </div>
+
+      <p>
+        Review each spiritual principle below, mark it once mastered, and optionally record your own reflection note. Your notes and progress are preserved automatically across sessions.
+      </p>
+
+      <div class="lessons-grid" id="lessons-container"></div>
+    </section>
+
+    <!-- Section 5: Mastery Check -->
+    <section id="sec-mastery" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="label label-moss">Part V · Mastery Assessment</span>
+        <h2 class="section-title">Verify your command of Isaac’s legacy, sources, and lessons</h2>
+      </div>
+
+      <div class="quiz-container" id="quiz-container"></div>
+
+      <div class="washi-card" id="quiz-score-banner" aria-live="polite">
+        <div class="label">Assessment Summary</div>
+        <div class="value" id="quiz-score-value">0 / 6 Answered</div>
+        <div class="note" id="quiz-score-note">Select an option in each question above to receive immediate source-grounded feedback.</div>
+      </div>
+    </section>
+
+    <!-- Footer & Study Tools -->
+    <footer class="source-footer">
+      <div>
+        <div class="label">Source Attribution</div>
+        <p class="muted-note" style="margin-top: var(--space-xs);">
+          Grounded entirely in Chapter 9, “Isaac’s Legacy: Sons, Strife, and Succession” (Prophet Ishaq: Quranic Commentators, People of the Book, and Isaac’s Death).
+        </p>
+      </div>
+      <div class="button-row">
+        <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">Export Study Notes</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetClick(this)">Reset Study Progress</button>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PEOPLE_DATA = {
+      abraham: {
+        kicker: `Patriarch · Father of Isaac`,
+        name: `Abraham Al Khalil`,
+        tags: [`Died at 175`, `Canaan`, `Cave in Hebron`],
+        summary: `Feeling his life drawing to a close, Abraham refused to let Isaac marry among the pagan Canaanites and sent a trustworthy servant to Haran in Iraq to secure a faithful bride. He purchased a cave in Hebron, Canaan, and died at the age of one hundred seventy-five.`,
+        source: `Sources: Quranic Commentators & Isaac’s Death account.`
+      },
+      nahor: {
+        kicker: `Extended Kin · Haran, Iraq`,
+        name: `Nahor & Bethuel`,
+        tags: [`Abraham’s Brother`, `Haran in Iraq`, `Monotheistic Kin`],
+        summary: `Nahor was the brother of Abraham residing in Haran in Iraq. His son Bethuel was the father of Rebekah, making Rebekah’s household the faithful kinship line chosen by Abraham’s servant over the surrounding pagan Canaanites.`,
+        source: `Source: Quranic Commentators.`
+      },
+      isaac: {
+        kicker: `Prophetic Patriarch · Second Generation`,
+        name: `Prophet Ishaq (Isaac)`,
+        tags: [`Married at 40`, `Died at 180`, `Hebron`],
+        summary: `Son of Abraham Al Khalil. When Rebekah was sterile, Isaac prayed to Allah and she conceived twin boys, Esau and Jacob. He favoured Jacob, who also received prophethood. After falling ill, Isaac died at 180 and was buried beside Abraham in the cave at Hebron.`,
+        source: `Sources: Quranic Commentators, People of the Book & Isaac’s Death.`
+      },
+      rebekah: {
+        kicker: `Matriarch · Chosen from Haran`,
+        name: `Rebekah Bint Bethuel`,
+        tags: [`Bint Bethuel Ibn Nahor`, `Initially Sterile`, `Mother of Twins`],
+        summary: `Chosen by Abraham’s trustworthy servant in Haran, Iraq, she married Isaac when he was forty during Abraham’s lifetime. Though initially sterile, Isaac prayed to Allah for her, and she conceived and gave birth to twin sons: Esau and Jacob.`,
+        source: `Sources: Quranic Commentators & People of the Book.`
+      },
+      esau: {
+        kicker: `Firstborn Twin · Al-Eis`,
+        name: `Esau (Al-Eis)`,
+        tags: [`Firstborn`, `Father of Rum`, `Reconciled at Burial`],
+        summary: `The firstborn twin son of Isaac and Rebekah, known among the Arabs as Al-Eis, who became the father of Rum. In manhood, he bitterly resented that Jacob was favoured by their father and chosen by Allah with prophethood, even threatening Jacob’s life—yet later stood beside Jacob to bury Isaac in Hebron.`,
+        source: `Sources: Quranic Commentators, People of the Book & Isaac’s Death.`
+      },
+      jacob: {
+        kicker: `Second-Born Twin · Prophet Yaqub`,
+        name: `Jacob (Yaqub / Israel)`,
+        tags: [`Prophethood`, `Name Means Israel`, `Settled in Hebron`],
+        summary: `The second twin son, whose name means Israel (belonging to the people of Israel). Favoured by Isaac and blessed by Allah with prophethood, he fled the country when Esau threatened to kill him. He later returned to settle with Isaac in Hebron and joined Esau in burying their father beside Abraham.`,
+        source: `Sources: Quranic Commentators, People of the Book & Isaac’s Death.`
+      }
+    };
+
+    const STAGES_DATA = [
+      {
+        kicker: `Stage 01 · Abraham’s Final Care`,
+        title: `Protecting Faith Through Marriage`,
+        body: `Sensing his own life nearing its end, Abraham prioritized his son’s spiritual environment over local alliances. Rather than allowing Isaac to marry into pagan Canaanite society, he entrusted a loyal servant to bring Rebekah from his brother Nahor’s family in Haran, Iraq. Isaac was forty years old when the marriage took place during Abraham’s lifetime.`,
+        dynamic: `Elder foresight establishing a monotheistic household before generational transition.`
+      },
+      {
+        kicker: `Stage 02 · Supplication & Twin Birth`,
+        title: `Prayer Breaking Barrenness`,
+        body: `According to the People of the Book, Rebekah was sterile after her marriage to Isaac. Rather than despairing, Isaac turned directly in prayer to Allah, and she became pregnant with twins. The firstborn was named Esau (Al-Eis), later father of Rum; the second was named Jacob (Yaqub), meaning Israel.`,
+        dynamic: `Spiritual dependence on Allah rather than human despair; twinship setting the stage for future testing.`
+      },
+      {
+        kicker: `Stage 03 · Blessing & Resentment`,
+        title: `Prophetic Favour and Fraternal Envy`,
+        body: `As the twins grew into manhood, ill feelings took root between them. Commentators note that Esau resented Jacob for two intertwined reasons: Jacob was favoured by their father Isaac, and Jacob was chosen by Allah with prophethood. What began as jealousy hardened into murderous intent, as Esau threatened to kill his brother.`,
+        dynamic: `Resentment of divine and paternal blessing turning brotherhood into existential threat.`
+      },
+      {
+        kicker: `Stage 04 · Exile & Return`,
+        title: `Prudent Flight and Eventual Return to Hebron`,
+        body: `Fearing for his life, Jacob fled the country rather than engaging in fratricidal conflict. In time, the long separation gave way to return: Jacob came back to his father Isaac and settled with him in the village of Hebron in the land of Canaan, the very place where Abraham had lived.`,
+        dynamic: `Preserving life through patience and distance, allowing space for peaceful return.`
+      },
+      {
+        kicker: `Stage 05 · Death & Shared Duty`,
+        title: `Two Brothers United at Isaac’s Grave`,
+        body: `Isaac fell ill and died at the age of one hundred eighty years. In a quiet closing act of reconciliation, both Esau and Jacob came together to bury their father beside Abraham Al Khalil—who had died at one hundred seventy-five—inside the cave Abraham had purchased in Hebron.`,
+        dynamic: `Shared filial reverence healing past division at the resting place of the patriarchs.`
+      }
+    ];
+
+    const LESSONS_DATA = [
+      {
+        id: `lesson-1`,
+        kicker: `Lesson 01 · Faith Over Assimilation`,
+        title: `Guard the Spiritual Foundations of the Home`,
+        body: `Abraham refused to let Isaac marry among the pagan Canaanites, sending a trusted servant all the way to Haran in Iraq. Choosing partners and companions rooted in shared faith protects future generations.`
+      },
+      {
+        id: `lesson-2`,
+        kicker: `Lesson 02 · Reliance on Allah`,
+        title: `Meet Hardship and Barrenness with Supplication`,
+        body: `When Rebekah was sterile, Isaac prayed to Allah—and the prayer was answered with twin sons. Every family blessing begins in humility and sincere prayer.`
+      },
+      {
+        id: `lesson-3`,
+        kicker: `Lesson 03 · Danger of Envy`,
+        title: `Do Not Let Jealousy Over Another’s Blessing Corrupt Kinship`,
+        body: `Esau’s hatred grew because he could not accept that Jacob was favoured by Isaac and chosen by Allah with prophethood. Envy against divine selection turns brothers into enemies.`
+      },
+      {
+        id: `lesson-4`,
+        kicker: `Lesson 04 · Wisdom Under Threat`,
+        title: `Step Away from Violence to Preserve Life and Peace`,
+        body: `When Esau threatened to kill him, Jacob fled the country. Leaving a hostile situation is not cowardice; it preserves life until the time is right to return.`
+      },
+      {
+        id: `lesson-5`,
+        kicker: `Lesson 05 · Reconciliation in Duty`,
+        title: `Honor Parents and Mend Strife Before It Is Too Late`,
+        body: `Jacob returned to settle with Isaac in Hebron, and at Isaac’s death at 180, both Esau and Jacob stood side by side to bury him with Abraham Al Khalil.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `Why did Abraham send a trustworthy servant to Haran in Iraq to find a bride for Isaac?`,
+        options: [
+          `To expand Abraham’s trade routes across Mesopotamia`,
+          `Because Abraham did not want Isaac to marry one of the pagan Canaanites`,
+          `Because Isaac had already settled permanently in Iraq`,
+          `To negotiate peace with the people of Rum`
+        ],
+        correct: 1,
+        explanation: `Reliable Quranic commentators record that Abraham did not want Isaac to marry one of the Canaanites, who were pagans, so he sent a trustworthy servant to Haran in Iraq, where Rebekah Bint Bethuel, Ibn Nahor was chosen.`
+      },
+      {
+        id: `q2`,
+        question: `According to the People of the Book, how old was Isaac when he married Rebekah, and what prayer preceded the birth of their twins?`,
+        options: [
+          `He was 30; Abraham prayed for rain during a famine`,
+          `He was 40; Isaac prayed to Allah because Rebekah was sterile`,
+          `He was 60; Rebekah prayed while travelling from Haran`,
+          `He was 75; both twins prayed after Abraham’s death`
+        ],
+        correct: 1,
+        explanation: `The People of the Book state that Isaac married Rebekah at age forty during Abraham’s lifetime, and because she was sterile, Isaac prayed to Allah and she became pregnant with twin boys.`
+      },
+      {
+        id: `q3`,
+        question: `Which pairing accurately matches the twin sons’ names and descriptions in Chapter 9?`,
+        options: [
+          `Esau (firstborn, Al-Eis, father of Rum) and Jacob (second-born, Yaqub, meaning Israel)`,
+          `Jacob (firstborn, father of Rum) and Esau (second-born, meaning Israel)`,
+          `Bethuel (firstborn, Al-Eis) and Nahor (second-born, Yaqub)`,
+          `Esau (second-born, chosen for prophethood) and Jacob (firstborn, Al-Eis)`
+        ],
+        correct: 0,
+        explanation: `The first twin was Esau (called Al-Eis by the Arabs), who became the father of Rum; the second twin was Jacob (Yaqub), which means Israel (belonging to the people of Israel).`
+      },
+      {
+        id: `q4`,
+        question: `According to Quranic commentators, what caused the severe ill feelings between Esau and Jacob in manhood?`,
+        options: [
+          `A dispute over the ownership of a well in Hebron`,
+          `Esau disliked that Jacob was favoured by his father and by Allah with prophethood`,
+          `Jacob refused to travel to Haran for his father`,
+          `Esau wanted to move to Canaan while Jacob preferred Iraq`
+        ],
+        correct: 1,
+        explanation: `Commentators note that Esau disliked the fact that Jacob was favoured by Isaac and by Allah with prophethood, escalating until Esau threatened to kill Jacob and Jacob fled.`
+      },
+      {
+        id: `q5`,
+        question: `Where did Jacob return to settle with Isaac, and how old were Isaac and Abraham at their deaths?`,
+        options: [
+          `Haran; Isaac died at 175 and Abraham died at 180`,
+          `Hebron in Canaan; Isaac died at 180 and Abraham died at 175`,
+          `Jerusalem; both died at 180`,
+          `Iraq; Isaac died at 140 and Abraham died at 175`
+        ],
+        correct: 1,
+        explanation: `Jacob came back to Isaac and settled in the village of Hebron in Canaan. Isaac fell ill and died at 180, while Abraham Al Khalil died at 175.`
+      },
+      {
+        id: `q6`,
+        question: `How does Chapter 9 conclude the relationship between Esau and Jacob?`,
+        options: [
+          `Esau refused to attend Isaac’s funeral`,
+          `Jacob fled a second time before Isaac passed away`,
+          `Both sons Esau and Jacob buried Isaac alongside Abraham in the cave he had bought`,
+          `Isaac was buried separately from Abraham outside Canaan`
+        ],
+        correct: 2,
+        explanation: `Isaac’s two sons, Esau and Jacob, united in Hebron to bury their father with his father Abraham Al Khalil in the cave Abraham had purchased.`
+      }
+    ];
+
+    let appState = {
+      selectedPerson: `isaac`,
+      traditionFilter: `all`,
+      currentStage: 0,
+      masteredLessons: {},
+      lessonNotes: {},
+      quizAnswers: {}
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function restoreState(saved) {
+      if (saved.selectedPerson && PEOPLE_DATA[saved.selectedPerson]) {
+        appState.selectedPerson = saved.selectedPerson;
+      }
+      if (saved.traditionFilter) {
+        appState.traditionFilter = saved.traditionFilter;
+      }
+      if (typeof saved.currentStage === `number` && saved.currentStage >= 0 && saved.currentStage < STAGES_DATA.length) {
+        appState.currentStage = saved.currentStage;
+      }
+      if (saved.masteredLessons && typeof saved.masteredLessons === `object`) {
+        appState.masteredLessons = saved.masteredLessons;
+      }
+      if (saved.lessonNotes && typeof saved.lessonNotes === `object`) {
+        appState.lessonNotes = saved.lessonNotes;
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    function selectPerson(personId) {
+      if (!PEOPLE_DATA[personId]) return;
+      appState.selectedPerson = personId;
+      renderPersonDossier();
+      saveState();
+    }
+
+    function handleNodeKey(evt, personId) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectPerson(personId);
+      }
+    }
+
+    function renderPersonDossier() {
+      const id = appState.selectedPerson;
+      const data = PEOPLE_DATA[id];
+      if (!data) return;
+
+      const kickerEl = document.getElementById(`dossier-kicker`);
+      const nameEl = document.getElementById(`dossier-name`);
+      const tagsEl = document.getElementById(`dossier-tags`);
+      const summaryEl = document.getElementById(`dossier-summary`);
+      const sourceEl = document.getElementById(`dossier-source`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (nameEl) nameEl.textContent = data.name;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (sourceEl) sourceEl.textContent = data.source;
+
+      if (tagsEl) {
+        tagsEl.innerHTML = data.tags.map(function(t) {
+          return `<span class="tag">${t}</span>`;
+        }).join(``);
+      }
+
+      const keys = Object.keys(PEOPLE_DATA);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`btn-person-${k}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, k === id ? `true` : `false`);
+        }
+        const rect = document.getElementById(`node-rect-${k}`);
+        if (rect) {
+          rect.setAttribute(`fill`, k === id ? `var(--surface-container)` : `var(--background)`);
+          rect.setAttribute(`stroke`, k === id ? `var(--tertiary)` : `var(--outline)`);
+          rect.setAttribute(`stroke-width`, k === id ? `2.25` : `1.5`);
+        }
+      }
+    }
+
+    function filterTraditions(mode) {
+      appState.traditionFilter = mode;
+      renderTraditionFilter();
+      saveState();
+    }
+
+    function renderTraditionFilter() {
+      const mode = appState.traditionFilter;
+      const btnMap = {
+        all: `filter-all`,
+        commentators: `filter-commentators`,
+        book: `filter-book`,
+        both: `filter-both`
+      };
+      const modes = Object.keys(btnMap);
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const btn = document.getElementById(btnMap[m]);
+        if (btn) btn.setAttribute(`aria-pressed`, m === mode ? `true` : `false`);
+      }
+
+      const tbody = document.getElementById(`tradition-tbody`);
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll(`tr`);
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const rowTradition = row.getAttribute(`data-tradition`);
+        if (mode === `all` || rowTradition === mode) {
+          row.classList.remove(`row-hidden`);
+        } else {
+          row.classList.add(`row-hidden`);
+        }
+      }
+    }
+
+    function selectStage(index) {
+      if (index < 0 || index >= STAGES_DATA.length) return;
+      appState.currentStage = index;
+      renderStage();
+      saveState();
+    }
+
+    function stepStage(delta) {
+      const next = appState.currentStage + delta;
+      if (next >= 0 && next < STAGES_DATA.length) {
+        selectStage(next);
+      }
+    }
+
+    function renderStage() {
+      const idx = appState.currentStage;
+      const stage = STAGES_DATA[idx];
+      if (!stage) return;
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const bodyEl = document.getElementById(`stage-body`);
+      const dynEl = document.getElementById(`stage-dynamic`);
+      const prevBtn = document.getElementById(`stage-prev-btn`);
+      const nextBtn = document.getElementById(`stage-next-btn`);
+
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (bodyEl) bodyEl.textContent = stage.body;
+      if (dynEl) dynEl.innerHTML = `<strong>Familial Dynamic:</strong> ${stage.dynamic}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === STAGES_DATA.length - 1;
+
+      for (let i = 0; i < STAGES_DATA.length; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+    }
+
+    function toggleLesson(lessonId) {
+      appState.masteredLessons[lessonId] = !appState.masteredLessons[lessonId];
+      renderLessons();
+      renderSummary();
+      saveState();
+    }
+
+    function updateLessonNote(lessonId, value) {
+      appState.lessonNotes[lessonId] = value;
+      saveState();
+    }
+
+    function renderLessons() {
+      const container = document.getElementById(`lessons-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < LESSONS_DATA.length; i++) {
+        const lesson = LESSONS_DATA[i];
+        const mastered = Boolean(appState.masteredLessons[lesson.id]);
+        const noteVal = appState.lessonNotes[lesson.id] || ``;
+        const safeNote = noteVal
+          .replace(/&/g, `&amp;`)
+          .replace(/</g, `&lt;`)
+          .replace(/>/g, `&gt;`)
+          .replace(/"/g, `&quot;`);
+
+        html += `
+          <article class="lesson-card ${mastered ? `is-mastered` : ``}">
+            <div class="lesson-head">
+              <div>
+                <div class="label label-moss">${lesson.kicker}</div>
+                <h3 class="lesson-title">${lesson.title}</h3>
+              </div>
+              <button
+                type="button"
+                class="btn ${mastered ? `btn-primary` : `btn-secondary`}"
+                aria-pressed="${mastered ? `true` : `false`}"
+                onclick="toggleLesson('${lesson.id}')"
+              >
+                ${mastered ? `Reviewed` : `Mark Reviewed`}
+              </button>
+            </div>
+            <p>${lesson.body}</p>
+            <div class="note-field-wrap">
+              <label class="label" for="note-${lesson.id}">Personal Reflection Note</label>
+              <textarea
+                id="note-${lesson.id}"
+                class="note-input"
+                rows="2"
+                oninput="updateLessonNote('${lesson.id}', this.value)"
+              >${safeNote}</textarea>
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      renderSummary();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const selected = appState.quizAnswers[q.id];
+        const hasAnswered = typeof selected === `number`;
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (selected === q.correct) correctCount += 1;
+        }
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (j === q.correct) {
+              cls += ` opt-correct`;
+            } else if (j === selected) {
+              cls += ` opt-wrong`;
+            }
+          }
+          optsHtml += `
+            <button
+              type="button"
+              class="${cls}"
+              onclick="answerQuiz('${q.id}', ${j})"
+              aria-pressed="${selected === j ? `true` : `false`}"
+            >
+              <span class="opt-letter">${letters[j]}</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (hasAnswered) {
+          const isRight = selected === q.correct;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isRight ? `` : `is-incorrect`}">
+              <strong>${isRight ? `Correct.` : `Not quite.`}</strong> ${q.explanation}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="quiz-card">
+            <div class="label">Question 0${i + 1} of 0${QUIZ_DATA.length}</div>
+            <h3 style="font-size: 1.2rem; line-height: 1.35;">${q.question}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      const scoreValEl = document.getElementById(`quiz-score-value`);
+      const scoreNoteEl = document.getElementById(`quiz-score-note`);
+      if (scoreValEl) {
+        scoreValEl.textContent = `${correctCount} / ${QUIZ_DATA.length} Correct (${answeredCount} Answered)`;
+      }
+      if (scoreNoteEl) {
+        if (answeredCount === 0) {
+          scoreNoteEl.textContent = `Select an option in each question above to receive immediate source-grounded feedback.`;
+        } else if (answeredCount < QUIZ_DATA.length) {
+          scoreNoteEl.textContent = `Keep going — ${QUIZ_DATA.length - answeredCount} question(s) remaining.`;
+        } else if (correctCount === QUIZ_DATA.length) {
+          scoreNoteEl.textContent = `Complete mastery achieved across all Chapter 9 events, sources, and lessons.`;
+        } else {
+          scoreNoteEl.textContent = `Review any missed items above and re-select answers to reinforce your understanding.`;
+        }
+      }
+    }
+
+    function renderSummary() {
+      const summaryEl = document.getElementById(`mastery-summary`);
+      if (!summaryEl) return;
+
+      let reviewed = 0;
+      for (let i = 0; i < LESSONS_DATA.length; i++) {
+        if (appState.masteredLessons[LESSONS_DATA[i].id]) reviewed += 1;
+      }
+      let correct = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[QUIZ_DATA[i].id] === QUIZ_DATA[i].correct) correct += 1;
+      }
+
+      summaryEl.textContent = `Lessons reviewed: ${reviewed}/${LESSONS_DATA.length} · Quiz: ${correct}/${QUIZ_DATA.length}`;
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Reset Study Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `Reset Study Progress`;
+
+      appState = {
+        selectedPerson: `isaac`,
+        traditionFilter: `all`,
+        currentStage: 0,
+        masteredLessons: {},
+        lessonNotes: {},
+        quizAnswers: {}
+      };
+      renderAll();
+      saveState();
+    }
+
+    function exportStudyNotes() {
+      let lines = [
+        `CHAPTER 9: ISAAC'S LEGACY — STUDY NOTES`,
+        `=======================================`,
+        ``
+      ];
+
+      for (let i = 0; i < LESSONS_DATA.length; i++) {
+        const l = LESSONS_DATA[i];
+        const status = appState.masteredLessons[l.id] ? `[REVIEWED]` : `[PENDING]`;
+        const note = appState.lessonNotes[l.id] ? appState.lessonNotes[l.id].trim() : `(No personal note recorded)`;
+        lines.push(`${status} ${l.title}`);
+        lines.push(`Summary: ${l.body}`);
+        lines.push(`My Note: ${note}`);
+        lines.push(``);
+      }
+
+      let correct = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[QUIZ_DATA[i].id] === QUIZ_DATA[i].correct) correct += 1;
+      }
+      lines.push(`Quiz Score: ${correct} / ${QUIZ_DATA.length}`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-9-isaacs-legacy-notes.txt`
+        });
+      }
+    }
+
+    function renderAll() {
+      renderPersonDossier();
+      renderTraditionFilter();
+      renderStage();
+      renderLessons();
+      renderQuiz();
+      renderSummary();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            restoreState(saved);
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors and proceed with defaults
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

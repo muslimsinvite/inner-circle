@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Prophet Hud and the Destruction of 'Ad — Chapter 4 Study Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --button-border: #c4b29e;
+      --error-container: #fbeaea;
+      --error-border: #dfaaaa;
+      --on-error-container: #7c1919;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --map-sea: #e9e4da;
+      --map-land: #f3e9dc;
+      --map-highlight: #e7cbb8;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Narrative Type Scale (adjusted for Cormorant Garamond's small x-height) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.125rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.625rem);
+      --subhead-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.625rem);
+      --body-size: clamp(1.025rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Hero */
+    .hero {
+      padding-top: var(--space-lg);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      font-family: var(--font-headline);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Brass diamond divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xl) var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad arch metric row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Mastery bar & Jump navigation */
+    .study-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .progress-readout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Badges & Buttons */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--button-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Sections */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+
+    .chapter-section.band {
+      background: var(--surface-container);
+      border: none;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-intro {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Two-column editorial grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Map container */
+    .map-frame {
+      position: relative;
+      background: var(--map-sea);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      min-height: 370px;
+      overflow: hidden;
+    }
+
+    #arabia-map {
+      width: 100%;
+      min-height: 370px;
+      display: block;
+    }
+
+    .map-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .place-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .place-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .place-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .place-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .place-btn-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .place-btn-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lineage Chain */
+    .lineage-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    .lineage-node {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .lineage-node:hover {
+      background: var(--surface-container);
+    }
+
+    .lineage-node[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .lineage-arrow {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .detail-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .data-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-md);
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+
+    /* Debate / Confrontation Explorer */
+    .debate-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .stage-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .stage-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .stage-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .stage-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .dialogue-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .speech-block {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--warm-hairline);
+    }
+
+    .speech-block.hud {
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .speech-block.ad {
+      border-left: 3px solid var(--primary);
+    }
+
+    .speech-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+
+    .speech-block.hud .speech-speaker { color: var(--tertiary); }
+    .speech-block.ad .speech-speaker { color: var(--primary); }
+
+    .quran-quote {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: 0;
+    }
+
+    /* Day of Judgment Logic Stepper */
+    .proof-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .proof-step-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-arch);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .proof-step-btn:hover {
+      background: var(--surface-container-low);
+      transform: translateY(-2px);
+    }
+
+    .proof-step-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    /* Punishment Timeline & Storm Viz */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .timeline-viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .storm-chart-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    #storm-svg {
+      width: 100%;
+      min-height: 220px;
+      display: block;
+    }
+
+    /* Quranic Concordance Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .verse-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .verse-text {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Flashcards & Mastery Lab */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .flashcard-surface {
+      background: var(--background);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 210px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .flashcard-answer {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-feedback.correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error-border);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .footer-note {
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 480px) {
+      .flashcard-surface {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid-equal,
+      .debate-layout,
+      .timeline-viz-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .chapter-section.band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .study-bar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #4: Prophet Hud (AS) &amp; ’Ad (Humility vs. Might) — How the mighty builders of ’Ad between Yemen and Oman rejected Tawheed, mocked the Hereafter, and perished in a seven-night gale while believers were saved. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/4.html">
+  <meta property="og:title" content="Stories of the Prophets #4: Prophet Hud (AS) &amp; ’Ad | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #4: Prophet Hud (AS) &amp; ’Ad (Humility vs. Might) — How the mighty builders of ’Ad between Yemen and Oman rejected Tawheed, mocked the Hereafter, and perished in a seven-night gale while believers were saved. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/4.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #4 — Prophet Hud (AS) & ’Ad","description":"Interactive study companion for Stories of the Prophets #4: Prophet Hud (AS) & ’Ad (Humility vs. Might) — How the mighty builders of ’Ad between Yemen and Oman rejected Tawheed, mocked the Hereafter, and perished in a seven-night gale while believers were saved. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/4.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p4';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-4.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (4/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="3.html" title="Prophet Nuh — Noah (AS)">&#8592; #3</a>
+    <a class="mi-sb-btn" href="5.html" title="Prophet Salih (AS) &amp; Thamud">#5 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- HERO & OVERVIEW -->
+    <header class="hero">
+      <div class="kicker-row">
+        <p class="kicker">Chapter 4 Study Monograph</p>
+        <span class="badge-emerald" id="hero-status-badge">Ready to Explore</span>
+      </div>
+      <h1 class="hero-title">Prophet Hud and the Destruction of <em>'Ad</em></h1>
+      <p class="hero-lede">
+        How a nation renowned for towering architecture and physical strength between Yemen and Oman rejected worship of Allah alone, mocked the Day of Judgment, and perished in a seven-night gale while the believers found peace in Hadramaut.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Overview &amp; Key Coordinates &nbsp; ◆</div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <span class="arch-label">Homeland</span>
+          <span class="arch-value">Al-Ahqaf</span>
+          <span class="arch-caption">Yemen–Oman hills &amp; Valley of Mughiith</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Lineage</span>
+          <span class="arch-value">4th Gen</span>
+          <span class="arch-caption">From Prophet Noah (PBUH) via Sam</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">The Gale</span>
+          <span class="arch-value">7 Nights</span>
+          <span class="arch-caption">And 8 continuous days of fierce wind</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">Study Mastery</span>
+          <span class="arch-value" id="mastery-percent">0%</span>
+          <span class="arch-caption" id="mastery-caption">0 of 16 checkpoints mastered</span>
+        </div>
+      </div>
+
+      <nav class="study-bar" aria-label="Chapter sections">
+        <div class="nav-pills">
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-people')">1. Land &amp; Lineage</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-appeal')">2. Hud's Appeal</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-judgment')">3. Day of Judgment</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-punishment')">4. The Gale</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-mastery')">5. Quran &amp; Mastery</button>
+        </div>
+        <div class="progress-readout">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-bar-fill"></div>
+          </div>
+          <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: THE LAND, ARCHITECTURE & LINEAGE -->
+    <section id="sec-people" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="badge-brass">Section 1 · Setting &amp; Origins</span>
+        <h2 class="section-title">Tower builders of <em>Al-Ahqaf</em>, successors to Noah</h2>
+        <p class="section-intro">
+          The people of 'Ad were no primitive desert wanderers. Physically well built and outstanding among nations in wealth and power, they raised tall buildings with lofty towers across windswept hills between Yemen and Oman—until power bred arrogance and unjust rule.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="map-frame">
+            <svg id="arabia-map" viewBox="0 0 600 370" role="img" aria-label="Vector map of Southern Arabia showing Yemen, Oman, Al-Ahqaf, and Hadramaut"></svg>
+          </div>
+          <p class="map-caption">
+            Boundaries: Natural Earth (public domain). Historical locales are plotted regionally according to Ibn Jarir's report: Al-Ahqaf between Yemen and Oman, Ashar stretching to the sea, and Hadramaut as the believers' refuge.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Explore the Geographic Locales</h3>
+          <p class="prose">Select each locale from the source account to highlight its role in the narrative.</p>
+          <div class="place-list" id="place-list">
+            <button type="button" class="place-btn" data-place="alahqaf" aria-pressed="true" onclick="selectPlace('alahqaf')">
+              <span class="place-btn-title">
+                <span>Al-Ahqaf &amp; Valley of Mughiith</span>
+                <span class="badge-emerald">Homeland</span>
+              </span>
+              <span class="place-btn-desc">Windswept hills in Yemen between Oman and Hadramaut, where 'Ad erected tall buildings with lofty towers.</span>
+            </button>
+            <button type="button" class="place-btn" data-place="ashar" aria-pressed="false" onclick="selectPlace('ashar')">
+              <span class="place-btn-title">
+                <span>Land of Ashar</span>
+                <span class="badge-brass">Coastline</span>
+              </span>
+              <span class="place-btn-desc">Reported by Ibn Jarir as the coastal stretch of 'Ad's territory extending out into the sea.</span>
+            </button>
+            <button type="button" class="place-btn" data-place="hadramaut" aria-pressed="false" onclick="selectPlace('hadramaut')">
+              <span class="place-btn-title">
+                <span>Hadramaut</span>
+                <span class="badge-emerald">Sanctuary</span>
+              </span>
+              <span class="place-btn-desc">Destination to which Prophet Hud (PBUH) and his unharmed followers migrated after the gale, living in peace.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kicker-row">
+          <h3 class="panel-title" style="margin: 0;">Lineage &amp; Early Arabic Tradition (Reported by Ibn Jarir)</h3>
+          <span class="badge-brass">Interactive Tree</span>
+        </div>
+        <p class="prose">
+          Allah sent a noble, resolute, and tolerant prophet from within their own kinship. Click any figure in the genealogy to inspect their connection in Ibn Jarir's report.
+        </p>
+        <div class="lineage-chain" role="group" aria-label="Patrilineal lineage from Noah to Hud">
+          <button type="button" class="lineage-node" data-person="noah" aria-pressed="false" onclick="selectLineage('noah')">Noah (PBUH)</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" data-person="sam" aria-pressed="false" onclick="selectLineage('sam')">Sam</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" data-person="arfakhshand" aria-pressed="false" onclick="selectLineage('arfakhshand')">Arfakhshand / Us</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" data-person="shalikh" aria-pressed="false" onclick="selectLineage('shalikh')">Shalikh / 'Ad</button>
+          <span class="lineage-arrow" aria-hidden="true">→</span>
+          <button type="button" class="lineage-node" data-person="hud" aria-pressed="true" onclick="selectLineage('hud')">Prophet Hud (PBUH)</button>
+        </div>
+        <div class="detail-box" id="lineage-detail">
+          <strong id="lineage-detail-title">Prophet Hud (PBUH) — Ibn Shalikh, Ibn Arfakhshand, Ibn Sam, Ibn Noah</strong>
+          <span id="lineage-detail-body">
+            From the tribe of 'Ad Ibn Us Ibn Sam Ibn Noah, Arabs dwelling in Al-Ahqaf. Some traditions hold that Hud (PBUH) was the first person to speak Arabic, while others ascribe that distinction to Noah (PBUH) or Adam.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE SIN OF SHIRK & HUD'S MORAL APPEAL -->
+    <section id="sec-appeal" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="badge-brass">Section 2 · Theology &amp; Confrontation</span>
+        <h2 class="section-title">'Ad did not deny Allah—they refused to worship Him <em>alone</em></h2>
+        <p class="section-intro">
+          A crucial distinction in the source text: 'Ad were neither ignorant of Allah nor unwilling to worship Him. Their unforgivable sin was associating carved idols alongside Him while unjust rulers silenced opposition.
+        </p>
+      </div>
+
+      <div class="panel" style="padding: 0; overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>The People of 'Ad</th>
+              <th>Prophet Hud's Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Worship &amp; Belief</strong></td>
+              <td>Acknowledged Allah, yet carved and worshipped stone idols alongside Him—the one sin Allah does not forgive.</td>
+              <td>Called carved stones "an insult to the intellect" and demanded exclusive worship of the One Deity.</td>
+            </tr>
+            <tr>
+              <td><strong>Source of Blessings</strong></td>
+              <td>Attributed security to their physical might, lofty towers, and false deities ("We will be saved by our gods").</td>
+              <td>Reminded them Allah created them, provides for them, revives soil with rain, causes death, and made them Noah's successors.</td>
+            </tr>
+            <tr>
+              <td><strong>Motive &amp; Authority</strong></td>
+              <td>Chiefs suspected Hud sought mastery or wealth: "Do you desire to be our master? What payment do you want?"</td>
+              <td>Declared he asked zero payment from them; his reward rests solely with the Creator who sent him.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="debate-layout">
+        <div class="stage-list" role="group" aria-label="Stages of confrontation between Hud and Ad">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true" onclick="selectDebateStage(0)">
+            <span class="stage-num">Stage 1 · Initial Call</span>
+            <strong>Monotheism &amp; Repentance</strong>
+          </button>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false" onclick="selectDebateStage(1)">
+            <span class="stage-num">Stage 2 · Suspicion</span>
+            <strong>Accusations of Greed &amp; Madness</strong>
+          </button>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false" onclick="selectDebateStage(2)">
+            <span class="stage-num">Stage 3 · Historical Warning</span>
+            <strong>Invoking Noah's Flood</strong>
+          </button>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false" onclick="selectDebateStage(3)">
+            <span class="stage-num">Stage 4 · Ultimatum</span>
+            <strong>"Plot Against Me, All of You"</strong>
+          </button>
+        </div>
+
+        <div class="dialogue-card" id="debate-card">
+          <div class="kicker-row" style="margin-bottom: 0;">
+            <span class="badge-emerald" id="debate-ref">Quran Ch 11:50–52</span>
+            <span class="kicker" id="debate-status">Explored</span>
+          </div>
+          <div class="speech-block hud">
+            <div class="speech-speaker">Prophet Hud (PBUH)</div>
+            <p class="prose" id="debate-hud-text"></p>
+          </div>
+          <div class="speech-block ad">
+            <div class="speech-speaker">Chiefs &amp; Disbelievers of 'Ad</div>
+            <p class="prose" id="debate-ad-text"></p>
+          </div>
+          <blockquote class="quran-quote" id="debate-verse-text"></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE DAY OF JUDGMENT & ALLAH'S JUSTICE -->
+    <section id="sec-judgment" class="chapter-section band reveal">
+      <div class="section-header">
+        <span class="badge-emerald">Section 3 · Rational &amp; Moral Proof</span>
+        <h2 class="section-title">Why the Day of Judgment is inseparable from <em>Divine Justice</em></h2>
+        <p class="section-intro">
+          When Hud spoke of resurrection, 'Ad erupted in laughter—"When man dies his body decays and turns into dust, swept away by the wind. How could that return?" Step through Hud's patient four-step argument for why accountability after death must exist.
+        </p>
+      </div>
+
+      <div class="proof-steps" role="group" aria-label="Four steps of Hud's justice argument">
+        <button type="button" class="proof-step-btn" data-proof="0" aria-pressed="true" onclick="selectProofStep(0)">
+          <span class="stage-num">Step 1 · Observation</span>
+          <strong>Good Does Not Always Win Here</strong>
+        </button>
+        <button type="button" class="proof-step-btn" data-proof="1" aria-pressed="false" onclick="selectProofStep(1)">
+          <span class="stage-num">Step 2 · The Skeptic's Claim</span>
+          <strong>"Only This World Exists"</strong>
+        </button>
+        <button type="button" class="proof-step-btn" data-proof="2" aria-pressed="false" onclick="selectProofStep(2)">
+          <span class="stage-num">Step 3 · The Moral Paradox</span>
+          <strong>Unpunished Tyranny</strong>
+        </button>
+        <button type="button" class="proof-step-btn" data-proof="3" aria-pressed="false" onclick="selectProofStep(3)">
+          <span class="stage-num">Step 4 · Necessity</span>
+          <strong>Justice Demands Reckoning</strong>
+        </button>
+      </div>
+
+      <div class="split-grid-equal">
+        <div class="panel" style="background: var(--background);">
+          <span class="kicker" id="proof-step-kicker">Step 1 of 4</span>
+          <h3 class="panel-title" id="proof-step-title" style="margin-top: var(--space-xs);"></h3>
+          <p class="prose" id="proof-step-body"></p>
+        </div>
+        <div class="panel" style="background: var(--primary-container); border-color: var(--primary-border);">
+          <span class="kicker">Quranic Witness · Ch 23:33–38</span>
+          <h3 class="panel-title" style="margin-top: var(--space-xs);">The Luxury-Hardened Chiefs' Denial</h3>
+          <p class="prose" style="font-family: var(--font-headline); font-size: 1.18rem;">
+            "He is no more than a human being like you, he eats of that which you eat, and drinks of what you drink… Does he promise you that when you have died and have become dust and bones, you shall come out alive (resurrected)? Far, very far, is that which you are promised. There is nothing but our life of this world! We die and we live! We are not going to be resurrected!"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DROUGHT, DECEPTIVE CLOUD & THE SEVEN-NIGHT GALE -->
+    <section id="sec-punishment" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="badge-brass">Section 4 · Sequence of Retribution</span>
+        <h2 class="section-title">From scorching drought to the <em>seven-night gale</em></h2>
+        <p class="section-intro">
+          When 'Ad mocked Hud's final ultimatum, Allah withheld the sky's rain. Trace the five phases of the punishment—from the sun settling like a disk of fire to the deceptive raincloud that unleashed eight days of lethal cold wind.
+        </p>
+      </div>
+
+      <div class="timeline-controls" role="group" aria-label="Phases of the punishment">
+        <button type="button" class="btn-secondary" data-phase="0" aria-pressed="true" onclick="selectTimelinePhase(0)">1. Scorching Drought</button>
+        <button type="button" class="btn-secondary" data-phase="1" aria-pressed="false" onclick="selectTimelinePhase(1)">2. Mocked Offer of Rain</button>
+        <button type="button" class="btn-secondary" data-phase="2" aria-pressed="false" onclick="selectTimelinePhase(2)">3. The Deceptive Cloud</button>
+        <button type="button" class="btn-secondary" data-phase="3" aria-pressed="false" onclick="selectTimelinePhase(3)">4. Gale: 7 Nights &amp; 8 Days</button>
+        <button type="button" class="btn-secondary" data-phase="4" aria-pressed="false" onclick="selectTimelinePhase(4)">5. Ruin &amp; Hadramaut</button>
+      </div>
+
+      <div class="timeline-viz-grid">
+        <div class="panel">
+          <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+            <span class="badge-brass" id="phase-badge">Phase 1</span>
+            <span class="kicker" id="phase-climate">Climate: Parched Heat</span>
+          </div>
+          <h3 class="panel-title" id="phase-title"></h3>
+          <p class="prose" id="phase-desc"></p>
+          <blockquote class="quran-quote" id="phase-quote" style="margin-top: var(--space-md);"></blockquote>
+        </div>
+
+        <div class="storm-chart-box">
+          <div>
+            <span class="kicker">Meteorological Reversal Profile</span>
+            <h3 class="panel-title" style="margin-top: var(--space-xs);">8 Days &amp; 7 Nights of Escalating Wind</h3>
+          </div>
+          <svg id="storm-svg" viewBox="0 0 420 220" role="img" aria-label="Diagram comparing drought heat, sudden cold drop, and eight-day gale intensity"></svg>
+          <p class="map-caption" style="margin: 0;" id="storm-caption">
+            Drought scorched the desert sands before the cloud reversed the climate from burning dry heat to stinging, fatal cold wind.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QURANIC CONCORDANCE, FLASHCARDS & MASTERY QUIZ -->
+    <section id="sec-mastery" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="badge-emerald">Section 5 · Review &amp; Assessment</span>
+        <h2 class="section-title">Quranic verses, active recall, and <em>mastery check</em></h2>
+        <p class="section-intro">
+          Filter the four Quranic passages cited in the chapter, test your recall on key facts with persistent flashcards, and complete the eight-question mastery assessment.
+        </p>
+      </div>
+
+      <!-- Quranic Concordance Filter -->
+      <div class="filter-row">
+        <div class="field-group">
+          <label class="field-label" for="verse-filter">Filter Quranic Passages by Theme</label>
+          <select id="verse-filter" class="select-input" onchange="filterVerses(this.value)">
+            <option value="all">All 4 Cited Passages</option>
+            <option value="appeal">Hud's Appeal &amp; Ultimatum</option>
+            <option value="denial">Denial of Resurrection</option>
+            <option value="punishment">The Cloud &amp; Violent Gale</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-grid" id="verse-grid"></div>
+
+      <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Active Recall &amp; Quiz &nbsp; ◆</div>
+
+      <div class="split-grid-equal">
+        <!-- Flashcard Deck -->
+        <div class="panel card-wrapper">
+          <div class="kicker-row">
+            <span class="kicker">Active Recall Flashcards</span>
+            <span class="badge-emerald" id="flashcard-counter">Card 1 of 8</span>
+          </div>
+          <div class="flashcard-surface" id="flashcard-surface">
+            <span class="badge-brass" id="flashcard-tag">Geography</span>
+            <p class="flashcard-prompt" id="flashcard-prompt"></p>
+            <p class="flashcard-answer" id="flashcard-answer" hidden></p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); justify-content: space-between;">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn-secondary" onclick="prevFlashcard()">Previous</button>
+              <button type="button" class="btn-primary" id="flip-card-btn" onclick="toggleFlashcardAnswer()">Reveal Answer</button>
+              <button type="button" class="btn-secondary" onclick="nextFlashcard()">Next</button>
+            </div>
+            <button type="button" class="btn-secondary" id="mark-card-btn" aria-pressed="false" onclick="toggleCardMastered()">Mark Mastered</button>
+          </div>
+        </div>
+
+        <!-- Mastery Quiz -->
+        <div class="quiz-card">
+          <div class="kicker-row" style="margin-bottom: 0;">
+            <span class="kicker">Chapter 4 Mastery Quiz</span>
+            <span class="badge-emerald" id="quiz-score-badge">0 / 8 Correct</span>
+          </div>
+          <p class="prose" style="font-weight: 700; margin: 0;" id="quiz-question-text"></p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="kicker" id="quiz-progress-label">Question 1 of 8</span>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn-secondary" onclick="prevQuizQuestion()">Previous</button>
+              <button type="button" class="btn-primary" onclick="nextQuizQuestion()">Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Source: Excerpts from "4. Prophet Hud and the Destruction of 'Ad" (incorporating Ibn Jarir's lineage report and Quran Ch 11:50–57, Ch 23:33–38, Ch 46:24–25, Ch 69:6–7).</span>
+      <span>Map geometry: Natural Earth 50m vector boundaries (public domain).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ---------- GROUNDED SOURCE DATA (backtick strings only) ----------
+    const PLACE_DATA = {
+      alahqaf: {
+        name: `Al-Ahqaf & Valley of Mughiith`,
+        coords: [51.0, 16.5],
+        note: `Windswept hills in Yemen between Oman and Hadramaut, valley named Mughiith`
+      },
+      ashar: {
+        name: `Land of Ashar`,
+        coords: [52.6, 16.0],
+        note: `Land stretching out into the sea where the tribe of 'Ad dwelt`
+      },
+      hadramaut: {
+        name: `Hadramaut`,
+        coords: [48.8, 15.6],
+        note: `Refuge where Hud (PBUH) and his followers migrated and lived in peace`
+      }
+    };
+
+    const LINEAGE_DATA = {
+      noah: {
+        title: `Prophet Noah (PBUH) — Preceding Deliverance`,
+        body: `Hud repeatedly warned 'Ad that Noah's flood and story were not far away from them, and that Allah had made 'Ad successors to Noah's people before their arrogance grew.`
+      },
+      sam: {
+        title: `Sam Ibn Noah (PBUH)`,
+        body: `Son of Prophet Noah (PBUH), connecting both Prophet Hud's direct patrilineal line and the broader tribe of 'Ad back to Noah.`
+      },
+      arfakhshand: {
+        title: `Arfakhshand (Line of Hud) & Us (Tribal Line)`,
+        body: `Ibn Jarir reported Hud's personal lineage through Arfakhshand Ibn Sam, and the tribe of 'Ad as 'Ad Ibn Us Ibn Sam Ibn Noah.`
+      },
+      shalikh: {
+        title: `Shalikh Ibn Arfakhshand & 'Ad Ibn Us`,
+        body: `Hud's father Shalikh, and the eponymous ancestor 'Ad whose Arab descendants inhabited Al-Ahqaf between Oman and Hadramaut in the valley of Mughiith.`
+      },
+      hud: {
+        title: `Prophet Hud (PBUH) — Ibn Shalikh, Ibn Arfakhshand, Ibn Sam, Ibn Noah`,
+        body: `A noble man from among 'Ad who handled his mission with great resoluteness and tolerance. Some traditions claim Hud (PBUH) was the first person to speak Arabic, while others claim Noah (PBUH) or Adam was the first.`
+      }
+    };
+
+    const DEBATE_STAGES = [
+      {
+        ref: `Quran Ch 11:50–52`,
+        hud: `"O my people! What is the benefit of these stones that you carve with your own hands and worship? In reality it is an insult to the intellect. There is only One Deity worthy of worship—Allah. He created you, provides for you, causes you to die, and gave you wonderful physiques. Ask forgiveness and repent, and He will send abundant rain and add strength to your strength."`,
+        ad: `They were not ignorant of Allah, nor did they refuse to worship Him—what they refused was to worship Allah alone, clinging to carved stone idols and turning away as Mujrimeen.`,
+        verse: `"And to 'Ad people We sent their brother Hud. He said: 'O my people! Worship Allah! You have no other Ilah (god) but Him; Certainly, you do nothing but invent (lies)! … Ask forgiveness of your Lord and then repent to Him, He will send you (from the sky) abundant rain, and add strength to your strength, so do not turn away as Mujrimeen.'" (Ch 11:50–52)`
+      },
+      {
+        ref: `Quran Ch 11:51, 53–54`,
+        hud: `Hud clarified he demanded zero payment or earthly mastery from them: his reward comes solely from Allah who created him, asking only that they let the light of truth touch their minds and hearts.`,
+        ad: `They suspected his motives ("Do you desire to be our master? What payment do you want?") and later accused him of insanity: "We now understand the secret of your madness—you insulted our gods and they harmed you."`,
+        verse: `"They said: 'O Hud! No evidence have you brought us and we shall not leave our gods for your mere saying! We are not believers in you. All that we say is that some of our gods (false deities) have seized you with evil (madness).'" (Ch 11:53–54)`
+      },
+      {
+        ref: `Commentary · Chiefs' Question`,
+        hud: `"What is strange in Allah choosing one of us? Allah wants to guide you to the right way of life. Noah's flood and his story are not far away from you—all the disbelievers were destroyed, no matter how strong they were."`,
+        ad: `The chiefs asked: "Is it not strange that Allah chooses one of us?" and challenged him: "Who is going to destroy us, Hud? … We will be saved by our gods."`,
+        verse: `Hud replied that "Allah" alone destroys or saves—and clarified that the very idols they worshipped would be the reason for their destruction, for no other power on earth can benefit or harm anyone.`
+      },
+      {
+        ref: `Quran Ch 11:54–57`,
+        hud: `Having exhausted patient persuasion over passing years, Hud renounced their false gods and delivered a fearless ultimatum, placing complete trust in Allah who grasps every living creature's forelock.`,
+        ad: `Even against a nation of unjust rulers and unmatched strength, Hud challenged all of them together to plot against him without respite—proving he stood solely on Allah's guardianship.`,
+        verse: `"I call Allah to witness and bear you witness that I am free from that which you ascribe as partners in worship… So plot against me, all of you, and give me no respite. I put my trust in Allah, my Lord and your Lord! … My Lord will make another people succeed you, and you will not harm Him in the least." (Ch 11:54–57)`
+      }
+    ];
+
+    const PROOF_STEPS = [
+      {
+        kicker: `Step 1 of 4 · Observation of Worldly Life`,
+        title: `Good is not always victorious in this world`,
+        body: `Hud patiently received their laughter about decaying into wind-swept dust. He began with an observable truth of human life: good does not always triumph here on earth, and sometimes evil overpowers good—especially under unjust rulers against whom no one dares raise a voice.`
+      },
+      {
+        kicker: `Step 2 of 4 · The Disbelievers' Premise`,
+        title: `Materialistic denial of any afterlife`,
+        body: `Luxury-hardened chiefs insisted that death ends everything: "When man dies his body decays and turns into dust… There is nothing but our life of this world! We die and we live! We are not going to be resurrected!" They viewed Hud as an ordinary mortal who eats and drinks.`
+      },
+      {
+        kicker: `Step 3 of 4 · The Moral Paradox`,
+        title: `Without accounting, great injustice prevails`,
+        body: `Hud posed the central ethical question: "Will such crimes go unpunished?" If there is no Day of Judgment, then tyranny and evil go unanswered forever—meaning great injustice would prevail across creation.`
+      },
+      {
+        kicker: `Step 4 of 4 · The Theological Conclusion`,
+        title: `Allah has forbidden injustice to Himself and His subjects`,
+        body: `Because Allah has forbidden injustice both to Himself and to His subjects, a Day of Judgment—a day of accounting where every person is asked about their deeds and rewarded or punished—is essential to reveal the full extent of Allah's justice.`
+      }
+    ];
+
+    const TIMELINE_PHASES = [
+      {
+        badge: `Phase 1 · Drought`,
+        climate: `Climate: Disk of Fire`,
+        title: `The sky withholds rain across Al-Ahqaf`,
+        desc: `After Hud renounced their idols, he and his people waited for Allah's promise. A severe drought spread throughout the land: the sky stopped sending rain, and the sun scorched the desert sands like a disk of fire settling directly on people's heads.`,
+        quote: `Hud realized that punishment is one of the laws of life: Allah punishes disbelievers no matter how rich, tyrannical, or great they are.`,
+        intensity: [15, 5, 5, 5, 5, 5, 5, 5],
+        caption: `Phase 1 highlights the relentless scorching drought before any clouds appeared.`
+      },
+      {
+        badge: `Phase 2 · Final Warning Ignored`,
+        climate: `Climate: Withered Land`,
+        title: `"What is that drought, Hud?"`,
+        desc: `Desperate, 'Ad hastened to Hud asking about the drought. Hud explained: "Allah is angry with you. If you believe in Him, He will accept you and the rain will fall and you will become stronger than you are." Instead of repenting, they mocked him and grew more obstinate while trees turned yellow and plants died.`,
+        quote: `"And O my people! Ask forgiveness of your Lord and then repent to Him, He will send you (from the sky) abundant rain, and add strength to your strength…" (Ch 11:52)`,
+        intensity: [20, 12, 8, 8, 8, 8, 8, 8],
+        caption: `Trees yellowed and plants died as 'Ad chose sarcasm and obstinacy over Hud's offer of rain.`
+      },
+      {
+        badge: `Phase 3 · Deceptive Cloud`,
+        climate: `Climate: Sudden Cold Drop`,
+        title: `Rejoicing before the storm breaks`,
+        desc: `One day the sky filled with dense clouds heading toward their valleys. Overjoyed, the people of 'Ad came rushing out of their tents crying, "A cloud, which will give us rain!" Instantly the weather reversed from burning dry heat to stinging cold.`,
+        quote: `"Then when they saw it as a dense cloud coming towards their valleys, they said: 'This is a cloud bringing us rain!' Nay but it is that torment which you were asking to be hastened! a wind wherein is a painful torment!" (Ch 46:24)`,
+        intensity: [55, 25, 15, 15, 15, 15, 15, 15],
+        caption: `A sudden thermal shock flipped the climate from scorching heat to stinging, violent cold.`
+      },
+      {
+        badge: `Phase 4 · Seven Nights & Eight Days`,
+        climate: `Climate: Lethal Gale`,
+        title: `A furious wind rips tents and hollows bodies`,
+        desc: `The gale intensified day after day and night after night for eight days and seven nights. It ripped tents from their stakes, tore away cloth covers, slashed clothing and skin, penetrated body apertures, and sucked out their cores—leaving men overthrown like hollow trunks of palm trees.`,
+        quote: `"And as for 'Ad, they were destroyed for a furious violent wind which Allah imposed on them for seven nights and eight days in succession, so that you could see men lying overthrown (destroyed) as if they were hollow trunks of palm trees!" (Ch 69:6–7)`,
+        intensity: [40, 58, 74, 86, 94, 98, 100, 100],
+        caption: `The storm escalated continuously across 7 nights and 8 days until nothing in its path survived.`
+      },
+      {
+        badge: `Phase 5 · Ruin & Deliverance`,
+        climate: `Outcome: Peace in Hadramaut`,
+        title: `The wicked swallowed by sand; believers saved`,
+        desc: `The violent gale did not cease until the entire region was reduced to ruins and its wicked people destroyed, swallowed by the desert sands. Only Prophet Hud (PBUH) and his followers remained unharmed. They migrated to Hadramaut and lived there in peace, worshipping Allah, their true Lord.`,
+        quote: `"Destroying everything by the command of its Lord!" (Ch 46:25) — while Hud and the believers migrated safely to Hadramaut.`,
+        intensity: [100, 95, 85, 70, 50, 30, 15, 8],
+        caption: `After reducing the region to ruins, the wind subsided and the believers lived in peace in Hadramaut.`
+      }
+    ];
+
+    const VERSES = [
+      {
+        ref: `Ch 11:50–57`,
+        category: `appeal`,
+        title: `Hud's Appeal, Accusation of Madness & Ultimatum`,
+        text: `Hud calls 'Ad to worship Allah alone without asking reward, promises abundant rain upon repentance, answers their charge that false gods seized him with madness, and challenges all of them to plot against him while trusting Allah.`
+      },
+      {
+        ref: `Ch 23:33–38`,
+        category: `denial`,
+        title: `The Luxury-Hardened Chiefs Deny Resurrection`,
+        text: `Chiefs enjoying worldly comforts dismiss Hud as a mere human who eats and drinks, declare resurrection as dust and bones "far, very far," and insist: "There is nothing but our life of this world! We die and we live!"`
+      },
+      {
+        ref: `Ch 46:24–25`,
+        category: `punishment`,
+        title: `The Dense Cloud Mistaken for Rain`,
+        text: `Seeing dense clouds approach their valleys, 'Ad rejoice that rain has come—only to learn it is the hastened torment: a wind carrying painful torment that destroys everything by the command of its Lord.`
+      },
+      {
+        ref: `Ch 69:6–7`,
+        category: `punishment`,
+        title: `Seven Nights and Eight Days in Succession`,
+        text: `Allah describes 'Ad's destruction by a furious violent wind imposed for seven nights and eight days in succession, leaving men lying overthrown like hollow trunks of palm trees.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        tag: `Geography`,
+        prompt: `Where did the people of 'Ad live, and what were their valley and coastal land called?`,
+        answer: `In the windswept hills of Al-Ahqaf in Yemen between Oman and Hadramaut, on a coastal land called Ashar stretching into the sea; their valley was named Mughiith.`
+      },
+      {
+        tag: `Lineage`,
+        prompt: `How did Ibn Jarir report Prophet Hud's (PBUH) lineage and tribal origin?`,
+        answer: `Hud Ibn Shalikh, Ibn Arfakhshand, Ibn Sam, Ibn Noah (PBUH), from the Arab tribe of 'Ad Ibn Us Ibn Sam Ibn Noah.`
+      },
+      {
+        tag: `Tradition`,
+        prompt: `What scholarly debate exists regarding Hud (PBUH) and the Arabic language?`,
+        answer: `Some traditions claimed Hud (PBUH) was the first person who spoke Arabic, while others claimed Noah (PBUH) or Adam was the first.`
+      },
+      {
+        tag: `Theology`,
+        prompt: `Did the people of 'Ad deny Allah's existence? What was their unforgivable sin?`,
+        answer: `No—they knew Allah and worshipped Him, but refused to worship Allah alone, worshipping other gods including carved idols (shirk).`
+      },
+      {
+        tag: `Rational Appeal`,
+        prompt: `Why did Hud call idol worship "an insult to the intellect"?`,
+        answer: `Because they worshipped stones they carved with their own hands that bring no benefit and cannot save or harm anyone, while ignoring the One who created and sustains them.`
+      },
+      {
+        tag: `Day of Judgment`,
+        prompt: `How did Hud prove that belief in the Day of Judgment is essential to Allah's justice?`,
+        answer: `In this life, good is not always victorious and evil sometimes overpowers it. Without a Day of Accounting, injustice would prevail—which Allah has forbidden to Himself and His subjects.`
+      },
+      {
+        tag: `The Gale`,
+        prompt: `How long did the fatal wind rage, and what Quranic simile describes the dead?`,
+        answer: `It raged for seven nights and eight days in succession, leaving men overthrown like hollow trunks of palm trees (Ch 69:6–7).`
+      },
+      {
+        tag: `Aftermath`,
+        prompt: `What happened to Prophet Hud (PBUH) and his believing followers after the storm?`,
+        answer: `Only Hud and his followers remained unharmed; they migrated to Hadramaut and lived there in peace, worshipping Allah.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `What architectural feat and character trait defined the people of 'Ad before their destruction?`,
+        options: [
+          `Carving rock tombs in northern deserts with humble leadership`,
+          `Constructing tall buildings with lofty towers, becoming arrogant under unjust rulers`,
+          `Building ocean fleets while refusing to acknowledge Allah's existence`,
+          `Nomadic tent-dwelling with no craftsmanship or political power`
+        ],
+        correct: 1,
+        explanation: `The source notes 'Ad were physically well built, renowned for tall buildings with lofty towers, and ruled by unjust rulers as wealth made them arrogant.`
+      },
+      {
+        question: `According to Ibn Jarir, what was the name of 'Ad's valley and the land stretching into the sea?`,
+        options: [
+          `Valley of Mughiith and land of Ashar`,
+          `Valley of Hadramaut and land of Al-Ahqaf`,
+          `Valley of Sam and land of Arfakhshand`,
+          `Valley of Oman and land of Mughiith`
+        ],
+        correct: 0,
+        explanation: `Ibn Jarir reported they lived in Al-Ahqaf in Yemen between Oman and Hadramaut, on a land called Ashar stretching into the sea, and their valley was Mughiith.`
+      },
+      {
+        question: `Which specific religious error prevented 'Ad from receiving Allah's forgiveness?`,
+        options: [
+          `They denied Allah existed at all`,
+          `They refused to pray toward any sacred house`,
+          `They worshipped Allah but refused to worship Him alone, worshipping idols too`,
+          `They forbade rain rituals during drought`
+        ],
+        correct: 2,
+        explanation: `'Ad were neither ignorant of Allah nor refused to worship Him; they refused to worship Allah alone and worshipped other gods, including carved idols.`
+      },
+      {
+        question: `When 'Ad suspected Hud of wanting mastery or payment, how did he respond (Ch 11:51)?`,
+        options: [
+          `He requested tribute only from the wealthy chiefs`,
+          `He stated his reward is only from Him who created him`,
+          `He stepped aside as prophet for another tribe member`,
+          `He offered to share leadership with the unjust rulers`
+        ],
+        correct: 1,
+        explanation: `Hud clarified he asked no reward from them—his payment and reward come solely from Allah who created him.`
+      },
+      {
+        question: `Why did Hud argue that a Day of Judgment MUST exist?`,
+        options: [
+          `Because human bodies naturally preserve themselves in desert sand`,
+          `Because evil sometimes overpowers good here, and Allah has forbidden injustice to prevail`,
+          `Because previous nations asked for a second chance after floods`,
+          `Because angels record only the deeds of rulers`
+        ],
+        correct: 1,
+        explanation: `Good is not always victorious in earthly life; without a Day of Judgment to hold deeds to account, great injustice would prevail, which Allah has forbidden.`
+      },
+      {
+        question: `In Surah 23:33–38, how did the wealthy chiefs dismiss Hud's prophethood?`,
+        options: [
+          `They claimed he was an angel disguised in royal robes`,
+          `They said he was merely a human who eats and drinks like them, and denied resurrection`,
+          `They demanded he build a loftier tower than theirs`,
+          `They argued Noah's flood never occurred`
+        ],
+        correct: 1,
+        explanation: `Given worldly luxuries, the chiefs objected that he ate and drank like them and declared: "There is nothing but our life of this world! … We are not going to be resurrected!"`
+      },
+      {
+        question: `How did 'Ad initially react when they saw dense clouds approaching during the drought (Ch 46:24)?`,
+        options: [
+          `They immediately migrated toward Hadramaut`,
+          `They hid inside stone towers expecting fire`,
+          `They rejoiced out of their tents crying, "This is a cloud bringing us rain!"`,
+          `They asked Hud to pray for wind instead of rain`
+        ],
+        correct: 2,
+        explanation: `Mistaking the approaching storm for relief from the scorching drought, they gladly came out of their tents crying that it was a raincloud.`
+      },
+      {
+        question: `What happened to Prophet Hud (PBUH) and his followers after the seven-night, eight-day gale?`,
+        options: [
+          `They rebuilt the towers of Ashar`,
+          `They remained unharmed, migrated to Hadramaut, and lived in peace worshipping Allah`,
+          `They sailed across the sea to Oman`,
+          `They perished alongside the chiefs`
+        ],
+        correct: 1,
+        explanation: `Only Hud and his followers remained unharmed; they migrated to Hadramaut and lived there in peace worshipping Allah.`
+      }
+    ];
+
+    // ---------- APPLICATION STATE ----------
+    let appState = {
+      exploredPlaces: [`alahqaf`],
+      exploredLineage: [`hud`],
+      exploredDebate: [0],
+      exploredProof: [0],
+      exploredPhases: [0],
+      masteredCards: [],
+      quizAnswers: {},
+      currentFlashcard: 0,
+      currentQuizIdx: 0
+    };
+
+    let activePlace = `alahqaf`;
+    let activePhase = 0;
+    let cardRevealed = false;
+    let mapSvg = null;
+    let mapProjection = null;
+
+    // ---------- MAP RENDERING (D3 + Natural Earth 50m Vector) ----------
+    function initArabiaMap() {
+      const container = document.getElementById(`arabia-map`);
+      if (!container || typeof d3 === `undefined` || typeof topojson === `undefined`) return;
+
+      const width = 600;
+      const height = 370;
+      mapSvg = d3.select(container);
+      mapSvg.selectAll(`*`).remove();
+
+      mapProjection = d3.geoMercator()
+        .center([51.5, 17.5])
+        .scale(1550)
+        .translate([width * 0.52, height * 0.45]);
+
+      const path = d3.geoPath().projection(mapProjection);
+
+      // Subtle graticule
+      mapSvg.append(`path`)
+        .datum(d3.geoGraticule().step([4, 4])())
+        .attr(`d`, path)
+        .attr(`fill`, `none`)
+        .attr(`stroke`, `var(--outline-variant)`)
+        .attr(`stroke-width`, 0.7)
+        .attr(`stroke-dasharray`, `3 3`);
+
+      const landGroup = mapSvg.append(`g`).attr(`id`, `map-land-group`);
+      const markerGroup = mapSvg.append(`g`).attr(`id`, `map-marker-group`);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(function(r) { return r.json(); })
+        .then(function(topo) {
+          const countries = topojson.feature(topo, topo.objects.countries);
+          landGroup.selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, path)
+            .attr(`fill`, function(d) {
+              const n = d.properties && d.properties.name;
+              return (n === `Yemen` || n === `Oman`) ? `var(--map-highlight)` : `var(--map-land)`;
+            })
+            .attr(`stroke`, `var(--outline)`)
+            .attr(`stroke-width`, 1);
+
+          // Country labels
+          const countryLabels = [
+            { name: `YEMEN`, coords: [46.5, 15.8] },
+            { name: `OMAN`, coords: [56.2, 20.6] },
+            { name: `ARABIAN SEA`, coords: [53.8, 13.4] }
+          ];
+          landGroup.selectAll(`text.country-label`)
+            .data(countryLabels)
+            .join(`text`)
+            .attr(`class`, `country-label`)
+            .attr(`x`, function(d) { return mapProjection(d.coords)[0]; })
+            .attr(`y`, function(d) { return mapProjection(d.coords)[1]; })
+            .attr(`text-anchor`, `middle`)
+            .attr(`fill`, `var(--on-surface-variant)`)
+            .attr(`font-family`, `var(--font-label)`)
+            .attr(`font-size`, `11px`)
+            .attr(`font-weight`, `700`)
+            .attr(`letter-spacing`, `0.18em`)
+            .text(function(d) { return d.name; });
+
+          renderMapMarkers(markerGroup);
+        })
+        .catch(function() {
+          // Graceful schematic fallback if offline
+          renderMapMarkers(markerGroup);
+        });
+    }
+
+    function renderMapMarkers(markerGroup) {
+      if (!markerGroup || !mapProjection) return;
+      markerGroup.selectAll(`*`).remove();
+
+      // Migration path from Al-Ahqaf to Hadramaut
+      const lineCoords = [PLACE_DATA.alahqaf.coords, PLACE_DATA.hadramaut.coords].map(function(c) {
+        return mapProjection(c);
+      });
+      markerGroup.append(`line`)
+        .attr(`x1`, lineCoords[0][0]).attr(`y1`, lineCoords[0][1])
+        .attr(`x2`, lineCoords[1][0]).attr(`y2`, lineCoords[1][1])
+        .attr(`stroke`, `var(--tertiary)`)
+        .attr(`stroke-width`, 2)
+        .attr(`stroke-dasharray`, `5 4`);
+
+      Object.keys(PLACE_DATA).forEach(function(key) {
+        const p = PLACE_DATA[key];
+        const pt = mapProjection(p.coords);
+        const isSelected = key === activePlace;
+        const g = markerGroup.append(`g`)
+          .style(`cursor`, `pointer`)
+          .on(`click`, function() { selectPlace(key); });
+
+        if (isSelected) {
+          g.append(`circle`)
+            .attr(`cx`, pt[0]).attr(`cy`, pt[1])
+            .attr(`r`, 15)
+            .attr(`fill`, `var(--primary-container)`)
+            .attr(`stroke`, `var(--primary)`)
+            .attr(`stroke-width`, 1.5);
+        }
+
+        g.append(`circle`)
+          .attr(`cx`, pt[0]).attr(`cy`, pt[1])
+          .attr(`r`, isSelected ? 7 : 5.5)
+          .attr(`fill`, key === `hadramaut` ? `var(--tertiary)` : `var(--primary)`)
+          .attr(`stroke`, `var(--on-primary)`)
+          .attr(`stroke-width`, 2);
+
+        g.append(`text`)
+          .attr(`x`, pt[0])
+          .attr(`y`, pt[1] - (isSelected ? 20 : 12))
+          .attr(`text-anchor`, `middle`)
+          .attr(`fill`, `var(--on-surface)`)
+          .attr(`font-family`, `var(--font-body)`)
+          .attr(`font-size`, `12px`)
+          .attr(`font-weight`, isSelected ? `700` : `600`)
+          .text(p.name.split(` &`)[0]);
+      });
+    }
+
+    // ---------- STORM SVG DIAGRAM ----------
+    function renderStormSvg(phaseIdx) {
+      const svg = document.getElementById(`storm-svg`);
+      if (!svg) return;
+      const phase = TIMELINE_PHASES[phaseIdx] || TIMELINE_PHASES[0];
+      const vals = phase.intensity;
+
+      const w = 420;
+      const h = 220;
+      const padL = 36;
+      const padR = 16;
+      const padT = 22;
+      const padB = 38;
+      const chartW = w - padL - padR;
+      const chartH = h - padT - padB;
+      const barW = (chartW / vals.length) - 8;
+
+      let markup = ``;
+      // Grid lines
+      [0, 50, 100].forEach(function(pct) {
+        const y = padT + chartH - (pct / 100) * chartH;
+        markup += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+        markup += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-body)">${pct}%</text>`;
+      });
+
+      vals.forEach(function(v, i) {
+        const x = padL + i * (chartW / vals.length) + 4;
+        const barH = Math.max(4, (v / 100) * chartH);
+        const y = padT + chartH - barH;
+        const barColor = phaseIdx === 4 ? `var(--tertiary)` : (phaseIdx >= 2 ? `var(--primary)` : `var(--secondary)`);
+        markup += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${barColor}" />`;
+        markup += `<text x="${x + barW / 2}" y="${h - 14}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600" font-family="var(--font-body)">D${i + 1}</text>`;
+      });
+
+      svg.innerHTML = markup;
+    }
+
+    // ---------- HANDLERS (HOISTED FUNCTIONS) ----------
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function selectPlace(key) {
+      if (!PLACE_DATA[key]) return;
+      activePlace = key;
+      document.querySelectorAll(`.place-btn`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.place === key ? `true` : `false`);
+      });
+      if (appState.exploredPlaces.indexOf(key) === -1) {
+        appState.exploredPlaces.push(key);
+        persistAndRefresh();
+      }
+      if (mapSvg) {
+        renderMapMarkers(mapSvg.select(`#map-marker-group`));
+      }
+    }
+
+    function selectLineage(key) {
+      const info = LINEAGE_DATA[key];
+      if (!info) return;
+      document.querySelectorAll(`.lineage-node`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.person === key ? `true` : `false`);
+      });
+      const titleEl = document.getElementById(`lineage-detail-title`);
+      const bodyEl = document.getElementById(`lineage-detail-body`);
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+
+      if (appState.exploredLineage.indexOf(key) === -1) {
+        appState.exploredLineage.push(key);
+        persistAndRefresh();
+      }
+    }
+
+    function selectDebateStage(idx) {
+      const stage = DEBATE_STAGES[idx];
+      if (!stage) return;
+      document.querySelectorAll(`.stage-btn`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.dataset.stage) === idx ? `true` : `false`);
+      });
+      const refEl = document.getElementById(`debate-ref`);
+      const hudEl = document.getElementById(`debate-hud-text`);
+      const adEl = document.getElementById(`debate-ad-text`);
+      const verseEl = document.getElementById(`debate-verse-text`);
+      if (refEl) refEl.textContent = stage.ref;
+      if (hudEl) hudEl.textContent = stage.hud;
+      if (adEl) adEl.textContent = stage.ad;
+      if (verseEl) verseEl.textContent = stage.verse;
+
+      if (appState.exploredDebate.indexOf(idx) === -1) {
+        appState.exploredDebate.push(idx);
+        persistAndRefresh();
+      }
+    }
+
+    function selectProofStep(idx) {
+      const step = PROOF_STEPS[idx];
+      if (!step) return;
+      document.querySelectorAll(`.proof-step-btn`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.dataset.proof) === idx ? `true` : `false`);
+      });
+      const kickerEl = document.getElementById(`proof-step-kicker`);
+      const titleEl = document.getElementById(`proof-step-title`);
+      const bodyEl = document.getElementById(`proof-step-body`);
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (titleEl) titleEl.textContent = step.title;
+      if (bodyEl) bodyEl.textContent = step.body;
+
+      if (appState.exploredProof.indexOf(idx) === -1) {
+        appState.exploredProof.push(idx);
+        persistAndRefresh();
+      }
+    }
+
+    function selectTimelinePhase(idx) {
+      const phase = TIMELINE_PHASES[idx];
+      if (!phase) return;
+      activePhase = idx;
+      document.querySelectorAll(`.timeline-controls button`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.dataset.phase) === idx ? `true` : `false`);
+      });
+      const badgeEl = document.getElementById(`phase-badge`);
+      const climateEl = document.getElementById(`phase-climate`);
+      const titleEl = document.getElementById(`phase-title`);
+      const descEl = document.getElementById(`phase-desc`);
+      const quoteEl = document.getElementById(`phase-quote`);
+      const capEl = document.getElementById(`storm-caption`);
+      if (badgeEl) badgeEl.textContent = phase.badge;
+      if (climateEl) climateEl.textContent = phase.climate;
+      if (titleEl) titleEl.textContent = phase.title;
+      if (descEl) descEl.textContent = phase.desc;
+      if (quoteEl) quoteEl.textContent = phase.quote;
+      if (capEl) capEl.textContent = phase.caption;
+
+      renderStormSvg(idx);
+      if (appState.exploredPhases.indexOf(idx) === -1) {
+        appState.exploredPhases.push(idx);
+        persistAndRefresh();
+      }
+    }
+
+    function filterVerses(category) {
+      const grid = document.getElementById(`verse-grid`);
+      if (!grid) return;
+      const list = category === `all`
+        ? VERSES
+        : VERSES.filter(function(v) { return v.category === category; });
+
+      grid.innerHTML = list.map(function(v) {
+        return `<article class="verse-card">
+          <div class="kicker-row" style="margin-bottom: 0;">
+            <span class="badge-emerald">Quran ${v.ref}</span>
+          </div>
+          <h3 class="panel-title">${v.title}</h3>
+          <p class="verse-text">${v.text}</p>
+        </article>`;
+      }).join(``);
+    }
+
+    function renderFlashcard() {
+      const card = FLASHCARDS[appState.currentFlashcard] || FLASHCARDS[0];
+      const counterEl = document.getElementById(`flashcard-counter`);
+      const tagEl = document.getElementById(`flashcard-tag`);
+      const promptEl = document.getElementById(`flashcard-prompt`);
+      const answerEl = document.getElementById(`flashcard-answer`);
+      const flipBtn = document.getElementById(`flip-card-btn`);
+      const markBtn = document.getElementById(`mark-card-btn`);
+
+      if (counterEl) counterEl.textContent = `Card ${appState.currentFlashcard + 1} of ${FLASHCARDS.length}`;
+      if (tagEl) tagEl.textContent = card.tag;
+      if (promptEl) promptEl.textContent = card.prompt;
+      if (answerEl) {
+        answerEl.textContent = card.answer;
+        answerEl.hidden = !cardRevealed;
+      }
+      if (flipBtn) flipBtn.textContent = cardRevealed ? `Hide Answer` : `Reveal Answer`;
+      if (markBtn) {
+        const isMastered = appState.masteredCards.indexOf(appState.currentFlashcard) !== -1;
+        markBtn.setAttribute(`aria-pressed`, isMastered ? `true` : `false`);
+        markBtn.textContent = isMastered ? `Mastered` : `Mark Mastered`;
+      }
+    }
+
+    function toggleFlashcardAnswer() {
+      cardRevealed = !cardRevealed;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      appState.currentFlashcard = (appState.currentFlashcard - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      cardRevealed = false;
+      renderFlashcard();
+      persistAndRefresh();
+    }
+
+    function nextFlashcard() {
+      appState.currentFlashcard = (appState.currentFlashcard + 1) % FLASHCARDS.length;
+      cardRevealed = false;
+      renderFlashcard();
+      persistAndRefresh();
+    }
+
+    function toggleCardMastered() {
+      const idx = appState.currentFlashcard;
+      const pos = appState.masteredCards.indexOf(idx);
+      if (pos === -1) {
+        appState.masteredCards.push(idx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcard();
+      persistAndRefresh();
+    }
+
+    function renderQuiz() {
+      const idx = appState.currentQuizIdx;
+      const q = QUIZ_QUESTIONS[idx] || QUIZ_QUESTIONS[0];
+      const answered = appState.quizAnswers[idx];
+
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const progEl = document.getElementById(`quiz-progress-label`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+
+      if (qText) qText.textContent = `${idx + 1}. ${q.question}`;
+      if (progEl) progEl.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length}`;
+
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        const qItem = QUIZ_QUESTIONS[Number(k)];
+        if (qItem && appState.quizAnswers[k] === qItem.correct) correctCount += 1;
+      });
+      if (scoreBadge) scoreBadge.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Correct`;
+
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map(function(opt, optIdx) {
+          let cls = `quiz-option`;
+          if (answered !== undefined) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === answered) cls += ` is-wrong`;
+          }
+          const disabledAttr = answered !== undefined ? `disabled` : ``;
+          return `<button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${optIdx})">${opt}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (answered !== undefined) {
+          const isRight = answered === q.correct;
+          fbEl.hidden = false;
+          fbEl.className = `quiz-feedback ` + (isRight ? `correct` : `wrong`);
+          fbEl.textContent = (isRight ? `Correct: ` : `Review: `) + q.explanation;
+        } else {
+          fbEl.hidden = true;
+          fbEl.textContent = ``;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      if (appState.quizAnswers[appState.currentQuizIdx] !== undefined) return;
+      appState.quizAnswers[appState.currentQuizIdx] = optIdx;
+      renderQuiz();
+      persistAndRefresh();
+    }
+
+    function prevQuizQuestion() {
+      appState.currentQuizIdx = (appState.currentQuizIdx - 1 + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      persistAndRefresh();
+    }
+
+    function nextQuizQuestion() {
+      appState.currentQuizIdx = (appState.currentQuizIdx + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      persistAndRefresh();
+    }
+
+    function updateMasteryMetrics() {
+      const flashcardsDone = appState.masteredCards.length;
+      let quizCorrect = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        const qItem = QUIZ_QUESTIONS[Number(k)];
+        if (qItem && appState.quizAnswers[k] === qItem.correct) quizCorrect += 1;
+      });
+      const totalCheckpoints = FLASHCARDS.length + QUIZ_QUESTIONS.length;
+      const done = flashcardsDone + quizCorrect;
+      const pct = Math.round((done / totalCheckpoints) * 100);
+
+      const pctEl = document.getElementById(`mastery-percent`);
+      const capEl = document.getElementById(`mastery-caption`);
+      const barEl = document.getElementById(`mastery-bar-fill`);
+      const badgeEl = document.getElementById(`hero-status-badge`);
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (capEl) capEl.textContent = `${done} of ${totalCheckpoints} checkpoints mastered`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (badgeEl) {
+        badgeEl.textContent = pct === 100 ? `Chapter Mastered` : (pct > 0 ? `${pct}% Mastery` : `Ready to Explore`);
+      }
+    }
+
+    async function persistAndRefresh() {
+      updateMasteryMetrics();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = {
+        exploredPlaces: [`alahqaf`],
+        exploredLineage: [`hud`],
+        exploredDebate: [0],
+        exploredProof: [0],
+        exploredPhases: [0],
+        masteredCards: [],
+        quizAnswers: {},
+        currentFlashcard: 0,
+        currentQuizIdx: 0
+      };
+      cardRevealed = false;
+      renderFlashcard();
+      renderQuiz();
+      await persistAndRefresh();
+    }
+
+    // ---------- INITIALIZATION ----------
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function boot() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      selectPlace(activePlace);
+      selectLineage(`hud`);
+      selectDebateStage(0);
+      selectProofStep(0);
+      selectTimelinePhase(0);
+      filterVerses(`all`);
+      renderFlashcard();
+      renderQuiz();
+      updateMasteryMetrics();
+      initArabiaMap();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, boot);
+  </script>
+</body>
+</html>

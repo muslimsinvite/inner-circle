@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 17: The Reign and Miracles of Prophet Solomon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-button: #c4b29e;
+      --outline-featured-arch: #c98a6b;
+      --outline-emerald: #b5d6c9;
+
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae6e6;
+      --on-error: #ffffff;
+
+      /* Map & Schematic surface tokens */
+      --map-sea: #e7ece9;
+      --map-land: #f3e9dc;
+      --map-land-stroke: #cbbba6;
+      --map-graticule: #d8cfc3;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 2. Shared Tokens */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --figure-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .kicker-meta {
+      color: var(--secondary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-md);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+    h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.65;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Ornament Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige Emerald Badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured-arch);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Navigation & Progress Strip */
+    .chronicle-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mastery-meter {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .meter-track {
+      width: 120px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .meter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Riad Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-featured-arch);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--figure-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0;
+      max-width: none;
+    }
+
+    /* Section Architecture */
+    .story-section {
+      padding-block: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tonal Panels & Asymmetric Splits */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-deep {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Pull Quotes / Scripture Excerpts */
+    .scripture-quote {
+      border-left: 3px solid var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .scripture-quote p {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.4vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .scripture-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Selector Lists */
+    .selector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .selector-btn {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .selector-btn:hover {
+      background: var(--surface-container);
+    }
+    .selector-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--outline-featured-arch);
+      color: var(--on-primary-container);
+    }
+    .selector-sub {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .selector-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Detail Stage */
+    .detail-stage {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .meta-block-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .meta-block-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-button);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Vector Map Container */
+    .map-frame {
+      background: var(--map-sea);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+      box-shadow: var(--soft-shadow);
+    }
+    .map-frame svg {
+      display: block;
+      width: 100%;
+      height: 420px;
+    }
+    .map-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--warm-hairline);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sheba Interactive Stepper & Schematics */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stage-tab {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:hover {
+      background: var(--surface-container);
+    }
+    .stage-tab.is-active {
+      background: var(--primary-container);
+      border-color: var(--outline-featured-arch);
+    }
+    .stage-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .stage-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      margin-top: 2px;
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .compare-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .compare-card.is-highlight {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead {
+      background: var(--surface-container);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* SVG Diagram Card */
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Collapsible Details */
+    details.source-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    details.source-drawer summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.source-drawer summary::-webkit-details-marker { display: none; }
+    details.source-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    /* Quiz & Mastery Studio */
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border: 1px solid var(--error);
+    }
+
+    /* Checklist & Notes */
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .field-group {
+      margin-top: var(--space-lg);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    textarea.notes-input {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    textarea.notes-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .chronicle-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .detail-stage, .quiz-container { padding: var(--space-md); }
+    }
+
+    @media (max-width: 820px) {
+      .split-grid, .split-grid-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .chronicle-nav {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .map-frame, .map-frame svg {
+        min-height: 320px;
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #18: Prophet Sulaiman — Solomon (AS) (Kingdom &amp; Gratitude) — Granted a kingdom unequaled after him—commanding winds, jinn, and speech of ants and birds—demonstrating that vast dominion is a test of humble gratitude. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/18.html">
+  <meta property="og:title" content="Stories of the Prophets #18: Prophet Sulaiman — Solomon (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #18: Prophet Sulaiman — Solomon (AS) (Kingdom &amp; Gratitude) — Granted a kingdom unequaled after him—commanding winds, jinn, and speech of ants and birds—demonstrating that vast dominion is a test of humble gratitude. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/18.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #18 — Prophet Sulaiman — Solomon (AS)","description":"Interactive study companion for Stories of the Prophets #18: Prophet Sulaiman — Solomon (AS) (Kingdom & Gratitude) — Granted a kingdom unequaled after him—commanding winds, jinn, and speech of ants and birds—demonstrating that vast dominion is a test of humble gratitude. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/18.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p18';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-18.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (18/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="17.html" title="Prophet Dawud — David (AS)">&#8592; #17</a>
+    <a class="mi-sb-btn" href="19.html" title="Prophet Sha’ya — Isaiah (AS)">#19 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <div class="page-shell">
+    <!-- Hero Header -->
+    <header>
+      <div class="kicker">
+        <span>Chapter 17 · Prophetic Chronicle</span>
+        <span class="kicker-meta">Surahs 27, 34 &amp; 38 · Sahih Al-Bukhari</span>
+      </div>
+      <h1 class="title">The Reign &amp; Miracles of Prophet <em>Solomon</em></h1>
+      <p class="lede">
+        Granted a kingdom unequaled after him—commanding winds, jinns, molten brass, and the speech of birds and ants—Prophet Solomon (Sulaiman) demonstrated that earthly splendor is a test of gratitude, and that knowledge of the unseen belongs to Allah alone.
+      </p>
+
+      <nav class="chronicle-nav" aria-label="Chapter sections and progress">
+        <div class="nav-links">
+          <a class="nav-pill" href="#act-inheritance">I. Gifts &amp; Trial</a>
+          <a class="nav-pill" href="#act-ants">II. Ants &amp; Travels</a>
+          <a class="nav-pill" href="#act-sheba">III. Queen of Sheba</a>
+          <a class="nav-pill" href="#act-death">IV. Jinns &amp; Passing</a>
+          <a class="nav-pill" href="#act-mastery">V. Mastery Check</a>
+        </div>
+        <div class="mastery-meter">
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="global-progress-fill"></div>
+          </div>
+          <span class="meter-label" id="global-progress-text">0% Explored</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 4 Riad Arch Pillars -->
+    <section aria-label="Core pillars of Solomon's reign">
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <div class="arch-label">Prophetic Legacy</div>
+          <div class="arch-value">Knowledge</div>
+          <p class="arch-caption">Prophets bequeath charity, not wealth (Al-Bukhari)</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Subjected Forces</div>
+          <div class="arch-value">Wind &amp; Jinns</div>
+          <p class="arch-caption">Builders, divers, miners &amp; molten copper</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Throne Transport</div>
+          <div class="arch-value">2,000 Miles</div>
+          <p class="arch-caption">Palestine to Yemen in the twinkling of an eye</p>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Final Lesson</div>
+          <div class="arch-value">Al-Ghayb</div>
+          <p class="arch-caption">Only Allah knows the unseen future</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Act I · Sovereignty &amp; Gratitude &nbsp; ◆</div>
+
+    <!-- ACT I: INHERITANCE, GIFTS & TRIAL -->
+    <section class="story-section" id="act-inheritance">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Act I · Inheritance, Dominion &amp; Repentance</span>
+          <h2>Knowledge Before Wealth, and a Kingdom <em>Unequaled</em></h2>
+        </div>
+        <span class="badge-emerald">Quran 27:15–17 · 38:30–40</span>
+      </div>
+
+      <p>
+        When Prophet David (Dawud) passed away, Solomon inherited his prophethood and dominion—not his material estate. As Prophet Muhammad (peace be upon him) affirmed in Sahih Al-Bukhari, <em>“The prophets’ property will not be inherited, and whatever we leave is to be used for charity.”</em> Instead, Solomon inherited sacred knowledge and gratitude, declaring to humanity that he had been taught the language of birds and bestowed with all things as an evident grace from Allah.
+      </p>
+      <p>
+        Solomon begged Allah for a kingdom such as no ruler after him would ever possess, and his prayer was answered. Yet his vast power remained bound to spiritual vigilance: when an afternoon parade of prized warhorses captivated him until the time for the middle (<em>‘Asr</em>) prayer slipped away, and when Allah tested him by placing a devil (<em>Jasadan</em>) upon his throne for a time, Solomon turned back in immediate repentance—earning Allah’s praise as <em>“an excellent slave, ever oft returning in repentance.”</em>
+      </p>
+
+      <div class="split-grid" style="margin-top: var(--space-xl);">
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">Explore the Six Pillars of Solomon’s Reign</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Select each gift or trial to examine its practical role, Quranic basis, and moral lesson.
+          </p>
+          <div class="selector-stack" id="gifts-selector" role="listbox" aria-label="Gifts and trials of Prophet Solomon">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="detail-stage" id="gift-detail-stage" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: VALLEY OF THE ANTS & SACRED TRAVELS -->
+    <section class="story-section" id="act-ants">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Act II · Compassion &amp; Geography</span>
+          <h2>The Ant’s Warning &amp; the March Across <em>Sacred Lands</em></h2>
+        </div>
+        <span class="badge-emerald">Quran 27:17–19</span>
+      </div>
+
+      <div class="split-grid-reverse">
+        <div>
+          <div class="map-frame">
+            <svg id="solomon-map" role="img" aria-label="Interactive vector map of Jerusalem, Askalon, Mecca, and San'a in Yemen"></svg>
+            <div class="map-caption-bar">
+              <span id="map-status-note">Boundaries: Natural Earth 50m (public domain)</span>
+              <span id="map-distance-note" class="tabular">Palestine to Yemen: ~2,000 miles</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Four Stations of the Chronicle</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Step through the geographical turning points of Solomon’s rule—from the Valley of the Ants to the discovery of Sheba.
+          </p>
+          <div class="selector-stack" id="journey-selector" role="listbox" aria-label="Geographic stations">
+            <!-- Populated by JS -->
+          </div>
+          <div class="panel" id="journey-detail-box" style="margin-top: var(--space-md);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="scripture-quote">
+        <p>“My Lord! Inspire and bestow upon me the power and ability that I may be grateful for Your Favors which You have bestowed on me and on my parents, and that I may do righteous good deeds that will please You, and admit me by Your Mercy among Your righteous slaves.”</p>
+        <div class="scripture-cite">Solomon’s Prayer After Hearing the Ant · Quran 27:19</div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Act III · The Hoopoe &amp; the Queen of Sheba &nbsp; ◆</div>
+
+    <!-- ACT III: THE QUEEN OF SHEBA -->
+    <section class="story-section" id="act-sheba">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Act III · Diplomacy, Miracles &amp; Guidance</span>
+          <h2>From Sun Worship to <em>Submission</em>: The Trial of Queen Bilqis</h2>
+        </div>
+        <span class="badge-emerald">Quran 27:20–44</span>
+      </div>
+
+      <p>
+        Seeking the water-detecting hoopoe bird near San’a, Solomon noticed its absence and warned of severe punishment unless it brought a clear excuse. The hoopoe soon returned from Sheba (Sab’a) with startling intelligence: a woman named Bilqis ruled a wealthy realm with a magnificent throne, yet Satan had seduced her and her people into worshipping the sun instead of Allah. What followed was a masterclass in prophetic purpose, diplomatic wisdom, and unmistakable miracles.
+      </p>
+
+      <div class="stage-tabs" id="sheba-tabs" role="tablist" aria-label="Stages of the Queen of Sheba narrative">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="detail-stage" id="sheba-stage-content" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <span class="section-tag" style="margin-bottom: var(--space-xs);">Council of Sheba vs. Queen Bilqis</span>
+          <h3>Why Diplomacy Prevailed Over War</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            When Solomon’s letter opened with <em>“In the Name of Allah… be you not exalted against me, but come to me as Muslims,”</em> Bilqis’s generals boasted of military strength. Bilqis overruled them with political realism: kings who conquer towns despoil them and humiliate their noblest citizens. She sent priceless gifts to test whether Solomon was a worldly king seeking tribute or a true prophet.
+          </p>
+        </div>
+
+        <div class="compare-card is-highlight">
+          <span class="section-tag" style="color: var(--tertiary); margin-bottom: var(--space-xs);">The 2,000-Mile Throne Miracle</span>
+          <h3>Ifrit vs. Knowledge of the Scripture</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface);">
+            An <strong>Ifrit</strong> (powerful jinn) offered to fetch Bilqis’s throne from Yemen before Solomon’s council session ended. Yet one endowed with <strong>knowledge of the Scripture</strong> brought it <em>“within the twinkling of an eye.”</em> Instantly, Solomon refused pride, declaring the miracle a divine test of whether he would be grateful or ungrateful.
+          </p>
+        </div>
+      </div>
+
+      <details class="source-drawer">
+        <summary>
+          <span>Examine the Two Palace Tests: The Disguised Throne &amp; The Glass Hall (As-Sarh)</span>
+          <span class="badge-brass">Interactive Breakdown</span>
+        </summary>
+        <div class="split-grid" style="margin-top: var(--space-md);">
+          <div>
+            <h4>1. The Disguised Throne Test</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Solomon ordered Bilqis’s throne subtly altered to test her discernment. Knowing her throne stood 2,000 miles away in Yemen yet seeing an uncanny match before her, Bilqis answered with poised diplomacy: <em>“It is as though it were the very one.”</em> Solomon recognized her intelligence and readiness for truth.
+            </p>
+            <h4>2. The Shimmering Glass Hall (As-Sarh)</h4>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: 0;">
+              Invited into a hall paved with smooth transparent glass laid over water, Bilqis mistook the surface for a deep pool and lifted her skirt slightly above her heels. When Solomon explained it was solid glass, her illusion shattered—alongside her people’s worship of the sun. She realized the sun was merely one of Allah’s creations and submitted together with Solomon to the Lord of the Worlds.
+            </p>
+          </div>
+          <div class="diagram-panel">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Architectural schematic of Solomon's Glass Hall (As-Sarh) with water beneath a transparent glass floor">
+              <defs>
+                <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--tertiary-container)" stop-opacity="0.7" />
+                  <stop offset="50%" stop-color="var(--background)" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="var(--tertiary-container)" stop-opacity="0.7" />
+                </linearGradient>
+              </defs>
+              <!-- Columns -->
+              <rect x="30" y="20" width="22" height="150" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+              <rect x="368" y="20" width="22" height="150" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+              <!-- Archway -->
+              <path d="M52,55 Q210,5 368,55" fill="none" stroke="var(--secondary)" stroke-width="2" />
+              <text x="210" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)" letter-spacing="1.5">AS-SARH · GREAT GLASS HALL</text>
+              <!-- Water channel below -->
+              <rect x="52" y="150" width="316" height="45" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.2" />
+              <path d="M62,168 Q92,160 122,168 T182,168 T242,168 T302,168 T358,168" fill="none" stroke="var(--tertiary)" stroke-width="1.5" />
+              <path d="M62,181 Q92,174 122,181 T182,181 T242,181 T302,181 T358,181" fill="none" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="5 4" />
+              <!-- Solid Glass Slab -->
+              <rect x="52" y="138" width="316" height="12" fill="url(#glassGrad)" stroke="var(--primary)" stroke-width="1.5" />
+              <!-- Labels -->
+              <line x1="150" y1="138" x2="120" y2="96" stroke="var(--primary)" stroke-width="1.2" />
+              <circle cx="150" cy="138" r="3.5" fill="var(--primary)" />
+              <text x="120" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--primary)">Solid Glass Slab (Surface Illusion)</text>
+
+              <line x1="275" y1="173" x2="295" y2="108" stroke="var(--tertiary)" stroke-width="1.2" />
+              <circle cx="275" cy="173" r="3.5" fill="var(--tertiary)" />
+              <text x="295" y="100" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--tertiary)">Flowing Water Beneath</text>
+
+              <text x="210" y="216" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Perception challenged → Illusion of sun-worship dismantled → Tawheed embraced</text>
+            </svg>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT IV: JINNS, PUBLIC WORKS & SOLOMON'S DEATH -->
+    <section class="story-section" id="act-death">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Act IV · Public Works &amp; The Secret of the Staff</span>
+          <h2>Why the Jinns Labored—and How His <em>Death</em> Refuted Falsehood</h2>
+        </div>
+        <span class="badge-emerald">Quran 34:12–14</span>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p>
+            Solomon put the jinns to arduous public works—mining metals, channeling a fount of molten brass, and constructing high rooms, images, basins as large as reservoirs, and fixed cauldrons—as a direct punishment for deceiving people into believing that jinns were all-powerful and could foresee the future.
+          </p>
+          <p>
+            Even Solomon’s passing served his prophetic mission. Sitting upright and leaning on his staff while overseeing the jinns at work in a mine, Solomon died in that posture. Thinking he was still watching them, the jinns continued their heavy labor for days—until a hungry ant (or <em>“little worm of the earth”</em>) gnawed through the base of his wooden staff. When the staff gave way and Solomon fell, both humans and jinns saw the undeniable truth: <strong>had the jinns known the unseen, they would never have remained in humiliating toil.</strong>
+          </p>
+
+          <div class="table-wrap" style="margin-top: var(--space-lg);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Public Claim / Illusion</th>
+                  <th>Prophetic Reality (Ch. 34:12–14)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Authority of Jinns</strong></td>
+                  <td>People believed jinns were all-powerful and knew the future.</td>
+                  <td>Bound in fetters and commanded to build, dive, and mine by Allah’s leave.</td>
+                </tr>
+                <tr>
+                  <td><strong>Knowledge of the Unseen</strong></td>
+                  <td>Claimed access to hidden future events (<em>Al-Ghayb</em>).</td>
+                  <td>Unaware of Solomon’s death right before them until his staff broke.</td>
+                </tr>
+                <tr>
+                  <td><strong>Agent of Revelation</strong></td>
+                  <td>Grand royal armies or heavenly thunderbolts expected.</td>
+                  <td>A tiny creature—an earthworm/ant gnawing wood—exposed the truth.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="kicker" style="margin-bottom: var(--space-md);">
+            <span>Interactive Sequence</span>
+            <span class="kicker-meta" id="death-step-counter">Step 1 of 3</span>
+          </div>
+          <svg id="death-schematic" viewBox="0 0 380 250" role="img" aria-label="Schematic showing Solomon's staff supporting his posture, the earthworm gnawing the base, and the collapse revealing the unseen belongs only to Allah"></svg>
+          <p id="death-step-desc" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: var(--space-md) 0;">
+            <!-- Populated by JS -->
+          </p>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" onclick="stepDeathScene(-1)" id="death-prev-btn">Previous Step</button>
+            <button type="button" class="btn-primary" onclick="stepDeathScene(1)" id="death-next-btn">Advance Sequence</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ &nbsp; Act V · Mastery Check &amp; Study Ledger &nbsp; ◆</div>
+
+    <!-- ACT V: MASTERY QUIZ & STUDY LEDGER -->
+    <section class="story-section" id="act-mastery" style="border-top: 0; padding-top: 0;">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Act V · Active Recall &amp; Synthesis</span>
+          <h2>Test Your <em>Mastery</em> of Chapter 17</h2>
+        </div>
+        <span class="badge-emerald" id="quiz-score-badge">Score: 0 / 8</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Interactive 8-Question Quiz -->
+        <div class="quiz-container card-wrapper">
+          <div class="quiz-progress-row">
+            <span class="section-tag" id="quiz-q-label" style="margin: 0;">Question 1 of 8</span>
+            <span class="badge-brass" id="quiz-topic-tag">Inheritance</span>
+          </div>
+          <h3 id="quiz-question-text" style="min-height: 3rem;">Loading question…</h3>
+          <div class="quiz-options" id="quiz-options-list">
+            <!-- Populated by JS -->
+          </div>
+          <div id="quiz-feedback-box" class="quiz-feedback" style="display: none;" aria-live="polite"></div>
+          <div class="action-row" style="justify-content: space-between;">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn-secondary" onclick="prevQuestion()" id="quiz-prev-btn">Previous</button>
+              <button type="button" class="btn-primary" onclick="nextQuestion()" id="quiz-next-btn">Next Question</button>
+            </div>
+            <button type="button" class="btn-secondary" onclick="handleResetQuiz(this)" id="quiz-reset-btn">Reset Quiz</button>
+          </div>
+        </div>
+
+        <!-- Study Checklist & Notes (Persisted) -->
+        <div class="panel">
+          <h3>Key Takeaways Checklist</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Check off each core principle as you master it. Your progress, quiz score, and notes are automatically saved in this notebook.
+          </p>
+          <div class="checklist-stack" id="mastery-checklist">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="field-group">
+            <label for="reflection-notes" class="field-label">Personal Study Notes &amp; Reflections</label>
+            <textarea id="reflection-notes" class="notes-input" oninput="handleNotesInput(this.value)" placeholder="Write key lessons or questions from Chapter 17…"></textarea>
+            <div class="status-note" id="save-status-note"></div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" onclick="exportStudySummary()">Export Study Summary (.txt)</button>
+            <button type="button" class="btn-secondary" onclick="handleResetAll(this)" id="reset-all-btn">Clear Saved Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="chronicle-footer">
+      <p style="margin-bottom: var(--space-xs); max-width: none;">
+        <strong>Sources &amp; Grounding:</strong> Built exclusively from Chapter 17 (“The Reign and Miracles of Prophet Solomon”), incorporating Quranic passages from Surah An-Naml (Ch. 27:15–44), Surah Saba (Ch. 34:12–14), and Surah Sad (Ch. 38:30–40), alongside the prophetic narration in Sahih Al-Bukhari.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* --- DATA SETS (using template literals to prevent quote escaping bugs) --- */
+    const GIFTS_DATA = [
+      {
+        id: `inheritance`,
+        title: `Spiritual Inheritance, Not Wealth`,
+        short: `Prophethood & sacred knowledge from David`,
+        badge: `Sahih Al-Bukhari · Quran 27:15–16`,
+        summary: `Solomon inherited Prophet David’s prophethood, wisdom, and dominion—not his material property. Prophet Muhammad (pbuh) taught that whatever prophets leave behind is given to the poor and needy in charity rather than bequeathed to relatives.`,
+        detail: `Both David and Solomon immediately acknowledged Allah as the source of their intellect and favor: “All the praises and thanks be to Allah, Who has preferred us above many of His believing slaves!”`,
+        aspect1Label: `Core Distinction`,
+        aspect1Text: `Material wealth goes to charity; spiritual knowledge and prophethood pass on.`,
+        aspect2Label: `Spiritual Posture`,
+        aspect2Text: `Gratitude precedes authority—knowledge is framed as an evident grace.`
+      },
+      {
+        id: `speech`,
+        title: `Language of Birds & Creatures`,
+        short: `Understanding birds, ants, and animals`,
+        badge: `Quran 27:16–19`,
+        summary: `Allah taught Solomon the speech of birds and animals. Far from being mere curiosity, this gift enabled both reconnaissance (such as the water-detecting hoopoe) and deep compassion (such as hearing the ant’s warning at the valley of Askalon).`,
+        detail: `Solomon proclaimed publicly: “O mankind! We have been taught the language of birds, and on us have been bestowed all things.” Even the smallest creatures recognized his justice as a prophet.`,
+        aspect1Label: `Strategic Use`,
+        aspect1Text: `Hoopoe birds detected underground water springs and scouted distant kingdoms.`,
+        aspect2Label: `Moral Lesson`,
+        aspect2Text: `Power never excused carelessness toward the smallest of Allah’s creation.`
+      },
+      {
+        id: `wind`,
+        title: `Command Over the Winds`,
+        short: `Blowing gently wherever he willed`,
+        badge: `Quran 38:36`,
+        summary: `Allah subjected the wind to Solomon so that it blew gently at his command to wherever he desired, enabling rapid travel across his vast dominion and beyond.`,
+        detail: `Unlike chaotic tempests, the wind obeyed Solomon peacefully by Allah’s permission—a miracle matching his prayer for a kingdom unlike any ruler after him.`,
+        aspect1Label: `Nature of Gift`,
+        aspect1Text: `Gentle, controlled wind directed at Solomon’s command.`,
+        aspect2Label: `Scope`,
+        aspect2Text: `Part of the unique kingdom granted solely to Solomon.`
+      },
+      {
+        id: `brass`,
+        title: `Molten Copper & Mineral Mining`,
+        short: `A rare metal flowing like a fount`,
+        badge: `Quran 34:12`,
+        summary: `Allah favored Solomon with a mine and flowing fount of molten copper/brass—an exceptionally rare metal in that era—and directed him to teach both men and jinns how to extract earth’s minerals to forge tools and weapons.`,
+        detail: `With molten brass and disciplined labor, Solomon’s artisans constructed massive fixed cauldrons, basins as large as reservoirs, tall chambers, and sturdy instruments of defense and governance.`,
+        aspect1Label: `Material Breakthrough`,
+        aspect1Text: `Fount of molten brass/copper used for tools, weapons, and giant vessels.`,
+        aspect2Label: `Workforce`,
+        aspect2Text: `Both men and jinns trained in mining and metalwork.`
+      },
+      {
+        id: `jinns`,
+        title: `Command Over Jinns & Armies`,
+        short: `Builders, divers, lions, tigers & men`,
+        badge: `Quran 27:17 · 34:13 · 38:37`,
+        summary: `Solomon commanded organized battalions of men, jinns (including builders, divers, and rebellious ones bound in fetters), birds, and wild animals such as lions and tigers.`,
+        detail: `Putting the jinns to public construction and mining was not arbitrary—it punished them for leading humans to falsely believe jinns were all-powerful and knew the future.`,
+        aspect1Label: `Composition`,
+        aspect1Text: `Men, jinns (builders & divers), birds, lions, and tigers marching in order.`,
+        aspect2Label: `Purpose`,
+        aspect2Text: `Refuted superstition by visibly subordinating jinns to a prophet.`
+      },
+      {
+        id: `horses`,
+        title: `The Trial of the Horses & Jasadan`,
+        short: `Missing ‘Asr prayer, loss & repentance`,
+        badge: `Quran 38:30–35`,
+        summary: `One afternoon, Solomon became so absorbed admiring and stroking a parade of his finest cavalry horses—vital for transport and defense—that the sun set and the time for the middle (‘Asr) prayer passed. Realizing he had let finer things eclipse remembrance of Allah, he felt deep remorse.`,
+        detail: `Allah also tried Solomon by placing Jasadan (a devil) on his throne so he lost his kingdom temporarily. Solomon returned in complete obedience and repentance, praying: “My Lord! Forgive me, and bestow upon me a kingdom such as shall not belong to any other after me.”`,
+        aspect1Label: `Turning Point`,
+        aspect1Text: `Recognized love of horses had delayed ‘Asr remembrance; repented sincerely.`,
+        aspect2Label: `Divine Verdict`,
+        aspect2Text: `“How excellent a slave! Verily, he was ever oft returning in repentance!”`
+      }
+    ];
+
+    const JOURNEY_STATIONS = [
+      {
+        id: `jerusalem`,
+        name: `Jerusalem (Seat of Kingdom)`,
+        coords: [35.235, 31.778],
+        role: `Temple & Throne in Palestine`,
+        text: `On a huge rock in Jerusalem, Solomon built a magnificent temple to draw people to the worship of Allah—the site known today as “The Dome of the Rock.” His palace here featured sandalwood floors inlaid with gold and the shimmering Glass Hall (As-Sarh).`
+      },
+      {
+        id: `askalon`,
+        name: `Askalon (Valley of the Ants)`,
+        coords: [34.571, 31.669],
+        role: `Army March & Humility`,
+        text: `Marching his battalions of men, jinns, birds, and animals toward Askalon, Solomon overheard a single ant warning its colony to take shelter so the army would not crush them unknowingly. He smiled and thanked Allah for making him known as a merciful prophet.`
+      },
+      {
+        id: `mecca`,
+        name: `Mecca (Holy Mosque)`,
+        coords: [39.826, 21.422],
+        role: `Pilgrimage (Hajj)`,
+        text: `From Jerusalem, a large band of followers accompanied Solomon on pilgrimage (Hajj) to the Holy Mosque in Mecca, uniting kingship with devotion to Allah’s sacred house.`
+      },
+      {
+        id: `sana`,
+        name: `San’a, Yemen (Land of Sheba)`,
+        coords: [44.191, 15.369],
+        role: `Water Channels & Bilqis’s Realm (~2,000 mi)`,
+        text: `After Hajj, Solomon traveled to San’a in Yemen, admiring their clever urban water-channeling systems. Seeking the water-divining hoopoe bird to build similar springs at home led directly to the hoopoe’s report about Queen Bilqis of Sheba.`
+      }
+    ];
+
+    const SHEBA_STAGES = [
+      {
+        num: `Stage 01`,
+        name: `The Hoopoe’s Report`,
+        badge: `Quran 27:20–28`,
+        title: `Why the Hoopoe Was Missing—and What It Discovered`,
+        body: `Inspecting his birds, Solomon noticed the hoopoe was absent and threatened severe punishment unless it brought a clear reason. The hoopoe arrived from Sheba (Sab’a) with urgent news: Queen Bilqis possessed immense wealth and a splendid throne, yet Satan had misled her and her people to prostrate to the sun rather than Allah. Solomon tested the bird’s truthfulness by sending it back with a sealed letter.`
+      },
+      {
+        num: `Stage 02`,
+        name: `Letter & Council`,
+        badge: `Quran 27:29–35`,
+        title: `“Come to Me as Muslims” — Wisdom Over Brinkmanship`,
+        body: `Dropping the letter before Bilqis, the hoopoe hid to observe. The letter began in Allah’s Name and called her to submit without arrogance. Her chiefs boasted of warlike strength, yet Bilqis warned that invading kings ruin cities and humiliate the honorable. Choosing prudence, she dispatched priceless gifts to gauge Solomon’s true character and military might.`
+      },
+      {
+        num: `Stage 03`,
+        name: `Gifts Rejected`,
+        badge: `Quran 27:36–37`,
+        title: `Beyond Bribery: Tawheed Cannot Be Bought`,
+        body: `Alerted by reconnaissance that Bilqis’s envoys were on a probing mission, Solomon rallied an awe-inspiring array of lions, tigers, birds, jinns, and soldiers along palace floors of sandalwood inlaid with gold. When the envoys offered the treasures, Solomon refused even to open the containers: “What Allah has given me is better… I am beyond bribery. My only objective is to spread Tawheed.”`
+      },
+      {
+        num: `Stage 04`,
+        name: `The Throne Miracle`,
+        badge: `Quran 27:38–42`,
+        title: `2,000 Miles in the Blink of an Eye`,
+        body: `When Bilqis set out in person to visit Jerusalem, Solomon asked who could bring her throne from Yemen before she arrived. An Ifrit offered to bring it before the council rose, but one possessing knowledge of the Scripture delivered it in the twinkling of an eye. Solomon immediately praised Allah—treating the miracle as a test of his own gratitude—and subtly disguised the throne to test Bilqis’s intellect.`
+      },
+      {
+        num: `Stage 05`,
+        name: `The Glass Hall`,
+        badge: `Quran 27:43–44`,
+        title: `As-Sarh Shatters the Illusion of Sun Worship`,
+        body: `Seeing her altered throne, Bilqis replied shrewdly: “It is as though it were the very one.” Entering the great hall (As-Sarh) paved with smooth glass over water, she lifted her skirt thinking it was a pool. Told it was solid glass, she recognized a prophet of Allah, saw that the sun was merely a created sign, and declared her submission to Allah alongside Solomon.`
+      }
+    ];
+
+    const DEATH_STEPS = [
+      {
+        step: 1,
+        title: `Overseeing the Jinns Upright on His Staff`,
+        desc: `Step 1 of 3: Sitting upright while holding his wooden staff, Solomon oversaw the jinns mining and crafting high rooms, reservoir basins, and fixed cauldrons. Allah decreed his death while he remained seated erect—and no one realized he had passed away.`
+      },
+      {
+        step: 2,
+        title: `Days of Labor Under False Fear`,
+        desc: `Step 2 of 3: Seeing Solomon’s upright silhouette, the jinns kept toiling in sand and stone for many days, believing he was still watching them. Gradually, a hungry ant (“a little worm of the earth”) began gnawing at the lower end of his staff.`
+      },
+      {
+        step: 3,
+        title: `The Staff Breaks—Proving Only Allah Knows the Unseen`,
+        desc: `Step 3 of 3: Once the tiny creature ate through the base of the staff, it slipped from Solomon’s hand and his body fell to the ground. Instantly, people and jinns alike knew the truth: had the jinns possessed knowledge of the unseen (Al-Ghayb), they would not have remained in humiliating toil.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        topic: `Inheritance`,
+        question: `According to Sahih Al-Bukhari and Chapter 17, what did Prophet Solomon inherit from his father David?`,
+        options: [
+          `David’s personal gold mines and royal treasury`,
+          `Prophethood, wisdom, and sacred knowledge—while prophetic property goes to charity`,
+          `Only the military command of Jerusalem`,
+          `An equal split of material wealth with his brothers`
+        ],
+        correct: 1,
+        explanation: `Prophets do not bequeath material property to relatives; whatever they leave goes to charity for the poor and needy. Solomon inherited David’s prophethood, dominion, and knowledge (Quran 27:15–16).`
+      },
+      {
+        topic: `Test of Horses`,
+        question: `Why did Solomon feel deep remorse while inspecting his parade of finest horses in the afternoon?`,
+        options: [
+          `The horses were poorly trained for defense`,
+          `Admiring them distracted him until the sun nearly set and the middle (‘Asr) prayer time passed`,
+          `He realized he had spent too much copper on their stables`,
+          `The jinns refused to care for the horses`
+        ],
+        correct: 1,
+        explanation: `Fascinated by the fitness and beauty of the horses, Solomon stroked their legs and necks until ‘Asr prayer time slipped by, exclaiming that love of finer things had eclipsed remembrance of his Lord (Quran 38:30–33).`
+      },
+      {
+        topic: `Valley of the Ants`,
+        question: `What made Solomon smile when his vast army marched toward Askalon?`,
+        options: [
+          `The army discovered a new fount of molten brass`,
+          `An ant warned its colony to hide—recognizing Solomon would not intentionally harm them`,
+          `The hoopoe returned early with gifts from Yemen`,
+          `The winds carried his troops over the valley in seconds`
+        ],
+        correct: 1,
+        explanation: `Solomon heard the ant warn others lest he and his hosts crush them “while they perceive not,” and he smiled gratefully that even an ant knew his prophetic justice (Quran 27:17–19).`
+      },
+      {
+        topic: `Hoopoe’s Role`,
+        question: `Why was Solomon initially searching for the hoopoe bird after visiting San’a in Yemen?`,
+        options: [
+          `To carry a challenge of war to Queen Bilqis`,
+          `Because the hoopoe could detect underground water springs for building water systems`,
+          `To guide his pilgrimage back to Mecca`,
+          `To guard the palace’s sandalwood floors`
+        ],
+        correct: 1,
+        explanation: `Impressed by San’a’s clever water channels and lacking enough springs at home, Solomon sought the hoopoe because it could detect water beneath the ground.`
+      },
+      {
+        topic: `Queen Bilqis’s Wisdom`,
+        question: `How did Queen Bilqis respond when her advisors urged war after reading Solomon’s letter?`,
+        options: [
+          `She immediately marched her chariots toward Palestine`,
+          `She ignored the letter and imprisoned the hoopoe`,
+          `She noted that invading kings ruin cities and chose to send gifts to test Solomon’s character`,
+          `She asked the jinns to build a wall around Sab’a`
+        ],
+        correct: 2,
+        explanation: `Bilqis counseled that peace is wiser than war, noting that kings despoil towns and humble their noblest citizens. Her gifts served both as diplomacy and reconnaissance (Quran 27:32–35).`
+      },
+      {
+        topic: `Rejected Gifts`,
+        question: `How did Solomon react when Bilqis’s envoys presented her finest treasures?`,
+        options: [
+          `He accepted half of the gold to fund his temple`,
+          `He did not even open the containers, declaring himself beyond bribery and committed to Tawheed`,
+          `He traded the gifts for copper weapons`,
+          `He held the envoys hostage until Bilqis arrived`
+        ],
+        correct: 1,
+        explanation: `What Allah had given Solomon was far greater than earthly gifts. Refusing to open the chests, he declared his sole objective was spreading Tawheed—the Oneness of Allah (Quran 27:36–37).`
+      },
+      {
+        topic: `Throne & Glass Hall`,
+        question: `Who succeeded in bringing Bilqis’s throne from Yemen (~2,000 miles away) “in the twinkling of an eye”?`,
+        options: [
+          `The strongest Ifrit among the jinns`,
+          `The hoopoe bird carried by the wind`,
+          `One sitting with Solomon who possessed knowledge of the Scripture`,
+          `Bilqis’s own royal messengers`
+        ],
+        correct: 2,
+        explanation: `While the Ifrit offered to bring it before the council ended, the one with knowledge of the Scripture brought it in the blink of an eye—and Solomon immediately thanked Allah for testing his gratitude (Quran 27:38–40).`
+      },
+      {
+        topic: `Solomon’s Death`,
+        question: `What ultimate theological truth did the manner of Solomon’s death (Quran 34:14) prove?`,
+        options: [
+          `That wooden staffs last longer than copper tools`,
+          `That neither jinns nor prophets know the unseen (Al-Ghayb)—only Allah knows the future`,
+          `That the jinns freed themselves through their own foresight`,
+          `That mining operations ceased permanently in Palestine`
+        ],
+        correct: 1,
+        explanation: `Had the jinns known the unseen, they would not have continued toiling in fear for days after Solomon died upright on his staff until a tiny worm/ant gnawed through the wood.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk1`, label: `Distinguish prophetic inheritance (knowledge & charity) from material inheritance` },
+      { id: `chk2`, label: `Identify Solomon’s miracles: wind, molten brass, animal speech, and jinns` },
+      { id: `chk3`, label: `Explain the moral lesson of the afternoon horses & Jasadan trial` },
+      { id: `chk4`, label: `Trace the Valley of the Ants, Jerusalem, Mecca, and San’a (Yemen)` },
+      { id: `chk5`, label: `Recall Bilqis’s diplomacy, the rejected gifts, the throne miracle, and As-Sarh` },
+      { id: `chk6`, label: `Articulate why Solomon’s staff falling refuted the jinns’ claim to the unseen` }
+    ];
+
+    /* --- APPLICATION STATE --- */
+    let appState = {
+      selectedGift: `inheritance`,
+      reviewedGifts: [`inheritance`],
+      selectedStation: `jerusalem`,
+      visitedStations: [`jerusalem`],
+      selectedShebaStage: 0,
+      visitedShebaStages: [0],
+      deathStep: 1,
+      quizIndex: 0,
+      quizAnswers: {},
+      checkedItems: [],
+      notes: ``
+    };
+
+    let mapProjection = null;
+    let mapSvg = null;
+    let mapRouteLayer = null;
+    let mapMarkersLayer = null;
+
+    /* --- INITIALIZATION --- */
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              selectedGift: saved.selectedGift || `inheritance`,
+              reviewedGifts: Array.isArray(saved.reviewedGifts) ? saved.reviewedGifts : [`inheritance`],
+              selectedStation: saved.selectedStation || `jerusalem`,
+              visitedStations: Array.isArray(saved.visitedStations) ? saved.visitedStations : [`jerusalem`],
+              selectedShebaStage: typeof saved.selectedShebaStage === `number` ? saved.selectedShebaStage : 0,
+              visitedShebaStages: Array.isArray(saved.visitedShebaStages) ? saved.visitedShebaStages : [0],
+              deathStep: typeof saved.deathStep === `number` ? saved.deathStep : 1,
+              quizIndex: typeof saved.quizIndex === `number` ? saved.quizIndex : 0,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              checkedItems: Array.isArray(saved.checkedItems) ? saved.checkedItems : [],
+              notes: typeof saved.notes === `string` ? saved.notes : ``
+            };
+          }
+        }
+      } catch (err) {
+        console.warn(`State load fallback:`, err);
+      }
+
+      renderGifts();
+      await initVectorMap();
+      renderJourney();
+      renderShebaStages();
+      renderDeathScene();
+      renderQuiz();
+      renderChecklist();
+      const notesEl = document.getElementById(`reflection-notes`);
+      if (notesEl) notesEl.value = appState.notes;
+      updateGlobalProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+
+    async function persistState() {
+      updateGlobalProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`State save error:`, err);
+      }
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function updateGlobalProgress() {
+      const totalUnits = GIFTS_DATA.length + JOURNEY_STATIONS.length + SHEBA_STAGES.length + QUIZ_DATA.length + CHECKLIST_ITEMS.length;
+      const doneUnits =
+        appState.reviewedGifts.length +
+        appState.visitedStations.length +
+        appState.visitedShebaStages.length +
+        Object.keys(appState.quizAnswers).length +
+        appState.checkedItems.length;
+      const pct = Math.min(100, Math.round((doneUnits / totalUnits) * 100));
+
+      const fill = document.getElementById(`global-progress-fill`);
+      const text = document.getElementById(`global-progress-text`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (text) text.textContent = `${pct}% Mastered`;
+    }
+
+    /* --- ACT I: GIFTS & TRIAL --- */
+    function renderGifts() {
+      const stack = document.getElementById(`gifts-selector`);
+      const stage = document.getElementById(`gift-detail-stage`);
+      if (!stack || !stage) return;
+
+      stack.innerHTML = GIFTS_DATA.map(function (item) {
+        const isActive = item.id === appState.selectedGift;
+        const isDone = appState.reviewedGifts.indexOf(item.id) !== -1;
+        return `
+          <button type="button"
+            class="selector-btn ${isActive ? `is-active` : ``}"
+            role="option"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectGift('${item.id}')">
+            <span>
+              ${item.title}
+              <span class="selector-sub">${item.short}</span>
+            </span>
+            <span class="selector-status">${isDone ? `Reviewed` : `Explore`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = GIFTS_DATA.find(function (g) { return g.id === appState.selectedGift; }) || GIFTS_DATA[0];
+      stage.innerHTML = `
+        <div class="detail-header">
+          <h3 style="margin: 0;">${current.title}</h3>
+          <span class="badge-emerald">${current.badge}</span>
+        </div>
+        <p>${current.summary}</p>
+        <p style="color: var(--on-surface-variant); margin-bottom: 0;">${current.detail}</p>
+        <div class="detail-meta-grid">
+          <div>
+            <div class="meta-block-label">${current.aspect1Label}</div>
+            <p class="meta-block-text">${current.aspect1Text}</p>
+          </div>
+          <div>
+            <div class="meta-block-label">${current.aspect2Label}</div>
+            <p class="meta-block-text">${current.aspect2Text}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGift(id) {
+      appState.selectedGift = id;
+      if (appState.reviewedGifts.indexOf(id) === -1) {
+        appState.reviewedGifts.push(id);
+      }
+      renderGifts();
+      persistState();
+    }
+
+    /* --- ACT II: VECTOR MAP & JOURNEY --- */
+    async function initVectorMap() {
+      const svgEl = document.getElementById(`solomon-map`);
+      if (!svgEl || typeof d3 === `undefined`) return;
+
+      const width = 620;
+      const height = 420;
+      mapSvg = d3.select(svgEl).attr(`viewBox`, `0 0 ${width} ${height}`);
+
+      mapProjection = d3.geoMercator()
+        .center([39.5, 23.8])
+        .scale(1050)
+        .translate([width / 2, height / 2]);
+
+      const pathGen = d3.geoPath().projection(mapProjection);
+
+      // Graticule grid
+      mapSvg.append(`path`)
+        .datum(d3.geoGraticule().step([5, 5])())
+        .attr(`d`, pathGen)
+        .attr(`fill`, `none`)
+        .attr(`stroke`, getCssToken(`--map-graticule`))
+        .attr(`stroke-width`, 0.7);
+
+      const landLayer = mapSvg.append(`g`);
+      mapRouteLayer = mapSvg.append(`g`);
+      mapMarkersLayer = mapSvg.append(`g`);
+
+      try {
+        const res = await fetch(`/vendor/countries-50m.json`);
+        if (res.ok && typeof topojson !== `undefined`) {
+          const topo = await res.json();
+          const countries = topojson.feature(topo, topo.objects.countries);
+          landLayer.selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, pathGen)
+            .attr(`fill`, getCssToken(`--map-land`))
+            .attr(`stroke`, getCssToken(`--map-land-stroke`))
+            .attr(`stroke-width`, 0.8);
+        } else {
+          throw new Error(`Map data unavailable`);
+        }
+      } catch (e) {
+        const statusEl = document.getElementById(`map-status-note`);
+        if (statusEl) statusEl.textContent = `Coordinate Schematic (offline-ready graticule)`;
+      }
+
+      // Draw connecting chronicle arc: Jerusalem -> Askalon -> Mecca -> San'a
+      const routeCoords = JOURNEY_STATIONS.map(function (s) { return s.coords; });
+      mapRouteLayer.append(`path`)
+        .datum({ type: `LineString`, coordinates: routeCoords })
+        .attr(`d`, pathGen)
+        .attr(`fill`, `none`)
+        .attr(`stroke`, getCssToken(`--data-3`))
+        .attr(`stroke-width`, 2.2)
+        .attr(`stroke-dasharray`, `6 4`);
+
+      // Direct Hoopoe/Throne Flight line between Jerusalem and San'a (Sheba)
+      mapRouteLayer.append(`path`)
+        .datum({ type: `LineString`, coordinates: [JOURNEY_STATIONS[0].coords, JOURNEY_STATIONS[3].coords] })
+        .attr(`d`, pathGen)
+        .attr(`fill`, `none`)
+        .attr(`stroke`, getCssToken(`--data-2`))
+        .attr(`stroke-width`, 1.6)
+        .attr(`stroke-dasharray`, `3 4`);
+    }
+
+    function renderJourney() {
+      const stack = document.getElementById(`journey-selector`);
+      const box = document.getElementById(`journey-detail-box`);
+      if (!stack || !box) return;
+
+      stack.innerHTML = JOURNEY_STATIONS.map(function (st) {
+        const isActive = st.id === appState.selectedStation;
+        return `
+          <button type="button"
+            class="selector-btn ${isActive ? `is-active` : ``}"
+            role="option"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectStation('${st.id}')">
+            <span>
+              ${st.name}
+              <span class="selector-sub">${st.role}</span>
+            </span>
+            <span class="selector-status">${isActive ? `Viewing` : `Inspect`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = JOURNEY_STATIONS.find(function (s) { return s.id === appState.selectedStation; }) || JOURNEY_STATIONS[0];
+      box.innerHTML = `
+        <div class="meta-block-label">${current.role}</div>
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.25rem;">${current.name}</h4>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">${current.text}</p>
+      `;
+
+      // Update SVG markers if map initialized
+      if (mapMarkersLayer && mapProjection) {
+        mapMarkersLayer.selectAll(`*`).remove();
+        JOURNEY_STATIONS.forEach(function (st) {
+          const pt = mapProjection(st.coords);
+          if (!pt) return;
+          const isActive = st.id === appState.selectedStation;
+          const g = mapMarkersLayer.append(`g`)
+            .style(`cursor`, `pointer`)
+            .on(`click`, function () { selectStation(st.id); });
+
+          if (isActive) {
+            g.append(`circle`)
+              .attr(`cx`, pt[0])
+              .attr(`cy`, pt[1])
+              .attr(`r`, 14)
+              .attr(`fill`, getCssToken(`--primary`))
+              .attr(`fill-opacity`, 0.2);
+          }
+
+          g.append(`circle`)
+            .attr(`cx`, pt[0])
+            .attr(`cy`, pt[1])
+            .attr(`r`, isActive ? 7.5 : 5.5)
+            .attr(`fill`, isActive ? getCssToken(`--primary`) : getCssToken(`--tertiary`))
+            .attr(`stroke`, getCssToken(`--background`))
+            .attr(`stroke-width`, 2);
+
+          const labelOffsetX = st.id === `askalon` ? -12 : 12;
+          const anchor = st.id === `askalon` ? `end` : `start`;
+          const labelOffsetY = st.id === `jerusalem` ? -6 : 4;
+
+          g.append(`text`)
+            .attr(`x`, pt[0] + labelOffsetX)
+            .attr(`y`, pt[1] + labelOffsetY)
+            .attr(`text-anchor`, anchor)
+            .attr(`font-family`, `Plus Jakarta Sans, sans-serif`)
+            .attr(`font-size`, isActive ? `12px` : `11px`)
+            .attr(`font-weight`, isActive ? `700` : `600`)
+            .attr(`fill`, getCssToken(`--on-surface`))
+            .text(st.name.split(` (`)[0]);
+        });
+      }
+    }
+
+    function selectStation(id) {
+      appState.selectedStation = id;
+      if (appState.visitedStations.indexOf(id) === -1) {
+        appState.visitedStations.push(id);
+      }
+      renderJourney();
+      persistState();
+    }
+
+    /* --- ACT III: SHEBA STAGES --- */
+    function renderShebaStages() {
+      const tabsEl = document.getElementById(`sheba-tabs`);
+      const contentEl = document.getElementById(`sheba-stage-content`);
+      if (!tabsEl || !contentEl) return;
+
+      tabsEl.innerHTML = SHEBA_STAGES.map(function (st, idx) {
+        const isActive = idx === appState.selectedShebaStage;
+        return `
+          <button type="button"
+            class="stage-tab ${isActive ? `is-active` : ``}"
+            role="tab"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectShebaStage(${idx})">
+            <span class="stage-num">${st.num}</span>
+            <span class="stage-name">${st.name}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = SHEBA_STAGES[appState.selectedShebaStage] || SHEBA_STAGES[0];
+      contentEl.innerHTML = `
+        <div class="detail-header">
+          <h3 style="margin: 0;">${current.title}</h3>
+          <span class="badge-emerald">${current.badge}</span>
+        </div>
+        <p style="margin-bottom: var(--space-md);">${current.body}</p>
+        <div class="action-row" style="justify-content: space-between; margin-top: 0;">
+          <button type="button" class="btn-secondary" onclick="selectShebaStage(${Math.max(0, appState.selectedShebaStage - 1)})" ${appState.selectedShebaStage === 0 ? `disabled` : ``}>Previous Stage</button>
+          <button type="button" class="btn-primary" onclick="selectShebaStage(${Math.min(SHEBA_STAGES.length - 1, appState.selectedShebaStage + 1)})" ${appState.selectedShebaStage === SHEBA_STAGES.length - 1 ? `disabled` : ``}>Next Stage</button>
+        </div>
+      `;
+    }
+
+    function selectShebaStage(idx) {
+      appState.selectedShebaStage = idx;
+      if (appState.visitedShebaStages.indexOf(idx) === -1) {
+        appState.visitedShebaStages.push(idx);
+      }
+      renderShebaStages();
+      persistState();
+    }
+
+    /* --- ACT IV: DEATH SEQUENCE SCHEMATIC --- */
+    function renderDeathScene() {
+      const svg = document.getElementById(`death-schematic`);
+      const desc = document.getElementById(`death-step-desc`);
+      const counter = document.getElementById(`death-step-counter`);
+      const prevBtn = document.getElementById(`death-prev-btn`);
+      const nextBtn = document.getElementById(`death-next-btn`);
+      if (!svg || !desc || !counter) return;
+
+      const stepObj = DEATH_STEPS[appState.deathStep - 1] || DEATH_STEPS[0];
+      counter.textContent = `Step ${stepObj.step} of 3`;
+      desc.textContent = stepObj.desc;
+      if (prevBtn) prevBtn.disabled = appState.deathStep <= 1;
+      if (nextBtn) nextBtn.disabled = appState.deathStep >= 3;
+
+      const onSurface = getCssToken(`--on-surface`);
+      const primary = getCssToken(`--primary`);
+      const secondary = getCssToken(`--secondary`);
+      const tertiary = getCssToken(`--tertiary`);
+      const outline = getCssToken(`--outline`);
+      const surfaceHigh = getCssToken(`--surface-container-high`);
+
+      let staffHtml = ``;
+      if (appState.deathStep === 1) {
+        staffHtml = `
+          <rect x="65" y="45" width="70" height="125" rx="8" fill="${surfaceHigh}" stroke="${outline}" stroke-width="1.5" />
+          <circle cx="100" cy="65" r="14" fill="${secondary}" fill-opacity="0.25" stroke="${secondary}" stroke-width="1.5" />
+          <text x="100" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${onSurface}">Seated</text>
+          <text x="100" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${onSurface}">Upright</text>
+          <line x1="154" y1="68" x2="154" y2="205" stroke="${secondary}" stroke-width="6" stroke-linecap="round" />
+          <text x="166" y="135" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${secondary}">Wooden Staff Intact</text>
+          <rect x="255" y="145" width="95" height="60" rx="6" fill="none" stroke="${tertiary}" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="302" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${tertiary}">Jinns Laboring</text>
+          <text x="302" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="${onSurface}">(Unaware of death)</text>
+        `;
+      } else if (appState.deathStep === 2) {
+        staffHtml = `
+          <rect x="65" y="45" width="70" height="125" rx="8" fill="${surfaceHigh}" stroke="${outline}" stroke-width="1.5" />
+          <circle cx="100" cy="65" r="14" fill="${secondary}" fill-opacity="0.25" stroke="${secondary}" stroke-width="1.5" />
+          <text x="100" y="112" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${onSurface}">Many Days</text>
+          <line x1="154" y1="68" x2="154" y2="188" stroke="${secondary}" stroke-width="6" stroke-linecap="round" />
+          <line x1="154" y1="188" x2="154" y2="205" stroke="${primary}" stroke-width="3" stroke-dasharray="3 3" />
+          <circle cx="154" cy="197" r="7" fill="${primary}" />
+          <text x="172" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${primary}">Little Worm / Ant</text>
+          <text x="172" y="206" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="${onSurface}">Gnawing base of staff</text>
+          <rect x="255" y="145" width="95" height="60" rx="6" fill="none" stroke="${tertiary}" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="302" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="${tertiary}">Still Toiling</text>
+          <text x="302" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="${onSurface}">In humiliating torment</text>
+        `;
+      } else {
+        staffHtml = `
+          <rect x="70" y="140" width="115" height="55" rx="8" fill="${surfaceHigh}" stroke="${outline}" stroke-width="1.5" />
+          <text x="127" y="171" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${onSurface}">Staff Falls</text>
+          <line x1="196" y1="198" x2="255" y2="165" stroke="${secondary}" stroke-width="6" stroke-linecap="round" />
+          <text x="200" y="92" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" font-weight="600" font-style="italic" fill="${primary}">Only Allah Knows Al-Ghayb</text>
+          <text x="200" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="${onSurface}">Neither jinns nor prophets foresee the unseen future</text>
+          <rect x="270" y="145" width="90" height="60" rx="6" fill="${getCssToken(`--tertiary-container`)}" stroke="${tertiary}" stroke-width="1.5" />
+          <text x="315" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="${tertiary}">Truth Exposed</text>
+          <text x="315" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="${onSurface}">False myth broken</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="25" y1="208" x2="355" y2="208" stroke="${outline}" stroke-width="1.5" />
+        <text x="190" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="${secondary}">${stepObj.title.toUpperCase()}</text>
+        ${staffHtml}
+      `;
+    }
+
+    function stepDeathScene(delta) {
+      appState.deathStep = Math.max(1, Math.min(3, appState.deathStep + delta));
+      renderDeathScene();
+    }
+
+    /* --- ACT V: QUIZ & CHECKLIST --- */
+    function renderQuiz() {
+      const qLabel = document.getElementById(`quiz-q-label`);
+      const topicTag = document.getElementById(`quiz-topic-tag`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsList = document.getElementById(`quiz-options-list`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (!qLabel || !qText || !optsList || !fbBox) return;
+
+      const idx = appState.quizIndex;
+      const q = QUIZ_DATA[idx];
+      const chosen = appState.quizAnswers[idx];
+      const letters = [`A`, `B`, `C`, `D`];
+
+      qLabel.textContent = `Question ${idx + 1} of ${QUIZ_DATA.length}`;
+      if (topicTag) topicTag.textContent = q.topic;
+      qText.textContent = q.question;
+
+      optsList.innerHTML = q.options.map(function (opt, optIdx) {
+        let stateClass = ``;
+        if (chosen !== undefined) {
+          if (optIdx === q.correct) stateClass = `is-correct`;
+          else if (optIdx === chosen) stateClass = `is-wrong`;
+        }
+        return `
+          <button type="button"
+            class="quiz-option-btn ${stateClass}"
+            ${chosen !== undefined ? `disabled` : ``}
+            onclick="answerQuiz(${optIdx})">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      if (chosen !== undefined) {
+        const isCorrect = chosen === q.correct;
+        fbBox.style.display = `block`;
+        fbBox.className = `quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}`;
+        fbBox.innerHTML = `<strong>${isCorrect ? `Correct:` : `Review:`}</strong> ${q.explanation}`;
+      } else {
+        fbBox.style.display = `none`;
+      }
+
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function (k) {
+        const qi = Number(k);
+        if (appState.quizAnswers[k] === QUIZ_DATA[qi].correct) correctCount++;
+      });
+      if (scoreBadge) scoreBadge.textContent = `Score: ${correctCount} / ${QUIZ_DATA.length}`;
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_DATA.length - 1;
+        nextBtn.textContent = idx === QUIZ_DATA.length - 1 ? `Completed Set` : `Next Question`;
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      if (appState.quizAnswers[appState.quizIndex] !== undefined) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < QUIZ_DATA.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset quiz`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`mastery-checklist`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const isChecked = appState.checkedItems.indexOf(item.id) !== -1;
+        return `
+          <label class="check-item" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <span style="font-size: 0.9375rem;">${item.label}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleChecklistItem(id, checked) {
+      if (checked && appState.checkedItems.indexOf(id) === -1) {
+        appState.checkedItems.push(id);
+      } else if (!checked) {
+        appState.checkedItems = appState.checkedItems.filter(function (item) { return item !== id; });
+      }
+      persistState();
+    }
+
+    function handleNotesInput(val) {
+      appState.notes = val;
+      const status = document.getElementById(`save-status-note`);
+      if (status) status.textContent = `Notes saved automatically.`;
+      persistState();
+    }
+
+    function exportStudySummary() {
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function (k) {
+        const qi = Number(k);
+        if (appState.quizAnswers[k] === QUIZ_DATA[qi].correct) correctCount++;
+      });
+
+      const checkedLabels = CHECKLIST_ITEMS
+        .filter(function (c) { return appState.checkedItems.indexOf(c.id) !== -1; })
+        .map(function (c) { return `[x] ${c.label}`; });
+
+      const content = [
+        `CHAPTER 17: THE REIGN AND MIRACLES OF PROPHET SOLOMON — STUDY SUMMARY`,
+        `====================================================================`,
+        `Gifts & Trials Reviewed: ${appState.reviewedGifts.length} / ${GIFTS_DATA.length}`,
+        `Geographic Stations Explored: ${appState.visitedStations.length} / ${JOURNEY_STATIONS.length}`,
+        `Sheba Narrative Stages Reviewed: ${appState.visitedShebaStages.length} / ${SHEBA_STAGES.length}`,
+        `Mastery Quiz Score: ${correctCount} / ${QUIZ_DATA.length}`,
+        ``,
+        `MASTERED CONCEPTS:`,
+        checkedLabels.length ? checkedLabels.join(`\n`) : `(None checked yet)`,
+        ``,
+        `PERSONAL STUDY NOTES:`,
+        appState.notes || `(No notes recorded)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `prophet-solomon-study-summary.txt`
+        });
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Clear Saved Progress`;
+
+      appState = {
+        selectedGift: `inheritance`,
+        reviewedGifts: [`inheritance`],
+        selectedStation: `jerusalem`,
+        visitedStations: [`jerusalem`],
+        selectedShebaStage: 0,
+        visitedShebaStages: [0],
+        deathStep: 1,
+        quizIndex: 0,
+        quizAnswers: {},
+        checkedItems: [],
+        notes: ``
+      };
+
+      const notesEl = document.getElementById(`reflection-notes`);
+      if (notesEl) notesEl.value = ``;
+      const statusEl = document.getElementById(`save-status-note`);
+      if (statusEl) statusEl.textContent = `All progress cleared.`;
+
+      renderGifts();
+      renderJourney();
+      renderShebaStages();
+      renderDeathScene();
+      renderQuiz();
+      renderChecklist();
+      persistState();
+    }
+  </script>
+</body>
+</html>

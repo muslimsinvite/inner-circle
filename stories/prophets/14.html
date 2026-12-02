@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Prophet Moses (Musa) &amp; Aaron — Interactive Mastery Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --button-outline: #c4b29e;
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e8;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    p { margin: 0 0 var(--space-md); max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .title i, .title em,
+    .section-heading i, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker-secondary {
+      color: var(--secondary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Top Progress & Navigation Bar */
+    .study-topbar {
+      background: var(--surface-container-low);
+      border-bottom: var(--warm-hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .study-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .topbar-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark span {
+      color: var(--primary);
+      font-style: italic;
+    }
+    .mastery-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .mastery-bar-track {
+      width: 160px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--warm-hairline);
+    }
+    .mastery-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .mastery-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-border);
+    }
+    .nav-pill.is-mastered {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Hero Section */
+    .hero-block {
+      padding-top: var(--space-lg);
+    }
+    .hero-header {
+      max-width: 780px;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+    .arch-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Badges & Buttons */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .btn-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Section Containers & Editorial Flow */
+    .act-section {
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+    .act-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .act-title-group {
+      flex: 1 1 520px;
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split.is-reversed {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .plaster-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .plaster-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    /* Quranic Quote / Revelation Block */
+    .quran-callout {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .quran-callout blockquote {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .quran-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+
+    /* Collapsible / Progressive Disclosure */
+    details.study-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+      overflow: hidden;
+    }
+    details.study-drawer summary {
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.study-drawer summary::-webkit-details-marker { display: none; }
+    details.study-drawer summary:hover {
+      background: var(--surface-container);
+    }
+    .drawer-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    /* Key Concept Lists */
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fact-list li {
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .fact-list strong {
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Controls & Segmented Buttons */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Map Container */
+    .route-map-wrap {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .route-svg {
+      width: 100%;
+      height: auto;
+      min-height: 290px;
+      display: block;
+    }
+    .map-land { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.2; }
+    .map-water { fill: var(--tertiary-container); stroke: var(--tertiary-border); stroke-width: 1; }
+    .map-route {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 5;
+      stroke-linecap: round;
+    }
+    .map-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .map-node-group { cursor: pointer; }
+    .map-node-circle {
+      fill: var(--background);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      transition: r var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+    .map-node-group.is-active .map-node-circle {
+      fill: var(--primary);
+      stroke: var(--on-primary);
+    }
+    .map-node-num {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .map-node-group.is-active .map-node-num {
+      fill: var(--on-primary);
+    }
+
+    /* Tables */
+    .study-table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.study-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    table.study-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    table.study-table tr:last-child td { border-bottom: none; }
+
+    /* Plagues Stepper */
+    .plague-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .plague-tile {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .plague-tile:hover {
+      background: var(--surface-container);
+    }
+    .plague-tile.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .plague-step-num {
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Card Grid for Commandments & Khidr */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lesson-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Flashcards & Active Recall */
+    .flashcard-stage {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Reflection Note Input */
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    textarea.study-input, select.study-select {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    select.study-select {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+    textarea.study-input:focus, select.study-select:focus {
+      outline: 2px solid var(--focus);
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .editorial-split,
+      .editorial-split.is-reversed {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .study-topbar { padding: var(--space-md); }
+      .flashcard-stage { padding: var(--space-md); }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Stories of the Prophets #14: Prophet Musa &amp; Harun (AS) (Nile to Sinai) — Cast into the Nile in a year of slaughter, reared in Pharaoh’s palace, prepared in Midian, and sent with Harun and manifest signs to confront tyranny. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/stories/prophets/14.html">
+  <meta property="og:title" content="Stories of the Prophets #14: Prophet Musa &amp; Harun (AS) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Stories of the Prophets #14: Prophet Musa &amp; Harun (AS) (Nile to Sinai) — Cast into the Nile in a year of slaughter, reared in Pharaoh’s palace, prepared in Midian, and sent with Harun and manifest signs to confront tyranny. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/stories/prophets/14.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stories of the Prophets #14 — Prophet Musa & Harun (AS)","description":"Interactive study companion for Stories of the Prophets #14: Prophet Musa & Harun (AS) (Nile to Sinai) — Cast into the Nile in a year of slaughter, reared in Pharaoh’s palace, prepared in Midian, and sent with Harun and manifest signs to confront tyranny. Free on Muslims Invite.","url":"https://muslimsinvite.com/stories/prophets/14.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced prophetic history and Islamic study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_stories-p14';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'stories-prophets-14.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Story navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=stories&collection=prophets">&#8592; All 28 Prophets</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Stories of the Prophets (14/28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="13.html" title="Prophet Shu’aib (AS)">&#8592; #13</a>
+    <a class="mi-sb-btn" href="15.html" title="Prophet Hizqeel — Ezekiel (AS)">#15 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <!-- Top Study Strip & Navigation -->
+  <header class="study-topbar">
+    <div class="study-topbar-inner">
+      <div class="topbar-status-row">
+        <div class="brand-mark">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <div>Chapters 14–15: Prophet <span>Moses (Musa)</span> &amp; Aaron</div>
+        </div>
+        <div class="mastery-meter-wrap">
+          <div class="mastery-bar-track" aria-hidden="true">
+            <div class="mastery-bar-fill" id="mastery-bar-fill"></div>
+          </div>
+          <span class="mastery-label" id="mastery-label">0 / 7 Acts Mastered</span>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Chapter Acts Navigation">
+        <a href="#act-1" class="nav-pill" id="nav-act-1">I. Palace &amp; Nile</a>
+        <a href="#act-2" class="nav-pill" id="nav-act-2">II. Exile in Midian</a>
+        <a href="#act-3" class="nav-pill" id="nav-act-3">III. Call at Sinai</a>
+        <a href="#act-4" class="nav-pill" id="nav-act-4">IV. Court &amp; Magicians</a>
+        <a href="#act-5" class="nav-pill" id="nav-act-5">V. Signs &amp; Red Sea</a>
+        <a href="#act-6" class="nav-pill" id="nav-act-6">VI. Wilderness &amp; Al-Khidr</a>
+        <a href="#act-7" class="nav-pill" id="nav-act-7">VII. Legacy &amp; Mastery Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <section class="hero-block" aria-labelledby="hero-title">
+      <div class="hero-header">
+        <div class="kicker-row">
+          <span>Interactive Narrative &amp; Mastery Companion</span>
+          <span class="kicker-secondary">Quranic &amp; Hadith Synthesis</span>
+        </div>
+        <h1 class="title" id="hero-title">Prophet <em>Moses</em>: From the Nile to Sinai</h1>
+        <p class="lede">
+          Follow the complete arc of Prophet Musa (peace be upon him) and his brother Harun—from a newborn cast into the Nile in a year of slaughter, through ten quiet years of preparation in Midian, to confronting Pharaoh’s tyranny, leading the Exodus, and enduring forty years of spiritual formation in the wilderness.
+        </p>
+        <div class="hero-actions">
+          <a href="#act-1" class="btn btn-primary">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            Begin the Chronological Journey
+          </a>
+          <a href="#mastery-studio" class="btn btn-secondary">
+            <i data-lucide="graduation-cap" aria-hidden="true"></i>
+            Jump to Mastery Quiz &amp; Flashcards
+          </a>
+        </div>
+      </div>
+
+      <div class="ornament-rule">&#9670; Four Pillars of the Prophetic Arc &#9670;</div>
+
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">Youth &amp; Exile</span>
+          <div class="arch-figure">8 Nights</div>
+          <span class="arch-caption">Flight across desert to Midian</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Preparation</span>
+          <div class="arch-figure">10 Years</div>
+          <span class="arch-caption">Shepherding &amp; solitude in Madyan</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Confrontation</span>
+          <div class="arch-figure">6 Plagues</div>
+          <span class="arch-caption">Drought, flood, locusts, lice, frogs, blood</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Wilderness</span>
+          <div class="arch-figure">40 Years</div>
+          <span class="arch-caption">Sinai covenant, trials &amp; renewal</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT I: EARLY LIFE IN PHARAOH'S PALACE -->
+    <section class="act-section" id="act-1" aria-labelledby="act-1-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act I · Egypt &amp; The Royal Palace</span>
+            <span class="badge-emerald" id="badge-act-1">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-1-heading">Born in a Year of Slaughter, Reared Inside the <em>Tyrant’s</em> Household</h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-1" onclick="toggleActMastered(1)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act I Mastered</span>
+        </button>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            The Pharaoh of Egypt ruled as an absolute despot who divided his subjects into sects, enslaved the Children of Israel (<em>Bani Israel</em>, descendants of Jacob), forced them to labor for little or no pay, and demanded to be worshipped as a god. Troubled by their growth—and terrified by a prophetic vision narrated by Ibn ‘Abbas of a fire from Jerusalem burning Egyptian homes while sparing Israelite homes—Pharaoh ordered every newborn Israelite boy slain.
+          </p>
+          <p>
+            When economic advisors warned that total slaughter would destroy Egypt’s enslaved workforce, Pharaoh instituted an alternating-year policy: boys would be killed one year and spared the next. <strong>Aaron (Harun)</strong> was born in a spared year, openly and safely. <strong>Moses (Musa)</strong> was born in a year of slaughter, forcing his mother to nurse him in secret terror.
+          </p>
+
+          <div class="quran-callout">
+            <blockquote>
+              “Suckle him (Moses), but when you fear for him, then cast him into the river and fear not, nor grieve. Verily! We shall bring him back to you, and shall make him one of (Our) Messengers.”
+            </blockquote>
+            <div class="quran-cite">Surah Al-Qasas · Ch 28:7</div>
+          </div>
+
+          <p>
+            Obeying divine inspiration, his mother placed him in a basket (<em>Tabut</em>) and committed him to the Nile, sending his sister to trace its course. The calm waves carried the basket directly onto the grounds of Pharaoh’s palace. There, Pharaoh’s wife—a gentle, believing, and childless woman wholly unlike her cruel husband—felt an immediate, overwhelming love for the infant and persuaded Pharaoh to spare him: <em>“A comfort of the eye for me and for you.”</em>
+          </p>
+          <p>
+            Moses refused every palace wet nurse until his sister stepped forward and brought his own mother, who answered Pharaoh’s astonishment by saying, <em>“I am a woman of sweet milk and sweet smell, and no child refuses me.”</em> Thus Allah restored Moses to his mother’s embrace while he grew up inside the palace as a prince.
+          </p>
+        </div>
+
+        <aside class="plaster-panel">
+          <div class="kicker-row">
+            <span>Interactive Study Lens</span>
+            <span class="kicker-secondary">Turning Points</span>
+          </div>
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">Three Ironies of Moses’s Early Life</h3>
+          <div class="control-strip" role="group" aria-label="Select Early Life Episode">
+            <button type="button" class="seg-btn is-active" id="act1-tab-0" onclick="selectAct1Detail(0)">1. Economic Decree</button>
+            <button type="button" class="seg-btn" id="act1-tab-1" onclick="selectAct1Detail(1)">2. The Palace Nurse</button>
+            <button type="button" class="seg-btn" id="act1-tab-2" onclick="selectAct1Detail(2)">3. The Fatal Blow</button>
+          </div>
+          <div id="act1-detail-box">
+            <h4 class="subhead" style="font-size: 1.2rem; margin-bottom: var(--space-xs);">Why Aaron Was Spared and Moses Threatened</h4>
+            <p style="color: var(--on-surface-variant);">
+              Pharaoh’s economists feared losing free labor if every male child died, so they staggered executions by alternating years. That policy spared Aaron to serve as Moses’s future partner while forcing Moses’s mother to trust the Nile—leading him straight into the enemy’s own palace (Quran Ch 28:2–13).
+            </p>
+          </div>
+
+          <details class="study-drawer">
+            <summary>
+              <span>How Did Moses Leave Egypt? (Ch 28:14–21)</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="drawer-body">
+              <p>
+                Upon reaching full manhood, Allah granted Moses <em>Hukman</em> (right judgment and wisdom) and knowledge. Defending an Israelite beaten by an Egyptian in the city, Moses struck a heavy blow that unintentionally killed the Egyptian. Immediately filled with remorse, he repented: <em>“My Lord! Verily, I have wronged myself, so forgive me,”</em> and Allah forgave him.
+              </p>
+              <p>
+                The very next day, the same quarrelsome Israelite was fighting again and shouted, <em>“Would you kill me as you killed the wretch yesterday?”</em> An Egyptian overheard and reported him. A sincere believer ran from the farthest end of the city to warn Moses that the chiefs were plotting his execution, prompting Moses to flee at once without supplies or a mount.
+              </p>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT II: EXILE TO MIDIAN & INTERACTIVE ROUTE MAP -->
+    <section class="act-section" id="act-2" aria-labelledby="act-2-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act II · Midian (Madyan) &amp; Geographic Arc</span>
+            <span class="badge-emerald" id="badge-act-2">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-2-heading">Eight Nights Across the Desert to Ten Years of <em>Quiet Preparation</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-2" onclick="toggleActMastered(2)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act II Mastered</span>
+        </button>
+      </div>
+
+      <div class="editorial-split is-reversed">
+        <div class="route-map-wrap">
+          <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+            <span>Interactive Sacred Geography</span>
+            <span class="kicker-secondary">Click any station (1–5)</span>
+          </div>
+          <svg class="route-svg" viewBox="0 0 600 320" role="img" aria-label="Schematic map of Prophet Moses journey from Egypt to Midian, Mount Sinai, the Red Sea, and the Holy Land">
+            <!-- Simplified geographic schematic -->
+            <rect x="0" y="0" width="600" height="320" fill="var(--background)" rx="8" />
+            <!-- Mediterranean & Red Sea schematic water bodies -->
+            <path class="map-water" d="M 0,0 L 340,0 Q 290,48 160,55 Q 80,62 0,48 Z" />
+            <path class="map-water" d="M 195,125 L 270,220 L 315,320 L 265,320 L 210,205 L 165,135 Z" />
+            <path class="map-water" d="M 270,220 L 355,140 L 372,148 L 305,235 Z" />
+            <!-- Landmarks & River Nile -->
+            <path d="M 95,55 Q 112,130 98,210 Q 90,265 104,320" fill="none" stroke="var(--tertiary)" stroke-width="3.5" opacity="0.6" />
+            <text x="58" y="195" class="map-label">Nile</text>
+            <text x="195" y="28" class="map-label">Mediterranean</text>
+            <text x="200" y="285" class="map-label">Red Sea</text>
+
+            <!-- Journey Route Path -->
+            <path class="map-route" d="M 105,115 C 145,105 210,120 275,165 C 335,195 395,215 445,195 C 400,185 330,175 295,175 C 250,165 205,155 245,175 C 275,190 345,115 395,72" />
+
+            <!-- Station 1: Egypt / Pharaoh's Palace -->
+            <g class="map-node-group is-active" id="map-node-0" tabindex="0" role="button" aria-label="Station 1: Egypt and Pharaoh's Palace" onclick="selectMapStation(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapStation(0);}">
+              <circle class="map-node-circle" cx="105" cy="115" r="14" />
+              <text class="map-node-num" x="105" y="115">1</text>
+              <text x="40" y="94" class="map-label">1. Egypt</text>
+            </g>
+
+            <!-- Station 2: Midian (Madyan) -->
+            <g class="map-node-group" id="map-node-1" tabindex="0" role="button" aria-label="Station 2: Midian (Madyan)" onclick="selectMapStation(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapStation(1);}">
+              <circle class="map-node-circle" cx="445" cy="195" r="14" />
+              <text class="map-node-num" x="445" y="195">2</text>
+              <text x="415" y="226" class="map-label">2. Midian</text>
+            </g>
+
+            <!-- Station 3: Mount Sinai / Tur -->
+            <g class="map-node-group" id="map-node-2" tabindex="0" role="button" aria-label="Station 3: Mount Sinai and Sacred Valley of Tuwa" onclick="selectMapStation(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapStation(2);}">
+              <circle class="map-node-circle" cx="295" cy="175" r="14" />
+              <text class="map-node-num" x="295" y="175">3</text>
+              <text x="275" y="152" class="map-label">3. Mt. Tur</text>
+            </g>
+
+            <!-- Station 4: Red Sea Crossing -->
+            <g class="map-node-group" id="map-node-3" tabindex="0" role="button" aria-label="Station 4: Parting of the Red Sea" onclick="selectMapStation(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapStation(3);}">
+              <circle class="map-node-circle" cx="222" cy="160" r="14" />
+              <text class="map-node-num" x="222" y="160">4</text>
+              <text x="148" y="164" class="map-label">4. Sea</text>
+            </g>
+
+            <!-- Station 5: Wilderness & Border of Holy Land -->
+            <g class="map-node-group" id="map-node-4" tabindex="0" role="button" aria-label="Station 5: Wilderness and Border of the Holy Land" onclick="selectMapStation(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapStation(4);}">
+              <circle class="map-node-circle" cx="395" cy="72" r="14" />
+              <text class="map-node-num" x="395" y="72">5</text>
+              <text x="355" y="48" class="map-label">5. Holy Land</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="plaster-panel" id="map-station-card">
+          <div class="kicker-row">
+            <span id="station-tag">Station 1 of 5</span>
+            <span class="kicker-secondary" id="station-quran">Ch 28:2–21</span>
+          </div>
+          <h3 class="subhead" id="station-title" style="margin-bottom: var(--space-sm);">Egypt &amp; Pharaoh’s Palace</h3>
+          <p id="station-desc">
+            Born during a year of infanticide, floated on the Nile in a basket, reunited with his own mother as nurse, and raised in royalty before fleeing Egypt on foot with no provisions except reliance on Allah.
+          </p>
+          <div class="badge-brass" id="station-takeaway">Core Lesson: Divine providence turns an enemy’s house into a sanctuary.</div>
+        </div>
+      </div>
+
+      <div class="plaster-band" style="margin-top: var(--space-xl);">
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">Chivalry at the Well &amp; Ten Years of Solitude</h3>
+        <p>
+          Traveling eight nights while hiding by day, with his feet burned by hot desert sand, Moses reached a watering hole outside <strong>Midian (Madyan)</strong>. Seeing two young women holding back their flocks because they would not push through the crowd of men—and learning their father was too old to shepherd—Moses stepped forward and lifted an immense rock from the spring’s mouth that ordinarily required ten men to move. After watering their sheep, he sat in the shade, hungry and barefoot, praying: <em>“My Lord! Truly, I am in need of whatever good that You bestow on me!”</em> (Ch 28:24).
+        </p>
+        <ul class="fact-list">
+          <li><strong>The Strong and the Trustworthy:</strong> Invited to their peaceful household, Moses insisted the daughter walk behind him on the way so he would not gaze at her form. Impressed by this modesty, she urged her father: <em>“Hire him! Verily, the best of men for you to hire is the strong, the trustworthy”</em> (Ch 28:26).</li>
+          <li><strong>The Covenant of Service:</strong> The righteous elder offered Moses marriage to one of his daughters in exchange for eight years of shepherding, or ten years by Moses’s generosity. Moses completed ten full years.</li>
+          <li><strong>Desert Formation:</strong> Far from royal luxury, Moses spent a decade in silence and seclusion—contemplating the stars, sunrise and sunset, plants splitting the earth, and water reviving dead soil—forming the spiritual stamina needed for prophethood in the Abrahamic monotheism of Jacob.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACT III: DIVINE CALL AT MOUNT SINAI -->
+    <section class="act-section" id="act-3" aria-labelledby="act-3-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act III · Mount Sinai (Mount Tur) &amp; Tuwa</span>
+            <span class="badge-emerald" id="badge-act-3">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-3-heading">The Fire at Nightfall, <em>Two Manifest Signs</em>, and Aaron’s Appointment</h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-3" onclick="toggleActMastered(3)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act III Mastered</span>
+        </button>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            At the close of his tenth year in Midian, a sudden, irresistible longing moved Moses to declare to his wife: <em>“Tomorrow we shall leave for Egypt.”</em> Traveling through the desert with his family, he lost his way near Mount Sinai. At nightfall by Mount Tur, he spotted a distant fire and went to fetch a burning brand for warmth or guidance.
+          </p>
+          <div class="quran-callout">
+            <blockquote>
+              “O Moses! Verily! I am your Lord! So take off your shoes, you are in the sacred valley, Tuwa. And I have chosen you. So listen to that which is inspired to you. Verily! I am Allah! La ilaha illa Ana (none has the right to be worshipped but I), so worship Me, and offer prayers perfectly, for My Remembrance.”
+            </blockquote>
+            <div class="quran-cite">Surah Ta-Ha · Ch 20:11–14</div>
+          </div>
+          <p>
+            Commanded to return to Pharaoh—not with violence, but to <em>“speak to him mildly, perhaps he may accept admonition or fear Allah”</em> (Ch 20:44)—Moses humbly acknowledged both his fear of execution over the Egyptian’s death and a speech impediment. Allah reassured him, reminding him of every rescue since his infancy in the Nile, and granted him his brother <strong>Aaron (Harun)</strong> as a fellow messenger.
+          </p>
+        </div>
+
+        <div class="plaster-panel">
+          <div class="kicker-row">
+            <span>Interactive Miracle &amp; Dua Inspector</span>
+            <span class="kicker-secondary">Ch 20:17–35</span>
+          </div>
+          <div class="control-strip" role="group" aria-label="Inspect Sinai Signs and Prayer">
+            <button type="button" class="seg-btn is-active" id="sinai-tab-0" onclick="selectSinaiItem(0)">Sign I: The Staff</button>
+            <button type="button" class="seg-btn" id="sinai-tab-1" onclick="selectSinaiItem(1)">Sign II: Shining Hand</button>
+            <button type="button" class="seg-btn" id="sinai-tab-2" onclick="selectSinaiItem(2)">Moses’s 4-Part Dua</button>
+          </div>
+          <div id="sinai-detail-box">
+            <h3 class="subhead" style="margin-bottom: var(--space-xs);">From Shepherd’s Staff to Living Serpent</h3>
+            <p style="color: var(--on-surface-variant);">
+              Allah first asked, <em>“And what is that in your right hand, O Moses?”</em> to draw his full attention to the familiar stick on which he leaned and beat branches for his sheep. When cast down, it transformed into a rapidly moving snake. When Allah told him, <em>“Grasp it, and fear not,”</em> it returned immediately to its former wooden state—replacing terror with certainty.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: PHARAOH'S COURT, MAGICIANS & KORAH -->
+    <section class="act-section" id="act-4" aria-labelledby="act-4-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act IV · Royal Confrontation &amp; Moral Courage</span>
+            <span class="badge-emerald" id="badge-act-4">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-4-heading">Truth Before <em>Absolute Power</em>: Magicians, Courtiers, and Korah</h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-4" onclick="toggleActMastered(4)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act IV Mastered</span>
+        </button>
+      </div>
+
+      <p>
+        Before Pharaoh’s court, Moses demanded the release of Bani Israel as servants of the <em>Lord of the Worlds (Alamin)</em>. Pharaoh tried to intimidate him by citing his palace upbringing and calling him an ingrate and fugitive. Moses answered calmly: he had acted in ignorance before receiving revelation, had fled out of fear, and now stood forgiven with prophethood—whereas Pharaoh’s true crime was enslaving an entire nation (Ch 26:16–22). When logic defeated Pharaoh, he resorted to mockery (<em>“your Messenger is a madman”</em>) and threats of imprisonment, prompting Moses to cast down his staff as a manifest serpent and draw out his shining hand.
+      </p>
+
+      <div class="plaster-panel" style="margin-top: var(--space-lg);">
+        <div class="kicker-row">
+          <span>Interactive Dossier · Court &amp; Society Figures</span>
+          <span class="kicker-secondary">Select a figure to inspect</span>
+        </div>
+        <div class="control-strip" role="group" aria-label="Select Court Figure">
+          <button type="button" class="seg-btn is-active" id="fig-btn-0" onclick="selectFigure(0)">The Magicians</button>
+          <button type="button" class="seg-btn" id="fig-btn-1" onclick="selectFigure(1)">Pharaoh &amp; Haman</button>
+          <button type="button" class="seg-btn" id="fig-btn-2" onclick="selectFigure(2)">The Believing Relative</button>
+          <button type="button" class="seg-btn" id="fig-btn-3" onclick="selectFigure(3)">Korah (Qaroun)</button>
+          <button type="button" class="seg-btn" id="fig-btn-4" onclick="selectFigure(4)">Passive Crowd</button>
+        </div>
+        <div id="figure-dossier" style="padding-top: var(--space-xs);">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 class="subhead" id="fig-name">Egypt’s Elite Magicians</h3>
+            <span class="badge-emerald" id="fig-cite">Ch 20:58–76</span>
+          </div>
+          <p id="fig-summary">
+            Summoned from across the empire on the festival day for wealth and courtly rank, they cast ropes and staffs that appeared to wriggle by optical trickery. When Moses’s huge serpent swallowed every snake and returned to a staff, these scholars instantly recognized divine truth beyond any human craft.
+          </p>
+          <p id="fig-outcome" style="color: var(--on-surface-variant); margin-bottom: 0;">
+            <strong>Outcome:</strong> They fell prostrate declaring faith in the Lord of Aaron and Moses—refusing to recant even when Pharaoh threatened to cut off their hands and feet on opposite sides and crucify them on palm trunks.
+          </p>
+        </div>
+      </div>
+
+      <details class="study-drawer">
+        <summary>
+          <span>Examine Pharaoh’s Propaganda Apparatus &amp; Korah’s Destruction</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="drawer-body">
+          <p>
+            <strong>Propaganda &amp; Terror:</strong> Humiliated by the magicians’ conversion, Pharaoh drank wine in rage, ordered Haman to build an impossible tower to reach the heavens (Ch 40:36–37), and used intelligence agents, police, and public executions of the magicians to spread rumors that Moses’s victory was a financed conspiracy. He resumed slaying Israelite sons and abusing their women—prompting Moses to counsel patience and hold up the converted magicians as models of steadfastness (Ch 7:129).
+          </p>
+          <p>
+            <strong>Korah’s (Qaroun) Arrogance:</strong> One of Moses’s own people, Korah possessed treasures whose keys burdened a band of strong men. He despised the poor, refused compulsory alms (<em>zakat</em>), claimed his wealth came strictly from his own cleverness, and bribed people to slander Moses. Allah caused the earth to open and swallow him, his mansion, and all his wealth—teaching onlookers that provision is solely in Allah’s hands (Ch 28:76–82).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT V: THE SIX SIGNS & THE RED SEA -->
+    <section class="act-section" id="act-5" aria-labelledby="act-5-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act V · Signs, Plagues &amp; Deliverance</span>
+            <span class="badge-emerald" id="badge-act-5">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-5-heading">Six Successive <em>Warnings</em>, Broken Covenants, and the Parted Sea</h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-5" onclick="toggleActMastered(5)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act V Mastered</span>
+        </button>
+      </div>
+
+      <p>
+        Because Pharaoh’s people mocked Moses for lacking gold bracelets or accompanying angels (Ch 43:53) and equated material wealth with lordship, Allah sent escalating earthly signs so they might repent. Each trial exposed a repeated cycle: affliction struck, the Egyptians begged Moses to pray to Allah while promising to release Bani Israel, relief arrived, and they immediately broke their word (Ch 7:130–135).
+      </p>
+
+      <div class="plaster-panel" style="margin-top: var(--space-md);">
+        <div class="kicker-row">
+          <span>Interactive Sequence · The 6 Signs &amp; Final Crossing</span>
+          <span class="kicker-secondary">Click any stage to trace the cycle</span>
+        </div>
+        <div class="plague-grid" role="group" aria-label="Plagues and Exodus Stages">
+          <button type="button" class="plague-tile is-active" id="plague-btn-0" onclick="selectPlague(0)">
+            <span class="plague-step-num">Sign 01</span>
+            <span>Drought &amp; Famine</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-1" onclick="selectPlague(1)">
+            <span class="plague-step-num">Sign 02</span>
+            <span>Great Flood</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-2" onclick="selectPlague(2)">
+            <span class="plague-step-num">Sign 03</span>
+            <span>Swarms of Locusts</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-3" onclick="selectPlague(3)">
+            <span class="plague-step-num">Sign 04</span>
+            <span>Infestation of Lice</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-4" onclick="selectPlague(4)">
+            <span class="plague-step-num">Sign 05</span>
+            <span>Plague of Frogs</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-5" onclick="selectPlague(5)">
+            <span class="plague-step-num">Sign 06</span>
+            <span>Nile to Blood</span>
+          </button>
+          <button type="button" class="plague-tile" id="plague-btn-6" onclick="selectPlague(6)">
+            <span class="plague-step-num">Finale</span>
+            <span>Red Sea Parted</span>
+          </button>
+        </div>
+
+        <div id="plague-detail" style="padding-top: var(--space-sm); border-top: var(--warm-hairline);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <h3 class="subhead" id="plague-title">1. Years of Drought &amp; Crop Failure</h3>
+            <span class="badge-brass" id="plague-ref">Ch 7:130–131</span>
+          </div>
+          <p id="plague-body">
+            The Nile failed to rise and flood the farmland as usual, causing crops to fail and famine to spread. When prosperity came, Pharaoh’s people claimed, “This is ours”; when hardship struck, they blamed it as an evil omen of Moses rather than taking heed.
+          </p>
+        </div>
+      </div>
+
+      <div class="quran-callout" style="margin-top: var(--space-lg);">
+        <blockquote>
+          “Then We inspired Moses saying: ‘Strike the sea with your stick.’ And it parted, and each separate (part of that sea water) became like the huge, firm mass of a mountain... So this day We shall deliver your dead body out from the sea that you may be a sign to those who come after you!”
+        </blockquote>
+        <div class="quran-cite">Surah Ash-Shu‘ara (Ch 26:63) &amp; Surah Yunus (Ch 10:92)</div>
+      </div>
+
+      <p>
+        Cornered at dawn between the Red Sea and Pharaoh’s pursuing army, Joshua (Yusha Ibn Nun) and the Israelites feared certain death. Moses stood firm: <em>“Nay, verily! With me is my Lord, He will guide me.”</em> Striking the water with his staff parted the sea into towering walls of water. Once the believers crossed safely, Pharaoh arrogantly claimed the sea had opened at his command and charged in—only for the waters to collapse upon him and his hosts. His frantic deathbed confession of faith was rejected, and his corpse washed ashore so every Egyptian could see that their self-proclaimed god was merely a mortal slave.
+      </p>
+    </section>
+
+    <!-- ACT VI: TRIALS IN THE WILDERNESS & AL-KHIDR -->
+    <section class="act-section" id="act-6" aria-labelledby="act-6-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act VI · Sinai Covenant, Trials &amp; Hidden Wisdom</span>
+            <span class="badge-emerald" id="badge-act-6">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-6-heading">Healing the <em>Slave Mentality</em>: From the Golden Calf to Al-Khidr</h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-6" onclick="toggleActMastered(6)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act VI Mastered</span>
+        </button>
+      </div>
+
+      <p>
+        Pharaoh had drowned, yet decades of servitude had scarred the souls of Bani Israel. With sea sand still damp on their feet, they saw a people worshipping idols and begged Moses, <em>“Make for us a god as they have gods”</em> (Ch 7:138). Though Allah shaded them with clouds, sent manna and quail, and caused <strong>twelve springs</strong> to gush from a rock struck by Moses’s staff (one per tribe, Ch 2:60), they complained for Egyptian onions, garlic, lentils, and cucumbers. When commanded to enter the Holy Land (Palestine), only two God-fearing men stepped forward—leading Allah to decree <strong>forty years of wandering</strong> so an uncorrupted generation could grow up free of fear (Ch 5:20–26).
+      </p>
+
+      <div class="plaster-panel" style="margin-top: var(--space-lg);">
+        <div class="kicker-row">
+          <span>Interactive Wilderness &amp; Wisdom Explorer</span>
+          <span class="kicker-secondary">Four Essential Episodes</span>
+        </div>
+        <div class="control-strip" role="group" aria-label="Wilderness Episodes">
+          <button type="button" class="seg-btn is-active" id="wild-btn-0" onclick="selectWilderness(0)">Ten Commandments &amp; Sinai</button>
+          <button type="button" class="seg-btn" id="wild-btn-1" onclick="selectWilderness(1)">Golden Calf &amp; As-Samiri</button>
+          <button type="button" class="seg-btn" id="wild-btn-2" onclick="selectWilderness(2)">The Yellow Cow</button>
+          <button type="button" class="seg-btn" id="wild-btn-3" onclick="selectWilderness(3)">Moses &amp; Al-Khidr</button>
+        </div>
+
+        <div id="wilderness-content">
+          <!-- Populated dynamically & initialized cleanly -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VII: ENDURANCE, DEATH & MASTERY STUDIO -->
+    <section class="act-section" id="act-7" aria-labelledby="act-7-heading">
+      <div class="act-header">
+        <div class="act-title-group">
+          <div class="kicker-row">
+            <span>Act VII · Patience Under Slander &amp; Eternal Legacy</span>
+            <span class="badge-emerald" id="badge-act-7">In Progress</span>
+          </div>
+          <h2 class="section-heading" id="act-7-heading">Enduring Personal Harm and Meeting Death <em>With Contentment</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-master-act-7" onclick="toggleActMastered(7)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Mark Act VII Mastered</span>
+        </button>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Prophet Moses endured relentless complaints, mutinies, and personal slanders from his people—so much so that Prophet Muhammad (pbuh) comforted himself by saying: <em>“May Allah bestow His Mercy on Moses, for he was harmed more (in a worse manner) than this; yet he endured patiently”</em> (Sahih Al-Bukhari).
+          </p>
+          <p>
+            When some mocked Moses’s extreme modesty—claiming he covered his body completely because of a skin defect—Allah vindicated him miraculously (Ch 33:69): while bathing in seclusion, a stone rolled away carrying his clothes until Moses chased it into view of a group of Bani Israel, who witnessed his flawless health and honor.
+          </p>
+        </div>
+
+        <div class="plaster-panel">
+          <div class="kicker-row">
+            <span>Final Chapter · Sahih Al-Bukhari</span>
+          </div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">The Passing of Aaron and Moses</h3>
+          <p style="color: var(--on-surface-variant);">
+            Aaron (pbuh) passed away in the wilderness shortly before Moses. When the Angel of Death came to Moses, Moses struck his eye. Allah sent the angel back offering Moses as many additional years of life as hairs beneath his hand placed on an ox’s back. Moses asked, <em>“What will happen after that?”</em> Hearing <em>“Then death,”</em> Moses replied, <em>“Let it come now!”</em>—asking only to pass away a stone’s throw from the Holy Land, near the red sandhill.
+          </p>
+        </div>
+      </div>
+
+      <div class="ornament-rule" id="mastery-studio">&#9670; Active Mastery Studio &#9670;</div>
+
+      <!-- Interactive Study Studio: Flashcards + Quiz + Notes -->
+      <div class="editorial-split" style="align-items: stretch;">
+        <!-- Active Recall Flashcards -->
+        <div class="plaster-panel" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <div class="kicker-row">
+              <span>Active Recall Deck</span>
+              <span class="kicker-secondary" id="fc-counter">Card 1 of 12 · 0 Mastered</span>
+            </div>
+            <div class="flashcard-stage">
+              <div>
+                <div class="badge-brass" id="fc-category" style="margin-bottom: var(--space-sm);">Early Life</div>
+                <div class="flashcard-prompt" id="fc-question">Loading card...</div>
+              </div>
+              <div class="flashcard-answer" id="fc-answer" hidden></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="fc-reveal-btn" onclick="toggleFlashcardAnswer()">
+                Reveal Answer
+              </button>
+              <button type="button" class="btn btn-emerald btn-sm" id="fc-master-btn" onclick="toggleFlashcardMastered()">
+                Mark Mastered
+              </button>
+            </div>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stepFlashcard(-1)" aria-label="Previous flashcard">Prev</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="stepFlashcard(1)" aria-label="Next flashcard">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comprehensive Mastery Quiz -->
+        <div class="plaster-panel" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <div class="kicker-row">
+              <span>10-Question Mastery Assessment</span>
+              <span class="kicker-secondary" id="quiz-progress-label">Question 1 of 10 · Score: 0</span>
+            </div>
+            <h3 class="subhead" id="quiz-question" style="margin-bottom: var(--space-md);">Loading question...</h3>
+            <div id="quiz-options" style="display: grid; gap: var(--space-sm);"></div>
+            <div id="quiz-feedback" style="margin-top: var(--space-md); color: var(--on-surface-variant);" aria-live="polite"></div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="badge-emerald" id="quiz-best-badge">Best Score: 0 / 10</span>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-restart-btn" onclick="restartQuiz()">Restart Quiz</button>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Reflection & Study Export -->
+      <div class="plaster-band" style="margin-top: var(--space-xl);">
+        <div class="kicker-row">
+          <span>Personal Study Log (Saved Automatically)</span>
+          <span class="kicker-secondary" id="save-status">Ready</span>
+        </div>
+        <div class="editorial-split">
+          <div class="form-field">
+            <label class="form-label" for="study-focus-select">Primary Theme to Reflect On</label>
+            <select id="study-focus-select" class="study-select" onchange="saveNotes()">
+              <option value="trust">Reliance on Allah (Nile, Desert, Red Sea)</option>
+              <option value="courage">Speaking Truth to Tyranny (Pharaoh &amp; Believer)</option>
+              <option value="patience">Patience &amp; Hidden Wisdom (Al-Khidr &amp; Trials)</option>
+              <option value="gratitude">Gratitude vs. Arrogance (Korah &amp; Manna)</option>
+            </select>
+            <label class="form-label" for="study-notes-input" style="margin-top: var(--space-sm);">Your Key Takeaways &amp; Reflections</label>
+            <textarea id="study-notes-input" class="study-input" rows="4" placeholder="Write key lessons you want to remember from Prophet Moses’s story..." oninput="saveNotes()"></textarea>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <h3 class="subhead" style="margin-bottom: var(--space-xs);">Consolidate &amp; Export Your Mastery</h3>
+              <p style="color: var(--on-surface-variant);">
+                Your mastered acts, flashcard progress, quiz score, and reflections persist across sessions. You can also download a clean plain-text summary of your progress and notes.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="exportStudySummary()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                Download Study Summary
+              </button>
+              <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+                Reset Progress
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <div>Source: Excerpts from Chapters 14–15, “Prophet Moses (Musa) and Harun (Aaron)” — grounded in Quranic Surahs (2, 5, 6, 7, 10, 18, 20, 26, 28, 33, 40, 43) and Sahih Al-Bukhari.</div>
+      <div>Islamic History &amp; Prophetic Studies</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ---- DATA STORES (backtick template literals for safe string escaping) ----
+    const act1Details = [
+      {
+        title: `Why Aaron Was Spared and Moses Threatened`,
+        body: `Pharaoh’s economists feared losing free labor if every male child died, so they staggered executions by alternating years. That policy spared Aaron to serve as Moses’s future partner while forcing Moses’s mother to trust the Nile—leading him straight into the enemy’s own palace (Quran Ch 28:2–13).`
+      },
+      {
+        title: `Reunited Under the Tyrant’s Roof`,
+        body: `Moses refused every foster wet nurse summoned by the queen until his sister—who had quietly followed the basket—suggested her own mother. Answering Pharaoh’s suspicion with calm poise (“I am a woman of sweet milk and sweet smell, and no child refuses me”), his mother nursed him openly with royal provision.`
+      },
+      {
+        title: `Remorse, Forgiveness, and Warning`,
+        body: `Growing into strong manhood with Hukman (wisdom and judgment), Moses intervened to defend a beaten Israelite and unintentionally killed the Egyptian assailant. He repented immediately and was forgiven, then fled toward Midian when a sincere believer warned him the chiefs were plotting his death (Ch 28:15–21).`
+      }
+    ];
+
+    const mapStations = [
+      {
+        tag: `Station 1 of 5`,
+        cite: `Ch 28:2–21`,
+        title: `Egypt & Pharaoh’s Palace`,
+        desc: `Born during a year of infanticide, floated on the Nile in a basket, adopted by Pharaoh’s believing wife, and raised as a prince before fleeing Egypt on foot with no provisions except reliance on Allah.`,
+        takeaway: `Core Lesson: Divine providence turns an enemy’s house into a sanctuary.`
+      },
+      {
+        tag: `Station 2 of 5`,
+        cite: `Ch 28:22–28`,
+        title: `Midian (Madyan) — The Well & 10 Years`,
+        desc: `After eight nights hiding by day in the desert, Moses lifted a ten-man stone to water the flocks of two modest sisters, married into their righteous household, and spent ten years in quiet desert contemplation.`,
+        takeaway: `Core Lesson: Strength paired with trustworthiness prepares a leader in solitude.`
+      },
+      {
+        tag: `Station 3 of 5`,
+        cite: `Ch 20:9–48`,
+        title: `Mount Sinai (Mount Tur) & Valley of Tuwa`,
+        desc: `Lost at nightfall while returning to Egypt, Moses approached a distant fire and heard Allah’s direct call. Given the miracles of the staff and shining hand, he prayed for confidence, clarity of speech, and Aaron’s partnership.`,
+        takeaway: `Core Lesson: Prophethood begins with awe, humility, and reliance on Allah’s support.`
+      },
+      {
+        tag: `Station 4 of 5`,
+        cite: `Ch 26:52–68 · Ch 10:90–92`,
+        title: `The Parting of the Red Sea`,
+        desc: `Leaving Egypt by night after six plagues, Bani Israel were trapped before the sea at sunrise. Striking the water with his staff opened towering paths through the sea—saving the believers and drowning Pharaoh’s army.`,
+        takeaway: `Core Lesson: Deliverance arrives when human means appear exhausted.`
+      },
+      {
+        tag: `Station 5 of 5`,
+        cite: `Ch 5:20–26 · Sahih Al-Bukhari`,
+        title: `Wilderness & Threshold of the Holy Land`,
+        desc: `Because of cowardice and rebellion, Bani Israel wandered forty years in Sinai so a new generation free of slave-mentality could rise. Both Aaron and Moses passed away near the borders of the Holy Land.`,
+        takeaway: `Core Lesson: Spiritual liberation takes longer than physical escape.`
+      }
+    ];
+
+    const sinaiItems = [
+      {
+        title: `From Shepherd’s Staff to Living Serpent`,
+        body: `Allah first asked, “And what is that in your right hand, O Moses?” to focus his attention on the ordinary stick on which he leaned and beat branches for his sheep. Cast down, it became a fast-moving serpent; grasped without fear, it returned to a wooden staff—teaching him that Allah commands all nature.`
+      },
+      {
+        title: `The White, Shining Hand Without Disease`,
+        body: `Commanded to press his right hand to his left side (under his robe), Moses drew it forth gleaming brilliantly white without any illness or blemish. Together with the staff, these two signs served as undeniable proof before Pharaoh and his council.`
+      },
+      {
+        title: `Moses’s Four-Part Prophetic Prayer (Ch 20:25–35)`,
+        body: `1) “Open for me my chest” (grant confidence and boldness); 2) “Ease my task for me”; 3) “Make loose the knot from my tongue” so people understand his speech; 4) “Appoint for me a helper from my family, Aaron, my brother,” to share the burden and glorify Allah together.`
+      }
+    ];
+
+    const courtFigures = [
+      {
+        name: `Egypt’s Elite Magicians`,
+        cite: `Ch 20:58–76`,
+        summary: `Summoned from across the empire on the festival day for wealth and courtly rank, they cast ropes and staffs that appeared to wriggle by optical trickery. When Moses’s huge serpent swallowed every snake and returned to a staff, these scholars instantly recognized divine truth beyond any human craft.`,
+        outcome: `Outcome: They fell prostrate declaring faith in the Lord of Aaron and Moses—refusing to recant even when Pharaoh threatened to cut off their hands and feet on opposite sides and crucify them on palm trunks.`
+      },
+      {
+        name: `Pharaoh & Minister Haman`,
+        cite: `Ch 40:36–37 · Ch 28:38`,
+        summary: `Unable to refute Moses’s logic, Pharaoh turned to mockery, wine, and brute threats. He ordered Haman to construct a towering edifice to “look upon the God of Moses,” and Haman flattered him hypocritically while enforcing state terror.`,
+        outcome: `Outcome: Pharaoh proclaimed “I know not that you have a god other than me,” sealing his spiritual blindness and leading his regime to ruin.`
+      },
+      {
+        name: `The Believing Man of Pharaoh’s Family`,
+        cite: `Ch 40:26–45`,
+        summary: `When Pharaoh and Haman moved to execute Moses, a secret believer within the royal household stood up: “Would you kill a man because he says: My Lord is Allah?” He reasoned calmly that if Moses lied, his sin was his own—but if truthful, calamity awaited Egypt, reminding them of Noah, ‘Ad, and Thamud.`,
+        outcome: `Outcome: He invited his people to salvation and left his affair to Allah, who protected him completely from the plots of Pharaoh’s court.`
+      },
+      {
+        name: `Korah (Qaroun) of Bani Israel`,
+        cite: `Ch 28:76–82`,
+        summary: `An immensely wealthy Israelite whose treasure keys burdened strong men, Korah grew arrogant toward the poor, refused compulsory zakat (alms), claimed his fortune came solely from his own knowledge, and bribed people to oppose Moses.`,
+        outcome: `Outcome: The earth opened and swallowed Korah, his mansion, and all his wealth—proving to onlookers that provision belongs solely to Allah.`
+      },
+      {
+        name: `The Passive Egyptian Crowd`,
+        cite: `Narrated Commentary`,
+        summary: `Though the nation’s own scholarly elite—the magicians—prostrated before truth right in front of them, the watching masses stood motionless and abandoned them to Pharaoh’s cruelty.`,
+        outcome: `Outcome: By doing nothing out of cowardice on that decisive day, the complicit populace later shared Pharaoh’s drowning in the sea.`
+      }
+    ];
+
+    const plaguesData = [
+      {
+        title: `1. Years of Drought & Crop Failure`,
+        ref: `Ch 7:130–131`,
+        body: `The Nile failed to rise and flood the farmland as usual, causing crops to fail and famine to spread. When prosperity came, Pharaoh’s people claimed, “This is ours”; when hardship struck, they blamed it as an evil omen of Moses rather than taking heed.`
+      },
+      {
+        title: `2. The Devastating Flood`,
+        ref: `Ch 7:133–134`,
+        body: `Because Pharaoh remained arrogant through the drought, Allah sent a massive flood that inundated their fields and homes. Terrified, they begged Moses to pray for relief, promising to believe and release Bani Israel—only to break their word once the waters receded.`
+      },
+      {
+        title: `3. Swarms of Locusts`,
+        ref: `Ch 7:133–135`,
+        body: `Dense swarms of locusts descended and devoured whatever crops had survived or regrown. Again the Egyptians pleaded with Moses, promised deliverance if relieved, and betrayed their pledge the moment the swarms vanished.`
+      },
+      {
+        title: `4. Infestation of Lice`,
+        ref: `Ch 7:133–135`,
+        body: `Lice spread throughout Egyptian households, carrying disease and misery. Moses prayed at their desperate request, Allah removed the affliction, and Pharaoh’s court once again broke its solemn promise.`
+      },
+      {
+        title: `5. Plague of Frogs`,
+        ref: `Ch 7:133–135`,
+        body: `Frogs suddenly overran Egypt—leaping onto their food, filling their homes, and giving them no rest. Again they promised to free Bani Israel if Moses prayed, and again they turned away once the frogs disappeared.`
+      },
+      {
+        title: `6. The Nile Turned to Blood`,
+        ref: `Ch 7:133–135`,
+        body: `The Nile’s waters became blood to every Egyptian who drew a cup, while remaining pure drinking water for Moses and Bani Israel. Even after this unmistakable distinction, returning to normalcy only hardened their refusal.`
+      },
+      {
+        title: `Finale: The Night Exodus & Parting of the Red Sea`,
+        ref: `Ch 26:52–68 · Ch 10:90–92`,
+        body: `Commanded by Allah to leave by night, Moses led his people to the Red Sea as Pharaoh mobilized his army in pursuit. Striking the sea with his staff divided the waters like towering mountains—carrying Bani Israel safely across and drowning Pharaoh and his hosts when the waters closed.`
+      }
+    ];
+
+    const wildernessData = [
+      {
+        title: `Forty Nights on Mount Sinai & The Ten Commandments`,
+        cite: `Ch 7:142–147 · Ch 6:151–152`,
+        html: `
+          <p>Moses left Aaron in charge and fasted thirty nights, breaking his fast briefly with a plant before Allah instructed him to add ten more nights (40 total), teaching him that the odor of a fasting person’s mouth is sweeter to Allah than a rose. When Moses asked to look upon Allah directly, Allah revealed His glory to the mountain, turning it to dust while Moses fell unconscious and awoke in repentance.</p>
+          <p><strong>Tablets &amp; Core Moral Law (Ch 6:151–152):</strong></p>
+          <div class="card-grid" style="margin-top: var(--space-sm);">
+            <div class="lesson-card"><strong>1. Pure Monotheism</strong><span>Join nothing in worship with Allah.</span></div>
+            <div class="lesson-card"><strong>2. Parents &amp; Children</strong><span>Be dutiful to parents; never kill children out of poverty.</span></div>
+            <div class="lesson-card"><strong>3. Purity &amp; Sanctity of Life</strong><span>Avoid shameful sins; take no innocent life.</span></div>
+            <div class="lesson-card"><strong>4. Justice &amp; Truth</strong><span>Protect orphans’ property, give full measure/weight, speak truth, and keep Allah’s covenant.</span></div>
+          </div>
+        `
+      },
+      {
+        title: `As-Samiri & The Golden Calf`,
+        cite: `Ch 20:83–98 · Ch 2:54`,
+        html: `
+          <p>During Moses’s extended 40-day absence, a mischief-maker named <strong>As-Samiri</strong> collected the gold jewelry Bani Israel had carried from Egypt, melted it in a pit, and threw in a handful of dust from the hoofprint of Angel Gabriel’s horse—crafting a hollow golden calf that emitted a lowing sound in the wind.</p>
+          <p>Though Aaron pleaded with them to stop, many worshipped it until Moses returned in sorrow and anger, throwing down the Tablets and seizing Aaron by his beard before learning Aaron feared causing fatal division. Moses exiled As-Samiri (cursed to say “Touch me not”), burned and scattered the calf’s ashes into the sea, and commanded grave repentance—later taking 70 elders to Sinai, where they demanded to see Allah plainly, were struck down by lightning/earthquake, and revived through Moses’s prayer (Ch 7:155–157).</p>
+        `
+      },
+      {
+        title: `The Pious Youth & The Bright Yellow Cow`,
+        cite: `Ch 2:67–74`,
+        html: `
+          <p>A pious poor man left his wife, young son, and a single calf in Allah’s trust in a forest. Years later, the orphaned youth—who divided his woodcutting earnings and his nights into thirds (mother, personal needs/worship, charity/rest)—retrieved the grown cow through prayer.</p>
+          <p>Meanwhile, envious cousins murdered a wealthy heir. When relatives asked Moses to identify the killer, Allah commanded them to slaughter a cow and strike the corpse with a piece of it. Instead of obeying simply, they asked endless picky questions—narrowing it to a middle-aged, bright yellow, unblemished, unyoked cow. Only the pious youth’s cow matched, forcing them to buy it for <strong>its skin filled with gold</strong>, after which the corpse revived briefly to name its killers.</p>
+        `
+      },
+      {
+        title: `Moses & Al-Khidr: Three Paradoxes of Hidden Wisdom`,
+        cite: `Ch 18:60–82 · Sahih Al-Bukhari`,
+        html: `
+          <p>When Moses replied “No” to whether anyone on earth was more learned, Allah admonished him and sent him with his servant Joshua (Yusha Ibn Nun) to the junction of two seas—signaled by their live fish escaping into the sea like a tunnel. There he met <strong>Al-Khidr</strong>, who compared all human knowledge to a sparrow dipping its beak once in the ocean, and tested Moses’s patience across three acts:</p>
+          <div class="card-grid" style="margin-top: var(--space-sm);">
+            <div class="lesson-card"><strong>1. The Scuttled Boat</strong><span>Apparent harm: pulling a plank from poor fishermen’s boat. Hidden mercy: sparing it from a tyrant king seizing every intact ship.</span></div>
+            <div class="lesson-card"><strong>2. The Boy’s Life</strong><span>Apparent tragedy: taking a boy’s life. Hidden mercy: sparing his righteous parents from future rebellion and replacing him with a purer child.</span></div>
+            <div class="lesson-card"><strong>3. The Repaired Wall</strong><span>Apparent folly: rebuilding a wall unpaid in an inhospitable town. Hidden mercy: safeguarding two orphans’ buried treasure until adulthood.</span></div>
+          </div>
+        `
+      }
+    ];
+
+    const flashcardsData = [
+      { cat: `Early Life`, q: `Why did Pharaoh switch from killing all Israelite boys to alternating years?`, a: `His economic advisors warned that killing all male newborns while the elderly died would annihilate Egypt’s enslaved workforce. Aaron was born in a spared year; Moses in a year of slaughter.` },
+      { cat: `Early Life`, q: `How did Moses’s mother reunite with him inside Pharaoh’s palace?`, a: `Moses refused every wet nurse until his sister—who tracked his basket—recommended her own mother, who told Pharaoh she had “sweet milk and sweet smell” and was hired as his nurse (Ch 28:10–13).` },
+      { cat: `Exile`, q: `Why did Moses flee Egypt for Midian without provisions or a mount?`, a: `After he accidentally killed an Egyptian defending an Israelite, the same Israelite exposed him the next day, and a believing man warned him the chiefs had plotted his execution (Ch 28:15–21).` },
+      { cat: `Midian`, q: `What made the Midianite daughter urge her father to hire Moses?`, a: `He had lifted a ten-man rock to water their flocks and insisted she walk behind him so he would not gaze at her form—proving he was both “strong and trustworthy” (Ch 28:26).` },
+      { cat: `Mount Sinai`, q: `What were the two signs Allah gave Moses at the Sacred Valley of Tuwa?`, a: `1) His staff turning into a fast-moving serpent and back into a staff; 2) His right hand emerging gleaming white without disease when pressed to his side (Ch 20:17–24).` },
+      { cat: `Mount Sinai`, q: `What four requests did Moses make in his Dua before facing Pharaoh?`, a: `To open his chest with confidence, ease his task, loosen the knot from his tongue, and appoint his brother Aaron (Harun) as his helper and partner (Ch 20:25–35).` },
+      { cat: `Pharaoh’s Court`, q: `How did Egypt’s magicians respond when Moses’s serpent swallowed their illusions?`, a: `Recognizing divine truth, they immediately fell prostrate declaring faith in the Lord of Aaron and Moses—enduring Pharaoh’s threats of amputation and crucifixion (Ch 20:70–73).` },
+      { cat: `Pharaoh’s Court`, q: `Who defended Moses inside Pharaoh’s council when Haman and Pharaoh sought to kill him?`, a: `A believing man of Pharaoh’s own family who hid his faith, warning them that if Moses spoke truth, calamity would strike them like Noah, ‘Ad, and Thamud (Ch 40:28–45).` },
+      { cat: `Arrogance`, q: `Who was Korah (Qaroun) and how was he destroyed?`, a: `A fabulously wealthy Israelite who refused zakat, credited his own intellect for his riches, and bribed people against Moses. Allah caused the earth to swallow him and his mansion (Ch 28:76–82).` },
+      { cat: `The Signs`, q: `List the six successive signs sent upon Pharaoh’s Egypt before the Red Sea.`, a: `1) Drought/famine, 2) Flood, 3) Locusts, 4) Lice, 5) Frogs, and 6) The Nile turning to blood for Egyptians while remaining pure water for Bani Israel (Ch 7:130–135).` },
+      { cat: `Wilderness`, q: `Why were the Children of Israel decreed to wander for 40 years?`, a: `Out of cowardice and slave-mentality, they refused Moses’s command to enter the Holy Land—leaving only two faithful men willing—so a new, uncorrupted generation could arise (Ch 5:20–26).` },
+      { cat: `Al-Khidr & Legacy`, q: `What sign led Moses and Joshua (Yusha Ibn Nun) to Al-Khidr?`, a: `At the junction of two seas, the live fish they carried in a basket escaped into the water as in a tunnel, marking the spot where Allah’s wise servant awaited (Ch 18:60–65).` }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `According to Ibn ‘Abbas, what prompted Pharaoh to decree the slaughter of Israelite male infants?`,
+        options: [
+          `A tax rebellion led by Aaron`,
+          `A vision of fire from Jerusalem burning Egyptian homes while sparing Bani Israel`,
+          `A famine caused by the Nile drying up`,
+          `Moses’s confrontation in the palace courtyard`
+        ],
+        correct: 1,
+        explain: `Pharaoh dreamed of a fire from Jerusalem destroying Egyptian homes while leaving Bani Israel unharmed; his priests interpreted it as a coming Israelite boy who would bring Egypt’s ruin.`
+      },
+      {
+        q: `Who persuaded Pharaoh to spare baby Moses after his basket washed up at the palace?`,
+        options: [
+          `Haman, the Prime Minister`,
+          `Pharaoh’s believing, childless wife`,
+          `The palace magicians`,
+          `Moses’s brother Aaron`
+        ],
+        correct: 1,
+        explain: `Pharaoh’s wife—a tender, believing woman—instantly loved the baby and pleaded: “A comfort of the eye for me and for you. Kill him not” (Ch 28:9).`
+      },
+      {
+        q: `How many years did Moses ultimately serve the elder in Midian (Madyan)?`,
+        options: [
+          `Four years`,
+          `Eight nights`,
+          `Ten years (eight agreed, plus two as a favor)`,
+          `Forty years`
+        ],
+        correct: 2,
+        explain: `The father proposed eight years of service or ten by Moses’s goodwill; Moses fulfilled the full ten years in seclusion and spiritual preparation (Ch 28:27–28).`
+      },
+      {
+        q: `In Surah Ta-Ha (Ch 20:44), how did Allah instruct Moses and Aaron to speak to Pharaoh?`,
+        options: [
+          `With harsh threats of immediate war`,
+          `Mildly, so he might accept admonition or fear Allah`,
+          `Only through written tablets`,
+          `In complete silence using only hand gestures`
+        ],
+        correct: 1,
+        explain: `Allah told Moses and Aaron: “Speak to him mildly, perhaps he may accept admonition or fear Allah” (Ch 20:44).`
+      },
+      {
+        q: `When Pharaoh couldn’t defeat Moses’s logical arguments about the “Lord of the Worlds,” how did he respond?`,
+        options: [
+          `He freed Bani Israel immediately`,
+          `He accused Moses of madness and threatened imprisonment`,
+          `He resigned his throne to Haman`,
+          `He offered Moses half his treasury`
+        ],
+        correct: 1,
+        explain: `Unable to refute Moses’s reasoning, Pharaoh called him a madman and threatened to imprison him if he took any god other than Pharaoh (Ch 26:27–29).`
+      },
+      {
+        q: `What was Korah’s (Qaroun) fatal sin before the earth swallowed him and his mansion?`,
+        options: [
+          `He worshipped the Nile river`,
+          `He refused zakat, boasted his wealth came from his own knowledge, and bribed people against Moses`,
+          `He helped Pharaoh build the tower`,
+          `He stole the basket from the palace`
+        ],
+        correct: 1,
+        explain: `Korah grew arrogant over his vast treasures, refused compulsory alms (zakat), credited only his own intellect, and plotted against Moses (Ch 28:76–82).`
+      },
+      {
+        q: `Which detail distinguished the plague of the Nile turning to blood (Sign 6)?`,
+        options: [
+          `It lasted forty years`,
+          `Egyptian cups filled with blood while Moses’s people drank ordinary pure water`,
+          `Frogs drank all the blood`,
+          `Pharaoh repented permanently afterward`
+        ],
+        correct: 1,
+        explain: `When Bani Israel drank from the Nile it was pure water, whereas any Egyptian filling a cup found it full of blood—yet they still broke their promise once relieved.`
+      },
+      {
+        q: `Why did the Children of Israel have to keep asking Moses details about the cow they were told to sacrifice?`,
+        options: [
+          `Because cows did not exist in Sinai`,
+          `Because of their own obstinacy and unnecessary questioning, narrowing it to a rare yellow unyoked cow`,
+          `Because Aaron forgot the description`,
+          `Because As-Samiri hid all the herds`
+        ],
+        correct: 1,
+        explain: `Had they obeyed immediately, any cow would have sufficed; their repeated questions narrowed it down to the orphaned pious youth’s bright yellow, unyoked cow—bought for its skin filled with gold (Ch 2:67–71).`
+      },
+      {
+        q: `Why did Al-Khidr scuttle (damage) the boat belonging to poor fishermen?`,
+        options: [
+          `To punish them for charging a high fare`,
+          `To make it look defective so a tyrannical king seizing every intact ship would spare it`,
+          `To find a hidden treasure beneath the planks`,
+          `Because Moses asked him to test the crew`
+        ],
+        correct: 1,
+        explain: `Al-Khidr damaged a plank intentionally so the ruthless king ahead, who confiscated every sound vessel by force, would leave the poor fishermen’s livelihood alone (Ch 18:79).`
+      },
+      {
+        q: `According to Sahih Al-Bukhari, how did Moses respond when offered as many more years of life as hairs under his hand on an ox’s back?`,
+        options: [
+          `He accepted immediately to build a kingdom`,
+          `Asking what comes after (“Then death”), he chose “Let it come now!” near the Holy Land`,
+          `He asked to return to Egypt instead`,
+          `He requested forty more years in Midian`
+        ],
+        correct: 1,
+        explain: `Learning that death remained inevitable even after countless years, Moses chose to meet Allah at once and asked only to pass away a stone’s throw from the Holy Land.`
+      }
+    ];
+
+    // ---- STATE MANAGEMENT ----
+    let appState = {
+      masteredActs: [],
+      masteredCards: [],
+      quizAnswers: {},
+      bestQuizScore: 0,
+      studyFocus: `trust`,
+      studyNotes: ``
+    };
+
+    let currentFlashcardIndex = 0;
+    let flashcardRevealed = false;
+    let currentQuizIndex = 0;
+    let saveTimer = null;
+
+    // ---- INITIALIZATION ----
+    async function initApp() {
+      // Render initial UI pieces
+      selectAct1Detail(0);
+      selectMapStation(0);
+      selectSinaiItem(0);
+      selectFigure(0);
+      selectPlague(0);
+      selectWilderness(0);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              masteredActs: Array.isArray(saved.masteredActs) ? saved.masteredActs : [],
+              masteredCards: Array.isArray(saved.masteredCards) ? saved.masteredCards : [],
+              quizAnswers: (saved.quizAnswers && typeof saved.quizAnswers === 'object') ? saved.quizAnswers : {},
+              bestQuizScore: typeof saved.bestQuizScore === 'number' ? saved.bestQuizScore : 0,
+              studyFocus: typeof saved.studyFocus === 'string' ? saved.studyFocus : `trust`,
+              studyNotes: typeof saved.studyNotes === 'string' ? saved.studyNotes : ``
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback safely to default empty state
+      }
+
+      applyStateToUI();
+      renderFlashcard();
+      renderQuizQuestion();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById('save-status');
+      if (statusEl) statusEl.textContent = `Saving…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (statusEl) statusEl.textContent = `Saved`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Local Session`;
+      }
+    }
+
+    function applyStateToUI() {
+      const totalActs = 7;
+      for (let i = 1; i <= totalActs; i++) {
+        const isMastered = appState.masteredActs.includes(i);
+        const badge = document.getElementById('badge-act-' + i);
+        const btn = document.getElementById('btn-master-act-' + i);
+        const navPill = document.getElementById('nav-act-' + i);
+
+        if (badge) {
+          badge.textContent = isMastered ? `Mastered` : `In Progress`;
+        }
+        if (btn) {
+          const span = btn.querySelector('span');
+          if (span) span.textContent = isMastered ? `Act Mastered` : `Mark Act ${toRoman(i)} Mastered`;
+          btn.className = isMastered ? `btn btn-primary btn-sm` : `btn btn-emerald btn-sm`;
+        }
+        if (navPill) {
+          navPill.classList.toggle('is-mastered', isMastered);
+        }
+      }
+
+      const pct = Math.round((appState.masteredActs.length / totalActs) * 100);
+      const barFill = document.getElementById('mastery-bar-fill');
+      const barLabel = document.getElementById('mastery-label');
+      if (barFill) barFill.style.width = pct + '%';
+      if (barLabel) barLabel.textContent = `${appState.masteredActs.length} / ${totalActs} Acts Mastered`;
+
+      const focusSelect = document.getElementById('study-focus-select');
+      const notesInput = document.getElementById('study-notes-input');
+      if (focusSelect) focusSelect.value = appState.studyFocus;
+      if (notesInput) notesInput.value = appState.studyNotes;
+
+      const bestBadge = document.getElementById('quiz-best-badge');
+      if (bestBadge) bestBadge.textContent = `Best Score: ${appState.bestQuizScore} / ${quizQuestions.length}`;
+    }
+
+    function toRoman(num) {
+      const map = [`I`, `II`, `III`, `IV`, `V`, `VI`, `VII`];
+      return map[num - 1] || String(num);
+    }
+
+    // ---- HOISTED INTERACTIVE HANDLERS ----
+    function toggleActMastered(actNum) {
+      const idx = appState.masteredActs.indexOf(actNum);
+      if (idx === -1) {
+        appState.masteredActs.push(actNum);
+      } else {
+        appState.masteredActs.splice(idx, 1);
+      }
+      applyStateToUI();
+      persistState();
+    }
+
+    function selectAct1Detail(index) {
+      const item = act1Details[index];
+      if (!item) return;
+      for (let i = 0; i < act1Details.length; i++) {
+        const btn = document.getElementById('act1-tab-' + i);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+      const box = document.getElementById('act1-detail-box');
+      if (box) {
+        box.innerHTML = `<h4 class="subhead" style="font-size: 1.2rem; margin-bottom: var(--space-xs);">${item.title}</h4><p style="color: var(--on-surface-variant);">${item.body}</p>`;
+      }
+    }
+
+    function selectMapStation(index) {
+      const st = mapStations[index];
+      if (!st) return;
+      for (let i = 0; i < mapStations.length; i++) {
+        const node = document.getElementById('map-node-' + i);
+        if (node) node.classList.toggle('is-active', i === index);
+      }
+      const tag = document.getElementById('station-tag');
+      const cite = document.getElementById('station-quran');
+      const title = document.getElementById('station-title');
+      const desc = document.getElementById('station-desc');
+      const takeaway = document.getElementById('station-takeaway');
+      if (tag) tag.textContent = st.tag;
+      if (cite) cite.textContent = st.cite;
+      if (title) title.textContent = st.title;
+      if (desc) desc.textContent = st.desc;
+      if (takeaway) takeaway.textContent = st.takeaway;
+    }
+
+    function selectSinaiItem(index) {
+      const item = sinaiItems[index];
+      if (!item) return;
+      for (let i = 0; i < sinaiItems.length; i++) {
+        const btn = document.getElementById('sinai-tab-' + i);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+      const box = document.getElementById('sinai-detail-box');
+      if (box) {
+        box.innerHTML = `<h3 class="subhead" style="margin-bottom: var(--space-xs);">${item.title}</h3><p style="color: var(--on-surface-variant);">${item.body}</p>`;
+      }
+    }
+
+    function selectFigure(index) {
+      const fig = courtFigures[index];
+      if (!fig) return;
+      for (let i = 0; i < courtFigures.length; i++) {
+        const btn = document.getElementById('fig-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+      const nameEl = document.getElementById('fig-name');
+      const citeEl = document.getElementById('fig-cite');
+      const sumEl = document.getElementById('fig-summary');
+      const outEl = document.getElementById('fig-outcome');
+      if (nameEl) nameEl.textContent = fig.name;
+      if (citeEl) citeEl.textContent = fig.cite;
+      if (sumEl) sumEl.textContent = fig.summary;
+      if (outEl) outEl.innerHTML = fig.outcome;
+    }
+
+    function selectPlague(index) {
+      const pl = plaguesData[index];
+      if (!pl) return;
+      for (let i = 0; i < plaguesData.length; i++) {
+        const btn = document.getElementById('plague-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+      const titleEl = document.getElementById('plague-title');
+      const refEl = document.getElementById('plague-ref');
+      const bodyEl = document.getElementById('plague-body');
+      if (titleEl) titleEl.textContent = pl.title;
+      if (refEl) refEl.textContent = pl.ref;
+      if (bodyEl) bodyEl.textContent = pl.body;
+    }
+
+    function selectWilderness(index) {
+      const item = wildernessData[index];
+      if (!item) return;
+      for (let i = 0; i < wildernessData.length; i++) {
+        const btn = document.getElementById('wild-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === index);
+      }
+      const box = document.getElementById('wilderness-content');
+      if (box) {
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);"><h3 class="subhead">${item.title}</h3><span class="badge-brass">${item.cite}</span></div>${item.html}`;
+      }
+    }
+
+    // ---- FLASHCARDS ----
+    function renderFlashcard() {
+      const card = flashcardsData[currentFlashcardIndex];
+      if (!card) return;
+      const counterEl = document.getElementById('fc-counter');
+      const catEl = document.getElementById('fc-category');
+      const qEl = document.getElementById('fc-question');
+      const ansEl = document.getElementById('fc-answer');
+      const revBtn = document.getElementById('fc-reveal-btn');
+      const masBtn = document.getElementById('fc-master-btn');
+
+      const isMastered = appState.masteredCards.includes(currentFlashcardIndex);
+      if (counterEl) counterEl.textContent = `Card ${currentFlashcardIndex + 1} of ${flashcardsData.length} · ${appState.masteredCards.length} Mastered`;
+      if (catEl) catEl.textContent = card.cat;
+      if (qEl) qEl.textContent = card.q;
+      if (ansEl) {
+        ansEl.textContent = card.a;
+        ansEl.hidden = !flashcardRevealed;
+      }
+      if (revBtn) revBtn.textContent = flashcardRevealed ? `Hide Answer` : `Reveal Answer`;
+      if (masBtn) {
+        masBtn.textContent = isMastered ? `Mastered` : `Mark Mastered`;
+        masBtn.className = isMastered ? `btn btn-primary btn-sm` : `btn btn-emerald btn-sm`;
+      }
+    }
+
+    function toggleFlashcardAnswer() {
+      flashcardRevealed = !flashcardRevealed;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      const idx = appState.masteredCards.indexOf(currentFlashcardIndex);
+      if (idx === -1) {
+        appState.masteredCards.push(currentFlashcardIndex);
+      } else {
+        appState.masteredCards.splice(idx, 1);
+      }
+      renderFlashcard();
+      persistState();
+    }
+
+    function stepFlashcard(delta) {
+      currentFlashcardIndex = (currentFlashcardIndex + delta + flashcardsData.length) % flashcardsData.length;
+      flashcardRevealed = false;
+      renderFlashcard();
+    }
+
+    // ---- MASTERY QUIZ ----
+    function computeCurrentScore() {
+      let score = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        if (appState.quizAnswers[i] === quizQuestions[i].correct) score++;
+      }
+      return score;
+    }
+
+    function renderQuizQuestion() {
+      const qObj = quizQuestions[currentQuizIndex];
+      if (!qObj) return;
+      const progEl = document.getElementById('quiz-progress-label');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      const score = computeCurrentScore();
+      if (progEl) progEl.textContent = `Question ${currentQuizIndex + 1} of ${quizQuestions.length} · Score: ${score}`;
+      if (qEl) qEl.textContent = qObj.q;
+
+      const chosen = appState.quizAnswers[currentQuizIndex];
+      const answered = typeof chosen === 'number';
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        qObj.options.forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.disabled = answered;
+          if (answered) {
+            if (idx === qObj.correct) btn.classList.add('is-correct');
+            else if (idx === chosen) btn.classList.add('is-wrong');
+          }
+          btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+          btn.onclick = function () { answerQuizQuestion(idx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (answered) {
+          const prefix = chosen === qObj.correct ? `Correct — ` : `Review — `;
+          fbEl.textContent = prefix + qObj.explain;
+        } else {
+          fbEl.textContent = `Select an option to check your understanding.`;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !answered;
+        nextBtn.textContent = currentQuizIndex === quizQuestions.length - 1 ? `View Summary` : `Next Question`;
+      }
+    }
+
+    function answerQuizQuestion(optionIdx) {
+      appState.quizAnswers[currentQuizIndex] = optionIdx;
+      const score = computeCurrentScore();
+      if (score > appState.bestQuizScore) {
+        appState.bestQuizScore = score;
+      }
+      applyStateToUI();
+      renderQuizQuestion();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        const fbEl = document.getElementById('quiz-feedback');
+        const score = computeCurrentScore();
+        if (fbEl) {
+          fbEl.textContent = `Assessment complete: you scored ${score} out of ${quizQuestions.length}. Use “Restart Quiz” to test yourself again or review any missed concepts above.`;
+        }
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizAnswers = {};
+      currentQuizIndex = 0;
+      renderQuizQuestion();
+      persistState();
+    }
+
+    // ---- NOTES, EXPORT & RESET ----
+    function saveNotes() {
+      const focusEl = document.getElementById('study-focus-select');
+      const notesEl = document.getElementById('study-notes-input');
+      if (focusEl) appState.studyFocus = focusEl.value;
+      if (notesEl) appState.studyNotes = notesEl.value;
+
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState();
+      }, 250);
+    }
+
+    function exportStudySummary() {
+      const lines = [
+        `PROPHET MOSES (MUSA) & AARON — STUDY SUMMARY`,
+        `===========================================`,
+        `Acts Mastered: ${appState.masteredActs.length} / 7 (${appState.masteredActs.map(toRoman).join(', ') || 'None yet'})`,
+        `Flashcards Mastered: ${appState.masteredCards.length} / ${flashcardsData.length}`,
+        `Best Quiz Score: ${appState.bestQuizScore} / ${quizQuestions.length}`,
+        `Selected Theme: ${appState.studyFocus}`,
+        ``,
+        `PERSONAL REFLECTIONS:`,
+        appState.studyNotes || `(No notes recorded yet.)`,
+        ``,
+        `CORE CHRONOLOGY:`,
+        `I. Born in a year of slaughter, floated on the Nile, raised in Pharaoh’s palace.`,
+        `II. Fled to Midian for 10 years of shepherding and spiritual solitude.`,
+        `III. Called at Mount Sinai (Tuwa); granted the staff, shining hand, and Aaron’s partnership.`,
+        `IV. Confronted Pharaoh; defeated the magicians; upheld truth amid Korah’s arrogance.`,
+        `V. Six plagues (drought, flood, locusts, lice, frogs, blood) & Parting of the Red Sea.`,
+        `VI. Forty years in Sinai; Golden Calf, Yellow Cow, and Al-Khidr’s three lessons.`,
+        `VII. Patience under slander and passing near the Holy Land.`
+      ];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'prophet-moses-study-summary.txt'
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+      appState = {
+        masteredActs: [],
+        masteredCards: [],
+        quizAnswers: {},
+        bestQuizScore: 0,
+        studyFocus: `trust`,
+        studyNotes: ``
+      };
+      currentFlashcardIndex = 0;
+      flashcardRevealed = false;
+      currentQuizIndex = 0;
+      applyStateToUI();
+      renderFlashcard();
+      renderQuizQuestion();
+      persistState();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
