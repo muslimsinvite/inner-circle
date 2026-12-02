@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>The Battle of Mu’tah (8 A.H. / 629 A.D.) — Interactive Historical Chronicle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet.min.css">
+  <script src="/vendor/leaflet.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Broadsheet: Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0b30;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Map & tactical schematic tokens */
+      --map-sea: #e2e8ea;
+      --map-land: #efe8da;
+      --map-border: #bfb5a4;
+      --positive: #0d7680;
+      --positive-bg: #e1eff0;
+      --warning: #9a6312;
+      --error-bg: #f9e2e0;
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .nav-jump {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      color: var(--primary);
+    }
+    .nav-jump.is-visited {
+      color: var(--on-surface);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .masthead .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Key Figures Ruled Row */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.08;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .fig-value.is-primary { color: var(--primary); }
+    .tag {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-lede {
+      font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Two-column editorial grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-ruled {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Interactive Tab / Step Strip (Ruled Newsprint, Square) */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    /* Rare filled newsprint panel (for focused interactive desks) */
+    .newsprint-desk {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    /* Rules of War checklist / inspector */
+    .directive-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-top: var(--rule-ink);
+    }
+    .directive-item {
+      border-bottom: var(--rule-column);
+    }
+    .directive-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-xs);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .directive-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+    .directive-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-right: var(--space-sm);
+    }
+    .directive-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .directive-status.is-reviewed {
+      color: var(--secondary);
+    }
+    .directive-body {
+      padding: 0 var(--space-xs) var(--space-md) var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      display: none;
+    }
+    .directive-item.is-open .directive-body {
+      display: block;
+    }
+
+    /* Succession Ruled Strip */
+    .succession-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .succession-col {
+      padding: var(--space-md);
+      border-left: var(--rule-column);
+    }
+    .succession-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .succession-col:last-child {
+      padding-right: 0;
+    }
+
+    /* Map Container */
+    .map-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      position: relative;
+      background-color: var(--map-sea);
+    }
+    #campaign-map {
+      width: 100%;
+      height: 440px;
+      min-height: 440px;
+      background-color: var(--map-sea);
+    }
+    .leaflet-container {
+      background-color: var(--map-sea);
+      font-family: var(--font-label);
+    }
+    .map-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Scale Comparison SVG & Ma'an Council */
+    .chart-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: var(--space-xs);
+    }
+    .chart-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .dilemma-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .dilemma-card {
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dilemma-card:hover {
+      background-color: var(--surface-container);
+    }
+    .dilemma-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .dilemma-card-title {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .dilemma-card-desc {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Battlefield Tactical Diagram */
+    .tactical-stage {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .tactical-svg-wrap {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tactical-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+    .swatch-primary { background-color: var(--primary); }
+    .swatch-teal { background-color: var(--secondary); }
+    .swatch-enemy { background-color: var(--on-surface-variant); }
+    .swatch-context { background-color: var(--data-context); }
+
+    .phase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Tables (Broadsheet rule-only style) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Tribe alignment explorer */
+    .tribe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .tribe-cell {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+    }
+    .tribe-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .tribe-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: var(--space-xs);
+    }
+    .tribe-role.is-reconciled { color: var(--secondary); }
+    .tribe-role.is-coalition { color: var(--primary); }
+    .tribe-role.is-subdued { color: var(--on-surface-variant); }
+
+    /* Quiz / Mastery Check */
+    .quiz-item {
+      border-top: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .quiz-item:last-of-type {
+      border-bottom: var(--rule-ink);
+    }
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-right { border-left-color: var(--secondary); }
+
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-block: var(--space-md);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Footer */
+    .chronicle-footer {
+      border-top: var(--rule-masthead);
+      padding-block: var(--space-lg) var(--space-2xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* SVG styling tokens */
+    .svg-ink { fill: var(--on-surface); }
+    .svg-muted { fill: var(--on-surface-variant); }
+    .svg-primary { fill: var(--primary); }
+    .svg-teal { fill: var(--secondary); }
+    .svg-context { fill: var(--data-context); }
+    .svg-rule { stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-baseline { stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .svg-num {
+      font-family: var(--font-headline);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .editorial-split,
+      .editorial-split-wide,
+      .tactical-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .aside-ruled {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .succession-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .succession-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .succession-col:first-child { border-top: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child { border-top: 0; }
+      .dilemma-options,
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #campaign-map {
+        height: 340px;
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 33: The Battle of Mu’tah (Jumada I · 8 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/33.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 33: The Battle of Mu’tah | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 33: The Battle of Mu’tah (Jumada I · 8 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/33.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 33 — The Battle of Mu’tah","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 33: The Battle of Mu’tah (Jumada I · 8 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/33.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-33';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-33.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 33)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="32.html" title="Previous Chapter">&#8592; Ch. 32</a>
+    <a class="mi-sb-btn" href="34.html" title="Next Chapter">Ch. 34 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>The Sealed Nectar &middot; Chapter 33 Study Edition</span>
+        <div class="masthead-meta-group">
+          <span>Jumada Al-Ula 8 A.H. / September 629 A.D.</span>
+          <span id="progress-readout">0 / 6 Sections Explored</span>
+        </div>
+      </div>
+
+      <nav class="masthead-nav" aria-label="Chapter sections">
+        <button type="button" class="nav-jump" data-target="sec-casus" onclick="jumpToSection('sec-casus')">01 Casus Belli &amp; Mandate</button>
+        <button type="button" class="nav-jump" data-target="sec-corridor" onclick="jumpToSection('sec-corridor')">02 Northern Corridor</button>
+        <button type="button" class="nav-jump" data-target="sec-maan" onclick="jumpToSection('sec-maan')">03 Ma’an &amp; Force Ratio</button>
+        <button type="button" class="nav-jump" data-target="sec-battle" onclick="jumpToSection('sec-battle')">04 Banners &amp; Withdrawal</button>
+        <button type="button" class="nav-jump" data-target="sec-aftermath" onclick="jumpToSection('sec-aftermath')">05 Aftermath &amp; 8 A.H. Campaigns</button>
+        <button type="button" class="nav-jump" data-target="sec-check" onclick="jumpToSection('sec-check')">06 Mastery Check</button>
+      </nav>
+
+      <div class="masthead">
+        <h1>The Battle of Mu’tah: Three Thousand Against an Empire</h1>
+        <p class="standfirst">
+          In September 629 A.D., the execution of a solitary Muslim envoy on the Syrian frontier triggered the fiercest engagement of the Prophet’s lifetime—testing faith against sixty-six-to-one odds and producing one of history’s most disciplined tactical withdrawals.
+        </p>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('sec-battle')">
+            <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+            Inspect Khalid’s Tactical Maneuver
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportStudyBrief()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            Export Study Brief (.txt)
+          </button>
+          <span id="export-status" class="tag" aria-live="polite"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES STRIP -->
+    <section aria-label="Campaign key figures">
+      <div class="columns">
+        <div>
+          <div class="fig-label">Muslim Vanguard</div>
+          <div class="fig-value">3,000</div>
+          <span class="tag">Largest since Confederates</span>
+        </div>
+        <div>
+          <div class="fig-label">Byzantine &amp; Allied Host</div>
+          <div class="fig-value is-primary">200,000</div>
+          <span class="tag">100k Imperial + 100k Arab allies</span>
+        </div>
+        <div>
+          <div class="fig-label">Muslim Martyrs</div>
+          <div class="fig-value">12</div>
+          <span class="tag">Minimal extraction loss</span>
+        </div>
+        <div>
+          <div class="fig-label">Khalid’s Combat Toll</div>
+          <div class="fig-value">9 Swords</div>
+          <span class="tag">Broken holding the line</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CASUS BELLI & RULES OF WAR -->
+    <section id="sec-casus" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 01 &middot; Casus Belli &amp; Mobilization</span>
+        <h2>Murder of an Envoy Shattered Frontier Peace and Required a Disciplined Mandate</h2>
+        <p class="section-lede">
+          Before a single sword was drawn in Al-Balqa’, the expedition to Mu’tah was defined by diplomatic law, a pre-designated three-man chain of command, and strict moral boundaries on warfare.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            The Prophet Muhammad [pbuh] dispatched <strong>Al-Harith bin ‘Umair Al-Azdi</strong> to carry an official letter to the ruler of <strong>Busra</strong>. While passing through the borderlands of geographical Syria, Al-Harith was intercepted by <strong>Sharhabeel bin ‘Amr Al-Ghassani</strong>, the governor of Al-Balqa’ and a close ally of Caesar, the Byzantine Emperor. Al-Ghassani bound the envoy and beheaded him.
+          </p>
+          <p>
+            Across ancient Near Eastern and Arabian custom, killing envoys ranked among the gravest possible crimes, carrying the weight of an open declaration of war. Deeply shocked, the Prophet [pbuh] mobilized <strong>3,000 men</strong> in Jumada Al-Ula 8 A.H. (September 629 A.D.)—an expeditionary scale surpassed only during the Battle of the Confederates—to march north and discipline the transgressors.
+          </p>
+          <blockquote class="pull-quote">
+            “Fight the disbelievers in the Name of Allâh, neither breach a covenant nor entertain treachery, and under no circumstances a new-born, woman, an ageing man or a hermit should be killed; moreover neither trees should be cut down nor homes demolished.”
+            <cite>Prophetic Mandate to the Mu’tah Expedition &middot; Mukhtasar Seerat Ar-Rasool &amp; Rahmat-ul-lil’alameen</cite>
+          </blockquote>
+          <p>
+            As Madinah gathered to bid farewell, <strong>‘Abdullah bin Rawaha</strong> wept—not from attachment to worldly glamour, he swore, but from recalling the Qur’anic verse he had heard the Prophet recite: <em>“There is not one of you but will pass over it (Hell); this is with your Lord, a Decree which must be accomplished”</em> (Qur’an 19:71).
+          </p>
+        </div>
+
+        <aside class="aside-ruled">
+          <div class="fig-label">Interactive Protocol Check</div>
+          <h3>Prophetic Rules of Engagement</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Select each directive below to inspect the exact boundary placed on the 3,000-man force before leaving Madinah.
+          </p>
+
+          <div class="directive-list" id="directive-list">
+            <div class="directive-item is-open" data-rule="diplomacy">
+              <button type="button" class="directive-trigger" onclick="toggleDirective('diplomacy')" aria-expanded="true">
+                <span><span class="directive-code">01</span>Exhaust Peace First</span>
+                <span class="directive-status is-reviewed" id="status-diplomacy">Reviewed</span>
+              </button>
+              <div class="directive-body">
+                Reach the site of Al-Harith’s murder and invite the local population to profess Islam. If they respond positively, no war may ensue; fighting remains strictly the last resort.
+              </div>
+            </div>
+
+            <div class="directive-item" data-rule="honor">
+              <button type="button" class="directive-trigger" onclick="toggleDirective('honor')" aria-expanded="false">
+                <span><span class="directive-code">02</span>No Treachery or Broken Covenants</span>
+                <span class="directive-status" id="status-honor">Inspect</span>
+              </button>
+              <div class="directive-body">
+                Even while avenging a treacherous execution of an ambassador, the Muslim vanguard was explicitly forbidden from mirroring treachery or violating any existing pact.
+              </div>
+            </div>
+
+            <div class="directive-item" data-rule="civilians">
+              <button type="button" class="directive-trigger" onclick="toggleDirective('civilians')" aria-expanded="false">
+                <span><span class="directive-code">03</span>Absolute Immunity for Non-Combatants</span>
+                <span class="directive-status" id="status-civilians">Inspect</span>
+              </button>
+              <div class="directive-body">
+                Four protected categories were named unconditionally: newborns, women, the elderly, and religious hermits secluded from warfare.
+              </div>
+            </div>
+
+            <div class="directive-item" data-rule="ecology">
+              <button type="button" class="directive-trigger" onclick="toggleDirective('ecology')" aria-expanded="false">
+                <span><span class="directive-code">04</span>No Scorched-Earth Destruction</span>
+                <span class="directive-status" id="status-ecology">Inspect</span>
+              </button>
+              <div class="directive-body">
+                Soldiers were prohibited from cutting down trees or demolishing homes, restricting force strictly to opposing armed combatants.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div>
+        <div class="fig-label" style="margin-bottom: var(--space-sm);">Pre-Designated Command Succession (Sahih Al-Bukhari)</div>
+        <div class="succession-grid">
+          <div class="succession-col">
+            <span class="section-label">First Commander &middot; White Banner</span>
+            <h3 style="margin-top: var(--space-xs);">Zaid bin Haritha</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Closest to the Messenger’s heart. Entrusted directly with the white standard raised in Madinah to lead the northward campaign.
+            </p>
+          </div>
+          <div class="succession-col">
+            <span class="section-label">Second in Command</span>
+            <h3 style="margin-top: var(--space-xs);">Ja‘far bin Abi Talib</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Designated in advance to assume command immediately if Zaid fell on the battlefield—signaling the Prophet’s foresight of the battle’s ferocity.
+            </p>
+          </div>
+          <div class="succession-col">
+            <span class="section-label">Third in Command</span>
+            <h3 style="margin-top: var(--space-xs);">‘Abdullah bin Rawaha</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Appointed third in succession if Ja‘far were killed; a poet and resolute voice whose conviction would later rally the army at Ma‘an.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GEOGRAPHY & CAMPAIGN ROUTE -->
+    <section id="sec-corridor" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 02 &middot; Strategic Geography</span>
+        <h2>From Madinah to the Syrian Borderlands: Tracing the 8 A.H. Frontier</h2>
+        <p class="section-lede">
+          Select a station along the northern corridor to inspect its strategic role across the Mu’tah expedition and the follow-up Dhat As-Salasil maneuver.
+        </p>
+      </div>
+
+      <div class="tab-row" role="tablist" aria-label="Campaign stations">
+        <button type="button" class="tab-btn is-active" data-stop="madinah" onclick="selectMapStop('madinah')">01 Madinah</button>
+        <button type="button" class="tab-btn" data-stop="maan" onclick="selectMapStop('maan')">02 Ma’an</button>
+        <button type="button" class="tab-btn" data-stop="masharif" onclick="selectMapStop('masharif')">03 Masharif</button>
+        <button type="button" class="tab-btn" data-stop="mutah" onclick="selectMapStop('mutah')">04 Mu’tah</button>
+        <button type="button" class="tab-btn" data-stop="busra" onclick="selectMapStop('busra')">05 Busra</button>
+        <button type="button" class="tab-btn" data-stop="salasil" onclick="selectMapStop('salasil')">06 Dhat As-Salasil</button>
+      </div>
+
+      <div class="editorial-split-wide">
+        <div>
+          <div class="map-frame">
+            <div id="campaign-map" aria-label="Vector map of the Hejaz to Syrian borderlands campaign corridor"></div>
+          </div>
+          <div class="map-caption">
+            <span>Solid claret: Mu’tah advance (Jumada Al-Ula 8 A.H.) &middot; Dashed teal: Dhat As-Salasil (Jumada Ath-Thaniya 8 A.H.)</span>
+            <span>Boundaries: Natural Earth (public domain)</span>
+          </div>
+        </div>
+
+        <div class="newsprint-desk" id="map-dispatch" aria-live="polite">
+          <span class="section-label" id="stop-tag">Station 01 &middot; Mobilization Point</span>
+          <h3 id="stop-title" style="margin-top: var(--space-xs);">Madinah: Gathering of the 3,000</h3>
+          <p id="stop-coords" class="fig-label" style="margin-top: var(--space-xs); color: var(--secondary);">24.47° N, 39.61° E &middot; Hejaz</p>
+          <p id="stop-summary" style="margin-top: var(--space-md);">
+            Here the Prophet [pbuh] mobilized 3,000 men, handed the white banner to Zaid bin Haritha, named Ja‘far bin Abi Talib and ‘Abdullah bin Rawaha as successors, and issued strict protections for non-combatants, trees, and dwellings before the citizens bade the column farewell.
+          </p>
+          <div style="border-top: var(--rule-column); padding-top: var(--space-sm); margin-top: var(--space-md);">
+            <div class="fig-label">Strategic Significance</div>
+            <p id="stop-detail" style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              Logistical base of the northern campaigns; both the Mu’tah vanguard and the subsequent 200-man relief column under Abu ‘Ubaidah for Dhat As-Salasil marched north from here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MA'AN DELIBERATION & FORCE ASYMMETRY -->
+    <section id="sec-maan" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 03 &middot; Crisis at Ma’an</span>
+        <h2>Two Nights of Deliberation Before a Sixty-Six-to-One Coalition</h2>
+        <p class="section-lede">
+          Reaching Ma’an on the threshold of Syria, scouts learned that Emperor Heraclius had assembled an unprecedented imperial and tribal host—forcing the Muslim command to choose between delay and advance.
+        </p>
+      </div>
+
+      <div class="chart-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="chart-title">Disparity of Forces at Al-Balqa’</div>
+            <div class="chart-subtitle">Comparing the 3,000-man Muslim expedition against the 200,000-strong Byzantine and allied Arab coalition</div>
+          </div>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="tab-btn is-active" id="scale-btn-ratio" onclick="setForceView('ratio')">Proportional Scale</button>
+            <button type="button" class="tab-btn" id="scale-btn-breakdown" onclick="setForceView('breakdown')">Coalition Breakdown</button>
+          </div>
+        </div>
+
+        <svg id="force-svg" viewBox="0 0 820 210" width="100%" style="display: block; height: auto;" role="img" aria-label="Comparison chart of 3,000 Muslim troops versus 200,000 Byzantine and allied troops"></svg>
+        <div class="chart-source" id="force-caption">
+          Ratio view: At true linear scale, the 3,000-man Muslim vanguard represents just 1.5% of the opposing 200,000-strong force (an approximate 66.7 : 1 disparity overall, described in the chapter as fiftyfold as large in the initial Masharif/Mu’tah clash). Source: The Sealed Nectar, Ch. 33.
+        </div>
+      </div>
+
+      <div class="newsprint-desk">
+        <span class="section-label">Historical Simulation &middot; Two Nights at Ma’an</span>
+        <h3 style="margin-top: var(--space-xs);">What Course Should the Vanguard Take?</h3>
+        <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+          The Muslims had never anticipated encountering 200,000 soldiers. For two nights at Ma’an, the camp debated two courses of action. Select an option to inspect the council’s reasoning and ‘Abdullah bin Rawaha’s decisive speech.
+        </p>
+
+        <div class="dilemma-options">
+          <button type="button" class="dilemma-card" id="opt-letter" onclick="chooseCouncilOption('letter')">
+            <span class="dilemma-card-title">Option A: Dispatch a Courier to Madinah</span>
+            <span class="dilemma-card-desc">Hold position at Ma’an, inform the Prophet [pbuh] of Heraclius’s 200,000-strong muster, and await either reinforcement or new orders.</span>
+          </button>
+          <button type="button" class="dilemma-card" id="opt-advance" onclick="chooseCouncilOption('advance')">
+            <span class="dilemma-card-title">Option B: Advance to Engage Immediately</span>
+            <span class="dilemma-card-desc">Reject hesitation, rely on faith rather than troop counts or equipment, and march onward to Masharif and Mu’tah.</span>
+          </button>
+        </div>
+
+        <div id="council-outcome" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-ink); display: none;" aria-live="polite">
+          <div class="fig-label" id="council-verdict-label">Council Verdict</div>
+          <p id="council-verdict-text" style="margin-top: var(--space-xs);"></p>
+          <blockquote class="pull-quote" style="margin-bottom: 0;">
+            “I swear by Allâh that this very object which you hold in abhorrence is the very one you have set out seeking, martyrdom. In our fight we don’t count on number of soldiers or equipment but rather on the Faith that Allâh has honoured us with. Dart to win either of the two, victory or martyrdom.”
+            <cite>‘Abdullah bin Rawaha &middot; Addressing the Camp at Ma’an</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE BATTLE & KHALID'S TACTICAL WITHDRAWAL -->
+    <section id="sec-battle" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 04 &middot; Tactical Sequence at Mu’tah</span>
+        <h2>Three Fallen Standard-Bearers and Khalid’s Deception Saved the Army from Annihilation</h2>
+        <p class="section-lede">
+          After advancing through Masharif and encamping at Mu’tah—with Qutba bin Qatadah on the right flank and ‘Ubadah bin Malik on the left—three designated commanders fell in succession before Khalid bin Al-Waleed engineered a masterstroke of psychological warfare.
+        </p>
+      </div>
+
+      <div class="phase-controls">
+        <div class="tab-row" style="border-bottom: 0; padding-bottom: 0;" role="tablist" aria-label="Battle phases">
+          <button type="button" class="tab-btn is-active" data-phase="0" onclick="setBattlePhase(0)">01 Disposition</button>
+          <button type="button" class="tab-btn" data-phase="1" onclick="setBattlePhase(1)">02 Zaid &amp; Ja‘far</button>
+          <button type="button" class="tab-btn" data-phase="2" onclick="setBattlePhase(2)">03 ‘Abdullah &amp; Khalid</button>
+          <button type="button" class="tab-btn" data-phase="3" onclick="setBattlePhase(3)">04 Flank Swap &amp; Decoy</button>
+          <button type="button" class="tab-btn" data-phase="4" onclick="setBattlePhase(4)">05 Withdrawal</button>
+        </div>
+        <div style="display: flex; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="prev-phase-btn" onclick="stepBattlePhase(-1)">
+            <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+            Prev
+          </button>
+          <button type="button" class="btn btn-primary" id="next-phase-btn" onclick="stepBattlePhase(1)">
+            Next Phase
+            <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="tactical-stage">
+        <div class="tactical-svg-wrap">
+          <svg id="tactical-svg" viewBox="0 0 640 330" width="100%" style="display: block; height: auto;" role="img" aria-label="Tactical battlefield diagram for the Battle of Mu'tah"></svg>
+          <div class="tactical-legend">
+            <span class="legend-item"><span class="swatch swatch-primary"></span>Muslim Center &amp; Flanks</span>
+            <span class="legend-item"><span class="swatch swatch-teal"></span>Khalid Rear Decoy / Extraction</span>
+            <span class="legend-item"><span class="swatch swatch-enemy"></span>Byzantine &amp; Allied Line</span>
+            <span class="legend-item"><span class="swatch swatch-context"></span>Desert Approach</span>
+          </div>
+        </div>
+
+        <aside id="phase-narrative" aria-live="polite">
+          <span class="section-label" id="phase-kicker">Phase 01 of 05 &middot; Initial Engagement</span>
+          <h3 id="phase-heading" style="margin-top: var(--space-xs);">Encampment at Mu’tah &amp; Wing Assignments</h3>
+          <p id="phase-text" style="margin-top: var(--space-md);">
+            Moving from Masharif to Mu’tah, the 3,000 Muslims formed battle lines against the Byzantine and allied coalition. <strong>Zaid bin Haritha</strong> held the center with the white banner, <strong>Qutba bin Qatadah Al-‘Udhari</strong> commanded the right flank, and <strong>‘Ubadah bin Malik Al-Ansari</strong> led the left.
+          </p>
+          <div style="border-top: var(--rule-column); padding-top: var(--space-md); margin-top: var(--space-md);">
+            <div class="fig-label">Command &amp; Battlefield Indicator</div>
+            <p id="phase-metric" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.1rem; color: var(--primary); margin-top: var(--space-xs);">
+              Active Standard-Bearer: Zaid bin Haritha
+            </p>
+            <p id="phase-note" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Every commander designated by the Prophet in Madinah stood at his post before bitter close-quarters combat erupted.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GEOPOLITICAL AFTERMATH & SUBSEQUENT 8 A.H. CAMPAIGNS -->
+    <section id="sec-aftermath" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 05 &middot; Geopolitical Shockwave &amp; Follow-On Campaigns</span>
+        <h2>A Tactical Withdrawal That Reshaped Arabian Alliances and Opened the Levant</h2>
+        <p class="section-lede">
+          Though Mu’tah did not immediately punish Al-Ghassani, holding off 200,000 imperial and allied troops with only twelve martyrs shattered the aura of Byzantine invincibility across the desert frontier.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Before Mu’tah, merely contemplating confrontation with the Byzantine Empire was regarded across Arabia as self-annihilation. Watching 3,000 lightly equipped fighters clash with a 200,000-man imperial force and withdraw intact convinced stubborn desert tribes that the Muslims were backed by divine aid and that Muhammad [pbuh] was truly Allah’s Messenger.
+          </p>
+          <p>
+            Within months, several formerly hostile or recalcitrant Arabian tribes reconciled with Islam and entered the faith freely. Meanwhile, the Prophet [pbuh] immediately followed up Mu’tah with two targeted northern operations to sever Bedouin alliances with Byzantium and suppress tribal mobilization.
+          </p>
+        </div>
+
+        <aside class="aside-ruled">
+          <div class="fig-label">Strategic Aftermath Filter</div>
+          <h3>Tribal Realignment After Mu’tah</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Compare the tribes allied with Heraclius at Mu’tah against those that embraced Islam afterward or faced preemptive action.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-sm);">
+            <button type="button" class="tab-btn is-active" data-tribe-filter="all" onclick="filterTribes('all')">All Tribes</button>
+            <button type="button" class="tab-btn" data-tribe-filter="reconciled" onclick="filterTribes('reconciled')">Entered Islam</button>
+            <button type="button" class="tab-btn" data-tribe-filter="coalition" onclick="filterTribes('coalition')">Byzantine Allies</button>
+            <button type="button" class="tab-btn" data-tribe-filter="subdued" onclick="filterTribes('subdued')">Disciplined (8 A.H.)</button>
+          </div>
+          <div class="tribe-grid" id="tribe-grid"></div>
+        </aside>
+      </div>
+
+      <div>
+        <div class="fig-label" style="margin-bottom: var(--space-sm);">Comparative Ledger of 8 A.H. Northern Operations</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign &amp; Date</th>
+                <th>Commander &amp; Banner</th>
+                <th class="num-col">Muslim Force</th>
+                <th>Objective &amp; Tactics</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Battle of Mu’tah</strong><br>
+                  <span class="tag">Jumada Al-Ula 8 A.H.</span>
+                </td>
+                <td>Zaid bin Haritha &rarr; Ja‘far &rarr; ‘Abdullah &rarr; Khalid bin Al-Waleed (White banner)</td>
+                <td class="num-col">3,000</td>
+                <td>Avenging envoy Al-Harith; flank swap, rear decoy division, staged retreat</td>
+                <td>12 martyrs; heavy Byzantine losses; strategic prestige across Arabia</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Dhat As-Salasil</strong><br>
+                  <span class="tag">Jumada Ath-Thaniya 8 A.H.</span>
+                </td>
+                <td>‘Amr bin Al-‘As (White flag + black banner); reinforced by Abu ‘Ubaidah bin Al-Jarrah</td>
+                <td class="num-col">300 + 30 cav.<br>(+200 relief)</td>
+                <td>Preemptive strike against Bani Quda‘a; night marches, daytime concealment; tribal outreach via Bali ancestry; prayer-leadership harmony</td>
+                <td>Penetrated deep into Quda‘a territory; scattered hostile forces; detached border tribes</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Khadrah Campaign</strong><br>
+                  <span class="tag">Sha‘ban 8 A.H.</span>
+                </td>
+                <td>Abu Qatadah</td>
+                <td class="num-col">15</td>
+                <td>Rapid 15-day punitive expedition against Bani Ghatfan troop muster outside Islam’s domain</td>
+                <td>Outlaws disciplined: some killed, others captured, property confiscated</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MASTERY CHECK -->
+    <section id="sec-check" class="section-open reveal-block">
+      <div class="section-header">
+        <span class="section-label">Section 06 &middot; Comprehension &amp; Synthesis</span>
+        <h2>Verify Your Mastery of Chapter 33</h2>
+        <p class="section-lede">
+          Test your command of the historical record—from diplomatic law and the council at Ma’an to Khalid’s tactical deception and the follow-up campaigns of 8 A.H. Your progress saves automatically.
+        </p>
+      </div>
+
+      <div class="status-banner">
+        <div>
+          <div class="fig-label">Assessment Score</div>
+          <div class="fig-value" id="quiz-score-display">0 / 5 Answered</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">Reset Answers</button>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer class="chronicle-footer">
+      <span>Sources: Based on Chapter 33 (“The Battle of Mu’tah”) of <em>The Sealed Nectar</em>, drawing on Sahih Al-Bukhari, Fath Al-Bari, Za’d Al-Ma’ad, Mukhtasar Seerat Ar-Rasool, Rahmat-ul-lil’alameen, and Talqeeh Fuhoom Ahl Al-Athar.</span>
+      <span>Interactive Historical Chronicle &middot; 8 A.H. / 629 A.D.</span>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2033%3A%20The%20Battle%20of%20Mu%E2%80%99tah">Report a Seerah or citation typo</a></div>
+</footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const MAP_STOPS = [
+      {
+        id: `madinah`,
+        coords: [24.467, 39.611],
+        tag: `Station 01 · Mobilization Point`,
+        title: `Madinah: Gathering of the 3,000`,
+        coordLabel: `24.47° N, 39.61° E · Hejaz`,
+        summary: `Here the Prophet [pbuh] mobilized 3,000 men, handed the white banner to Zaid bin Haritha, named Ja‘far bin Abi Talib and ‘Abdullah bin Rawaha as successors, and issued strict protections for non-combatants, trees, and dwellings before the citizens bade the column farewell.`,
+        detail: `Logistical base of the northern campaigns; both the Mu’tah vanguard and the subsequent 200-man relief column under Abu ‘Ubaidah for Dhat As-Salasil marched north from here.`,
+        route: `mutah`
+      },
+      {
+        id: `maan`,
+        coords: [30.196, 35.734],
+        tag: `Station 02 · Intelligence & Council`,
+        title: `Ma’an: News of the 200,000-Man Host`,
+        coordLabel: `30.20° N, 35.73° E · Border of Syria`,
+        summary: `Upon reaching Ma’an, the 3,000 Muslims learned that Heraclius had mobilized 100,000 Byzantine soldiers joined by 100,000 tribesmen from Lakham, Judham, and Balqain. They spent two nights debating whether to seek advice from Madinah or advance immediately.`,
+        detail: `‘Abdullah bin Rawaha’s speech broke the camp’s hesitation, reminding the soldiers they fought through faith rather than numbers and stood to win either victory or martyrdom.`,
+        route: `mutah`
+      },
+      {
+        id: `masharif`,
+        coords: [30.85, 35.65],
+        tag: `Station 03 · First Contact`,
+        title: `Masharif: Entering Al-Balqa’`,
+        coordLabel: `30.85° N, 35.65° E · Town of Al-Balqa’`,
+        summary: `Strengthened by ‘Abdullah bin Rawaha’s address, the Muslim army marched from Ma’an toward Masharif, a town in the province of Al-Balqa’, before shifting position toward Mu’tah to anchor their battle lines.`,
+        detail: `Masharif marked the threshold of enemy territory governed by Sharhabeel bin ‘Amr Al-Ghassani, whose execution of the Muslim envoy had triggered the war.`,
+        route: `mutah`
+      },
+      {
+        id: `mutah`,
+        coords: [31.095, 35.702],
+        tag: `Station 04 · Main Battlefield`,
+        title: `Mu’tah: The Battle & Tactical Extraction`,
+        coordLabel: `31.10° N, 35.70° E · Borders of Geographical Syria`,
+        summary: `Here 3,000 Muslims clashed with the massive imperial coalition. Zaid bin Haritha, Ja‘far bin Abi Talib, and ‘Abdullah bin Rawaha fell carrying the banner before Khalid bin Al-Waleed swapped flanks, staged rear reinforcements, and executed an orderly withdrawal with only 12 martyrs.`,
+        detail: `Described as the fiercest battle in the Prophet’s lifetime and the prelude to later Islamic conquests in the Byzantine Levant.`,
+        route: `mutah`
+      },
+      {
+        id: `busra`,
+        coords: [32.518, 36.482],
+        tag: `Station 05 · Diplomatic Destination`,
+        title: `Busra: Unreached Destination of the Envoy`,
+        coordLabel: `32.52° N, 36.48° E · Southern Syria`,
+        summary: `The Prophet [pbuh] had dispatched Al-Harith bin ‘Umair Al-Azdi with a letter addressed to the ruler of Busra. Al-Harith was intercepted and beheaded en route by Sharhabeel bin ‘Amr Al-Ghassani, making Busra’s embassy the direct casus belli.`,
+        detail: `Violating an envoy’s immunity was universally treated as an act of war across Arabia and the imperial frontier.`,
+        route: `mutah`
+      },
+      {
+        id: `salasil`,
+        coords: [28.12, 37.05],
+        tag: `Station 06 · Follow-Up Operation (Jumada Ath-Thaniya 8 A.H.)`,
+        title: `Dhat As-Salasil: Preemptive Frontier Maneuver`,
+        coordLabel: `Ten days’ walk north of Madinah · Well of Salsal`,
+        summary: `Named after the well of Salsal, this campaign sent ‘Amr bin Al-‘As with 300 Emigrants and Helpers plus 30 cavalry to counter Bani Quda‘a mobilization and detach border tribes from Byzantium. Reinforced by 200 men under Abu ‘Ubaidah (including Abu Bakr and ‘Umar), the force scattered the enemy.`,
+        detail: `‘Amr was chosen because his paternal grandmother came from the local Bali tribe; he marched at night, concealed his troops by day, and led prayer with Abu ‘Ubaidah’s harmonious consent.`,
+        route: `salasil`
+      }
+    ];
+
+    const BATTLE_PHASES = [
+      {
+        kicker: `Phase 01 of 05 · Initial Engagement`,
+        heading: `Encampment at Mu’tah & Wing Assignments`,
+        text: `Moving from Masharif to Mu’tah, the 3,000 Muslims formed battle lines against the Byzantine and allied coalition. <strong>Zaid bin Haritha</strong> held the center with the white banner, <strong>Qutba bin Qatadah Al-‘Udhari</strong> commanded the right flank, and <strong>‘Ubadah bin Malik Al-Ansari</strong> led the left.`,
+        metric: `Active Standard-Bearer: Zaid bin Haritha`,
+        note: `Every commander designated by the Prophet in Madinah stood at his post before bitter close-quarters combat erupted.`
+      },
+      {
+        kicker: `Phase 02 of 05 · First & Second Commanders Fall`,
+        heading: `Zaid’s Stand & “Ja‘far with Two Wings”`,
+        text: `<strong>Zaid bin Haritha</strong> fought tenaciously until fatally stabbed. <strong>Ja‘far bin Abi Talib</strong> immediately seized the banner, dismounted, and hamstrung his horse to fight to the finish. After losing his right hand, then his left, he clasped the standard between his arms until struck down—bearing fifty wounds in front and none in his back.`,
+        metric: `50 Front Wounds, 0 in the Back · “The Flying Ja‘far”`,
+        note: `Sahih Al-Bukhari records that Allah awarded Ja‘far two wings in Paradise to fly wherever he desired.`
+      },
+      {
+        kicker: `Phase 03 of 05 · Third Commander & Transfer`,
+        heading: `‘Abdullah’s Verses & Unanimous Choice of Khalid`,
+        text: `<strong>‘Abdullah bin Rawaha</strong> took up the banner on horseback, fighting bravely while reciting inspiring verses until he too was martyred. <strong>Thabit bin Al-Arqam</strong> (of Bani ‘Ajlan) retrieved the standard and called on the ranks to select a commander; the army unanimously chose <strong>Khalid bin Al-Waleed</strong>, who broke nine swords holding the line.`,
+        metric: `9 Swords Broken in Combat · Khalid Takes Command`,
+        note: `With all three Prophet-appointed leaders martyred, swift battlefield consensus prevented collapse.`
+      },
+      {
+        kicker: `Phase 04 of 05 · Psychological & Tactical Deception`,
+        heading: `Flank Reshuffling & Simulated Reinforcements`,
+        text: `Recognizing the extreme peril of 3,000 troops facing an imperial host, Khalid transformed the battlefield geometry: he <strong>swapped the right and left flanks</strong> so Byzantine units confronted unfamiliar warriors and standards, and <strong>brought forward a division from the rear</strong> to mimic fresh reinforcements arriving from Madinah.`,
+        metric: `Maneuver: Wing Swap + Rear Reinforcement Decoy`,
+        note: `The dust and altered formations convinced the Byzantine command that the Muslims had been reinforced overnight.`
+      },
+      {
+        kicker: `Phase 05 of 05 · Disciplined Extraction`,
+        heading: `Staged Fighting Withdrawal to Madinah`,
+        text: `Engaging in sporadic skirmishes while pulling back in disciplined order, Khalid drew the army steadily southward. Fearing they were being lured into a desert ambush, the Byzantines halted pursuit. The vanguard returned to Madinah having sustained only <strong>twelve martyrs</strong>, while inflicting heavy losses on the coalition.`,
+        metric: `12 Muslim Martyrs · Pursuit Halted`,
+        note: `Turning near-certain encirclement into an orderly extraction forged Muslim military prestige across the entire peninsula.`
+      }
+    ];
+
+    const TRIBES_DATA = [
+      { name: `Lakham`, status: `coalition`, label: `Byzantine Coalition`, note: `Fielded part of the 100,000 allied Arab troops with Heraclius.` },
+      { name: `Judham`, status: `coalition`, label: `Byzantine Coalition`, note: `Arabian tribe allied to Byzantium at Mu’tah.` },
+      { name: `Balqain`, status: `coalition`, label: `Byzantine Coalition`, note: `Border tribe initially allied with Byzantium; later targeted in Dhat As-Salasil outreach.` },
+      { name: `Banu Saleem`, status: `reconciled`, label: `Entered Islam`, note: `Reconciled with the Muslims and professed Islam freely after Mu’tah.` },
+      { name: `Ashja‘`, status: `reconciled`, label: `Entered Islam`, note: `Desert tribe persuaded by Muslim resilience against Rome.` },
+      { name: `Dhubyan`, status: `reconciled`, label: `Entered Islam`, note: `Previously hostile tribe that came to Islam of its own free will.` },
+      { name: `Fazarah`, status: `reconciled`, label: `Entered Islam`, note: `Reconciled after witnessing the strategic shift from Mu’tah.` },
+      { name: `Ghatfan (Branches)`, status: `reconciled`, label: `Entered Islam`, note: `Several recalcitrant clans entered Islam following Mu’tah.` },
+      { name: `Bani Quda‘a`, status: `subdued`, label: `Dhat As-Salasil (Jumada II)`, note: `Amassed provocatively; scattered deep inside their land by ‘Amr bin Al-‘As and Abu ‘Ubaidah.` },
+      { name: `Bani Ghatfan (Outlaws)`, status: `subdued`, label: `Khadrah (Sha‘ban 8 A.H.)`, note: `Remaining hostile muster outside Islam disciplined in 15 days by Abu Qatadah’s 15 men.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `What specific event served as the casus belli for mobilizing the 3,000-man expedition to Mu’tah?`,
+        options: [
+          `A Byzantine naval raid along the Red Sea coast`,
+          `The binding and beheading of the envoy Al-Harith bin ‘Umair Al-Azdi by Sharhabeel bin ‘Amr Al-Ghassani`,
+          `A dispute over grazing wells near Dhat As-Salasil`,
+          `The refusal of Bani Ghatfan to pay tribute in Sha‘ban 8 A.H.`
+        ],
+        correct: 1,
+        explanation: `Al-Harith bin ‘Umair Al-Azdi carried a letter from the Prophet [pbuh] to the ruler of Busra and was intercepted and beheaded by Sharhabeel bin ‘Amr Al-Ghassani—an offense treated as a declaration of war.`
+      },
+      {
+        id: `q2`,
+        prompt: `Which set of protections did the Prophet [pbuh] command the Mu’tah army to uphold before departing Madinah?`,
+        options: [
+          `Fight without truce and demolish border fortresses and orchards`,
+          `Never breach a covenant, spare newborns, women, the aged, and hermits, and neither cut trees nor demolish homes`,
+          `Engage only after receiving written confirmation from Caesar`,
+          `Wait for reinforcements at Ma’an before inviting anyone to Islam`
+        ],
+        correct: 1,
+        explanation: `The Prophet [pbuh] forbade treachery and covenant-breaking, gave unconditional immunity to newborns, women, ageing men, and hermits, and prohibited cutting trees or demolishing homes.`
+      },
+      {
+        id: `q3`,
+        prompt: `How did ‘Abdullah bin Rawaha resolve the two-night debate at Ma’an when news arrived of the 200,000-strong coalition?`,
+        options: [
+          `He proposed dispatching a fast courier back to Madinah to await instructions`,
+          `He urged an immediate night retreat toward Dhat As-Salasil`,
+          `He reminded the army that victory rests on faith rather than numbers, urging them forward to win either victory or martyrdom`,
+          `He transferred command directly to Khalid bin Al-Waleed before reaching Masharif`
+        ],
+        correct: 2,
+        explanation: `‘Abdullah bin Rawaha opposed reluctance, declaring that martyrdom was the very prize they had set out seeking and that faith—not numbers or equipment—decides the outcome.`
+      },
+      {
+        id: `q4`,
+        prompt: `After Zaid, Ja‘far, and ‘Abdullah fell, what two tactical deceptions did Khalid bin Al-Waleed execute to enable a safe withdrawal?`,
+        options: [
+          `He surrendered the white banner and bribed the Lakham tribe to defect`,
+          `He reshuffled the right and left flanks and brought a rear division forward to simulate fresh reinforcements`,
+          `He fortified Masharif’s walls and awaited Abu ‘Ubaidah’s 200-man relief column`,
+          `He divided the army into 15-man raiding bands across Syria`
+        ],
+        correct: 1,
+        explanation: `Khalid swapped the right and left wings and advanced a division from the rear, deluding the Byzantines into believing reinforcements had arrived and fearing a desert trap.`
+      },
+      {
+        id: `q5`,
+        prompt: `Why did the Prophet [pbuh] select ‘Amr bin Al-‘As to lead the Dhat As-Salasil campaign in Jumada Ath-Thaniya 8 A.H.?`,
+        options: [
+          `Because his paternal grandmother belonged to the local Bali tribe, aiding outreach to detach border tribes from Byzantium`,
+          `Because he had commanded the right flank under Zaid at Mu’tah`,
+          `Because he led the 15-man Khadrah detachment against Bani Ghatfan`,
+          `Because Abu ‘Ubaidah insisted on serving under a cavalry officer`
+        ],
+        correct: 0,
+        explanation: `‘Amr bin Al-‘As had maternal/paternal ties to the Bali tribe in that border zone (his paternal grandmother was from Bali), making him ideal for building rapport and detaching Bedouin allies from Byzantium.`
+      }
+    ];
+
+    /* Persistent application state */
+    let appState = {
+      visitedSections: [`sec-casus`],
+      reviewedRules: [`diplomacy`],
+      activeStop: `madinah`,
+      forceView: `ratio`,
+      councilChoice: null,
+      battlePhase: 0,
+      tribeFilter: `all`,
+      quizAnswers: {}
+    };
+
+    let mapInstance = null;
+    let mapMarkers = {};
+    let mutahRouteLine = null;
+    let salasilRouteLine = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe no-op if host rejects transient write */
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const readout = document.getElementById(`progress-readout`);
+      const count = Array.isArray(appState.visitedSections) ? appState.visitedSections.length : 0;
+      if (readout) {
+        readout.textContent = `${Math.min(count, 6)} / 6 Sections Explored`;
+      }
+      const navBtns = document.querySelectorAll(`.nav-jump`);
+      navBtns.forEach(function(btn) {
+        const target = btn.getAttribute(`data-target`);
+        if (appState.visitedSections.indexOf(target) !== -1) {
+          btn.classList.add(`is-visited`);
+        } else {
+          btn.classList.remove(`is-visited`);
+        }
+      });
+    }
+
+    function markSectionVisited(sectionId) {
+      if (!sectionId) return;
+      if (appState.visitedSections.indexOf(sectionId) === -1) {
+        appState.visitedSections.push(sectionId);
+        updateProgressUI();
+        saveAppState();
+      }
+    }
+
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      markSectionVisited(sectionId);
+    }
+
+    /* Section 1: Rules of War Inspector */
+    function toggleDirective(ruleKey) {
+      const items = document.querySelectorAll(`.directive-item`);
+      items.forEach(function(item) {
+        const key = item.getAttribute(`data-rule`);
+        const btn = item.querySelector(`.directive-trigger`);
+        if (key === ruleKey) {
+          const isOpen = item.classList.contains(`is-open`);
+          if (isOpen) {
+            item.classList.remove(`is-open`);
+            if (btn) btn.setAttribute(`aria-expanded`, `false`);
+          } else {
+            item.classList.add(`is-open`);
+            if (btn) btn.setAttribute(`aria-expanded`, `true`);
+            if (appState.reviewedRules.indexOf(ruleKey) === -1) {
+              appState.reviewedRules.push(ruleKey);
+              saveAppState();
+            }
+          }
+        }
+      });
+      renderReviewedRules();
+    }
+
+    function renderReviewedRules() {
+      appState.reviewedRules.forEach(function(ruleKey) {
+        const badge = document.getElementById(`status-${ruleKey}`);
+        if (badge) {
+          badge.textContent = `Reviewed`;
+          badge.classList.add(`is-reviewed`);
+        }
+      });
+    }
+
+    /* Section 2: Leaflet Vector Map */
+    function initVectorMap() {
+      const container = document.getElementById(`campaign-map`);
+      if (!container || typeof L === `undefined`) return;
+
+      const landColor = getCssToken(`--map-land`);
+      const borderColor = getCssToken(`--map-border`);
+      const primaryColor = getCssToken(`--primary`);
+      const tealColor = getCssToken(`--secondary`);
+      const inkColor = getCssToken(`--on-surface`);
+
+      mapInstance = L.map(`campaign-map`, {
+        center: [28.3, 37.2],
+        zoom: 5,
+        scrollWheelZoom: false
+      });
+
+      mapInstance.attributionControl.addAttribution(`Boundaries: Natural Earth (public domain)`);
+
+      const mutahCoords = [
+        [24.467, 39.611],
+        [30.196, 35.734],
+        [30.85, 35.65],
+        [31.095, 35.702],
+        [32.518, 36.482]
+      ];
+      const salasilCoords = [
+        [24.467, 39.611],
+        [28.12, 37.05]
+      ];
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(function(resp) {
+          if (!resp.ok) throw new Error(`TopoJSON fetch failed`);
+          return resp.json();
+        })
+        .then(function(topo) {
+          if (typeof topojson === `undefined` || !mapInstance) return;
+          const geo = topojson.feature(topo, topo.objects.countries);
+          const geoLayer = L.geoJSON(geo, {
+            style: {
+              fillColor: landColor,
+              fillOpacity: 1,
+              color: borderColor,
+              weight: 0.9
+            }
+          });
+          geoLayer.addTo(mapInstance);
+          geoLayer.bringToBack();
+          mapInstance.invalidateSize();
+        })
+        .catch(function() {
+          /* Routes and coordinates remain legible even if offline */
+        });
+
+      mutahRouteLine = L.polyline(mutahCoords, {
+        color: primaryColor,
+        weight: 3
+      }).addTo(mapInstance);
+
+      salasilRouteLine = L.polyline(salasilCoords, {
+        color: tealColor,
+        weight: 2.5,
+        dashArray: `6 5`
+      }).addTo(mapInstance);
+
+      MAP_STOPS.forEach(function(stop) {
+        const isSalasil = stop.route === `salasil`;
+        const marker = L.circleMarker(stop.coords, {
+          radius: 7,
+          color: inkColor,
+          fillColor: isSalasil ? tealColor : primaryColor,
+          fillOpacity: 1,
+          weight: 2
+        }).addTo(mapInstance);
+
+        marker.bindTooltip(stop.title, { direction: `top`, offset: [0, -6] });
+        marker.on(`click`, function() {
+          selectMapStop(stop.id);
+        });
+        mapMarkers[stop.id] = marker;
+      });
+
+      const bounds = L.latLngBounds(mutahCoords.concat(salasilCoords));
+      mapInstance.fitBounds(bounds, { padding: [32, 32] });
+
+      selectMapStop(appState.activeStop || `madinah`, false);
+    }
+
+    function selectMapStop(stopId, shouldPan) {
+      if (typeof shouldPan === `undefined`) shouldPan = true;
+      let chosen = null;
+      MAP_STOPS.forEach(function(s) {
+        if (s.id === stopId) chosen = s;
+      });
+      if (!chosen) return;
+
+      appState.activeStop = stopId;
+      saveAppState();
+
+      const tagEl = document.getElementById(`stop-tag`);
+      const titleEl = document.getElementById(`stop-title`);
+      const coordsEl = document.getElementById(`stop-coords`);
+      const summaryEl = document.getElementById(`stop-summary`);
+      const detailEl = document.getElementById(`stop-detail`);
+
+      if (tagEl) tagEl.textContent = chosen.tag;
+      if (titleEl) titleEl.textContent = chosen.title;
+      if (coordsEl) coordsEl.textContent = chosen.coordLabel;
+      if (summaryEl) summaryEl.textContent = chosen.summary;
+      if (detailEl) detailEl.textContent = chosen.detail;
+
+      const btns = document.querySelectorAll(`[data-stop]`);
+      btns.forEach(function(btn) {
+        if (btn.getAttribute(`data-stop`) === stopId) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      Object.keys(mapMarkers).forEach(function(id) {
+        const m = mapMarkers[id];
+        if (!m) return;
+        m.setRadius(id === stopId ? 10 : 6);
+      });
+
+      if (mapInstance && shouldPan) {
+        mapInstance.panTo(chosen.coords, { animate: true });
+      }
+    }
+
+    /* Section 3: Force Asymmetry SVG Chart */
+    function setForceView(mode) {
+      appState.forceView = mode;
+      saveAppState();
+      renderForceChart();
+    }
+
+    function renderForceChart() {
+      const svg = document.getElementById(`force-svg`);
+      const btnRatio = document.getElementById(`scale-btn-ratio`);
+      const btnBreakdown = document.getElementById(`scale-btn-breakdown`);
+      const caption = document.getElementById(`force-caption`);
+      if (!svg) return;
+
+      const mode = appState.forceView || `ratio`;
+      if (btnRatio && btnBreakdown) {
+        btnRatio.classList.toggle(`is-active`, mode === `ratio`);
+        btnBreakdown.classList.toggle(`is-active`, mode === `breakdown`);
+      }
+
+      if (mode === `ratio`) {
+        const maxBarW = 540;
+        const muslimW = Math.max(8, Math.round((3000 / 200000) * maxBarW));
+        svg.innerHTML = `
+          <line x1="200" y1="20" x2="200" y2="175" class="svg-baseline"></line>
+          <line x1="335" y1="20" x2="335" y2="175" class="svg-rule"></line>
+          <line x1="470" y1="20" x2="470" y2="175" class="svg-rule"></line>
+          <line x1="605" y1="20" x2="605" y2="175" class="svg-rule"></line>
+          <line x1="740" y1="20" x2="740" y2="175" class="svg-rule"></line>
+
+          <text x="190" y="64" text-anchor="end" class="svg-label svg-ink">Muslim Vanguard</text>
+          <text x="190" y="80" text-anchor="end" class="svg-label svg-muted">Madinah Expedition</text>
+          <rect x="200" y="45" width="${muslimW}" height="38" class="svg-primary"></rect>
+          <text x="${210 + muslimW}" y="70" class="svg-num svg-primary">3,000 men (1.5% of combined armies)</text>
+
+          <text x="190" y="132" text-anchor="end" class="svg-label svg-ink">Byzantine &amp; Allies</text>
+          <text x="190" y="148" text-anchor="end" class="svg-label svg-muted">Heraclius + Arab Tribes</text>
+          <rect x="200" y="113" width="${maxBarW}" height="38" class="svg-teal"></rect>
+          <text x="212" y="137" class="svg-num" style="fill: var(--on-primary);">200,000 men</text>
+
+          <text x="200" y="196" text-anchor="middle" class="svg-label svg-muted">0</text>
+          <text x="335" y="196" text-anchor="middle" class="svg-label svg-muted">50,000</text>
+          <text x="470" y="196" text-anchor="middle" class="svg-label svg-muted">100,000</text>
+          <text x="605" y="196" text-anchor="middle" class="svg-label svg-muted">150,000</text>
+          <text x="740" y="196" text-anchor="middle" class="svg-label svg-muted">200,000</text>
+        `;
+        if (caption) {
+          caption.textContent = `Ratio view: At true linear scale, the 3,000-man Muslim vanguard represents just 1.5% of the opposing 200,000-strong force (approx. 66.7 : 1 overall, and fiftyfold as large in the Masharif/Mu’tah encounter). Source: The Sealed Nectar, Ch. 33.`;
+        }
+      } else {
+        svg.innerHTML = `
+          <line x1="200" y1="16" x2="200" y2="180" class="svg-baseline"></line>
+          <line x1="470" y1="16" x2="470" y2="180" class="svg-rule"></line>
+          <line x1="740" y1="16" x2="740" y2="180" class="svg-rule"></line>
+
+          <text x="190" y="45" text-anchor="end" class="svg-label svg-ink">Byzantine Regulars</text>
+          <rect x="200" y="24" width="540" height="28" class="svg-teal"></rect>
+          <text x="212" y="43" class="svg-num" style="fill: var(--on-primary);">100,000 Imperial Troops (Heraclius)</text>
+
+          <text x="190" y="95" text-anchor="end" class="svg-label svg-ink">Allied Arab Tribes</text>
+          <rect x="200" y="74" width="540" height="28" class="svg-muted"></rect>
+          <text x="212" y="93" class="svg-num" style="fill: var(--on-primary);">100,000 Lakham, Judham &amp; Balqain</text>
+
+          <text x="190" y="145" text-anchor="end" class="svg-label svg-ink">Muslim Vanguard</text>
+          <rect x="200" y="124" width="16" height="28" class="svg-primary"></rect>
+          <text x="226" y="143" class="svg-num svg-primary">3,000 (Zaid, Ja‘far, ‘Abdullah)</text>
+
+          <text x="200" y="198" text-anchor="middle" class="svg-label svg-muted">0</text>
+          <text x="470" y="198" text-anchor="middle" class="svg-label svg-muted">50,000</text>
+          <text x="740" y="198" text-anchor="middle" class="svg-label svg-muted">100,000</text>
+        `;
+        if (caption) {
+          caption.textContent = `Composition breakdown: Half of the 200,000-man host came directly from Byzantine imperial legions under Heraclius, matched by 100,000 warriors from Lakham, Judham, and Balqain. Source: The Sealed Nectar, Ch. 33.`;
+        }
+      }
+    }
+
+    function chooseCouncilOption(choice) {
+      appState.councilChoice = choice;
+      saveAppState();
+
+      const btnLetter = document.getElementById(`opt-letter`);
+      const btnAdvance = document.getElementById(`opt-advance`);
+      const panel = document.getElementById(`council-outcome`);
+      const label = document.getElementById(`council-verdict-label`);
+      const text = document.getElementById(`council-verdict-text`);
+
+      if (btnLetter) btnLetter.classList.toggle(`is-selected`, choice === `letter`);
+      if (btnAdvance) btnAdvance.classList.toggle(`is-selected`, choice === `advance`);
+      if (!panel || !label || !text) return;
+
+      panel.style.display = `block`;
+      if (choice === `letter`) {
+        label.textContent = `Historical Comparison · Why Hesitation Was Overruled`;
+        text.textContent = `Some companions at Ma’an indeed suggested writing to the Prophet [pbuh] for guidance or reinforcements. However, ‘Abdullah bin Rawaha rejected waiting, arguing that delay would undermine their spiritual resolve and that numbers had never been the foundation of Muslim victory.`;
+      } else {
+        label.textContent = `Historical Outcome · The Decision That Carried the Camp`;
+        text.textContent = `Inspired by ‘Abdullah bin Rawaha’s address, the 3,000 men closed ranks and marched northward into Masharif and then encamped at Mu’tah—choosing conviction over numerical parity.`;
+      }
+    }
+
+    /* Section 4: Interactive Battle Phase Schematic */
+    function setBattlePhase(idx) {
+      const clamped = Math.max(0, Math.min(BATTLE_PHASES.length - 1, idx));
+      appState.battlePhase = clamped;
+      saveAppState();
+      renderBattlePhase();
+    }
+
+    function stepBattlePhase(delta) {
+      setBattlePhase((appState.battlePhase || 0) + delta);
+    }
+
+    function renderBattlePhase() {
+      const idx = appState.battlePhase || 0;
+      const phase = BATTLE_PHASES[idx];
+      const svg = document.getElementById(`tactical-svg`);
+      const kicker = document.getElementById(`phase-kicker`);
+      const heading = document.getElementById(`phase-heading`);
+      const text = document.getElementById(`phase-text`);
+      const metric = document.getElementById(`phase-metric`);
+      const note = document.getElementById(`phase-note`);
+      const prevBtn = document.getElementById(`prev-phase-btn`);
+      const nextBtn = document.getElementById(`next-phase-btn`);
+
+      if (kicker) kicker.textContent = phase.kicker;
+      if (heading) heading.textContent = phase.heading;
+      if (text) text.innerHTML = phase.text;
+      if (metric) metric.textContent = phase.metric;
+      if (note) note.textContent = phase.note;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === BATTLE_PHASES.length - 1;
+
+      const phaseBtns = document.querySelectorAll(`[data-phase]`);
+      phaseBtns.forEach(function(btn) {
+        const bIdx = parseInt(btn.getAttribute(`data-phase`), 10);
+        btn.classList.toggle(`is-active`, bIdx === idx);
+      });
+
+      if (!svg) return;
+
+      /* Render crisp architectural SVG diagrams tailored to each of the 5 phases */
+      let dynamicLayer = ``;
+      let enemyY = 42;
+      let enemyLabel = `BYZANTINE & ALLIED COALITION (200,000)`;
+
+      if (idx === 0) {
+        dynamicLayer = `
+          <rect x="65" y="195" width="135" height="36" class="svg-primary"></rect>
+          <text x="132" y="217" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Left: ‘Ubadah bin Malik</text>
+
+          <rect x="230" y="185" width="180" height="46" class="svg-primary"></rect>
+          <text x="320" y="205" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Center: Zaid bin Haritha</text>
+          <text x="320" y="221" text-anchor="middle" class="svg-label" style="fill: var(--primary-container);">White Banner</text>
+
+          <rect x="440" y="195" width="135" height="36" class="svg-primary"></rect>
+          <text x="507" y="217" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Right: Qutba bin Qatadah</text>
+
+          <line x1="320" y1="185" x2="320" y2="128" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"></line>
+        `;
+      } else if (idx === 1) {
+        dynamicLayer = `
+          <rect x="65" y="190" width="135" height="36" class="svg-primary"></rect>
+          <text x="132" y="212" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Left Wing Holds</text>
+
+          <rect x="230" y="155" width="180" height="58" class="svg-primary"></rect>
+          <text x="320" y="177" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Ja‘far bin Abi Talib</text>
+          <text x="320" y="193" text-anchor="middle" class="svg-label" style="fill: var(--primary-container);">Dismounted · 50 Front Wounds</text>
+          <text x="320" y="207" text-anchor="middle" class="svg-label" style="fill: var(--primary-container);">“Ja‘far with Two Wings”</text>
+
+          <rect x="440" y="190" width="135" height="36" class="svg-primary"></rect>
+          <text x="507" y="212" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Right Wing Holds</text>
+
+          <rect x="255" y="232" width="130" height="24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3"></rect>
+          <text x="320" y="248" text-anchor="middle" class="svg-label svg-primary">Zaid Martyred at Front</text>
+        `;
+      } else if (idx === 2) {
+        dynamicLayer = `
+          <rect x="65" y="195" width="135" height="34" class="svg-primary"></rect>
+          <text x="132" y="216" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Left Wing</text>
+
+          <rect x="230" y="168" width="180" height="54" class="svg-teal"></rect>
+          <text x="320" y="189" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Khalid bin Al-Waleed</text>
+          <text x="320" y="205" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Unanimous Choice · 9 Swords Broken</text>
+
+          <rect x="440" y="195" width="135" height="34" class="svg-primary"></rect>
+          <text x="507" y="216" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Right Wing</text>
+
+          <text x="320" y="246" text-anchor="middle" class="svg-label svg-primary">‘Abdullah Martyred &rarr; Thabit Raises Call for Leader</text>
+        `;
+      } else if (idx === 3) {
+        enemyLabel = `BYZANTINE COMMAND DECEIVED: “FRESH REINFORCEMENTS!”`;
+        dynamicLayer = `
+          <rect x="65" y="176" width="145" height="38" class="svg-primary"></rect>
+          <text x="137" y="194" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Former Right Wing</text>
+          <text x="137" y="208" text-anchor="middle" class="svg-label" style="fill: var(--primary-container);">Moved to Left</text>
+
+          <rect x="240" y="176" width="160" height="38" class="svg-teal"></rect>
+          <text x="320" y="194" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Khalid Center</text>
+          <text x="320" y="208" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Reshuffled Standards</text>
+
+          <rect x="430" y="176" width="145" height="38" class="svg-primary"></rect>
+          <text x="502" y="194" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Former Left Wing</text>
+          <text x="502" y="208" text-anchor="middle" class="svg-label" style="fill: var(--primary-container);">Moved to Right</text>
+
+          <path d="M 145 168 Q 320 135 495 168" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3"></path>
+          <text x="320" y="146" text-anchor="middle" class="svg-label svg-primary">&larr; Flanks Swapped &rarr;</text>
+
+          <rect x="230" y="245" width="180" height="34" class="svg-teal"></rect>
+          <text x="320" y="266" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Rear Division Advances (Decoy)</text>
+          <line x1="320" y1="245" x2="320" y2="218" stroke="var(--secondary)" stroke-width="2.5"></line>
+        `;
+      } else {
+        enemyY = 30;
+        enemyLabel = `BYZANTINE PURSUIT HALTED (FEAR OF DESERT TRAP)`;
+        dynamicLayer = `
+          <line x1="60" y1="126" x2="580" y2="126" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"></line>
+          <text x="320" y="118" text-anchor="middle" class="svg-label svg-primary">Byzantines Halt Advance at Desert Edge</text>
+
+          <rect x="210" y="168" width="220" height="44" class="svg-teal"></rect>
+          <text x="320" y="187" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Cohesive Muslim Rearguard</text>
+          <text x="320" y="203" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Sporadic Skirmishes &amp; Orderly Retreat</text>
+
+          <rect x="240" y="236" width="160" height="36" class="svg-primary"></rect>
+          <text x="320" y="258" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">Return to Madinah (12 Martyrs)</text>
+
+          <line x1="320" y1="212" x2="320" y2="236" stroke="var(--secondary)" stroke-width="2"></line>
+          <line x1="320" y1="272" x2="320" y2="298" stroke="var(--primary)" stroke-width="2.5"></line>
+          <text x="320" y="314" text-anchor="middle" class="svg-label svg-primary">&darr; Southward to Madinah &darr;</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <rect x="24" y="16" width="592" height="296" fill="none" class="svg-rule"></rect>
+        <text x="40" y="31" class="svg-label svg-muted">North (Syrian Frontier)</text>
+        <text x="600" y="31" text-anchor="end" class="svg-label svg-muted">South (Madinah Road)</text>
+
+        <rect x="65" y="${enemyY}" width="510" height="52" class="svg-muted"></rect>
+        <text x="320" y="${enemyY + 31}" text-anchor="middle" class="svg-label" style="fill: var(--on-primary);">${enemyLabel}</text>
+
+        ${dynamicLayer}
+      `;
+    }
+
+    /* Section 5: Tribal Realignment Filter */
+    function filterTribes(filterKey) {
+      appState.tribeFilter = filterKey;
+      saveAppState();
+      renderTribes();
+    }
+
+    function renderTribes() {
+      const grid = document.getElementById(`tribe-grid`);
+      if (!grid) return;
+
+      const active = appState.tribeFilter || `all`;
+      const btns = document.querySelectorAll(`[data-tribe-filter]`);
+      btns.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-tribe-filter`) === active);
+      });
+
+      const filtered = TRIBES_DATA.filter(function(item) {
+        return active === `all` || item.status === active;
+      });
+
+      grid.innerHTML = filtered.map(function(t) {
+        let roleClass = `is-subdued`;
+        if (t.status === `reconciled`) roleClass = `is-reconciled`;
+        if (t.status === `coalition`) roleClass = `is-coalition`;
+        return `
+          <div class="tribe-cell">
+            <div class="tribe-name">${t.name}</div>
+            <div class="tribe-role ${roleClass}">${t.label}</div>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${t.note}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* Section 6: Mastery Quiz */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isRight = isAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map(function(optText, oIdx) {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz('${q.id}', ${oIdx})">
+              ${optText}
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q"><span class="section-label" style="margin-right: var(--space-sm);">0${qIdx + 1}</span>${q.prompt}</div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-feedback ${isAnswered ? `is-visible` : ``} ${isRight ? `is-right` : ``}">
+              <strong>${isRight ? `Correct.` : `Historical Note:`}</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      saveAppState();
+      renderQuiz();
+      markSectionVisited(`sec-check`);
+    }
+
+    function updateQuizScore() {
+      const display = document.getElementById(`quiz-score-display`);
+      if (!display) return;
+
+      let answered = 0;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered += 1;
+          if (ans === q.correct) correct += 1;
+        }
+      });
+
+      if (answered === 0) {
+        display.textContent = `0 / ${QUIZ_QUESTIONS.length} Answered`;
+      } else {
+        display.textContent = `${correct} / ${answered} Correct (${QUIZ_QUESTIONS.length} Total)`;
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Answers`;
+      appState.quizAnswers = {};
+      saveAppState();
+      renderQuiz();
+    }
+
+    /* Export Study Brief */
+    function exportStudyBrief() {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount += 1;
+      });
+
+      const briefLines = [
+        `THE BATTLE OF MU'TAH (JUMADA AL-ULA 8 A.H. / SEPTEMBER 629 A.D.)`,
+        `Study Brief from The Sealed Nectar — Chapter 33`,
+        `====================================================================`,
+        ``,
+        `1. CASUS BELLI & MANDATE`,
+        `- Envoy Al-Harith bin 'Umair Al-Azdi (carrying a letter to Busra) was tied and beheaded by Sharhabeel bin 'Amr Al-Ghassani, governor of Al-Balqa'.`,
+        `- 3,000 Muslims mobilized; command chain: Zaid bin Haritha -> Ja'far bin Abi Talib -> 'Abdullah bin Rawaha.`,
+        `- Rules of war: Invite to Islam first; no treachery or broken covenants; spare newborns, women, ageing men, and hermits; do not cut trees or demolish homes.`,
+        ``,
+        `2. MA'AN & MU'TAH`,
+        `- Facing 100,000 Byzantines + 100,000 Lakhmid/Judham/Balqain allies (200,000 total).`,
+        `- 'Abdullah bin Rawaha rallied the camp after two nights of debate.`,
+        `- Flanks at Mu'tah: Qutba bin Qatadah (Right), 'Ubadah bin Malik (Left).`,
+        `- Zaid, Ja'far ("with two wings", 50 front wounds, 0 in back), and 'Abdullah were martyred.`,
+        `- Thabit bin Al-Arqam rallied consensus behind Khalid bin Al-Waleed (broke 9 swords).`,
+        `- Khalid swapped flanks and brought forward a rear division as decoy reinforcements, executing an orderly withdrawal with only 12 Muslim martyrs.`,
+        ``,
+        `3. AFTERMATH & 8 A.H. CAMPAIGNS`,
+        `- Tribes entering Islam freely: Banu Saleem, Ashja', Ghatfan, Dhubyan, Fazarah.`,
+        `- Dhat As-Salasil (Jumada Ath-Thaniya 8 A.H.): 'Amr bin Al-'As (300 + 30 cavalry) + Abu 'Ubaidah (200 reinforcements) scattered Bani Quda'a.`,
+        `- Khadrah (Sha'ban 8 A.H.): Abu Qatadah (15 men, 15 days) disciplined Bani Ghatfan.`,
+        ``,
+        `Your Mastery Check Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`
+      ];
+
+      const content = briefLines.join(`\n`);
+      const statusEl = document.getElementById(`export-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `battle-of-mutah-study-brief.txt`
+        });
+        if (statusEl) statusEl.textContent = `Study brief downloaded`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `battle-of-mutah-study-brief.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Study brief downloaded`;
+      }
+    }
+
+    /* Scroll Observer for reveal & reading progress */
+    function initScrollObservers() {
+      const blocks = document.querySelectorAll(`.reveal-block`);
+      if (!(`IntersectionObserver` in window)) {
+        blocks.forEach(function(b) { b.classList.add(`is-visible`); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            if (entry.target.id) {
+              markSectionVisited(entry.target.id);
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      blocks.forEach(function(block) {
+        observer.observe(block);
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.visitedSections)) appState.visitedSections = [`sec-casus`];
+            if (!Array.isArray(appState.reviewedRules)) appState.reviewedRules = [`diplomacy`];
+            if (!appState.quizAnswers || typeof appState.quizAnswers !== `object`) appState.quizAnswers = {};
+          }
+        } catch (err) {
+          /* Start with default state */
+        }
+      }
+
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      renderReviewedRules();
+      initVectorMap();
+      renderForceChart();
+      if (appState.councilChoice) {
+        chooseCouncilOption(appState.councilChoice);
+      }
+      renderBattlePhase();
+      renderTribes();
+      renderQuiz();
+      updateProgressUI();
+      initScrollObservers();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Chapter 2: Rulership and Princeship among the Arabs</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #9a5b00;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --map-ocean: #eef2f3;
+      --map-land: #efeadd;
+      --map-border: #c9c2b2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.05rem, 1rem + 0.28vw, 1.2rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-lg) 0;
+      max-width: 66ch;
+    }
+
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation & Progress Strip */
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-xl);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .nav-link:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+
+    .mastery-meter {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+    }
+
+    .meter-track {
+      width: 96px;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.08;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Split 2-col layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Section Header Bar */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .review-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .review-toggle[aria-pressed="true"] {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Map Container */
+    .map-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--card-border);
+      background: var(--surface-container);
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 430px;
+      background: var(--map-ocean);
+    }
+
+    #arabia-map {
+      width: 100%;
+      height: 430px;
+      display: block;
+    }
+
+    .map-hotspot {
+      cursor: pointer;
+    }
+
+    .map-hotspot-ring {
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      border-top: var(--card-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Timeline & Stepper */
+    .era-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .era-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .era-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .era-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+
+    .era-btn-date {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    .era-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.briefing-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Quraish Ministry Cards */
+    .ministry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ministry-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ministry-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .ministry-btn[aria-pressed="true"] {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    /* Range & Form Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      height: 260px;
+    }
+
+    /* Flashcards & Mastery Studio */
+    .flashcard-stage {
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .flashcard:hover {
+      border-color: var(--outline);
+    }
+
+    .flashcard.is-flipped {
+      border-top-color: var(--primary-container);
+      background: var(--surface-container);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-option.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.92rem;
+    }
+
+    .feedback-banner.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+
+    .feedback-banner.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Collapsible details */
+    details.source-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.source-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Responsive adjustments */
+    @container (min-width: 400px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .split-layout, .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .flashcard {
+        padding: var(--space-lg);
+      }
+      .map-canvas-wrap, #arabia-map {
+        min-height: 340px;
+        height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 2: Rulership and Princeship among the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/2.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 2: Rulership and Princeship among the Arabs | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 2: Rulership and Princeship among the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/2.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 2 — Rulership and Princeship among the Arabs","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 2: Rulership and Princeship among the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/2.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-2';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-2.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 2)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="1.html" title="Previous Chapter">&#8592; Ch. 1</a>
+    <a class="mi-sb-btn" href="3.html" title="Next Chapter">Ch. 3 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & DOSSIER MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapter 02 · Briefing</span>
+          <span class="dossier-meta">Pre-Islamic Arabia · Rulership &amp; Princeship</span>
+        </div>
+        <div class="mastery-meter" aria-live="polite">
+          <span class="dossier-meta">Mastery</span>
+          <div class="meter-track" aria-hidden="true">
+            <div id="global-meter-fill" class="meter-fill"></div>
+          </div>
+          <span id="global-meter-label" class="index-num">0%</span>
+        </div>
+      </div>
+
+      <h1 class="title">Rulership and Princeship among the Arabs</h1>
+      <p class="standfirst">
+        Before the dawn of Islam, power in Arabia split along a sharp geopolitical fault line: foreign-dependent crowned monarchs on the imperial frontiers, autonomous tribal chiefs across the interior deserts, and a revered yet militarily fragile sanctuary republic in Makkah.
+      </p>
+
+      <nav class="masthead-nav" aria-label="Chapter sections">
+        <div class="nav-links">
+          <a class="nav-link" href="#sec-overview">01 Geopolitics</a>
+          <a class="nav-link" href="#sec-yemen">02 Yemen</a>
+          <a class="nav-link" href="#sec-buffers">03 Heerah &amp; Sham</a>
+          <a class="nav-link" href="#sec-hijaz">04 Hijaz &amp; Quraish</a>
+          <a class="nav-link" href="#sec-tribal">05 Tribal Dynamics</a>
+          <a class="nav-link" href="#sec-mastery">06 Mastery Studio</a>
+        </div>
+        <span class="dossier-meta" id="saved-status-text">Progress auto-saved</span>
+      </nav>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="card-label">01 · Dual Authority</span>
+          <span class="value">2 Orders</span>
+          <p class="prose-muted">Crowned kings (non-independent) vs. uncrowned tribal heads (mostly sovereign).</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-label">02 · Crowned Dynasties</span>
+          <span class="value">3 Regions</span>
+          <p class="prose-muted">Yemen, Al-Hirah, and Ghassanid Syria — every other ruler held no crown.</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-label">03 · Makkan Turning Point</span>
+          <span class="value">440 A.D.</span>
+          <p class="prose-muted">Qusai bin Kilab consolidates Makkah and founds An-Nadwa assembly house.</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-label">04 · Civic Institutions</span>
+          <span class="value">7 Offices</span>
+          <p class="prose-muted">Specialized Quraish clan ministries governing war, diplomacy, fines, and ritual.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: GEOPOLITICS & INTERACTIVE MAP -->
+    <section id="sec-overview" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Overview</span>
+          <span class="dossier-meta">Two Kinds of Rulers &amp; Regional Balance of Power</span>
+        </div>
+        <button type="button" class="review-toggle" id="btn-review-overview" aria-pressed="false" onclick="toggleSectionMastered('overview')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          <span>Mark Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-heading">Crowned Dependency vs. Uncrowned Sovereignty</h2>
+          <p class="prose">
+            To grasp the circumstances into which Islam emerged, we must map Arabia’s fractured political landscape. Paradoxically, the <strong>crowned kings</strong> of Yemen, Al-Hirah (Heerah), and Ghassan were <em>not independent</em>—their thrones relied on Persian, Byzantine, or Abyssinian backing. Meanwhile, the <strong>uncrowned heads of tribes and clans</strong> exercised royal privileges of war and peace with genuine autonomy, barring formal deference by border tribes.
+          </p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="map-shell">
+          <div class="map-toolbar">
+            <span class="dossier-meta">Interactive Geopolitical Atlas · Select a Region or Era</span>
+            <div class="btn-row" role="group" aria-label="Historical era filter">
+              <button type="button" class="btn btn-secondary btn-active" id="map-era-all" onclick="setMapEra('all')">All Eras</button>
+              <button type="button" class="btn btn-secondary" id="map-era-imperial" onclick="setMapEra('imperial')">Imperial Proxy Era (226–570)</button>
+              <button type="button" class="btn btn-secondary" id="map-era-dawn" onclick="setMapEra('dawn')">Dawn of Islam (610–638)</button>
+            </div>
+          </div>
+          <div class="map-canvas-wrap">
+            <svg id="arabia-map" role="img" aria-label="Interactive vector map of Pre-Islamic Arabian political regions"></svg>
+          </div>
+          <div class="map-legend">
+            <span><span class="legend-dot" style="background: var(--data-4);"></span>Crowned Buffer / Colony</span>
+            <span><span class="legend-dot" style="background: var(--data-2);"></span>Sacred Sanctuary City-State</span>
+            <span><span class="legend-dot" style="background: var(--data-3);"></span>Autonomous Tribal Interior</span>
+            <span>Boundaries: Natural Earth (public domain)</span>
+          </div>
+        </div>
+
+        <aside class="figure-card" id="map-detail-panel" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: YEMEN -->
+    <section id="sec-yemen" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Yemen</span>
+          <span class="dossier-meta">25th Century B.C. – 638 A.D. · Sheba, Himyar &amp; Foreign Conquests</span>
+        </div>
+        <button type="button" class="review-toggle" id="btn-review-yemen" aria-pressed="false" onclick="toggleSectionMastered('yemen')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          <span>Mark Reviewed</span>
+        </button>
+      </div>
+
+      <h2 class="section-heading">Yemen’s Four Ages: From the Dam of Ma’rib to Persian Colony</h2>
+      <p class="prose">
+        Excavations at Ur ("Or") trace the pure Arab nation of <strong>Sheba</strong> back twenty-five centuries B.C., with their civilization flourishing and domain expanding eleven centuries B.C. Across four distinct historical ages, Yemen shifted from an expansive hydraulic and trading power with colonies inside and outside Arabia to an arena of intra-tribal civil war, Abyssinian intervention, and Persian annexation.
+      </p>
+
+      <div class="era-tabs" role="tablist" aria-label="Four ages of Yemen">
+        <button type="button" class="era-btn" role="tab" id="yemen-tab-0" aria-selected="true" onclick="selectYemenEra(0)">
+          <span class="era-btn-date">Before 650 B.C.</span>
+          <span class="era-btn-title">1. Age of Makrib Sheba</span>
+        </button>
+        <button type="button" class="era-btn" role="tab" id="yemen-tab-1" aria-selected="false" onclick="selectYemenEra(1)">
+          <span class="era-btn-date">650 B.C. – 115 B.C.</span>
+          <span class="era-btn-title">2. Kings of Sheba</span>
+        </button>
+        <button type="button" class="era-btn" role="tab" id="yemen-tab-2" aria-selected="false" onclick="selectYemenEra(2)">
+          <span class="era-btn-date">115 B.C. – 300 A.D.</span>
+          <span class="era-btn-title">3. Himyar &amp; Trade Decline</span>
+        </button>
+        <button type="button" class="era-btn" role="tab" id="yemen-tab-3" aria-selected="false" onclick="selectYemenEra(3)">
+          <span class="era-btn-date">300 A.D. – 638 A.D.</span>
+          <span class="era-btn-title">4. Flood, Abyssinia &amp; Persia</span>
+        </button>
+      </div>
+
+      <div class="split-layout">
+        <div class="figure-card" id="yemen-era-detail" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="aside-box">
+          <span class="index-num">Critical Turning Points · 340–638 A.D.</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Foreign Rule &amp; The Elephant Campaign</h3>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li><strong>340–378 A.D. (First Abyssinian Occupation):</strong> Romans captured ‘Adn and helped Abyssinia occupy Yemen by exploiting constant warfare between Hamdan and Himyar.</li>
+            <li><strong>450 or 451 A.D. (Great Flood of Ma’rib):</strong> Cracks in the ancient dam triggered a catastrophic flood (referenced in the Qur’an), collapsing Yemeni civilization and dispersing its tribes.</li>
+            <li><strong>523 A.D. (People of the Ditch):</strong> Jewish king Dhu Nawas burned Christians of Najran alive in a fiery trench (Qur’an 85:4) after they refused forced conversion.</li>
+            <li><strong>525 A.D. (Second Conquest &amp; Abraha):</strong> Roman emperors assembled a fleet for 70,000 Abyssinian warriors under Eriat. Abraha assassinated Eriat, reconciled with Abyssinia, and later marched with elephants to destroy Al-Ka‘bah.</li>
+            <li><strong>Dhu Yazin to Badhan (638 A.D.):</strong> Ma‘dikarib bin Saif Dhu Yazin expelled Abyssinia with Persian aid, but an Abyssinian guard assassinated him. Kisra annexed Yemen under Persian governors until Badhan embraced Islam in 638 A.D.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: AL-HIRAH & SHAM -->
+    <section id="sec-buffers" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Northern Buffers</span>
+          <span class="dossier-meta">Al-Hirah (Persian Domain) &amp; Geographical Syria (Byzantine Domain)</span>
+        </div>
+        <button type="button" class="review-toggle" id="btn-review-buffers" aria-pressed="false" onclick="toggleSectionMastered('buffers')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          <span>Mark Reviewed</span>
+        </button>
+      </div>
+
+      <h2 class="section-heading">Proxy Thrones on the Euphrates and Syrian Frontier</h2>
+      <p class="prose">
+        Both the Sasanian Empire in Persia and the Byzantine Empire in Syria solved the same border dilemma with the same instrument: appointing an Arab vassal king backed by tribal loyalty to check Bedouin raids and fight the rival superpower’s Arab proxies.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="Buffer kingdom view selector">
+        <button type="button" class="btn btn-secondary btn-active" id="buf-btn-compare" onclick="setBufferView('compare')">Side-by-Side Comparison</button>
+        <button type="button" class="btn btn-secondary" id="buf-btn-heerah" onclick="setBufferView('heerah')">Al-Hirah &amp; Dhee Qar Crisis</button>
+        <button type="button" class="btn btn-secondary" id="buf-btn-sham" onclick="setBufferView('sham')">Syria: Quda‘a &amp; Ghassanids</button>
+      </div>
+
+      <div id="buffer-view-container">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 04: HIJAZ & MAKKAH -->
+    <section id="sec-hijaz" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Hijaz &amp; Makkah</span>
+          <span class="dossier-meta">Ishmael to Qusai bin Kilab · Sacred Custodianship &amp; Quraish Offices</span>
+        </div>
+        <button type="button" class="review-toggle" id="btn-review-hijaz" aria-pressed="false" onclick="toggleSectionMastered('hijaz')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          <span>Mark Reviewed</span>
+        </button>
+      </div>
+
+      <h2 class="section-heading">Custodians of the Sanctuary: From Jurhum to Quraish’s Civic Offices</h2>
+      <p class="prose">
+        In Makkah, political leadership was inseparable from stewardship of Al-Ka‘bah. Over more than two millennia, custody passed from <strong>Ishmael</strong> (who lived 137 years) and his sons <strong>Nabet</strong> and <strong>Qidar</strong> to their maternal grandfather <strong>Mudad bin ‘Amr Al-Jurhumi</strong>—beginning roughly twenty centuries of <strong>Jurhum</strong> rule before extortion of pilgrims triggered their expulsion by the <strong>‘Adnanides</strong> and <strong>Khuza‘a</strong> in the mid-second century A.D.
+      </p>
+
+      <div class="split-equal">
+        <div class="figure-card">
+          <span class="index-num">Succession Arc · Pre-440 A.D.</span>
+          <h3 class="subhead">Before Qusai: Three Eras of Sanctuary Rule</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <div style="border-left: 2px solid var(--secondary); padding-left: var(--space-md);">
+              <strong>1. Jurhum (~21 Centuries in Makkah)</strong>
+              <p class="prose-muted">Survived Bukhtanassar’s two invasions (587 B.C. second invasion sent Ma‘ad briefly to Syria with Burmia An-Nabi; Ma‘ad returned and married Mu‘ana, mother of Nizar). When destitution led Jurhum to mistreat pilgrims, Bakr bin ‘Abd Munaf (Kinana) and Khuza‘a expelled them. Fleeing to Yemen, ‘Amr bin Al-Harith filled in Zamzam, burying two gold deer, the Black Stone, jewelry, and swords.</p>
+            </div>
+            <div style="border-left: 2px solid var(--data-2); padding-left: var(--space-md);">
+              <strong>2. Khuza‘a Monopoly (300 Years) &amp; Mudar’s 3 Privileges</strong>
+              <p class="prose-muted">While Khuza‘a held Makkah and ‘Adnanides spread across Najd, Bahrain, and Iraq, Mudar tribes guarded three pilgrimage rites: <strong>Sofa</strong> (later Sa‘d bin Zaid Manat of Tamim) led stoning at ‘Aqabah and departure from Mina; <strong>Adwan</strong> led Al-Ifadah on sacrifice morning; and <strong>Tamim bin ‘Adi (Bani Kinana)</strong> managed deferment of sacred months.</p>
+            </div>
+            <div style="border-left: 2px solid var(--primary); padding-left: var(--space-md);">
+              <strong>3. Qusai bin Kilab’s Takeover (440 A.D.)</strong>
+              <p class="prose-muted">Raised near Syria after his mother married Rabi‘a bin Haram (Bani ‘Udhra), Qusai returned to Makkah and wed <strong>Hobba</strong>, daughter of Khuza‘a chief Halil bin Habsha. After Halil died—whether by Qusai’s claim of Ishmaelite birthright, Halil’s alleged will, or Qusai’s purchase of service rights from agent Abu Ghabshan for a leather bag of wine—fierce war ended with arbitration by <strong>Ya‘mur bin ‘Awf</strong> granting Qusai undisputed rulership.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Post-Qusai Treaty · ‘Abd Manaf vs. ‘Abd Ad-Dar</span>
+          <h3 class="subhead">Qusai’s 5 Privileges &amp; The Grandchildren’s Compromise</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Qusai built <strong>An-Nadwa House</strong> north of Al-Ka‘bah Mosque to unify Quraish deliberation and announce marriages, holding five core powers. He favored younger son <strong>‘Abd Manaf</strong> over elder <strong>‘Abd Ad-Dar</strong>. When grandsons nearly went to war after ‘Abd Manaf’s death, a peace treaty split the offices:
+          </p>
+          <div class="card-wrapper">
+            <div class="card-inner-split" style="gap: var(--space-sm);">
+              <div style="background: var(--secondary-soft); padding: var(--space-md); border-radius: var(--rounded);">
+                <span class="tag-chip tag-slate">Sons of ‘Abd Manaf</span>
+                <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.1rem; font-size: 0.9rem;">
+                  <li><strong>Feeding Pilgrims</strong> (annual land tax on Quraish)</li>
+                  <li><strong>Watering Pilgrims</strong> (date-and-raisin basins)</li>
+                </ul>
+                <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.84rem;">
+                  Cast lots to <strong>Hashim</strong> &rarr; <strong>Al-Muttalib</strong> &rarr; <strong>‘Abd Al-Muttalib</strong> &rarr; <strong>‘Abbas</strong> at Islam’s rise.
+                </p>
+              </div>
+              <div style="background: var(--tertiary-soft); padding: var(--space-md); border-radius: var(--rounded);">
+                <span class="tag-chip">Sons of ‘Abd Ad-Dar</span>
+                <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.1rem; font-size: 0.9rem;">
+                  <li><strong>Presiding over An-Nadwa House</strong></li>
+                  <li><strong>The War Standard</strong> (Flag)</li>
+                  <li><strong>Doorkeeping of Al-Ka‘bah</strong></li>
+                </ul>
+                <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.84rem;">
+                  Preserved institutional prestige of the senior line without civil bloodshed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 7 Quraish Ministries -->
+      <div class="figure-card">
+        <div class="section-header-row" style="margin-bottom: var(--space-sm);">
+          <div>
+            <span class="index-num">Interactive Institutional Blueprint</span>
+            <h3 class="subhead">The 7 Clan Offices of Quraish’s "Petite Democratic State"</h3>
+            <p class="prose-muted">Select any Quraish clan below to inspect its specialized administrative mandate and parliamentary parallel.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="ministry-grid" id="ministry-buttons">
+            <!-- Populated by JS -->
+          </div>
+          <div class="aside-box" id="ministry-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PAN-ARABIAN TRIBAL DYNAMICS & POLITICAL CONDITION -->
+    <section id="sec-tribal" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Tribal &amp; Political Order</span>
+          <span class="dossier-meta">Autonomy Gradient, Chivalry Rivalry, Spoils &amp; Societal Condition</span>
+        </div>
+        <button type="button" class="review-toggle" id="btn-review-tribal" aria-pressed="false" onclick="toggleSectionMastered('tribal')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          <span>Mark Reviewed</span>
+        </button>
+      </div>
+
+      <h2 class="section-heading">Tribal Sovereignty, Competitive Generosity &amp; The Spoils Code</h2>
+      <p class="prose">
+        Across the interior deserts, tribes descended from <strong>Qahtanide</strong> and <strong>‘Adnanide</strong> migrations lived in full autonomy—unlike border tribes near Al-Hirah or the Syrian semi-desert whose submission to proxy kings was largely formal. Each tribe formed a demi-government bound by solidarity and mutual defense, electing a chief who wielded dictatorial obedience in war and peace. Yet rivalry among cousins forced chiefs to outcompete one another in <strong>hospitality, generosity, wisdom, and chivalry</strong>—seeking immortal fame from <strong>poets</strong>, the official spokesmen of the age.
+      </p>
+
+      <div class="split-layout">
+        <div class="figure-card">
+          <span class="index-num">Interactive Spoils Simulator</span>
+          <h3 class="subhead">How a Tribal Chief Claimed Spoils of War</h3>
+          <p class="prose-muted">
+            Beyond prestige, tribal chiefs held four distinct legal claims over war spoils: a <strong>quarter of the total spoils</strong>, a personal first choice, anything found on the return march, and indivisible remainder shares. Adjust the raid size below to model the chief’s privileged share vs. the general tribal distribution.
+          </p>
+
+          <div class="split-equal" style="margin-top: var(--space-sm);">
+            <div class="control-group">
+              <label class="control-label" for="spoils-total-range">Total Captured Units (Camels / Shares): <span id="spoils-total-val" class="index-num">120</span></label>
+              <input type="range" id="spoils-total-range" min="40" max="400" step="10" value="120" oninput="updateSpoilsFromRange(this.value)">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="spoils-bonus-range">Chief’s Pre-Division Picks &amp; Remainder (%): <span id="spoils-bonus-val" class="index-num">10%</span></label>
+              <input type="range" id="spoils-bonus-range" min="0" max="20" step="2" value="10" oninput="updateBonusFromRange(this.value)">
+            </div>
+          </div>
+
+          <div class="chart-box" style="margin-top: var(--space-md);">
+            <canvas id="spoils-chart" aria-label="Breakdown of tribal war spoils distribution"></canvas>
+          </div>
+          <p class="prose-muted" id="spoils-summary-text" style="margin-top: var(--space-sm);"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Zone</th>
+                <th>Political Structure</th>
+                <th>Real-World Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Foreign-Adjacent Regions</strong><br><span class="prose-muted">Yemen, Al-Hirah, Syria</span></td>
+                <td>Arbitrary autocratic kingship subordinate to foreign empires</td>
+                <td>Stark divide of masters vs. slaves; fertile lands drained for rulers’ extravagance, oppression, and tyranny. Border tribes fluctuated between Syria and Iraq.</td>
+              </tr>
+              <tr>
+                <td><strong>Interior Arabia</strong><br><span class="prose-muted">Najd &amp; Hinder Deserts</span></td>
+                <td>Autonomous tribes under elected, dictatorial tribal chiefs</td>
+                <td>Free from foreign crowns, yet fractured by endless tribal, racial, and religious feuds; no sovereign king or ally to rely upon in hardship.</td>
+              </tr>
+              <tr>
+                <td><strong>Hijaz (Makkah)</strong><br><span class="prose-muted">Sanctuary Center</span></td>
+                <td>Hybrid secular precedence &amp; religious custodianship with clan offices</td>
+                <td>Deeply revered across Arabia as enforcers of Abraham’s code, yet militarily too weak to repel heavy invasion—exposed by Abyssinia’s Elephant expedition.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: MASTERY STUDIO -->
+    <section id="sec-mastery" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Mastery Studio</span>
+          <span class="dossier-meta">Active Recall Flashcards · Scenario Assessment · Progress Tracker</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">
+            <i data-lucide="download" width="16" height="16"></i>
+            <span>Export Study Notes</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Test &amp; Consolidate Your Mastery of Chapter 2</h2>
+      <p class="prose">
+        Work through the 14 high-yield recall cards and 10 scenario-based questions below. All progress, mastered flashcards, quiz scores, and section completions persist automatically across sessions.
+      </p>
+
+      <div class="split-equal">
+        <!-- FLASHCARDS -->
+        <div class="figure-card">
+          <div class="section-header-row">
+            <div>
+              <span class="index-num">Active Recall Deck</span>
+              <h3 class="subhead">Key Terms, Dates &amp; Dynasties</h3>
+            </div>
+            <div class="control-group" style="min-width: 170px;">
+              <label class="control-label" for="flashcard-filter">Topic Filter</label>
+              <select id="flashcard-filter" class="select-input" onchange="filterFlashcards(this.value)">
+                <option value="all">All Topics (14)</option>
+                <option value="yemen">Yemen</option>
+                <option value="buffers">Heerah &amp; Sham</option>
+                <option value="hijaz">Hijaz &amp; Quraish</option>
+                <option value="tribal">Tribal &amp; Political</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flashcard-stage">
+            <div id="flashcard-box" class="flashcard" tabindex="0" role="button" aria-label="Flashcard, click or press Enter to flip" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span id="fc-topic-tag" class="tag-chip">Yemen</span>
+                <span id="fc-counter" class="index-num">1 / 14</span>
+              </div>
+              <div id="fc-content" style="font-family: var(--font-headline); font-size: 1.3rem; line-height: 1.35; color: var(--on-surface);">
+                <!-- Populated by JS -->
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="fc-side-hint" class="dossier-meta">Front · Click card to reveal answer</span>
+                <span id="fc-mastered-badge" class="tag-chip tag-positive" style="display: none;">Mastered</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-xs);">
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">Previous</button>
+              <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Next</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="flipFlashcard()">Flip Card</button>
+              <button type="button" class="btn btn-gold" id="fc-toggle-master-btn" onclick="toggleCardMastered()">Mark Mastered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="figure-card">
+          <div class="section-header-row">
+            <div>
+              <span class="index-num">Mastery Assessment</span>
+              <h3 class="subhead">Chapter 2 Diagnostic Quiz</h3>
+            </div>
+            <span id="quiz-score-pill" class="tag-chip tag-slate">Score: 0 / 10</span>
+          </div>
+
+          <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- MASTERY CHECKLIST & SOURCES -->
+      <div class="split-layout">
+        <div class="figure-card">
+          <span class="index-num">Learning Checklist</span>
+          <h3 class="subhead">Chapter Mastery Progress</h3>
+          <div id="checklist-items" style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <details class="source-drawer" open>
+          <summary>
+            <i data-lucide="book-open" width="16" height="16"></i>
+            <span>Historical Sources &amp; Attributions</span>
+          </summary>
+          <p class="prose-muted" style="margin-top: var(--space-xs);">
+            All historical facts, dates, genealogies, and institutional breakdowns in this interactive study guide are drawn directly from <em>Chapter 2: Rulership and Princeship among the Arabs</em> (compiled from classical Sirah and Arabian history chronicles including Ibn Hisham’s <em>As-Sirah An-Nabawiyah</em>, <em>Muhadrat Tareekh Al-Umam Al-Islamiyah</em>, <em>Tareekh Ard Al-Qur’an</em>, <em>Qalb Jazeerat Al-Arab</em>, <em>Rahmat-ul-lil‘alameen</em>, and <em>Akhbar Al-Kiram</em>).
+          </p>
+        </details>
+      </div>
+    </section>
+
+  <footer style="border-top:var(--hairline);padding-top:1.25rem;margin-top:2rem;">
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%202%3A%20Rulership%20and%20Princeship%20among%20the%20Arabs">Report a Seerah or citation typo</a></div>
+</footer>
+</main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER (Strictly grounded in Chapter 2 source text)
+    // =========================================================================
+
+    const MAP_REGIONS = [
+      {
+        id: `yemen`,
+        name: `Yemen (Sheba & Himyar)`,
+        lon: 45.2,
+        lat: 15.3,
+        era: `all`,
+        category: `crowned`,
+        rulerType: `Crowned Kings (Makrib -> Sheba -> Himyar -> Abyssinian & Persian Governors)`,
+        patron: `Roman-backed Abyssinia (340–378 & 525 A.D.), then Sasanian Persia`,
+        capitals: `Sarwah -> Ma’rib -> Redan (Zifar) -> San‘a`,
+        summary: `Home to one of the oldest pure Arab civilizations (excavations at Ur date Sheba to 25 centuries B.C.). Trade decline, civil war, the Great Flood of Ma’rib (450/451 A.D.), and religious persecution under Dhu Nawas (523 A.D.) brought foreign occupations until Badhan embraced Islam in 638 A.D.`
+      },
+      {
+        id: `heerah`,
+        name: `Al-Hirah & Anbar (Iraq)`,
+        lon: 44.4,
+        lat: 31.9,
+        era: `imperial`,
+        category: `crowned`,
+        rulerType: `Crowned Vassal Kings (Juzaima, Lakhmids, Eyas At-Ta’i)`,
+        patron: `Sasanian Persia (Ardashir, Sabour, Qabaz, Kisra Anu Shairwan)`,
+        capitals: `Al-Hirah & Anbar`,
+        summary: `Established by Sasanian founder Ardashir (226 A.D.) as an Arab buffer kingdom with a resident Persian battalion to guard borders and counter Byzantine-allied Syrian Arabs. Culminated in the Battle of Dhee Qar—the first Arab victory over Persia—before Khalid bin Al-Waleed’s arrival in 632 A.D.`
+      },
+      {
+        id: `sham`,
+        name: `Geographical Syria (Sham)`,
+        lon: 39.8,
+        lat: 29.8,
+        era: `imperial`,
+        category: `crowned`,
+        rulerType: `Crowned Proxy Kings (Ad-Duja‘ima of Quda‘a, then Ghassanides)`,
+        patron: `Byzantine Empire`,
+        capitals: `Dumat Al-Jandal (Ghassanid HQ)`,
+        summary: `Quda‘a septs (Ad-Duja‘ima under Zyiad bin Al-Habula) guarded Byzantine borders through the 2nd century A.D. until defeated by the Ghassanides, who held Byzantine proxy rule until the Battle of Yarmuk (13 A.H.). Last king Jabala bin Al-Aihum embraced Islam under ‘Umar bin Al-Khattab.`
+      },
+      {
+        id: `hijaz`,
+        name: `Hijaz & Makkah`,
+        lon: 39.82,
+        lat: 21.42,
+        era: `all`,
+        category: `sanctuary`,
+        rulerType: `Uncrowned Religious & Civic Custodians (Ishmael -> Jurhum -> Khuza‘a -> Quraish)`,
+        patron: `Independent religious prestige (militarily vulnerable to external assault)`,
+        capitals: `Makkah (Al-Ka‘bah & An-Nadwa House)`,
+        summary: `Revered pan-Arabian sanctuary center enforcing Abraham’s code. Qusai bin Kilab (440 A.D.) unified Quraish rule and created specialized clan offices like a petite democratic state—yet Abraha’s Elephant invasion exposed Makkah’s military weakness.`
+      },
+      {
+        id: `interior`,
+        name: `Interior Deserts (Najd & Central Arabia)`,
+        lon: 44.5,
+        lat: 24.5,
+        era: `dawn`,
+        category: `tribal`,
+        rulerType: `Uncrowned Tribal Chiefs (elected by clan consensus)`,
+        patron: `Full autonomy (no foreign crown, though torn by inter-tribal wars)`,
+        capitals: `Nomadic / Tribal Territories (e.g., Shaiban, Tamim, Bakr)`,
+        summary: `Tribes of Qahtanide and ‘Adnanide descent in the hinder deserts enjoyed complete independence. Chiefs held dictatorial authority in war and peace, competing in chivalry and hospitality while poets served as official spokesmen.`
+      }
+    ];
+
+    const YEMEN_ERAS = [
+      {
+        period: `Before 650 B.C.`,
+        title: `Age of Makrib Sheba`,
+        capital: `Sarwah (Khriba), a day’s walk west of Ma’rib`,
+        royalTitle: `Makrib Sheba`,
+        hallmark: `Construction of the Dam of Ma’rib begins; overseas and inland colonies`,
+        body: `Sheba’s civilization was unearthed at Ur ("Or") dating back twenty-five centuries B.C., flourishing prominently by eleven centuries B.C. Kings bore the title "Makrib Sheba" and ruled from Sarwah (Khriba). During this foundational age, they initiated the engineering of the Great Dam of Ma’rib and expanded colonies both inside and beyond Arabia.`
+      },
+      {
+        period: `650 B.C. – 115 B.C.`,
+        title: `Kings of Sheba at Ma’rib`,
+        capital: `Ma’rib (ruins 60 miles east of San‘a)`,
+        royalTitle: `Kings of Sheba`,
+        hallmark: `Shift of capital to Ma’rib and zenith of classical Sabaean monarchy`,
+        body: `Rulers relinquished the older title "Makrib" and adopted the formal designation "Kings of Sheba." They transferred their royal seat eastward to Ma’rib, sixty miles east of modern San‘a, anchoring Yemen’s agricultural and commercial prosperity around the completed Ma’rib Dam system.`
+      },
+      {
+        period: `115 B.C. – 300 A.D.`,
+        title: `Himyarite Conquest & Commercial Decline`,
+        capital: `Redan (later called Zifar, on Mudawwar Mountain near Yarim)`,
+        royalTitle: `Kings of Himyar`,
+        hallmark: `Three-fold structural collapse of overland & maritime trade`,
+        body: `The tribe of Himyar conquered Sheba and moved the capital to Redan (Zifar). Yet prosperity fractured due to three compounding forces: (1) Nabatean dominance over northern Hijaz; (2) Roman naval supremacy over sea routes after conquering Egypt, Syria, and northern Hijaz; and (3) destructive inter-tribal warfare that disunited and scattered the families of Qahtan.`
+      },
+      {
+        period: `300 A.D. – 638 A.D.`,
+        title: `Civil Turmoil, Dam Collapse & Foreign Domination`,
+        capital: `Zifar -> San‘a (under foreign governors)`,
+        royalTitle: `Abyssinian & Persian Governors (briefly Dhu Yazin)`,
+        hallmark: `Ma’rib Flood (450/451), Najran Trench (523), Elephant Campaign & Islam (638)`,
+        body: `Hamdan–Himyar civil wars invited Roman capture of ‘Adn and the first Abyssinian occupation (340–378 A.D.). Cracks in the Ma’rib Dam caused the Great Flood (450 or 451 A.D.), shattering Yemeni civilization. After Dhu Nawas burned Najran’s Christians (523 A.D.), 70,000 Abyssinians invaded in 525 A.D. under Eriat and then Abraha ("Men of the Elephant"). Ma‘dikarib bin Saif Dhu Yazin expelled them with Persian help, but his assassination turned Yemen into a Persian colony under San‘a until Badhan embraced Islam in 638 A.D.`
+      }
+    ];
+
+    const QURAISH_MINISTRIES = [
+      {
+        id: `jumah`,
+        clan: `Bani Jumah`,
+        office: `Casting Lots for the Idols`,
+        parallel: `Divination & Ritual Arbitration`,
+        detail: `Entrusted with casting divination arrows (lots) before the idols in Makkah—a decisive religious-legal function consulted before major journeys, marriages, or disputes.`
+      },
+      {
+        id: `sahm`,
+        clan: `Bani Sahm`,
+        office: `Offers, Sacrifices & Dispute Settlement`,
+        parallel: `Judiciary & Registry of Vows`,
+        detail: `Maintained records of sanctuary offerings and sacrifices, and adjudicated civil disputes and property controversies among the clans of Quraish.`
+      },
+      {
+        id: `asad`,
+        clan: `Bani Asad`,
+        office: `Consultation (Shura)`,
+        parallel: `Advisory Council / Senate`,
+        detail: `Held the portfolio of formal counsel—requiring tribal leaders to deliberate with Bani Asad before ratifying collective Makkan policies.`
+      },
+      {
+        id: `tayim`,
+        clan: `Bani Tayim`,
+        office: `Blood-Money & Fines`,
+        parallel: `Treasury of Restitution & Tort Law`,
+        detail: `Organized the assessment, collection, and guarantee of blood-money (diyah) and financial penalties to prevent inter-clan blood feuds from tearing Makkah apart.`
+      },
+      {
+        id: `omaiyah`,
+        clan: `Bani Omaiyah`,
+        office: `Bearing the National Banner`,
+        parallel: `Commander of the Standard`,
+        detail: `Entrusted with carrying the collective war banner (Al-‘Uqab) when Quraish mobilized for battle, symbolizing unified Makkan sovereignty.`
+      },
+      {
+        id: `makhzum`,
+        clan: `Bani Makhzum`,
+        office: `Military Institute, Footmen & Cavalry`,
+        parallel: `Ministry of Defense & Logistics`,
+        detail: `Managed military preparedness, training, equipment stockpiles, infantry mobilization, and cavalry deployment for Makkah’s defense.`
+      },
+      {
+        id: `adi`,
+        clan: `Bani ‘Adi`,
+        office: `Foreign Mediators`,
+        parallel: `Ministry of Foreign Affairs & Diplomacy`,
+        detail: `Served as Quraish’s official envoys and external mediators—negotiating treaties, truces, and tribal disputes with outside Arabian clans.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        topic: `yemen`,
+        topicLabel: `Yemen`,
+        front: `What title did Yemen’s earliest Sabaean rulers hold before 650 B.C., and where was their capital?`,
+        back: `They were titled "Makrib Sheba" and ruled from Sarwah (also known as Khriba), a day’s walk west of Ma’rib, where they began constructing the Dam of Ma’rib.`
+      },
+      {
+        topic: `yemen`,
+        topicLabel: `Yemen`,
+        front: `What three factors caused Himyar’s commercial decline between 115 B.C. and 300 A.D.?`,
+        back: `(1) Nabatean control over northern Hijaz, (2) Roman naval superiority over sea routes after conquering Egypt, Syria, and northern Hijaz, and (3) inter-tribal warfare scattering Qahtan.`
+      },
+      {
+        topic: `yemen`,
+        topicLabel: `Yemen`,
+        front: `When did the Great Flood of Ma’rib occur, and what happened to Yemen in 523 and 525 A.D.?`,
+        back: `The Great Flood struck in 450 or 451 A.D. In 523 A.D., Dhu Nawas burned Najran’s Christians in a ditch ("People of the Ditch"). In 525 A.D., Rome helped 70,000 Abyssinians under Eriat—later succeeded by Abraha—conquer Yemen.`
+      },
+      {
+        topic: `yemen`,
+        topicLabel: `Yemen`,
+        front: `How did Yemen become a Persian colony, and when did Persian rule end?`,
+        back: `Ma‘dikarib bin Saif Dhu Yazin expelled Abyssinia with Persian aid, but was assassinated by an Abyssinian guard. Kisra then appointed a Persian governor over San‘a until Badhan embraced Islam in 638 A.D.`
+      },
+      {
+        topic: `buffers`,
+        topicLabel: `Heerah & Sham`,
+        front: `Why did Sasanian founder Ardashir appoint an Arab king over Al-Hirah while stationing a Persian battalion there?`,
+        back: `He recognized he could not rule Arabs directly or stop border raids without an Arab king backed by tribal power—using Iraqi Arabs against Byzantium and Syrian Arabs while keeping a Persian battalion to suppress rebellions.`
+      },
+      {
+        topic: `buffers`,
+        topicLabel: `Heerah & Sham`,
+        front: `What triggered the Battle of Dhee Qar, and why was it historically unprecedented?`,
+        back: `After Kisra imprisoned An-Nu‘man bin Al-Munzir, Shaiban chief Hani bin Mas‘ud refused to surrender An-Nu‘man’s family and wealth to Kisra’s appointee Eyas bin Qubaisa. At Dhee Qar, Arabs routed a Persian army for the first time in history.`
+      },
+      {
+        topic: `buffers`,
+        topicLabel: `Heerah & Sham`,
+        front: `Which dynasty preceded the Ghassanids as Byzantine border proxies in Syria, and where was the Ghassanid HQ?`,
+        back: `Ad-Duja‘ima (sons of Duj‘am bin Sulaih of Quda‘a, including Zyiad bin Al-Habula) held autonomy in the 2nd century A.D. until defeated by the Ghassanids, whose HQ was Dumat Al-Jandal until Yarmuk (13 A.H.).`
+      },
+      {
+        topic: `hijaz`,
+        topicLabel: `Hijaz & Quraish`,
+        front: `How did Jurhum acquire Makkah, and what did ‘Amr bin Al-Harith bury when expelled in the mid-2nd century A.D.?`,
+        back: `Jurhum gained authority through Ishmael’s maternal grandfather Mudad bin ‘Amr. When expelled by Bakr (Kinana) and Khuza‘a for mistreating pilgrims, ‘Amr filled Zamzam and buried two gold deer, the Black Stone, jewelry, and swords.`
+      },
+      {
+        topic: `hijaz`,
+        topicLabel: `Hijaz & Quraish`,
+        front: `Which three pilgrimage privileges did Mudar tribes retain during Khuza‘a’s 300-year reign over Makkah?`,
+        back: `(1) Sofa (later Sa‘d bin Zaid Manat of Tamim) led stoning at ‘Aqabah and departure from Mina; (2) Adwan led Al-Ifadah from Muzdalifah; (3) Tamim bin ‘Adi (Bani Kinana) managed deferment of sacred months.`
+      },
+      {
+        topic: `hijaz`,
+        topicLabel: `Hijaz & Quraish`,
+        front: `List the five core privileges held by Qusai bin Kilab after taking Makkah in 440 A.D.`,
+        back: `(1) Presiding over An-Nadwa House, (2) Holding the War Standard, (3) Doorkeeping Al-Ka‘bah, (4) Providing water (sweetened with dates/raisins) to pilgrims, and (5) Feeding poor pilgrims via an annual land tax on Quraish.`
+      },
+      {
+        topic: `hijaz`,
+        topicLabel: `Hijaz & Quraish`,
+        front: `How did the peace treaty between the grandsons of ‘Abd Manaf and ‘Abd Ad-Dar divide Qusai’s offices?`,
+        back: `‘Abd Manaf’s sons received Feeding and Watering pilgrims (passing by lot to Hashim, Al-Muttalib, ‘Abd Al-Muttalib, and ‘Abbas); ‘Abd Ad-Dar’s sons kept An-Nadwa House, the Flag, and Doorkeeping of Al-Ka‘bah.`
+      },
+      {
+        topic: `hijaz`,
+        topicLabel: `Hijaz & Quraish`,
+        front: `Which Quraish clans held the portfolios of (a) Military & Cavalry, (b) Blood-Money, and (c) Foreign Mediation?`,
+        back: `(a) Bani Makhzum ran the military institute, footmen, and cavalry; (b) Bani Tayim organized blood-money and fines; (c) Bani ‘Adi served as foreign mediators.`
+      },
+      {
+        topic: `tribal`,
+        topicLabel: `Tribal & Political`,
+        front: `What four special claims did a pre-Islamic tribal chief hold over spoils of war?`,
+        back: `A quarter of all spoils, whatever he personally chose for himself, whatever he found on his way back, and any remaining indivisible spoils.`
+      },
+      {
+        topic: `tribal`,
+        topicLabel: `Tribal & Political`,
+        front: `How did the political condition of Hijaz differ from both border kingdoms and interior desert tribes?`,
+        back: `Border regions suffered autocratic master-slave oppression under foreign masters; interior tribes had full autonomy yet endless feuds; Hijaz held deep religious prestige and civic offices, yet lacked military strength against invasion.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `According to Chapter 2, which three Arabian regions were ruled by crowned kings when Islam appeared, and what did they share in common?`,
+        options: [
+          `Makkah, Madinah, and Ta’if — all independent sovereign states`,
+          `Yemen, Al-Hirah, and Ghassan — none were truly independent`,
+          `Yemen, Najd, and Bahrain — all unified under Qahtanite confederation`,
+          `Al-Hirah, Makkah, and Sham — all governed by elected assemblies`
+        ],
+        answer: 1,
+        explanation: `Only Yemen, Heerah (Al-Hirah), and Ghassan had crowned kings, and all three lacked true independence because they relied on Persian, Byzantine, or Abyssinian patronage.`
+      },
+      {
+        q: `Why did Himyar’s trade collapse during its rule (115 B.C. – 300 A.D.)?`,
+        options: [
+          `The Great Flood of Ma’rib destroyed Redan immediately in 115 B.C.`,
+          `Nabatean control of north Hijaz, Roman naval dominance, and inter-tribal warfare`,
+          `Persian conquest of San‘a under Korosh the Great`,
+          `Qusai bin Kilab blocked Yemeni caravans from entering Makkah`
+        ],
+        answer: 1,
+        explanation: `Himyar declined due to Nabatean control over northern Hijaz, Roman naval superiority after conquering Egypt, Syria, and northern Hijaz, and constant inter-tribal warfare.`
+      },
+      {
+        q: `What sparked the second Abyssinian invasion of Yemen (70,000 warriors in 525 A.D.)?`,
+        options: [
+          `Dhu Nawas’s fiery persecution of the Christians of Najran in 523 A.D.`,
+          `Ma‘dikarib bin Saif Dhu Yazin’s alliance with Kisra`,
+          `The collapse of the Ma’rib Dam in 450 A.D.`,
+          `Abraha’s expedition against Al-Ka‘bah`
+        ],
+        answer: 0,
+        explanation: `Dhu Nawas attacked Najran’s Christians in 523 A.D. and burned those who refused conversion to Judaism in a trench ("People of the Ditch"), prompting Roman emperors to outfit a fleet for 70,000 Abyssinians in 525 A.D.`
+      },
+      {
+        q: `Why did Sasanian king Qabaz bin Fairuz depose Al-Munzir bin Ma’ As-Sama’ in Al-Hirah?`,
+        options: [
+          `Al-Munzir secretly allied with the Byzantine Ghassanids`,
+          `Al-Munzir refused on pride and principle to embrace Mazdak’s dissolute doctrine`,
+          `Al-Munzir lost the Battle of Dhee Qar to the tribe of Shaiban`,
+          `Al-Munzir expelled the resident Persian battalion from Heerah`
+        ],
+        answer: 1,
+        explanation: `Qabaz embraced Mazdak’s social dissoluteness and ordered Al-Munzir to follow; Al-Munzir refused out of pride and self-respect, so Qabaz replaced him with Harith bin ‘Amr Al-Kindi until Kisra Anu Shairwan restored Al-Munzir.`
+      },
+      {
+        q: `What was the historic significance of the Battle of Dhee Qar?`,
+        options: [
+          `Byzantium defeated the Ghassanids near Dumat Al-Jandal`,
+          `Persians were severely routed by Arabs for the first time in history`,
+          `Quraish expelled Khuza‘a from Makkah after Halil’s death`,
+          `Khalid bin Al-Waleed ended Lakhmid rule in 632 A.D.`
+        ],
+        answer: 1,
+        explanation: `Triggered by Hani bin Mas‘ud’s refusal to surrender An-Nu‘man’s family and wealth, the tribe of Shaiban defeated Kisra’s forces under Eyas bin Qubaisa—marking the first time Arabs routed Persia.`
+      },
+      {
+        q: `Who exercised Byzantine border proxy rule in Geographical Syria before the Ghassanids defeated them?`,
+        options: [
+          `Ad-Duja‘ima (septs of Quda‘a, offspring of Duj‘am bin Sulaih)`,
+          `Bani Makhzum from Makkah`,
+          `The tribe of Jurhum`,
+          `The Lakhmid clan of Al-Hirah`
+        ],
+        answer: 0,
+        explanation: `Ad-Duja‘ima of Quda‘a (famous king Zyiad bin Al-Habula) defended Byzantine borders for much of the 2nd century A.D. until defeated by the Ghassanids.`
+      },
+      {
+        q: `Upon being driven out of Makkah in the mid-2nd century A.D., what did ‘Amr bin Al-Harith Al-Jurhumi do to the Well of Zamzam?`,
+        options: [
+          `He ceded its keys to Qusai bin Kilab in exchange for safe passage`,
+          `He filled it up and buried two gold deer, the Black Stone, jewelry, and swords inside it`,
+          `He placed it under the supervision of Bani Sahm`,
+          `He diverted its spring toward Marr Az-Zahran`
+        ],
+        answer: 1,
+        explanation: `Ibn Ishaq reported that before Jurhum’s sorrowful escape to Yemen, ‘Amr bin Al-Harith filled up Zamzam, leveled its site, and buried two gold deer, the Black Stone, jewelry, and swords.`
+      },
+      {
+        q: `In the peace treaty between the grandsons of ‘Abd Manaf and ‘Abd Ad-Dar, which duties remained with the sons of ‘Abd Ad-Dar?`,
+        options: [
+          `Feeding and watering pilgrims`,
+          `An-Nadwa House, the War Standard (flag), and Doorkeeping of Al-Ka‘bah`,
+          `Foreign mediation and organizing blood-money`,
+          `Casting idol lots and cavalry command`
+        ],
+        answer: 1,
+        explanation: `The settlement preserved Feeding and Watering pilgrims for ‘Abd Manaf’s sons (going to Hashim), while ‘Abd Ad-Dar’s sons kept An-Nadwa House, the Flag, and Doorkeeping of Al-Ka‘bah.`
+      },
+      {
+        q: `Which Quraish clan was tasked with acting as foreign mediators?`,
+        options: [
+          `Bani Jumah`,
+          `Bani Makhzum`,
+          `Bani ‘Adi`,
+          `Bani Tayim`
+        ],
+        answer: 2,
+        explanation: `Among Quraish’s seven civic offices, Bani ‘Adi served as foreign mediators, while Bani Makhzum ran military affairs, Bani Tayim handled blood-money, and Bani Jumah cast idol lots.`
+      },
+      {
+        q: `Why did tribal cousins fiercely compete in hospitality and chivalry in interior Arabia?`,
+        options: [
+          `To satisfy the annual land tax imposed by Al-Hirah`,
+          `To outrank rivals for leadership and earn fame from poets, the official spokesmen of the age`,
+          `To qualify for appointment as Persian governors in San‘a`,
+          `To earn control of the sacred months from Bani Kinana`
+        ],
+        answer: 1,
+        explanation: `Rivalry for tribal rulership drove cousins to outdo each other in entertaining guests, generosity, wisdom, and chivalry so poets—the official media/spokesmen—would broadcast their renown.`
+      }
+    ];
+
+    const CHECKLIST_DEF = [
+      { id: `overview`, label: `01 · Geopolitical Map & Dual Rulership` },
+      { id: `yemen`, label: `02 · Yemen’s 4 Ages & Foreign Occupations` },
+      { id: `buffers`, label: `03 · Al-Hirah (Dhee Qar) & Ghassanid Syria` },
+      { id: `hijaz`, label: `04 · Hijaz Succession, Qusai & 7 Quraish Offices` },
+      { id: `tribal`, label: `05 · Tribal Autonomy, Spoils & Political Conditions` }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      selectedMapRegion: `yemen`,
+      mapEra: `all`,
+      selectedYemenEra: 0,
+      bufferView: `compare`,
+      mazdakStep: 0,
+      selectedMinistry: `jumah`,
+      spoilsTotal: 120,
+      spoilsBonusPct: 10,
+      flashcardFilter: `all`,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      masteredCards: [],
+      quizAnswers: {},
+      sectionsReviewed: {}
+    };
+
+    let spoilsChartInstance = null;
+    let mapSvg = null;
+    let mapProjection = null;
+
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveState() {
+      const statusEl = document.getElementById(`saved-status-text`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Progress saved to notebook`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Session active`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 01: INTERACTIVE VECTOR MAP (D3 + Natural Earth TopoJSON)
+    // =========================================================================
+    function initMap() {
+      const svgEl = document.getElementById(`arabia-map`);
+      if (!svgEl || typeof d3 === `undefined`) return;
+
+      const width = 680;
+      const height = 430;
+      mapSvg = d3.select(`#arabia-map`)
+        .attr(`viewBox`, `0 0 ${width} ${height}`)
+        .attr(`preserveAspectRatio`, `xMidYMid meet`);
+
+      mapProjection = d3.geoMercator()
+        .center([43.5, 23.0])
+        .scale(1050)
+        .translate([width / 2, height / 2]);
+
+      const path = d3.geoPath(mapProjection);
+
+      // Subtle cartographic graticule
+      const graticule = d3.geoGraticule().step([5, 5]);
+      mapSvg.append(`path`)
+        .datum(graticule())
+        .attr(`d`, path)
+        .attr(`fill`, `none`)
+        .attr(`stroke`, cssToken(`--outline-variant`))
+        .attr(`stroke-width`, 0.6)
+        .attr(`stroke-dasharray`, `2 3`);
+
+      const landGroup = mapSvg.append(`g`).attr(`id`, `map-land-layer`);
+      const markerGroup = mapSvg.append(`g`).attr(`id`, `map-marker-layer`);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(function(res) { return res.json(); })
+        .then(function(topo) {
+          if (typeof topojson === `undefined`) return;
+          const countries = topojson.feature(topo, topo.objects.countries);
+          landGroup.selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, path)
+            .attr(`fill`, cssToken(`--map-land`))
+            .attr(`stroke`, cssToken(`--map-border`))
+            .attr(`stroke-width`, 0.9);
+          renderMapHotspots();
+        })
+        .catch(function() {
+          // Graceful fallback landmass polygon if offline
+          const fallbackArabia = {
+            type: `Feature`,
+            geometry: {
+              type: `Polygon`,
+              coordinates: [[
+                [34.5, 31.5], [38.0, 33.5], [44.5, 33.0], [48.5, 30.0],
+                [51.5, 25.5], [59.5, 22.5], [54.0, 16.5], [45.0, 12.6],
+                [43.3, 13.0], [39.5, 20.5], [35.0, 28.0], [34.5, 31.5]
+              ]]
+            }
+          };
+          landGroup.append(`path`)
+            .datum(fallbackArabia)
+            .attr(`d`, path)
+            .attr(`fill`, cssToken(`--map-land`))
+            .attr(`stroke`, cssToken(`--map-border`))
+            .attr(`stroke-width`, 1.2);
+          renderMapHotspots();
+        });
+
+      renderMapHotspots();
+      renderMapDetail();
+    }
+
+    function regionColor(cat) {
+      if (cat === `crowned`) return cssToken(`--data-4`);
+      if (cat === `sanctuary`) return cssToken(`--data-2`);
+      return cssToken(`--data-3`);
+    }
+
+    function renderMapHotspots() {
+      if (!mapSvg || !mapProjection) return;
+      const layer = mapSvg.select(`#map-marker-layer`);
+      layer.selectAll(`*`).remove();
+
+      const filtered = MAP_REGIONS.filter(function(r) {
+        if (appState.mapEra === `all`) return true;
+        if (appState.mapEra === `imperial`) return r.id === `yemen` || r.id === `heerah` || r.id === `sham` || r.id === `hijaz`;
+        return r.id === `hijaz` || r.id === `interior` || r.id === `yemen`;
+      });
+
+      const nodes = layer.selectAll(`g.map-hotspot`)
+        .data(filtered, function(d) { return d.id; })
+        .join(`g`)
+        .attr(`class`, `map-hotspot`)
+        .attr(`tabindex`, `0`)
+        .attr(`role`, `button`)
+        .attr(`aria-label`, function(d) { return d.name; })
+        .attr(`transform`, function(d) {
+          const coords = mapProjection([d.lon, d.lat]);
+          return `translate(${coords[0]}, ${coords[1]})`;
+        })
+        .on(`click`, function(event, d) {
+          selectMapRegion(d.id);
+        })
+        .on(`keydown`, function(event, d) {
+          if (event.key === `Enter` || event.key === ` `) {
+            event.preventDefault();
+            selectMapRegion(d.id);
+          }
+        });
+
+      nodes.append(`circle`)
+        .attr(`class`, `map-hotspot-ring`)
+        .attr(`r`, function(d) { return d.id === appState.selectedMapRegion ? 19 : 13; })
+        .attr(`fill`, function(d) { return regionColor(d.category); })
+        .attr(`fill-opacity`, function(d) { return d.id === appState.selectedMapRegion ? 0.25 : 0.14; })
+        .attr(`stroke`, function(d) { return regionColor(d.category); })
+        .attr(`stroke-width`, function(d) { return d.id === appState.selectedMapRegion ? 2 : 1; });
+
+      nodes.append(`circle`)
+        .attr(`r`, 6.5)
+        .attr(`fill`, function(d) { return regionColor(d.category); })
+        .attr(`stroke`, cssToken(`--surface-container-low`))
+        .attr(`stroke-width`, 2);
+
+      nodes.append(`text`)
+        .attr(`x`, 12)
+        .attr(`y`, 4)
+        .attr(`font-family`, cssToken(`--font-label`))
+        .attr(`font-size`, `11px`)
+        .attr(`font-weight`, `600`)
+        .attr(`fill`, cssToken(`--on-surface`))
+        .attr(`paint-order`, `stroke`)
+        .attr(`stroke`, cssToken(`--background`))
+        .attr(`stroke-width`, `3px`)
+        .text(function(d) { return d.name.split(` (`)[0]; });
+    }
+
+    function selectMapRegion(id) {
+      appState.selectedMapRegion = id;
+      renderMapHotspots();
+      renderMapDetail();
+      saveState();
+    }
+
+    function setMapEra(era) {
+      appState.mapEra = era;
+      const btns = [`all`, `imperial`, `dawn`];
+      btns.forEach(function(b) {
+        const el = document.getElementById(`map-era-${b}`);
+        if (el) el.classList.toggle(`btn-active`, b === era);
+      });
+      renderMapHotspots();
+      saveState();
+    }
+
+    function renderMapDetail() {
+      const panel = document.getElementById(`map-detail-panel`);
+      if (!panel) return;
+      const r = MAP_REGIONS.find(function(item) { return item.id === appState.selectedMapRegion; }) || MAP_REGIONS[0];
+
+      const badgeText = r.category === `crowned`
+        ? `Crowned Dependency`
+        : r.category === `sanctuary`
+          ? `Sacred Sanctuary State`
+          : `Autonomous Tribal Zone`;
+
+      const badgeClass = r.category === `crowned`
+        ? `tag-chip`
+        : r.category === `sanctuary`
+          ? `tag-chip tag-slate`
+          : `tag-chip tag-positive`;
+
+      panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); flex-wrap: wrap;">
+          <span class="${badgeClass}">${badgeText}</span>
+          <span class="index-num">Region Dossier</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">${r.name}</h3>
+        <p class="prose-muted" style="color: var(--on-surface); margin-top: var(--space-xs);">${r.summary}</p>
+        <div style="border-top: var(--card-border); margin-top: var(--space-md); padding-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div>
+            <span class="control-label">Rulership Model</span>
+            <div style="font-size: 0.92rem; font-weight: 600;">${r.rulerType}</div>
+          </div>
+          <div>
+            <span class="control-label">Imperial Patron / Sovereignty</span>
+            <div style="font-size: 0.92rem;">${r.patron}</div>
+          </div>
+          <div>
+            <span class="control-label">Capitals &amp; Centers</span>
+            <div style="font-size: 0.92rem; font-family: var(--font-label);">${r.capitals}</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          ${MAP_REGIONS.map(function(item) {
+            const active = item.id === r.id ? `btn-active` : ``;
+            return `<button type="button" class="btn btn-secondary ${active}" style="padding: 0.35rem 0.65rem; font-size: 0.8rem;" onclick="selectMapRegion('${item.id}')">${item.name.split(` (`)[0]}</button>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 02: YEMEN 4-ERA STEPPER
+    // =========================================================================
+    function selectYemenEra(idx) {
+      appState.selectedYemenEra = idx;
+      for (let i = 0; i < YEMEN_ERAS.length; i++) {
+        const tab = document.getElementById(`yemen-tab-${i}`);
+        if (tab) tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+      renderYemenEraDetail();
+      saveState();
+    }
+
+    function renderYemenEraDetail() {
+      const box = document.getElementById(`yemen-era-detail`);
+      if (!box) return;
+      const e = YEMEN_ERAS[appState.selectedYemenEra] || YEMEN_ERAS[0];
+      box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="tag-chip tag-slate">${e.period}</span>
+          <span class="index-num">Stage 0${appState.selectedYemenEra + 1} / 04</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">${e.title}</h3>
+        <p class="prose" style="margin-top: var(--space-xs);">${e.body}</p>
+        <div class="card-wrapper" style="margin-top: var(--space-md); border-top: var(--card-border); padding-top: var(--space-md);">
+          <div class="card-inner-split">
+            <div>
+              <span class="control-label">Royal Designation</span>
+              <div style="font-weight: 600;">${e.royalTitle}</div>
+            </div>
+            <div>
+              <span class="control-label">Seat of Power</span>
+              <div style="font-weight: 600;">${e.capital}</div>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-sm);">
+            <span class="control-label">Defining Historical Hallmark</span>
+            <div style="color: var(--secondary); font-weight: 600;">${e.hallmark}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 03: AL-HIRAH & SHAM BUFFER EXPLORER
+    // =========================================================================
+    const MAZDAK_STEPS = [
+      {
+        title: `1. Qabaz & The Mazdak Decree`,
+        detail: `Persian king Qabaz bin Fairuz embraced Mazdak’s doctrine calling for social dissoluteness and ordered Heerah’s king, Al-Munzir bin Ma’ As-Sama’, to follow. Out of pride and self-respect, Al-Munzir refused—so Qabaz deposed him for Harith bin ‘Amr Al-Kindi, who accepted Mazdakism.`
+      },
+      {
+        title: `2. Kisra Anu Shairwan’s Restoration`,
+        detail: `Upon succeeding Qabaz, Kisra Anu Shairwan despised Mazdak’s philosophy, executed Mazdak and many followers, restored Al-Munzir to Heerah’s throne, and ordered Harith’s arrest (Harith fled to the Al-Kalb tribe).`
+      },
+      {
+        title: `3. Calumny & Hani bin Mas‘ud’s Oath`,
+        detail: `Later, slander by Zaid bin ‘Adi Al-‘Abbadi angered Kisra against Al-Munzir’s descendant An-Nu‘man. An-Nu‘man secretly entrusted his wealth and family to Hani bin Mas‘ud, chief of the Shaiban tribe, before presenting himself to Kisra—where he died in prison.`
+      },
+      {
+        title: `4. Battle of Dhee Qar (First Arab Rout of Persia)`,
+        detail: `Kisra appointed Eyas bin Qubaisa At-Ta’i over Heerah and demanded An-Nu‘man’s charge from Hani bin Mas‘ud. Hani’s fierce rejection sparked war at Dhee Qar—eight months after Eyas’s rise and shortly after Prophet Muhammad’s birth—where Arabs severely routed Persia for the first time in history.`
+      }
+    ];
+
+    function setBufferView(view) {
+      appState.bufferView = view;
+      [`compare`, `heerah`, `sham`].forEach(function(v) {
+        const btn = document.getElementById(`buf-btn-${v}`);
+        if (btn) btn.classList.toggle(`btn-active`, v === view);
+      });
+      renderBufferView();
+      saveState();
+    }
+
+    function selectMazdakStep(step) {
+      appState.mazdakStep = step;
+      renderBufferView();
+      saveState();
+    }
+
+    function renderBufferView() {
+      const container = document.getElementById(`buffer-view-container`);
+      if (!container) return;
+
+      if (appState.bufferView === `compare`) {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Al-Hirah (Iraq &amp; Mesopotamia)</th>
+                  <th>Geographical Syria (Sham)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Imperial Patron</strong></td>
+                  <td>Sasanian Persia (Ardashir in 226 A.D., Sabour, Qabaz, Kisra)</td>
+                  <td>Byzantine Empire</td>
+                </tr>
+                <tr>
+                  <td><strong>Arab Dynasties</strong></td>
+                  <td>Juzaima Alwaddah &rarr; Lakhmid dynasty (from ‘Amr bin ‘Adi, c. 268 A.D.) &rarr; Eyas At-Ta’i &rarr; Al-Munzir Al-Ma‘rur</td>
+                  <td>Ad-Duja‘ima of Quda‘a (2nd century A.D., e.g. Zyiad bin Al-Habula) &rarr; Ghassanides</td>
+                </tr>
+                <tr>
+                  <td><strong>Strategic Function</strong></td>
+                  <td>Stop Arab border raids, deploy Arab forces against Byzantium/Syrian Arabs, backed by a resident Persian battalion against rebels.</td>
+                  <td>Defend Byzantine frontier against both Arab Bedouin raiders and Persian incursions.</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Headquarters</strong></td>
+                  <td>Heerah &amp; Anbar (governing Rabi‘a, Mudar, Mesopotamia)</td>
+                  <td>Dumat Al-Jandal (Ghassanid headquarters)</td>
+                </tr>
+                <tr>
+                  <td><strong>Turning Point &amp; End</strong></td>
+                  <td>Battle of Dhee Qar routed Persia; Khalid bin Al-Waleed arrived in 632 A.D. after Al-Munzir Al-Ma‘rur’s 8-month reign.</td>
+                  <td>Lasted until the Battle of Yarmuk (13 A.H.); last king Jabala bin Al-Aihum embraced Islam under ‘Umar bin Al-Khattab.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (appState.bufferView === `heerah`) {
+        const s = MAZDAK_STEPS[appState.mazdakStep] || MAZDAK_STEPS[0];
+        container.innerHTML = `
+          <div class="split-layout">
+            <div class="figure-card">
+              <span class="index-num">Persian Empire &amp; Iraq · 557 B.C. – 632 A.D.</span>
+              <h3 class="subhead">From Korosh &amp; Alexander to Lakhmid Rule</h3>
+              <p class="prose-muted" style="color: var(--on-surface);">
+                Korosh the Great (557–529 B.C.) united Persia and ruled Iraq until Alexander the Great defeated Dara I in 326 B.C., ushering in the fractured "Kings of Sects" until 230 A.D. Meanwhile, Qahtanians and ‘Adnanians settled parts of Mesopotamia. Ardashir’s Sasanian state (226 A.D.) forced Quda‘a toward Syria and subordinated Heerah and Anbar, installing Juzaima Alwaddah and later ‘Amr bin ‘Adi Al-Lakhmi (c. 268 A.D.).
+              </p>
+              <div class="aside-box" style="margin-top: var(--space-md);">
+                <span class="control-label">Ardashir’s Strategic Calculus</span>
+                <p class="prose-muted" style="margin-top: var(--space-xs);">
+                  Direct imperial administration of nomadic Arabs failed. Ardashir appointed an Arab king with tribal backing—while embedding a Persian military battalion under Heerah’s command to crush any Arab uprising.
+                </p>
+              </div>
+            </div>
+
+            <div class="figure-card">
+              <span class="index-num">Causal Chain Explorer · 4 Steps to Dhee Qar</span>
+              <h3 class="subhead">The Mazdak Crisis &amp; Battle of Dhee Qar</h3>
+              <div class="btn-row" style="margin: var(--space-xs) 0 var(--space-sm) 0;">
+                ${MAZDAK_STEPS.map(function(item, i) {
+                  const act = i === appState.mazdakStep ? `btn-active` : ``;
+                  return `<button type="button" class="btn btn-secondary ${act}" style="padding: 0.4rem 0.7rem;" onclick="selectMazdakStep(${i})">Step ${i + 1}</button>`;
+                }).join(``)}
+              </div>
+              <div class="feedback-banner">
+                <strong>${s.title}</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">${s.detail}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="split-equal">
+            <div class="figure-card">
+              <span class="index-num">Phase 01 · 2nd Century A.D.</span>
+              <h3 class="subhead">Quda‘a &amp; Ad-Duja‘ima</h3>
+              <p class="prose-muted" style="color: var(--on-surface);">
+                During early tribal emigrations, septs of Quda‘a belonging to the family of Sulaih bin Halwan—offspring of Duj‘am bin Sulaih known as <strong>Ad-Duja‘ima</strong>—settled on the Syrian borderlands. Byzantium enlisted them to guard the frontier against Bedouin raiders and Persians, granting them autonomy throughout the 2nd century A.D. One of their most celebrated kings was <strong>Zyiad bin Al-Habula</strong>.
+              </p>
+            </div>
+            <div class="figure-card">
+              <span class="index-num">Phase 02 · Until 13 A.H.</span>
+              <h3 class="subhead">The Ghassanid Proxy Kingdom</h3>
+              <p class="prose-muted" style="color: var(--on-surface);">
+                Ad-Duja‘ima’s power ended when they were defeated by the <strong>Ghassanides</strong>, whom Byzantium promptly elevated as proxy rulers over the Arabs of Syria. Headquartered at <strong>Dumat Al-Jandal</strong>, Ghassanid rule endured until the decisive <strong>Battle of Yarmuk in 13 A.H.</strong> Their last monarch, <strong>Jabala bin Al-Aihum</strong>, embraced Islam during the reign of Caliph ‘Umar bin Al-Khattab.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 04: 7 QURAISH MINISTRIES
+    // =========================================================================
+    function selectMinistry(id) {
+      appState.selectedMinistry = id;
+      renderMinistries();
+      saveState();
+    }
+
+    function renderMinistries() {
+      const grid = document.getElementById(`ministry-buttons`);
+      const detail = document.getElementById(`ministry-detail`);
+      if (!grid || !detail) return;
+
+      grid.innerHTML = QURAISH_MINISTRIES.map(function(m, idx) {
+        const selected = m.id === appState.selectedMinistry;
+        return `
+          <button type="button" class="ministry-btn" aria-pressed="${selected}" onclick="selectMinistry('${m.id}')">
+            <span class="index-num">0${idx + 1} · ${m.clan}</span>
+            <strong style="font-size: 0.95rem; color: var(--on-surface);">${m.office}</strong>
+          </button>
+        `;
+      }).join(``);
+
+      const current = QURAISH_MINISTRIES.find(function(m) { return m.id === appState.selectedMinistry; }) || QURAISH_MINISTRIES[0];
+      detail.innerHTML = `
+        <span class="tag-chip tag-slate">${current.parallel}</span>
+        <h4 class="subhead" style="margin-top: var(--space-sm);">${current.clan}: ${current.office}</h4>
+        <p class="prose-muted" style="color: var(--on-surface); margin-top: var(--space-xs);">${current.detail}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 05: TRIBAL SPOILS CHART SIMULATOR
+    // =========================================================================
+    function updateSpoilsFromRange(val) {
+      appState.spoilsTotal = parseInt(val, 10) || 120;
+      const lbl = document.getElementById(`spoils-total-val`);
+      if (lbl) lbl.textContent = String(appState.spoilsTotal);
+      renderSpoilsChart();
+      saveState();
+    }
+
+    function updateBonusFromRange(val) {
+      appState.spoilsBonusPct = parseInt(val, 10) || 0;
+      const lbl = document.getElementById(`spoils-bonus-val`);
+      if (lbl) lbl.textContent = `${appState.spoilsBonusPct}%`;
+      renderSpoilsChart();
+      saveState();
+    }
+
+    function renderSpoilsChart() {
+      const canvas = document.getElementById(`spoils-chart`);
+      const summary = document.getElementById(`spoils-summary-text`);
+      if (!canvas) return;
+
+      const total = appState.spoilsTotal;
+      const quarter = Math.round(total * 0.25);
+      const extra = Math.round(total * (appState.spoilsBonusPct / 100));
+      const chiefTotal = Math.min(total, quarter + extra);
+      const tribeShare = Math.max(0, total - chiefTotal);
+      const chiefPct = Math.round((chiefTotal / total) * 100);
+
+      if (summary) {
+        summary.innerHTML = `Out of <strong>${total}</strong> captured units, the tribal chief claims <strong>${quarter}</strong> via the mandatory quarter share plus <strong>${extra}</strong> via first-choice picks, return-path finds, and indivisible remainders—totaling <strong>${chiefTotal} units (${chiefPct}%)</strong> before the remaining <strong>${tribeShare} units</strong> go to the warriors.`;
+      }
+
+      if (typeof Chart === `undefined`) return;
+
+      const dataValues = [quarter, extra, tribeShare];
+      const labels = [
+        `Chief’s Quarter Share (25%)`,
+        `Chief’s Choice, Return Finds & Remainder`,
+        `Remaining Clan Warriors’ Pool`
+      ];
+      const colors = [
+        cssToken(`--data-1`),
+        cssToken(`--data-2`),
+        cssToken(`--data-3`)
+      ];
+
+      if (spoilsChartInstance) {
+        spoilsChartInstance.data.datasets[0].data = dataValues;
+        spoilsChartInstance.update();
+        return;
+      }
+
+      spoilsChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `Spoils Units`,
+            data: dataValues,
+            backgroundColor: colors,
+            borderWidth: 0
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.raw} units`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: cssToken(`--outline-variant`) },
+              ticks: {
+                color: cssToken(`--on-surface-variant`),
+                font: { family: `Geist Mono`, size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cssToken(`--on-surface`),
+                font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION 06: FLASHCARDS, QUIZ, CHECKLIST & PROGRESS
+    // =========================================================================
+    function getFilteredFlashcards() {
+      if (appState.flashcardFilter === `all`) return FLASHCARDS.map(function(c, i) { return { card: c, origIdx: i }; });
+      return FLASHCARDS
+        .map(function(c, i) { return { card: c, origIdx: i }; })
+        .filter(function(item) { return item.card.topic === appState.flashcardFilter; });
+    }
+
+    function filterFlashcards(topic) {
+      appState.flashcardFilter = topic;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+      saveState();
+    }
+
+    function handleFlashcardKey(event) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % list.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + list.length) % list.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function toggleCardMastered() {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      const item = list[appState.flashcardIndex % list.length];
+      const pos = appState.masteredCards.indexOf(item.origIdx);
+      if (pos === -1) {
+        appState.masteredCards.push(item.origIdx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcard();
+      updateGlobalMastery();
+      saveState();
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const box = document.getElementById(`flashcard-box`);
+      const tag = document.getElementById(`fc-topic-tag`);
+      const counter = document.getElementById(`fc-counter`);
+      const content = document.getElementById(`fc-content`);
+      const hint = document.getElementById(`fc-side-hint`);
+      const masteredBadge = document.getElementById(`fc-mastered-badge`);
+      const masterBtn = document.getElementById(`fc-toggle-master-btn`);
+      if (!box || !tag || !counter || !content || !hint || !masteredBadge || !masterBtn) return;
+
+      if (!list.length) return;
+      const safeIdx = appState.flashcardIndex % list.length;
+      const current = list[safeIdx];
+      const isMastered = appState.masteredCards.indexOf(current.origIdx) !== -1;
+
+      box.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+      tag.textContent = current.card.topicLabel;
+      counter.textContent = `${safeIdx + 1} / ${list.length}`;
+      content.textContent = appState.flashcardFlipped ? current.card.back : current.card.front;
+      content.style.fontFamily = appState.flashcardFlipped ? `var(--font-body)` : `var(--font-headline)`;
+      content.style.fontSize = appState.flashcardFlipped ? `1.02rem` : `1.25rem`;
+      hint.textContent = appState.flashcardFlipped ? `Answer · Click to return to prompt` : `Prompt · Click or press Enter to reveal answer`;
+      masteredBadge.style.display = isMastered ? `inline-flex` : `none`;
+      masterBtn.textContent = isMastered ? `Unmark Mastered` : `Mark Mastered`;
+    }
+
+    function selectQuizAnswer(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateGlobalMastery();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      if (!container || !scorePill) return;
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quizAnswers[i] === q.answer) correctCount++;
+      });
+      scorePill.textContent = `Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, i) {
+        const chosen = appState.quizAnswers[i];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === q.answer;
+
+        const optionsHtml = q.options.map(function(opt, oi) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (oi === q.answer) cls += ` is-correct`;
+            else if (oi === chosen) cls += ` is-wrong`;
+          }
+          const letter = [`A`, `B`, `C`, `D`][oi];
+          return `
+            <button type="button" class="${cls}" onclick="selectQuizAnswer(${i}, ${oi})">
+              <span class="index-num">${letter}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="feedback-banner ${isCorrect ? `is-correct` : `is-wrong`}">
+               <strong>${isCorrect ? `Correct` : `Review Note`}:</strong> ${q.explanation}
+             </div>`
+          : ``;
+
+        return `
+          <div style="border-top: var(--card-border); padding-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs);">
+            <div style="font-weight: 600;">
+              <span class="index-num">Q${i + 1 < 10 ? `0` + (i + 1) : i + 1}.</span> ${q.q}
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: var(--space-xs);">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleSectionMastered(secId) {
+      appState.sectionsReviewed[secId] = !appState.sectionsReviewed[secId];
+      renderChecklistAndButtons();
+      updateGlobalMastery();
+      saveState();
+    }
+
+    function renderChecklistAndButtons() {
+      const listEl = document.getElementById(`checklist-items`);
+      CHECKLIST_DEF.forEach(function(sec) {
+        const btn = document.getElementById(`btn-review-${sec.id}`);
+        const done = Boolean(appState.sectionsReviewed[sec.id]);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = done ? `Reviewed` : `Mark Reviewed`;
+        }
+      });
+
+      if (!listEl) return;
+      listEl.innerHTML = CHECKLIST_DEF.map(function(sec) {
+        const done = Boolean(appState.sectionsReviewed[sec.id]);
+        return `
+          <div class="checklist-row">
+            <span style="font-weight: 500;">${sec.label}</span>
+            <button type="button" class="btn ${done ? `btn-positive` : `btn-secondary`}" style="min-height: 36px; padding: 0.25rem 0.75rem; font-size: 0.8rem;" onclick="toggleSectionMastered('${sec.id}')">
+              ${done ? `Completed` : `Mark Complete`}
+            </button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function updateGlobalMastery() {
+      const totalSections = CHECKLIST_DEF.length;
+      const doneSections = CHECKLIST_DEF.filter(function(s) { return Boolean(appState.sectionsReviewed[s.id]); }).length;
+      const masteredCards = appState.masteredCards.length;
+      let correctQuiz = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quizAnswers[i] === q.answer) correctQuiz++;
+      });
+
+      const pct = Math.round(
+        ((doneSections / totalSections) * 0.35 +
+         (masteredCards / FLASHCARDS.length) * 0.30 +
+         (correctQuiz / QUIZ_QUESTIONS.length) * 0.35) * 100
+      );
+
+      const fill = document.getElementById(`global-meter-fill`);
+      const label = document.getElementById(`global-meter-label`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (label) label.textContent = `${pct}%`;
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Progress`;
+
+      appState.masteredCards = [];
+      appState.quizAnswers = {};
+      appState.sectionsReviewed = {};
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+
+      renderFlashcard();
+      renderQuiz();
+      renderChecklistAndButtons();
+      updateGlobalMastery();
+      saveState();
+    }
+
+    function exportStudyNotes() {
+      const lines = [
+        `CHAPTER 2 STUDY SUMMARY: RULERSHIP AND PRINCESHIP AMONG THE ARABS`,
+        `====================================================================`,
+        ``,
+        `1. TWO KINDS OF RULERS AT THE DAWN OF ISLAM`,
+        `- Crowned Kings (not independent): Yemen, Al-Hirah (Heerah), Ghassan.`,
+        `- Uncrowned Tribal Chiefs (mostly independent): held royal privileges in war & peace.`,
+        ``,
+        `2. YEMEN (SHEBA & HIMYAR)`,
+        `- Before 650 B.C.: Makrib Sheba at Sarwah (Khriba); began Ma’rib Dam.`,
+        `- 650–115 B.C.: Kings of Sheba at Ma’rib (60 miles east of San‘a).`,
+        `- 115 B.C.–300 A.D.: Himyar at Redan (Zifar); trade fell due to Nabateans, Roman naval dominance, inter-tribal war.`,
+        `- 300–638 A.D.: Abyssinian occupation (340–378), Great Flood (450/451), Dhu Nawas at Najran (523), 2nd Abyssinian conquest (525, Eriat -> Abraha), Dhu Yazin + Persian rule until Badhan embraced Islam (638 A.D.).`,
+        ``,
+        `3. AL-HIRAH & GEOGRAPHICAL SYRIA`,
+        `- Al-Hirah: Ardashir (226 A.D.) -> Juzaima -> Lakhmids (‘Amr bin ‘Adi, c. 268). Mazdak crisis under Qabaz; Battle of Dhee Qar (Shaiban under Hani bin Mas‘ud routed Persia); Khalid bin Al-Waleed arrived 632 A.D.`,
+        `- Syria: Quda‘a (Ad-Duja‘ima, Zyiad bin Al-Habula) -> Ghassanids at Dumat Al-Jandal -> Battle of Yarmuk (13 A.H.); Jabala bin Al-Aihum embraced Islam under ‘Umar.`,
+        ``,
+        `4. HIJAZ & QURAISH GOVERNANCE`,
+        `- Ishmael -> Jurhum (~20 centuries; buried Zamzam items) -> Khuza‘a (300 yrs; Mudar kept 3 privileges) -> Qusai bin Kilab (440 A.D., An-Nadwa House + 5 privileges).`,
+        `- Treaty split: ‘Abd Manaf (Feeding/Watering -> Hashim -> ‘Abbas) vs. ‘Abd Ad-Dar (An-Nadwa, Flag, Doorkeeping).`,
+        `- 7 Offices: Jumah (idol lots), Sahm (disputes/sacrifices), Asad (consultation), Tayim (blood-money), Omaiyah (banner), Makhzum (military), ‘Adi (foreign mediators).`,
+        ``,
+        `5. FLASHCARD KEY POINTS`
+      ];
+
+      FLASHCARDS.forEach(function(fc, idx) {
+        const mark = appState.masteredCards.indexOf(idx) !== -1 ? `[MASTERED]` : `[REVIEW]`;
+        lines.push(`${mark} ${fc.front} -> ${fc.back}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter2-arab-rulership-notes.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `chapter2-arab-rulership-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Continue cleanly with default state
+        }
+      }
+
+      // Sync UI controls from restored state
+      const fcFilterEl = document.getElementById(`flashcard-filter`);
+      if (fcFilterEl) fcFilterEl.value = appState.flashcardFilter;
+
+      const spoilsTotalEl = document.getElementById(`spoils-total-range`);
+      const spoilsTotalVal = document.getElementById(`spoils-total-val`);
+      if (spoilsTotalEl) spoilsTotalEl.value = appState.spoilsTotal;
+      if (spoilsTotalVal) spoilsTotalVal.textContent = String(appState.spoilsTotal);
+
+      const spoilsBonusEl = document.getElementById(`spoils-bonus-range`);
+      const spoilsBonusVal = document.getElementById(`spoils-bonus-val`);
+      if (spoilsBonusEl) spoilsBonusEl.value = appState.spoilsBonusPct;
+      if (spoilsBonusVal) spoilsBonusVal.textContent = `${appState.spoilsBonusPct}%`;
+
+      setMapEra(appState.mapEra);
+      initMap();
+      selectYemenEra(appState.selectedYemenEra);
+      setBufferView(appState.bufferView);
+      renderMinistries();
+      renderSpoilsChart();
+      renderFlashcard();
+      renderQuiz();
+      renderChecklistAndButtons();
+      updateGlobalMastery();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

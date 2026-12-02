@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="broadsheet">
+<title>Chapter 36: Missions and Platoons — Consolidating Arabia (9 A.H.)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/leaflet.min.css">
+<script src="/vendor/lucide.min.js"></script>
+<script src="/vendor/leaflet.min.js"></script>
+<script src="/vendor/topojson-client.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Broadsheet tokens */
+  --background: #f7f3eb;
+  --surface-container-low: #efe8da;
+  --surface-container: #e6ddcc;
+  --surface-container-high: #ddd2be;
+
+  --on-surface: #1a1817;
+  --on-surface-variant: #4d4845;
+
+  --outline: #33302e;
+  --outline-variant: #cdc3b2;
+
+  --primary: #990f3d;
+  --primary-hover: #780b2f;
+  --on-primary: #ffffff;
+  --primary-container: #f4dce2;
+  --on-primary-container: #6b0a2a;
+  --secondary: #0d7680;
+  --tertiary: #0f5499;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #990f3d;
+  --data-2: #0d7680;
+  --data-3: #0f5499;
+  --data-4: #9a6312;
+  --data-context: #bfb5a4;
+
+  --font-headline: 'Bitter', serif;
+  --font-body: 'Source Serif 4', serif;
+  --font-label: 'Source Sans 3', sans-serif;
+
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  --rule-masthead: 3px double var(--on-surface);
+  --rule-ink: 1px solid var(--on-surface);
+  --rule-section: 2px solid var(--outline);
+  --rule-column: 1px solid var(--outline-variant);
+
+  /* 2. Map & semantic tokens */
+  --positive: #1b6540;
+  --positive-container: #e1ede6;
+  --on-positive-container: #134a2e;
+  --warning: #8a560b;
+  --focus: #990f3d;
+
+  --map-sea: #e5dfd2;
+  --map-land: #f4eee2;
+  --map-border: #bfb5a4;
+
+  /* 3. Narrative type scale */
+  --display-size:  clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+  --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+  --subhead-size:  clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+  --body-size:     clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+  --label-size:    clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+  /* 4. Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* 5. Motion */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1140px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus & interactive accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button, input, select {
+  font-family: inherit;
+  border-radius: var(--rounded);
+}
+
+/* Typography */
+h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin: var(--space-xs) 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+.prose-wide p {
+  max-width: 68ch;
+}
+
+/* Masthead (Treatment 1) */
+.masthead-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  border-bottom: var(--rule-masthead);
+  padding-bottom: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+}
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.masthead-link {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.masthead-link:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.masthead {
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-lg);
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+  line-height: 1.48;
+  color: var(--on-surface-variant);
+  max-width: 58ch;
+  margin-bottom: var(--space-lg);
+}
+
+/* Column hairlines (Treatment 3) */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-column);
+  padding-top: var(--space-md);
+}
+.columns > * {
+  border-left: var(--rule-column);
+  padding: var(--space-xs) var(--space-lg);
+  background: transparent;
+}
+.columns > :first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.columns-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.figure-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.figure-val-sm {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  background: transparent;
+  padding: 0;
+  display: inline-block;
+}
+.tag-claret {
+  color: var(--primary);
+}
+
+/* Section openings (Treatment 4) */
+.section-open {
+  border-top: var(--rule-section);
+  padding-top: var(--space-md);
+}
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.section-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+/* Progress strip */
+.study-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--surface-container-low);
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+}
+.study-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+.study-metric-num {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.btn:active:not(:disabled) {
+  background-color: var(--surface-container);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-active {
+  background-color: var(--on-surface);
+  border-color: var(--on-surface);
+  color: var(--background);
+}
+.btn-active:hover:not(:disabled) {
+  background-color: var(--outline);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+
+/* Atlas Map Section */
+.atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.map-frame {
+  border: var(--rule-ink);
+  background-color: var(--map-sea);
+  position: relative;
+}
+#arabia-map {
+  width: 100%;
+  height: 470px;
+  min-height: 470px;
+  background-color: var(--map-sea);
+}
+.leaflet-container {
+  background-color: var(--map-sea) !important;
+  font-family: var(--font-label) !important;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-ink);
+  background-color: var(--background);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border: 1px solid var(--on-surface);
+}
+.swatch-hub { background-color: var(--tertiary); }
+.swatch-emissary { background-color: var(--secondary); }
+.swatch-platoon { background-color: var(--primary); }
+.swatch-horizon { background-color: var(--data-4); }
+
+.inspector-panel {
+  background-color: var(--surface-container-low);
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-md);
+}
+.inspector-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+.inspector-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  padding-block: var(--space-sm);
+  margin-block: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+}
+.inspector-meta dt {
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.inspector-meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.quick-select-wrap {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.input-field, .select-field {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: 1px solid var(--outline);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+}
+.select-field {
+  padding-right: var(--space-xl);
+}
+.input-field:focus, .select-field:focus {
+  border-color: var(--primary);
+}
+
+/* Filter bar + Search */
+.filter-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Broadsheet Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.broadsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.broadsheet-table thead th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-sm) var(--space-sm);
+  vertical-align: bottom;
+}
+.broadsheet-table tbody td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--rule-column);
+  vertical-align: top;
+}
+.broadsheet-table tbody tr:last-child td {
+  border-bottom: var(--rule-ink);
+}
+.broadsheet-table tbody tr.is-reviewed td {
+  background-color: var(--primary-container);
+}
+.num-col {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  width: 2.5rem;
+}
+.check-btn {
+  min-height: 44px;
+  min-width: 108px;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+.check-btn[aria-pressed="true"] {
+  background-color: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-positive-container);
+}
+
+/* Aside Callout */
+.editorial-aside {
+  background-color: var(--surface-container-low);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+}
+.editorial-aside-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+
+/* Platoons Case Explorer */
+.case-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  margin-bottom: var(--space-lg);
+}
+.case-tab {
+  min-height: 54px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  color: var(--on-surface);
+  border: 0;
+  border-left: var(--rule-column);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.case-tab:first-child { border-left: 0; }
+.case-tab:hover { background-color: var(--surface-container-low); }
+.case-tab.is-active {
+  background-color: var(--on-surface);
+  color: var(--background);
+}
+.case-tab-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+.case-tab.is-active .case-tab-num {
+  color: var(--primary-container);
+}
+.case-tab-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.case-dossier-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.case-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+.case-facts-panel {
+  border-left: var(--rule-column);
+  padding-left: var(--space-lg);
+}
+.fact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-list li {
+  padding-block: var(--space-sm);
+  border-bottom: var(--rule-column);
+  font-size: 0.96rem;
+}
+.fact-list li:last-child {
+  border-bottom: 0;
+}
+.fact-key {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pull-quote {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--on-surface);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-md);
+  margin-block: var(--space-lg);
+}
+.pull-quote cite {
+  display: block;
+  margin-top: var(--space-xs);
+  font-style: normal;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+/* 'Adi bin Hatim Section */
+.diplomatic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-ink);
+}
+.stage-btn {
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule-column);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.stage-btn:hover { background-color: var(--surface-container-low); }
+.stage-btn.is-active {
+  background-color: var(--surface-container);
+  border-left: 3px solid var(--primary);
+}
+.stage-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+.stage-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.prophecy-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  margin-top: var(--space-lg);
+}
+.prophecy-col {
+  border-left: var(--rule-column);
+  padding: var(--space-md) var(--space-lg);
+}
+.prophecy-col:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.prophecy-status {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: var(--space-sm);
+  color: var(--secondary);
+}
+.prophecy-status-pending {
+  color: var(--on-surface-variant);
+}
+
+/* Quiz Section */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.quiz-question-box {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-md);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.quiz-option {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  background-color: var(--background);
+  border: 1px solid var(--outline);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-option:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+}
+.quiz-option.is-correct {
+  background-color: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-positive-container);
+}
+.quiz-option.is-wrong {
+  background-color: var(--primary-container);
+  border-color: var(--error);
+  color: var(--on-primary-container);
+}
+.option-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  min-width: 1.5rem;
+  padding-top: 2px;
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--surface-container-low);
+  border-left: 3px solid var(--outline);
+  font-size: 0.96rem;
+}
+.quiz-feedback.is-correct {
+  border-left-color: var(--positive);
+}
+.quiz-feedback.is-wrong {
+  border-left-color: var(--error);
+}
+.quiz-summary-panel {
+  background-color: var(--surface-container-low);
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-md);
+}
+.quiz-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-md);
+}
+.quiz-dot {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+}
+.quiz-dot.is-current {
+  background-color: var(--on-surface);
+  color: var(--background);
+}
+.quiz-dot.is-correct {
+  background-color: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-positive-container);
+}
+.quiz-dot.is-wrong {
+  background-color: var(--primary-container);
+  border-color: var(--error);
+  color: var(--on-primary-container);
+}
+
+.inline-status-msg {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: var(--space-sm);
+  min-height: 1.2em;
+}
+
+/* Footer */
+.sources-footer {
+  border-top: var(--rule-masthead);
+  padding-block: var(--space-lg);
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive rules */
+@media (max-width: 900px) {
+  .atlas-layout,
+  .case-body-grid,
+  .diplomatic-grid,
+  .quiz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-facts-panel {
+    border-left: 0;
+    padding-left: 0;
+    border-top: var(--rule-column);
+    padding-top: var(--space-md);
+  }
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-md);
+  }
+  .columns > :nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .case-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-tab {
+    border-bottom: var(--rule-column);
+  }
+  .prophecy-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prophecy-col {
+    border-left: 0;
+    border-top: var(--rule-column);
+    padding-inline: 0;
+  }
+  .prophecy-col:first-child {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .columns > * {
+    border-left: 0;
+    padding-left: 0;
+    border-top: var(--rule-column);
+    padding-block: var(--space-sm);
+  }
+  .columns > :first-child {
+    border-top: 0;
+  }
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .case-tabs {
+    grid-template-columns: 1fr;
+  }
+  #arabia-map {
+    height: 360px;
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:  0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior:     auto !important;
+  }
+}
+</style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 36: Missions &amp; Platoons After Hunain (Muharram–Rabi‘ II · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/36.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 36: Missions &amp; Platoons After Hunain | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 36: Missions &amp; Platoons After Hunain (Muharram–Rabi‘ II · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/36.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 36 — Missions & Platoons After Hunain","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 36: Missions & Platoons After Hunain (Muharram–Rabi‘ II · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/36.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-36';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-36.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 36)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="35.html" title="Previous Chapter">&#8592; Ch. 35</a>
+    <a class="mi-sb-btn" href="37.html" title="Next Chapter">Ch. 37 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+<div class="page-grid">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-line">
+      <span>Chapter 36 · Muharram – Rabi‘ Al-Akhir 9 A.H.</span>
+      <nav class="masthead-nav" aria-label="Chapter sections">
+        <a class="masthead-link" href="#atlas">Peninsula Atlas</a>
+        <a class="masthead-link" href="#emissaries">16 Emissaries</a>
+        <a class="masthead-link" href="#platoons">5 Platoons</a>
+        <a class="masthead-link" href="#adi-narrative">‘Adi bin Hatim</a>
+        <a class="masthead-link" href="#mastery-check">Mastery Check</a>
+      </nav>
+    </div>
+
+    <div style="padding-top: var(--space-lg);">
+      <h1>Missions and Platoons: Consolidating Arabia After Hunain and At-Ta'if</h1>
+      <p class="standfirst">
+        Upon returning to Madinah in the final days of 8 A.H., the Messenger of Allâh (pbuh) shifted from major campaigns to peninsula-wide administration—pairing sixteen fiscal and preaching emissaries with five swift platoons that secured Zakat, Jizya, coastal shipping, and tribal borders.
+      </p>
+    </div>
+
+    <div class="columns" aria-label="Chapter key figures">
+      <div>
+        <div class="figure-label">Tribal Emissaries</div>
+        <div class="figure-val">16</div>
+        <span class="tag">Believed Ones · Zakat &amp; Da‘wah</span>
+      </div>
+      <div>
+        <div class="figure-label">Security Expeditions</div>
+        <div class="figure-val">5</div>
+        <span class="tag tag-claret">Muharram – Rabi‘ Al-Akhir 9 A.H.</span>
+      </div>
+      <div>
+        <div class="figure-label">Bani Tamim Resolution</div>
+        <div class="figure-val">62</div>
+        <span class="tag">Captives Restored After Islamization</span>
+      </div>
+      <div>
+        <div class="figure-label">Red Sea Patrol</div>
+        <div class="figure-val">300</div>
+        <span class="tag tag-claret">Men Under ‘Alqamah Off Jeddah</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PERSISTENT STUDY STATUS BAR -->
+  <div class="study-status-bar" aria-label="Interactive study progress">
+    <div class="study-metrics">
+      <span>Emissaries Reviewed: <span class="study-metric-num" id="stat-emissaries">0 / 16</span></span>
+      <span>Platoons Studied: <span class="study-metric-num" id="stat-platoons">0 / 5</span></span>
+      <span>Quiz Score: <span class="study-metric-num" id="stat-quiz">0 / 7</span></span>
+    </div>
+    <div class="filter-group">
+      <button type="button" class="btn btn-sm" onclick="exportStudySummary()">
+        <i data-lucide="download" aria-hidden="true" style="width:15px;height:15px;"></i>
+        Export Notes
+      </button>
+      <button type="button" class="btn btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+        Reset Progress
+      </button>
+    </div>
+  </div>
+  <div class="inline-status-msg" id="global-status-msg" role="status" aria-live="polite"></div>
+
+  <!-- SECTION I: STRATEGIC GEOGRAPHY & INTERACTIVE MAP -->
+  <section id="atlas" class="section-open reveal">
+    <div class="section-header-row">
+      <span class="section-label">Section I · Strategic Geography</span>
+      <span class="tag">Interactive Peninsula Atlas</span>
+    </div>
+    <h2>Two parallel instruments anchored Madinah's authority from the Red Sea to Al-Bahrain</h2>
+    <div class="prose-wide">
+      <p>
+        Following the victories at Makkah, Hunain, and At-Ta'if, people began embracing Islam in large hosts—yet pockets of resistance remained. Those whose hearts were still bound by prejudice and pride against the new order were systematically checked through a dual policy initiated as soon as the crescent of Muharram 9 A.H. appeared: appointed collectors and callers (the sixteen "believed ones") integrated compliant tribes, while mobile platoons deterred tribute boycotts, idolatrous rallying points, and coastal piracy.
+      </p>
+    </div>
+
+    <div class="control-row" role="group" aria-label="Filter map dispatches">
+      <button type="button" class="btn btn-active" id="map-filter-all" onclick="setMapFilter('all')">All Dispatches (21)</button>
+      <button type="button" class="btn" id="map-filter-emissary" onclick="setMapFilter('emissary')">16 Emissaries (Zakat &amp; Da‘wah)</button>
+      <button type="button" class="btn" id="map-filter-platoon" onclick="setMapFilter('platoon')">5 Platoons (Pacification)</button>
+      <button type="button" class="btn" id="map-filter-horizon" onclick="setMapFilter('horizon')">Prophetic Horizon</button>
+    </div>
+
+    <div class="atlas-layout">
+      <div>
+        <div class="map-frame">
+          <div id="arabia-map" role="region" aria-label="Interactive map of Arabian Peninsula missions and platoons"></div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-hub"></span> Madinah (Hub)</span>
+            <span class="legend-item"><span class="legend-swatch swatch-emissary"></span> Emissary Assignment</span>
+            <span class="legend-item"><span class="legend-swatch swatch-platoon"></span> Platoon Expedition</span>
+            <span class="legend-item"><span class="legend-swatch swatch-horizon"></span> Ash-Sham &amp; Al-Hirah</span>
+          </div>
+        </div>
+        <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Vector coastlines: Natural Earth (public domain). Tribal territories shown at approximate historical regions; dashed lines indicate dispatch trajectories from Madinah.
+        </p>
+      </div>
+
+      <aside class="inspector-panel" aria-live="polite">
+        <div class="inspector-kicker" id="inspector-kicker">Dispatch Inspector</div>
+        <h3 id="inspector-title">Madinah — Administrative Center</h3>
+        <dl class="inspector-meta">
+          <div>
+            <dt>Type</dt>
+            <dd id="inspector-type">Capital Hub</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd id="inspector-date">Late 8 A.H. – 9 A.H.</dd>
+          </div>
+          <div>
+            <dt>Commander / Agent</dt>
+            <dd id="inspector-agent">Messenger of Allâh (pbuh)</dd>
+          </div>
+          <div>
+            <dt>Mandate</dt>
+            <dd id="inspector-mandate">Receiving delegates &amp; dispatching missions</dd>
+          </div>
+        </dl>
+        <p id="inspector-summary" style="font-size: 0.96rem; margin-bottom: var(--space-sm);">
+          Select any marker on the map—or choose a mission from the directory below—to examine its tribe, operational force, and historical outcome.
+        </p>
+
+        <div class="quick-select-wrap">
+          <label class="field-label" for="map-quick-select">Jump directly to a location or mission</label>
+          <select id="map-quick-select" class="select-field" onchange="selectMapPointById(this.value)">
+            <option value="madinah">Madinah (Administrative Hub)</option>
+          </select>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION II: THE SIXTEEN BELIEVED ONES -->
+  <section id="emissaries" class="section-open reveal">
+    <div class="section-header-row">
+      <span class="section-label">Section II · Fiscal &amp; Preaching Administration</span>
+      <span class="tag">Muharram 9 A.H. Dispatch</span>
+    </div>
+    <h2>Sixteen appointed emissaries carried Zakat collection and Islamic teaching across Arabia</h2>
+    <div class="prose-wide">
+      <p>
+        With the turn of Muharram in the ninth year of Al-Hijra, the Prophet (pbuh) commissioned sixteen trusted companions—referred to in the chronicle as "the believed ones"—to administer charity (<em>Sadaqa</em>/<em>Zakat</em>), tribute (<em>Jizya</em>), and religious instruction among the tribes. While several appointments were issued earlier (some as early as Muharram 7 A.H.) and others followed until each tribe entered Islam completely, the coordinated 9 A.H. roster demonstrates how rapidly the Call expanded after the Treaty of Al-Hudaibiyah and the Conquest of Makkah.
+      </p>
+    </div>
+
+    <div class="filter-toolbar">
+      <div>
+        <label class="field-label" for="emissary-search">Filter emissaries by name, tribe, or region</label>
+        <input type="text" id="emissary-search" class="input-field" placeholder="Type e.g. Tamim, Najran, ‘Ali, Bahrain…" oninput="renderEmissariesTable()">
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter emissaries by geographic zone">
+        <button type="button" class="btn btn-active" id="zone-all" onclick="setEmissaryZone('all')">All (16)</button>
+        <button type="button" class="btn" id="zone-hijaz" onclick="setEmissaryZone('hijaz')">Hijaz &amp; North</button>
+        <button type="button" class="btn" id="zone-najd" onclick="setEmissaryZone('najd')">Najd &amp; East</button>
+        <button type="button" class="btn" id="zone-south" onclick="setEmissaryZone('south')">Yemen &amp; South</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="broadsheet-table">
+        <thead>
+          <tr>
+            <th scope="col" class="num-col">#</th>
+            <th scope="col">Appointed Agent</th>
+            <th scope="col">Tribe or Territory</th>
+            <th scope="col">Zone</th>
+            <th scope="col">Specific Mandate / Source Note</th>
+            <th scope="col">Study Status</th>
+          </tr>
+        </thead>
+        <tbody id="emissaries-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="editorial-aside">
+      <div class="editorial-aside-title">Chronicle Cross-Reference: Former Adversaries Turned Envoys</div>
+      <p style="margin-bottom: 0; font-size: 0.96rem;">
+        Two figures in this roster—<strong>‘Adi bin Hatim</strong> (#11, appointed to Tai’ and Bani Asad) and <strong>Az-Zabraqan bin Badr</strong> (#13, appointed to a portion of Bani Sa‘d)—appear later in Chapter 36 as leaders encountered during the platoons. Their inclusion reflects how swiftly tribal chiefs who initially resisted or debated in Madinah became trusted administrators once they embraced Islam. Note also that <strong>Al-Muhajir bin Abi Omaiyah</strong> (#9) faced opposition in Sana‘a’ from Al-Aswad Al-‘Ansi, while <strong>‘Ali bin Abi Talib</strong> (#16) was explicitly tasked with collecting <em>Sadaqa</em> and <em>Jizya</em> in Najran.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION III: THE FIVE PLATOONS -->
+  <section id="platoons" class="section-open reveal">
+    <div class="section-header-row">
+      <span class="section-label">Section III · Security &amp; Border Pacification</span>
+      <span class="tag tag-claret">Five Case Files · 9 A.H.</span>
+    </div>
+    <h2>Five targeted platoons enforced tribute, dismantled idolatry, and cleared the Jeddah sea lanes</h2>
+    <div class="prose-wide">
+      <p>
+        Appointing preachers and collectors could not maintain order alone where armed factions defied fiscal authority or preyed on trade. Between Muharram and Rabi‘ Al-Akhir 9 A.H., five specialized platoons—ranging from 20 camel-sharing raiders to a 300-man coastal expedition—established security across the peninsula. Step through each dossier below.
+      </p>
+    </div>
+
+    <div class="case-tabs" role="tablist" aria-label="Platoon case files">
+      <button type="button" class="case-tab is-active" role="tab" aria-selected="true" id="tab-platoon-0" onclick="selectPlatoon(0)">
+        <span class="case-tab-num">01 · Muharram</span>
+        <span class="case-tab-name">Bani Tamim</span>
+      </button>
+      <button type="button" class="case-tab" role="tab" aria-selected="false" id="tab-platoon-1" onclick="selectPlatoon(1)">
+        <span class="case-tab-num">02 · Safar</span>
+        <span class="case-tab-name">Khath‘am (Tabalah)</span>
+      </button>
+      <button type="button" class="case-tab" role="tab" aria-selected="false" id="tab-platoon-2" onclick="selectPlatoon(2)">
+        <span class="case-tab-num">03 · Rabi‘ I</span>
+        <span class="case-tab-name">Bani Kilab</span>
+      </button>
+      <button type="button" class="case-tab" role="tab" aria-selected="false" id="tab-platoon-3" onclick="selectPlatoon(3)">
+        <span class="case-tab-num">04 · Rabi‘ II</span>
+        <span class="case-tab-name">Jeddah Shores</span>
+      </button>
+      <button type="button" class="case-tab" role="tab" aria-selected="false" id="tab-platoon-4" onclick="selectPlatoon(4)">
+        <span class="case-tab-num">05 · Rabi‘ I</span>
+        <span class="case-tab-name">Tai’ &amp; Al-Qullus</span>
+      </button>
+    </div>
+
+    <article id="platoon-dossier" aria-live="polite">
+      <div class="case-dossier-head">
+        <div>
+          <span class="tag tag-claret" id="platoon-kicker">Platoon 01 · Al-Muharram 9 A.H.</span>
+          <h3 id="platoon-title" style="font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); margin-top: var(--space-xs);">
+            ‘Uyaina bin Hisn Al-Fazari's Expedition to Bani Tamim
+          </h3>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="btn btn-sm" id="platoon-prev-btn" onclick="stepPlatoon(-1)">Previous</button>
+          <button type="button" class="btn btn-sm" id="platoon-next-btn" onclick="stepPlatoon(1)">Next</button>
+          <button type="button" class="check-btn" id="platoon-studied-btn" aria-pressed="false" onclick="toggleCurrentPlatoonStudied()">Mark Studied</button>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div>
+          <div class="figure-label">Commander</div>
+          <div class="figure-val-sm" id="platoon-commander">—</div>
+        </div>
+        <div>
+          <div class="figure-label">Date (9 A.H.)</div>
+          <div class="figure-val-sm" id="platoon-date">—</div>
+        </div>
+        <div>
+          <div class="figure-label">Force Composition</div>
+          <div class="figure-val-sm" id="platoon-force">—</div>
+        </div>
+        <div>
+          <div class="figure-label">Target &amp; Location</div>
+          <div class="figure-val-sm" id="platoon-target">—</div>
+        </div>
+      </div>
+
+      <div class="case-body-grid">
+        <div id="platoon-narrative" class="prose-wide"></div>
+        <aside class="case-facts-panel">
+          <h4 style="font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 var(--space-sm) 0;">
+            Operational Breakdown
+          </h4>
+          <ul class="fact-list" id="platoon-facts"></ul>
+        </aside>
+      </div>
+    </article>
+
+    <div style="margin-top: var(--space-xl);">
+      <h3>Side-by-Side Comparison of the Five Platoons</h3>
+      <div class="table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th scope="col" class="num-col">#</th>
+              <th scope="col">Commander</th>
+              <th scope="col">Month (9 A.H.)</th>
+              <th scope="col">Force</th>
+              <th scope="col">Trigger / Objective</th>
+              <th scope="col">Resolution</th>
+            </tr>
+          </thead>
+          <tbody id="platoons-comparison-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION IV: 'ADI BIN HATIM & THE THREE PROPHECIES -->
+  <section id="adi-narrative" class="section-open reveal">
+    <div class="section-header-row">
+      <span class="section-label">Section IV · Diplomacy &amp; Prophetic Foresight</span>
+      <span class="tag">From Flight in Ash-Sham to Madinah</span>
+    </div>
+    <h2>Mercy to ‘Adi bin Hatim's sister dissolved hostility and heralded an era of peninsula-wide safety</h2>
+    <div class="prose-wide">
+      <p>
+        The fifth platoon's demolition of the idol Al-Qullus at Mahallat Hatim set in motion one of the chapter's defining personal conversions. While ‘Ali bin Abi Talib's detachment brought captives and spoils—including three swords and three armours found in Al-Qullus's safe, and carefully respecting the Hatim household's honor during distribution—chief ‘Adi bin Hatim fled to Ash-Sham. What followed in Madinah demonstrated how clemency and moral insight achieved what pursuit could not.
+      </p>
+    </div>
+
+    <div class="diplomatic-grid">
+      <div>
+        <h3>Step Through the Four-Stage Reconciliation</h3>
+        <div class="stage-list" role="tablist" aria-label="Stages of Adi bin Hatim reconciliation">
+          <button type="button" class="stage-btn is-active" role="tab" aria-selected="true" id="stage-btn-0" onclick="selectAdiStage(0)">
+            <span class="stage-num">Stage 01</span>
+            <span class="stage-title">Flight to Ash-Sham &amp; Three Days of Petition</span>
+          </button>
+          <button type="button" class="stage-btn" role="tab" aria-selected="false" id="stage-btn-1" onclick="selectAdiStage(1)">
+            <span class="stage-num">Stage 02</span>
+            <span class="stage-title">A Sister's Counsel &amp; Unprotected Return</span>
+          </button>
+          <button type="button" class="stage-btn" role="tab" aria-selected="false" id="stage-btn-2" onclick="selectAdiStage(2)">
+            <span class="stage-num">Stage 03</span>
+            <span class="stage-title">Dialogue on Tawhid &amp; the Quarter-Share (Mirba‘)</span>
+          </button>
+          <button type="button" class="stage-btn" role="tab" aria-selected="false" id="stage-btn-3" onclick="selectAdiStage(3)">
+            <span class="stage-num">Stage 04</span>
+            <span class="stage-title">Joyous Embrace &amp; Witnessing Arabia's Peace</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="inspector-panel" id="adi-stage-panel" aria-live="polite">
+        <div class="inspector-kicker" id="adi-stage-kicker">Stage 01 · Captivity &amp; Release</div>
+        <h3 id="adi-stage-title">Three days of dignity in Madinah</h3>
+        <div id="adi-stage-body" style="font-size: 0.98rem;"></div>
+      </div>
+    </div>
+
+    <blockquote class="pull-quote">
+      "Are you not cast in disbelief because you appropriate to yourself the fourth of your people's gains?" "Yes," said ‘Adi. "It is unlawful in your religion to do such a thing."
+      <cite>Recorded in Ibn Ishaq &amp; Musnad Imam Ahmad — the moment ‘Adi recognized Prophetic knowledge of what was hidden</cite>
+    </blockquote>
+
+    <h3>The Three Prophecies Spoken to ‘Adi bin Hatim</h3>
+    <p>
+      While ‘Adi sat with the Prophet (pbuh), one man entered complaining of poverty and another complained of highway robbery. In response, the Prophet foretold three signs of the peace and prosperity that stabilization would bring—two of which ‘Adi lived to verify with his own eyes.
+    </p>
+
+    <div class="prophecy-strip">
+      <div class="prophecy-col">
+        <div class="figure-label">Prophecy I · Road Security</div>
+        <h3>Safe Journey from Al-Hirah</h3>
+        <p style="font-size: 0.96rem;">
+          A woman riding a camel would travel alone from Al-Hirah until she circumambulated the Ka‘bah, fearing none but Allâh.
+        </p>
+        <div class="prophecy-status">Eyewitnessed by ‘Adi: Fulfilled</div>
+      </div>
+      <div class="prophecy-col">
+        <div class="figure-label">Prophecy II · Geopolitical Shift</div>
+        <h3>Treasures of Kisra bin Hurmuz</h3>
+        <p style="font-size: 0.96rem;">
+          If ‘Adi lived long enough, he would take part in opening the royal treasuries of Kisra (the Persian emperor).
+        </p>
+        <div class="prophecy-status">Eyewitnessed by ‘Adi: Fulfilled</div>
+      </div>
+      <div class="prophecy-col">
+        <div class="figure-label">Prophecy III · Economic Abundance</div>
+        <h3>Unaccepted Gold &amp; Silver</h3>
+        <p style="font-size: 0.96rem;">
+          A man would offer a handful of gold or silver to others in charity, yet find no one willing to accept it.
+        </p>
+        <div class="prophecy-status prophecy-status-pending">Awaited by ‘Adi: Foretold Completion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION V: INTERACTIVE MASTERY CHECK -->
+  <section id="mastery-check" class="section-open reveal">
+    <div class="section-header-row">
+      <span class="section-label">Section V · Mastery Assessment</span>
+      <span class="tag tag-claret">7 Source-Grounded Questions</span>
+    </div>
+    <h2>Test your command of Chapter 36's emissaries, platoons, and historical turning points</h2>
+
+    <div class="quiz-grid">
+      <div class="quiz-question-box">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <span class="section-label" id="quiz-q-label">Question 1 of 7</span>
+          <span class="tag" id="quiz-q-topic">Chronology &amp; Scope</span>
+        </div>
+        <h3 id="quiz-q-text" style="margin-top: var(--space-sm); font-size: 1.3rem; line-height: 1.3;"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+        <div class="control-row" style="margin-top: var(--space-md); margin-bottom: 0;">
+          <button type="button" class="btn" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous Question</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+        </div>
+      </div>
+
+      <aside class="quiz-summary-panel">
+        <div class="inspector-kicker">Scorecard &amp; Navigation</div>
+        <div class="figure-val" id="quiz-score-big">0 / 7</div>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);" id="quiz-status-caption">
+          Select an answer to check your understanding. Progress saves automatically in your notebook session.
+        </p>
+        <div class="quiz-dots" id="quiz-dots" aria-label="Jump to question"></div>
+        <div style="border-top: var(--rule-column); padding-top: var(--space-sm); font-size: 0.9rem; color: var(--on-surface-variant);">
+          Complete all 7 questions and review the 16 emissaries and 5 platoons above, then export your study summary for review.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="sources-footer">
+    <strong>Source &amp; Historical Attribution:</strong> Built from <em>Chapter 36: Missions and Platoons</em>, incorporating the classical narrations cited therein from <em>Sahih Al-Bukhari</em>, <em>Fath Al-Bari</em>, <em>Za'd Al-Ma'ad</em>, <em>Ibn Hisham</em>, <em>Musnad Imam Ahmad</em>, and <em>Mishkat Al-Masabih</em>. Interactive vector map boundaries from Natural Earth (public domain).
+  
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2036%3A%20Missions%20%26%20Platoons%20After%20Hunain">Report a Seerah or citation typo</a></div>
+</footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA MODELS (Backtick literals throughout) ====================
+
+const EMISSARIES = [
+  { id: 1, agent: `‘Uyaina bin Hisn`, tribe: `Bani Tamim`, zone: `najd`, lat: 25.85, lng: 45.35, note: `Assigned to Bani Tamim; also led the Muharram 9 A.H. platoon of 50 horsemen.` },
+  { id: 2, agent: `Yazeed bin Husain`, tribe: `Aslam and Ghifar`, zone: `hijaz`, lat: 24.05, lng: 38.45, note: `Dispatched to coastal Hijaz tribes northwest of Madinah.` },
+  { id: 3, agent: `‘Abbad bin Bishr Al-Ashhali`, tribe: `Sulaim and Muzainah`, zone: `hijaz`, lat: 23.45, lng: 40.25, note: `Dispatched to tribes inhabiting the Hijaz uplands between Madinah and Makkah.` },
+  { id: 4, agent: `Rafi‘ bin Mukaith`, tribe: `Juhainah`, zone: `hijaz`, lat: 24.65, lng: 38.05, note: `Assigned to Juhainah along the Red Sea littoral and valleys west of Madinah.` },
+  { id: 5, agent: `‘Amr bin Al-‘As`, tribe: `Bani Fazarah`, zone: `hijaz`, lat: 26.15, lng: 39.45, note: `Dispatched to Bani Fazarah in the northern Hijaz corridors.` },
+  { id: 6, agent: `Ad-Dahhak bin Sufyan`, tribe: `Bani Kilab`, zone: `najd`, lat: 24.75, lng: 42.90, note: `Appointed to Bani Kilab; led the Rabi‘ Al-Awwal 9 A.H. mission calling them to Islam.` },
+  { id: 7, agent: `Basheer bin Sufyan`, tribe: `Bani Ka‘b`, zone: `hijaz`, lat: 22.05, lng: 39.30, note: `Dispatched to Bani Ka‘b in the environs north of Makkah.` },
+  { id: 8, agent: `Ibn Al-Lutabiyah Al-Azdi`, tribe: `Bani Dhubyan`, zone: `hijaz`, lat: 25.70, lng: 40.35, note: `Dispatched to Bani Dhubyan in northern Hijaz / Najd borderlands.` },
+  { id: 9, agent: `Al-Muhajir bin Abi Omaiyah`, tribe: `Sana‘a’`, zone: `south`, lat: 15.37, lng: 44.19, note: `Sent to Sana‘a’ in Yemen; Al-Aswad Al-‘Ansi called at him while he was stationed there.` },
+  { id: 10, agent: `Ziyad bin Labid`, tribe: `Hadramout`, zone: `south`, lat: 15.95, lng: 48.80, note: `Appointed agent and collector in the southeastern valley of Hadramout.` },
+  { id: 11, agent: `‘Adi bin Hatim`, tribe: `Tai’ and Bani Asad`, zone: `najd`, lat: 27.45, lng: 41.70, note: `After embracing Islam following ‘Ali's raid on Al-Qullus, entrusted with his own people Tai’ and Bani Asad.` },
+  { id: 12, agent: `Malik bin Nuwairah`, tribe: `Bani Hanzalah`, zone: `najd`, lat: 26.40, lng: 46.20, note: `Appointed over Bani Hanzalah (a major branch of Tamim in Najd).` },
+  { id: 13, agent: `Az-Zabraqan bin Badr`, tribe: `Bani Sa‘d (a portion of them)`, zone: `najd`, lat: 25.30, lng: 46.85, note: `Poet of Bani Tamim who later embraced Islam and was appointed over part of Bani Sa‘d.` },
+  { id: 14, agent: `Qais bin ‘Asim`, tribe: `Bani Sa‘d (a portion of them)`, zone: `najd`, lat: 25.55, lng: 47.45, note: `Appointed alongside Az-Zabraqan over another portion of Bani Sa‘d.` },
+  { id: 15, agent: `Al-‘Alâ’ bin Al-Hadrami`, tribe: `Al-Bahrain`, zone: `najd`, lat: 25.40, lng: 49.60, note: `Appointed to Al-Bahrain along the eastern Arabian Gulf coast.` },
+  { id: 16, agent: `‘Ali bin Abi Talib`, tribe: `Najran`, zone: `south`, lat: 17.49, lng: 44.13, note: `Specifically dispatched to Najran to collect Sadaqa (charity/Zakat) and Jizya (tribute).` }
+];
+
+const PLATOONS = [
+  {
+    id: `platoon-1`,
+    num: `01`,
+    commander: `‘Uyaina bin Hisn Al-Fazari`,
+    date: `Al-Muharram, 9 A.H.`,
+    force: `50 horsemen (none an Emigrant or Helper)`,
+    target: `Bani Tamim (Desert Najd & Madinah)`,
+    lat: 26.05,
+    lng: 44.95,
+    trigger: `Bani Tamim urged other tribes not to pay tribute (Al-Jizya) and stopped them from paying it.`,
+    resolution: `62 captives brought to Madinah; after a public oratorical & poetic contest in the mosque-patio, their leaders embraced Islam and all women and children were returned.`,
+    paragraphs: [
+      `This expedition was triggered by active fiscal defiance: Bani Tamim had urged neighboring tribes not to pay the Jizya tribute and eventually prevented them from paying it. Setting out with fifty horsemen—explicitly noted in the source as including neither Emigrants (Muhajirun) nor Helpers (Ansar)—‘Uyaina bin Hisn marched by night and lay concealed by day until he overtook and attacked them in the desert.`,
+      `Bani Tamim fled, leaving eleven men, twenty-one women, and thirty boys (sixty-two captives in total) whom ‘Uyaina drove back to Madinah and housed at Ramlah bint Al-Harith's residence. Ten tribal leaders soon arrived at the Prophet's door calling out roughly, "O Muhammad come out and face us." After speaking briefly, the Prophet (pbuh) performed the noon prayer and sat in the mosque-patio, where the delegation demanded a contest of tribal boasting and eloquence.`,
+      `Bani Tamim put forward their orator ‘Utarid bin Hajib, answered by the Muslim orator Thabit bin Qais bin Shammas; they then presented their poet Az-Zabraqan bin Badr, answered promptly by Hassan bin Thabit. When the exchange ended, Al-Aqra‘ bin Habis openly conceded: "Their orator is more eloquent than ours, and their poet is more poetically learned than ours. Their voices and sayings excel ours, as well." The delegation announced their embrace of Islam, and the Prophet (pbuh) rewarded them generously and restored their women and children.`
+    ],
+    facts: [
+      { key: `Tactics`, val: `Night marches, daytime concealment, surprise desert attack.` },
+      { key: `Captives Housed`, val: `11 men, 21 women, 30 boys at Ramlah bint Al-Harith's residence.` },
+      { key: `Orators`, val: `‘Utarid bin Hajib (Bani Tamim) vs. Thabit bin Qais bin Shammas (Muslims).` },
+      { key: `Poets`, val: `Az-Zabraqan bin Badr (Bani Tamim) vs. Hassan bin Thabit (Muslims).` },
+      { key: `Outcome`, val: `Al-Aqra‘ bin Habis conceded Muslim superiority; tribe embraced Islam and families were returned.` }
+    ]
+  },
+  {
+    id: `platoon-2`,
+    num: `02`,
+    commander: `Qutbah bin ‘Amir`,
+    date: `Safar, 9 A.H.`,
+    force: `20 men sharing 10 camels alternately`,
+    target: `Khath‘am at Tabalah (near Turbah)`,
+    lat: 20.02,
+    lng: 42.33,
+    trigger: `Pacification raid against hostile Khath‘am elements in southern Hijaz/Asir borderlands.`,
+    resolution: `Fierce battle with heavy casualties on both sides; Muslims returned to Madinah with camels, women, and sheep.`,
+    paragraphs: [
+      `Dispatched in Safar 9 A.H. toward Tabalah—a locality not far from Turbah along the southern approaches—Qutbah bin ‘Amir led an exceptionally lean patrol of twenty men with only ten camels, riding in shifts along the march.`,
+      `Upon reaching Khath‘am, Qutbah launched a raid that turned into fierce hand-to-hand combat. Both parties sustained heavy wounds and fatalities, yet the Muslim detachment prevailed and drove captured camels, women, and sheep back to Madinah.`
+    ],
+    facts: [
+      { key: `Logistics`, val: `2:1 rider-to-camel ratio (20 men alternating on 10 camels).` },
+      { key: `Geography`, val: `Tabalah, near Turbah, south of At-Ta'if.` },
+      { key: `Intensity`, val: `Fierce engagement with significant wounded and killed on both sides.` },
+      { key: `Spoils Driven Back`, val: `Camels, women captives, and flocks of sheep brought to Madinah.` }
+    ]
+  },
+  {
+    id: `platoon-3`,
+    num: `03`,
+    commander: `Ad-Dahhak bin Sufyan Al-Kilabi`,
+    date: `Rabi‘ Al-Awwal, 9 A.H.`,
+    force: `Detachment to Bani Kilab`,
+    target: `Bani Kilab (Central-Western Najd)`,
+    lat: 24.65,
+    lng: 42.85,
+    trigger: `Dispatched specifically to call Bani Kilab to embrace Islam.`,
+    resolution: `Bani Kilab refused and initiated combat, but were defeated with one man killed.`,
+    paragraphs: [
+      `In Rabi‘ Al-Awwal 9 A.H., Ad-Dahhak bin Sufyan Al-Kilabi—himself listed among the sixteen appointed tribal agents—was sent to Bani Kilab with a clear religious mandate: to invite his kin to embrace Islam.`,
+      `Refusing the call, Bani Kilab chose armed confrontation and initiated fighting against the Muslims. The engagement ended swiftly in their defeat, with one man killed on their side.`
+    ],
+    facts: [
+      { key: `Initial Mandate`, val: `Peaceful call (Da‘wah) to embrace Islam.` },
+      { key: `Escalation`, val: `Bani Kilab rejected the invitation and started fighting.` },
+      { key: `Outcome`, val: `Swift Muslim victory; Bani Kilab sustained one fatality.` }
+    ]
+  },
+  {
+    id: `platoon-4`,
+    num: `04`,
+    commander: `‘Alqamah bin Mujazziz Al-Mudlaji`,
+    date: `Rabi‘ Al-Akhir, 9 A.H.`,
+    force: `300 men (amphibious coastal expedition)`,
+    target: `Jeddah Shores & Offshore Island`,
+    lat: 21.49,
+    lng: 39.18,
+    trigger: `Men from Al-Habasha (Abyssinia / Ethiopia) gathered near Jeddah shores committing piracy against the Makkans.`,
+    resolution: `Crossed the sea to an island; pirates fled immediately upon learning of the Muslim force's arrival.`,
+    paragraphs: [
+      `Security in 9 A.H. extended beyond desert trails to maritime commerce. When groups from Al-Habasha (Abyssinia / Ethiopia) congregated near the shores of Jeddah and attacked Makkan vessels and travelers with acts of piracy, the Prophet (pbuh) dispatched ‘Alqamah bin Mujazziz Al-Mudlaji at the head of three hundred men in Rabi‘ Al-Akhir.`,
+      `As recorded in Fath Al-Bari, ‘Alqamah conducted a sea crossing to reach an offshore island where the raiders had staged. Before battle could be joined, the pirates learned of the Muslims' arrival and fled—restoring maritime safety off Makkah's port without a pitched battle.`
+    ],
+    facts: [
+      { key: `Force Size`, val: `300 men—the largest of the five 9 A.H. platoons.` },
+      { key: `Threat`, val: `Abyssinian/Ethiopian piracy targeting Makkans near Jeddah shores.` },
+      { key: `Operation`, val: `Amphibious crossing to an offshore Red Sea island.` },
+      { key: `Deterrence`, val: `Pirates fled as soon as news of the Muslim landing reached them.` }
+    ]
+  },
+  {
+    id: `platoon-5`,
+    num: `05`,
+    commander: `‘Ali bin Abi Talib`,
+    date: `Rabi‘ Al-Awwal, 9 A.H.`,
+    force: `150 men (100 on camels, 50 on horseback; black flag & white banner)`,
+    target: `Tai’ Tribe — Al-Qullus Idol & Mahallat Hatim`,
+    lat: 27.51,
+    lng: 41.72,
+    trigger: `Tasked with demolishing Al-Qullus, the idol worshipped by the Tai’ tribe.`,
+    resolution: `Idol demolished at dawn; 3 swords & 3 armours recovered; ‘Adi bin Hatim fled to Ash-Sham while his sister was captured and later mercifully freed in Madinah.`,
+    paragraphs: [
+      `In Rabi‘ Al-Awwal 9 A.H., ‘Ali bin Abi Talib marched northward with one hundred fifty men—one hundred camel-mounted and fifty on horseback—bearing a black flag and a white banner to destroy Al-Qullus, the idol of the Tai’ tribe.`,
+      `Launching a dawn raid on Mahallat Hatim, the expedition demolished Al-Qullus and captured camels, sheep, and prisoners, including the sister of tribal leader ‘Adi bin Hatim (who himself escaped to Ash-Sham). Inside the idol's treasury safe, the Muslims discovered three swords and three suits of armour. On the return march, they distributed the spoils and set aside the finest items for the Prophet (pbuh), notably refraining from sharing out the Hatims.`
+    ],
+    facts: [
+      { key: `Standards`, val: `One black flag and one white banner.` },
+      { key: `Force Split`, val: `100 camel riders + 50 horsemen (150 total).` },
+      { key: `Temple Safe`, val: `3 swords and 3 armours recovered inside Al-Qullus.` },
+      { key: `Distribution Note`, val: `Best spoils reserved for the Prophet (pbuh); the Hatims were not shared out.` },
+      { key: `Strategic Sequel`, val: `Led directly to the merciful release of ‘Adi's sister and ‘Adi's conversion.` }
+    ]
+  }
+];
+
+const ADI_STAGES = [
+  {
+    kicker: `Stage 01 · Captivity & Persistence`,
+    title: `Three days of dignified petition in Madinah`,
+    paragraphs: [
+      `When the captives of Tai’ arrived in Madinah, ‘Adi bin Hatim's sister approached the Messenger of Allâh (pbuh) with composed dignity: "O Messenger of Allâh, my brother is absent and father is dead, and I am too old to render any service. Be beneficent to me so that Allâh may be bountiful to you."`,
+      `Asking who her brother was and hearing "‘Adi bin Hatim," the Prophet replied, "Is he not the one who fled from Allâh and his Messenger?" and walked away. She repeated the same plea the next day with the same response. On the third day, he granted her freedom. A man standing beside the Prophet—whom she believed to be ‘Ali—advised her to ask for a riding mount, which was immediately granted.`
+    ]
+  },
+  {
+    kicker: `Stage 02 · Ash-Sham`,
+    title: `A sister's verdict sends ‘Adi back without safe-conduct`,
+    paragraphs: [
+      `Reaching her brother in Ash-Sham, she delivered a decisive testimony to the Prophet's character: "The Messenger of Allâh (pbuh) has done me such noble deed that your father would never have done it. Therefore, willy-nilly, frightened or secure, you should go and see him."`,
+      `Moving without guard, without a patron's protection, and without even a written letter of safe-conduct, ‘Adi traveled all the way to Madinah and presented himself directly to the Prophet (pbuh), who welcomed him and took him into his own home.`
+    ]
+  },
+  {
+    kicker: `Stage 03 · Private Dialogue`,
+    title: `Unmasking fear of Tawhid and the hidden quarter-share`,
+    paragraphs: [
+      `Once seated inside his house, the Prophet thanked and praised Allâh, then addressed ‘Adi's hesitation directly: "What makes you flee? Do you flee lest you should say there is no god but Allâh? Do you know any other god but Allâh?" "No," ‘Adi replied. "Certainly you flee so that you may not hear the statement saying ‘Allâh is the Greatest.’ Do you know anyone who is greater than Allâh?" "No," he answered again.`,
+      `When ‘Adi noted he was "a man of religion," the Prophet replied that he knew ‘Adi's religion better than ‘Adi himself—pointing out that ‘Adi appropriated one quarter of his people's gains (a pre-Islamic chieftain's tax known as the Mirba‘), which was unlawful in his own creed. Stunned that a stranger knew this private practice, ‘Adi realized he was speaking to an inspired Prophet who knows what is unseen, and proclaimed with a joyous face: "I am a Muslim and I believe in one God (Allâh)."`
+    ]
+  },
+  {
+    kicker: `Stage 04 · Integration & Legacy`,
+    title: `Morning and evening companionship and three prophecies`,
+    paragraphs: [
+      `The Prophet (pbuh) arranged accommodation for ‘Adi with one of the Helpers (Ansar), and from that moment ‘Adi visited him morning and evening. Later, ‘Adi himself was appointed in the roster of "the believed ones" to administer Tai’ and Bani Asad.`,
+      `During one sitting when two men came in—one complaining of poverty and the other of highway robbery—the Prophet delivered three clear prophecies to ‘Adi about the future security and wealth of the Muslim lands (recorded in Sahih Al-Bukhari and Mishkat Al-Masabih). Years later, ‘Adi testified to having personally seen the first two fulfilled.`
+    ]
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    topic: `Chronology & Strategy`,
+    q: `When did the Messenger of Allâh (pbuh) dispatch the coordinated roster of sixteen "believed ones" to the Arabian tribes?`,
+    options: [
+      `Immediately upon sighting the crescent of Muharram, 9 A.H., after returning to Madinah in late 8 A.H.`,
+      `Before the Conquest of Makkah, at the end of 6 A.H.`,
+      `Only after the Battle of Tabuk concluded in 10 A.H.`,
+      `Simultaneously with the Treaty of Al-Hudaibiyah in 6 A.H.`
+    ],
+    correct: 0,
+    explanation: `The source states that the Prophet arrived in Madinah in the last days of 8 A.H. and dispatched the believed ones as soon as the crescent of Muharram 9 A.H. appeared (noting that some agents had also been sent earlier starting in Muharram 7 A.H. until their tribes converted).`
+  },
+  {
+    topic: `Bani Tamim Platoon`,
+    q: `What specific fiscal provocation prompted ‘Uyaina bin Hisn Al-Fazari's Muharram 9 A.H. raid against Bani Tamim?`,
+    options: [
+      `They raided Makkan trading caravans near Jeddah.`,
+      `They urged other tribes not to pay tribute (Al-Jizya) and stopped them from paying it.`,
+      `They sheltered ‘Adi bin Hatim after his flight from Tai’.`,
+      `They attacked Ad-Dahhak bin Sufyan's camp at Tabalah.`
+    ],
+    correct: 1,
+    explanation: `Bani Tamim had actively urged neighboring tribes not to pay Al-Jizya and prevented them from paying it, prompting ‘Uyaina's 50-horseman expedition.`
+  },
+  {
+    topic: `Oratorical Contest`,
+    q: `In the Madinah mosque-patio debate with Bani Tamim, which pair spoke and recited poetry on behalf of the Muslims?`,
+    options: [
+      `‘Ali bin Abi Talib (orator) and ‘Uyaina bin Hisn (poet)`,
+      `Qutbah bin ‘Amir (orator) and Al-Aqra‘ bin Habis (poet)`,
+      `Thabit bin Qais bin Shammas (orator) and Hassan bin Thabit (poet)`,
+      `‘Utarid bin Hajib (orator) and Az-Zabraqan bin Badr (poet)`
+    ],
+    correct: 2,
+    explanation: `Bani Tamim fielded ‘Utarid bin Hajib (orator) and Az-Zabraqan bin Badr (poet); the Prophet (pbuh) called upon Thabit bin Qais bin Shammas and Hassan bin Thabit to respond, leading Al-Aqra‘ bin Habis to concede.`
+  },
+  {
+    topic: `Red Sea Security`,
+    q: `Why did ‘Alqamah bin Mujazziz Al-Mudlaji cross the sea with 300 men in Rabi‘ Al-Akhir 9 A.H.?`,
+    options: [
+      `To collect Sadaqa and Jizya from Najran's coastal settlements.`,
+      `To pursue Bani Kilab after they refused Islam.`,
+      `To confront men from Al-Habasha (Abyssinia/Ethiopia) committing piracy against Makkans near Jeddah shores.`,
+      `To escort ‘Adi bin Hatim's sister safely back from Ash-Sham.`
+    ],
+    correct: 2,
+    explanation: `As recorded in Fath Al-Bari, men from Al-Habasha gathered near Jeddah shores and practiced piracy against the Makkans; when ‘Alqamah's 300-man force crossed to an island, the pirates fled.`
+  },
+  {
+    topic: `Al-Qullus Expedition`,
+    q: `What items did ‘Ali bin Abi Talib's detachment recover inside the safe of the demolished idol Al-Qullus?`,
+    options: [
+      `Twelve golden vessels and forty camels`,
+      `Three swords and three armours`,
+      `Written treaties from Ash-Sham and a white banner`,
+      `A chest of Kisra's silver coins`
+    ],
+    correct: 1,
+    explanation: `Inside Al-Qullus's safe, the Muslims found three swords and three armours, alongside camels and sheep captured during the dawn raid on Mahallat Hatim.`
+  },
+  {
+    topic: `‘Adi bin Hatim's Conversion`,
+    q: `What personal practice did the Prophet (pbuh) cite to ‘Adi bin Hatim as proof that he knew ‘Adi's religion better than ‘Adi himself?`,
+    options: [
+      `That ‘Adi worshipped Al-Qullus secretly at night`,
+      `That ‘Adi appropriated one quarter of his people's gains, which was unlawful in his own religion`,
+      `That ‘Adi had broken a treaty in Al-Hirah`,
+      `That ‘Adi had withheld Jizya from Bani Tamim`
+    ],
+    correct: 1,
+    explanation: `According to Ibn Ishaq and Musnad Imam Ahmad, the Prophet asked whether ‘Adi took one quarter of his people's gains and told him it was sinful/unlawful in his religion—convincing ‘Adi that he was an inspired Prophet.`
+  },
+  {
+    topic: `Prophecies Witnessed`,
+    q: `Which two of the three prophecies spoken to ‘Adi bin Hatim did ‘Adi testify to having personally seen fulfilled?`,
+    options: [
+      `A lone woman traveling safely from Al-Hirah to the Ka‘bah, and opening the treasures of Kisra bin Hurmuz`,
+      `The flight of Abyssinian pirates, and the submission of Bani Kilab`,
+      `Opening the treasures of Kisra, and men refusing offers of gold charity`,
+      `A safe road from Najran to Sana‘a’, and the fall of Al-Qullus`
+    ],
+    correct: 0,
+    explanation: `In Sahih Al-Bukhari / Mishkat Al-Masabih, ‘Adi testified: "I have seen a riding camel woman travel from Al-Hirah till it circumambulates the Ka‘bah fearing none but Allâh, I have also been one of those who opened the treasures of Kisra bin Hurmuz."`
+  }
+];
+
+const MAP_POINTS = [
+  {
+    id: `madinah`,
+    category: `hub`,
+    title: `Madinah — Administrative Hub`,
+    type: `Capital Hub`,
+    date: `Late 8 A.H. – 9 A.H.`,
+    agent: `Messenger of Allâh (pbuh)`,
+    mandate: `Receiving delegations & dispatching 16 emissaries and 5 platoons`,
+    lat: 24.47,
+    lng: 39.61,
+    summary: `After arriving in Madinah in the closing days of 8 A.H., the Prophet (pbuh) received tribal delegations, adjudicated disputes (including the Bani Tamim poetic contest and the release of ‘Adi bin Hatim's sister), and coordinated peninsula-wide governance.`
+  },
+  {
+    id: `horizon-sham`,
+    category: `horizon`,
+    title: `Ash-Sham — Flight of ‘Adi bin Hatim`,
+    type: `Prophetic Horizon / Flight`,
+    date: `Rabi‘ Al-Awwal, 9 A.H.`,
+    agent: `‘Adi bin Hatim`,
+    mandate: `Refuge after the raid on Mahallat Hatim`,
+    lat: 32.80,
+    lng: 36.40,
+    summary: `‘Adi bin Hatim fled to Ash-Sham when ‘Ali's platoon raided Tai’. His freed sister later traveled to Ash-Sham and urged him to return to Madinah, where he embraced Islam.`
+  },
+  {
+    id: `horizon-hirah`,
+    category: `horizon`,
+    title: `Al-Hirah — Road Security Prophecy`,
+    type: `Prophetic Horizon`,
+    date: `Prophecy Witnessed by ‘Adi`,
+    agent: `Foretold to ‘Adi bin Hatim`,
+    mandate: `Safe solo travel from Al-Hirah to the Ka‘bah`,
+    lat: 31.95,
+    lng: 44.45,
+    summary: `Addressing highway robbery, the Prophet (pbuh) foretold that a woman riding a camel would travel safely from Al-Hirah to circumambulate the Ka‘bah fearing none but Allâh—a sign ‘Adi later witnessed fulfilled.`
+  }
+];
+
+// Build full combined map directory
+EMISSARIES.forEach(e => {
+  MAP_POINTS.push({
+    id: `emissary-${e.id}`,
+    category: `emissary`,
+    title: `${e.tribe} (Agent #${e.id})`,
+    type: `Tribal Emissary`,
+    date: `Muharram 9 A.H. (roster)`,
+    agent: e.agent,
+    mandate: `Zakat / Sadaqa & Da‘wah`,
+    lat: e.lat,
+    lng: e.lng,
+    summary: `${e.note} (Approximate tribal region shown for spatial context.)`
+  });
+});
+
+PLATOONS.forEach(p => {
+  MAP_POINTS.push({
+    id: p.id,
+    category: `platoon`,
+    title: `Platoon ${p.num}: ${p.target}`,
+    type: `Security Platoon`,
+    date: p.date,
+    agent: p.commander,
+    mandate: p.force,
+    lat: p.lat,
+    lng: p.lng,
+    summary: `${p.trigger} Outcome: ${p.resolution}`
+  });
+});
+
+// ==================== APP STATE ====================
+const appState = {
+  reviewedEmissaries: [],
+  studiedPlatoons: [],
+  activePlatoonIdx: 0,
+  activeAdiStage: 0,
+  mapFilter: `all`,
+  emissaryZone: `all`,
+  quizIndex: 0,
+  quizAnswers: {} // { questionIdx: selectedOptionIdx }
+};
+
+let mapInstance = null;
+let mapLayerGroup = null;
+const mapMarkersById = {};
+
+// ==================== CSS TOKEN READER ====================
+function readCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ==================== PERSISTENCE HELPERS ====================
+async function saveProgress() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState({
+        reviewedEmissaries: appState.reviewedEmissaries,
+        studiedPlatoons: appState.studiedPlatoons,
+        activePlatoonIdx: appState.activePlatoonIdx,
+        activeAdiStage: appState.activeAdiStage,
+        quizIndex: appState.quizIndex,
+        quizAnswers: appState.quizAnswers
+      });
+    }
+  } catch (err) {
+    // Fail gracefully if outside host environment
+  }
+}
+
+function restoreFromState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+  if (Array.isArray(saved.reviewedEmissaries)) {
+    appState.reviewedEmissaries = saved.reviewedEmissaries.filter(n => Number.isInteger(n));
+  }
+  if (Array.isArray(saved.studiedPlatoons)) {
+    appState.studiedPlatoons = saved.studiedPlatoons.filter(s => typeof s === `string`);
+  }
+  if (Number.isInteger(saved.activePlatoonIdx) && saved.activePlatoonIdx >= 0 && saved.activePlatoonIdx < PLATOONS.length) {
+    appState.activePlatoonIdx = saved.activePlatoonIdx;
+  }
+  if (Number.isInteger(saved.activeAdiStage) && saved.activeAdiStage >= 0 && saved.activeAdiStage < ADI_STAGES.length) {
+    appState.activeAdiStage = saved.activeAdiStage;
+  }
+  if (Number.isInteger(saved.quizIndex) && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+    appState.quizIndex = saved.quizIndex;
+  }
+  if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+    appState.quizAnswers = saved.quizAnswers;
+  }
+}
+
+function updateSummaryCounters() {
+  const emEl = document.getElementById(`stat-emissaries`);
+  const plEl = document.getElementById(`stat-platoons`);
+  const qzEl = document.getElementById(`stat-quiz`);
+
+  if (emEl) emEl.textContent = `${appState.reviewedEmissaries.length} / ${EMISSARIES.length}`;
+  if (plEl) plEl.textContent = `${appState.studiedPlatoons.length} / ${PLATOONS.length}`;
+
+  let correctCount = 0;
+  QUIZ_QUESTIONS.forEach((q, idx) => {
+    if (appState.quizAnswers[idx] === q.correct) correctCount++;
+  });
+  if (qzEl) qzEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+}
+
+function showStatusMessage(msg) {
+  const el = document.getElementById(`global-status-msg`);
+  if (el) el.textContent = msg;
+}
+
+// ==================== LEAFLET VECTOR MAP ====================
+function initMap() {
+  const mapEl = document.getElementById(`arabia-map`);
+  if (!mapEl || typeof L === `undefined`) return;
+
+  const landFill = readCssToken(`--map-land`);
+  const landBorder = readCssToken(`--map-border`);
+
+  mapInstance = L.map(`arabia-map`, {
+    center: [23.8, 43.8],
+    zoom: 5,
+    minZoom: 4,
+    maxZoom: 7,
+    scrollWheelZoom: false
+  });
+  mapInstance.attributionControl.addAttribution(`Boundaries: Natural Earth (public domain)`);
+
+  mapLayerGroup = L.layerGroup().addTo(mapInstance);
+
+  // Populate quick-select dropdown
+  const selectEl = document.getElementById(`map-quick-select`);
+  if (selectEl) {
+    selectEl.innerHTML = ``;
+    MAP_POINTS.forEach(pt => {
+      const opt = document.createElement(`option`);
+      opt.value = pt.id;
+      opt.textContent = pt.title;
+      selectEl.appendChild(opt);
+    });
+  }
+
+  fetch(`/vendor/countries-50m.json`)
+    .then(r => r.json())
+    .then(topo => {
+      if (typeof topojson === `undefined`) return;
+      const geo = topojson.feature(topo, topo.objects.countries);
+      L.geoJSON(geo, {
+        style: {
+          fillColor: landFill,
+          fillOpacity: 1,
+          color: landBorder,
+          weight: 0.9
+        }
+      }).addTo(mapInstance);
+      renderMapMarkers();
+      mapInstance.invalidateSize();
+    })
+    .catch(() => {
+      // Fallback: plot markers and Madinah reference lines cleanly on neutral sea-parchment ground
+      renderMapMarkers();
+    });
+}
+
+function getCategoryColor(cat) {
+  if (cat === `hub`) return readCssToken(`--tertiary`);
+  if (cat === `emissary`) return readCssToken(`--secondary`);
+  if (cat === `platoon`) return readCssToken(`--primary`);
+  return readCssToken(`--data-4`);
+}
+
+function renderMapMarkers() {
+  if (!mapInstance || !mapLayerGroup) return;
+  mapLayerGroup.clearLayers();
+
+  const inkColor = readCssToken(`--on-surface`);
+  const hubLatLng = [24.47, 39.61];
+
+  MAP_POINTS.forEach(pt => {
+    const visible = appState.mapFilter === `all` || pt.category === `hub` || pt.category === appState.mapFilter;
+    if (!visible) return;
+
+    const color = getCategoryColor(pt.category);
+
+    if (pt.id !== `madinah`) {
+      L.polyline([hubLatLng, [pt.lat, pt.lng]], {
+        color: color,
+        weight: pt.category === `platoon` ? 2 : 1.3,
+        opacity: pt.category === `platoon` ? 0.8 : 0.55,
+        dashArray: pt.category === `platoon` ? `6 4` : `3 5`
+      }).addTo(mapLayerGroup);
+    }
+
+    const marker = L.circleMarker([pt.lat, pt.lng], {
+      radius: pt.category === `hub` ? 9 : (pt.category === `platoon` ? 7 : 6),
+      color: inkColor,
+      weight: 1.5,
+      fillColor: color,
+      fillOpacity: 0.95
+    }).addTo(mapLayerGroup);
+
+    marker.bindTooltip(pt.title, { direction: `top`, offset: [0, -6] });
+    marker.on(`click`, () => {
+      inspectMapPoint(pt);
+    });
+    mapMarkersById[pt.id] = { marker, pt };
+  });
+}
+
+function inspectMapPoint(pt) {
+  if (!pt) return;
+  const k = document.getElementById(`inspector-kicker`);
+  const t = document.getElementById(`inspector-title`);
+  const ty = document.getElementById(`inspector-type`);
+  const da = document.getElementById(`inspector-date`);
+  const ag = document.getElementById(`inspector-agent`);
+  const ma = document.getElementById(`inspector-mandate`);
+  const su = document.getElementById(`inspector-summary`);
+  const sel = document.getElementById(`map-quick-select`);
+
+  if (k) k.textContent = pt.category === `platoon` ? `Platoon Operation` : (pt.category === `emissary` ? `Tribal Emissary` : `Strategic Reference`);
+  if (t) t.textContent = pt.title;
+  if (ty) ty.textContent = pt.type;
+  if (da) da.textContent = pt.date;
+  if (ag) ag.textContent = pt.agent;
+  if (ma) ma.textContent = pt.mandate;
+  if (su) su.textContent = pt.summary;
+  if (sel) sel.value = pt.id;
+}
+
+function setMapFilter(filter) {
+  appState.mapFilter = filter;
+  [`all`, `emissary`, `platoon`, `horizon`].forEach(f => {
+    const btn = document.getElementById(`map-filter-${f}`);
+    if (btn) btn.classList.toggle(`btn-active`, f === filter);
+  });
+  renderMapMarkers();
+}
+
+function selectMapPointById(id) {
+  const pt = MAP_POINTS.find(p => p.id === id);
+  if (!pt) return;
+  inspectMapPoint(pt);
+  if (mapInstance) {
+    mapInstance.panTo([pt.lat, pt.lng]);
+  }
+}
+
+// ==================== 16 EMISSARIES TABLE ====================
+function formatZoneName(zone) {
+  if (zone === `hijaz`) return `Hijaz & North`;
+  if (zone === `najd`) return `Najd & East`;
+  if (zone === `south`) return `Yemen & South`;
+  return zone;
+}
+
+function setEmissaryZone(zone) {
+  appState.emissaryZone = zone;
+  [`all`, `hijaz`, `najd`, `south`].forEach(z => {
+    const btn = document.getElementById(`zone-${z}`);
+    if (btn) btn.classList.toggle(`btn-active`, z === zone);
+  });
+  renderEmissariesTable();
+}
+
+function toggleEmissaryReviewed(id) {
+  const idx = appState.reviewedEmissaries.indexOf(id);
+  if (idx === -1) {
+    appState.reviewedEmissaries.push(id);
+  } else {
+    appState.reviewedEmissaries.splice(idx, 1);
+  }
+  renderEmissariesTable();
+  updateSummaryCounters();
+  saveProgress();
+}
+
+function renderEmissariesTable() {
+  const tbody = document.getElementById(`emissaries-tbody`);
+  const searchEl = document.getElementById(`emissary-search`);
+  if (!tbody) return;
+
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  const filtered = EMISSARIES.filter(item => {
+    const zoneMatch = appState.emissaryZone === `all` || item.zone === appState.emissaryZone;
+    const textMatch = !q ||
+      item.agent.toLowerCase().includes(q) ||
+      item.tribe.toLowerCase().includes(q) ||
+      item.note.toLowerCase().includes(q) ||
+      formatZoneName(item.zone).toLowerCase().includes(q);
+    return zoneMatch && textMatch;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="padding: var(--space-lg); text-align: left; color: var(--on-surface-variant);">No emissaries match your current filter. Clear the search box or switch to "All (16)".</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => {
+    const reviewed = appState.reviewedEmissaries.includes(item.id);
+    return `
+      <tr class="${reviewed ? `is-reviewed` : ``}">
+        <td class="num-col">${String(item.id).padStart(2, `0`)}</td>
+        <td><strong>${item.agent}</strong></td>
+        <td>${item.tribe}</td>
+        <td style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.04em;">${formatZoneName(item.zone)}</td>
+        <td>${item.note}</td>
+        <td>
+          <button type="button" class="check-btn" aria-pressed="${reviewed ? `true` : `false`}" onclick="toggleEmissaryReviewed(${item.id})">
+            ${reviewed ? `Reviewed` : `Mark Done`}
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+// ==================== 5 PLATOONS EXPLORER ====================
+function selectPlatoon(idx) {
+  if (idx < 0 || idx >= PLATOONS.length) return;
+  appState.activePlatoonIdx = idx;
+  renderPlatoonDossier();
+  saveProgress();
+}
+
+function stepPlatoon(delta) {
+  const next = appState.activePlatoonIdx + delta;
+  if (next >= 0 && next < PLATOONS.length) {
+    selectPlatoon(next);
+  }
+}
+
+function toggleCurrentPlatoonStudied() {
+  const p = PLATOONS[appState.activePlatoonIdx];
+  if (!p) return;
+  const idx = appState.studiedPlatoons.indexOf(p.id);
+  if (idx === -1) {
+    appState.studiedPlatoons.push(p.id);
+  } else {
+    appState.studiedPlatoons.splice(idx, 1);
+  }
+  renderPlatoonDossier();
+  updateSummaryCounters();
+  saveProgress();
+}
+
+function renderPlatoonDossier() {
+  const p = PLATOONS[appState.activePlatoonIdx];
+  if (!p) return;
+
+  PLATOONS.forEach((_, i) => {
+    const tab = document.getElementById(`tab-platoon-${i}`);
+    if (tab) {
+      const active = i === appState.activePlatoonIdx;
+      tab.classList.toggle(`is-active`, active);
+      tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+    }
+  });
+
+  const kicker = document.getElementById(`platoon-kicker`);
+  const title = document.getElementById(`platoon-title`);
+  const commander = document.getElementById(`platoon-commander`);
+  const date = document.getElementById(`platoon-date`);
+  const force = document.getElementById(`platoon-force`);
+  const target = document.getElementById(`platoon-target`);
+  const narrative = document.getElementById(`platoon-narrative`);
+  const facts = document.getElementById(`platoon-facts`);
+  const studiedBtn = document.getElementById(`platoon-studied-btn`);
+  const prevBtn = document.getElementById(`platoon-prev-btn`);
+  const nextBtn = document.getElementById(`platoon-next-btn`);
+
+  if (kicker) kicker.textContent = `Platoon ${p.num} · ${p.date}`;
+  if (title) title.textContent = `${p.commander} — ${p.target}`;
+  if (commander) commander.textContent = p.commander;
+  if (date) date.textContent = p.date;
+  if (force) force.textContent = p.force;
+  if (target) target.textContent = p.target;
+
+  if (narrative) {
+    narrative.innerHTML = p.paragraphs.map(para => `<p>${para}</p>`).join(``);
+  }
+  if (facts) {
+    facts.innerHTML = p.facts.map(f => `<li><span class="fact-key">${f.key}</span>${f.val}</li>`).join(``);
+  }
+
+  const isStudied = appState.studiedPlatoons.includes(p.id);
+  if (studiedBtn) {
+    studiedBtn.setAttribute(`aria-pressed`, isStudied ? `true` : `false`);
+    studiedBtn.textContent = isStudied ? `Studied` : `Mark Studied`;
+  }
+  if (prevBtn) prevBtn.disabled = appState.activePlatoonIdx === 0;
+  if (nextBtn) nextBtn.disabled = appState.activePlatoonIdx === PLATOONS.length - 1;
+}
+
+function renderPlatoonsComparisonTable() {
+  const tbody = document.getElementById(`platoons-comparison-tbody`);
+  if (!tbody) return;
+  tbody.innerHTML = PLATOONS.map((p, idx) => `
+    <tr>
+      <td class="num-col">${p.num}</td>
+      <td><button type="button" class="btn btn-sm" style="border:0; padding:0; min-height:44px; text-align:left; background:transparent; text-decoration:underline; text-underline-offset:3px; color:var(--primary);" onclick="selectPlatoon(${idx})">${p.commander}</button></td>
+      <td>${p.date}</td>
+      <td>${p.force}</td>
+      <td>${p.trigger}</td>
+      <td>${p.resolution}</td>
+    </tr>
+  `).join(``);
+}
+
+// ==================== 'ADI BIN HATIM STAGES ====================
+function selectAdiStage(idx) {
+  if (idx < 0 || idx >= ADI_STAGES.length) return;
+  appState.activeAdiStage = idx;
+  renderAdiStage();
+  saveProgress();
+}
+
+function renderAdiStage() {
+  const s = ADI_STAGES[appState.activeAdiStage];
+  if (!s) return;
+
+  ADI_STAGES.forEach((_, i) => {
+    const btn = document.getElementById(`stage-btn-${i}`);
+    if (btn) {
+      const active = i === appState.activeAdiStage;
+      btn.classList.toggle(`is-active`, active);
+      btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+    }
+  });
+
+  const k = document.getElementById(`adi-stage-kicker`);
+  const t = document.getElementById(`adi-stage-title`);
+  const b = document.getElementById(`adi-stage-body`);
+  if (k) k.textContent = s.kicker;
+  if (t) t.textContent = s.title;
+  if (b) b.innerHTML = s.paragraphs.map(p => `<p>${p}</p>`).join(``);
+}
+
+// ==================== MASTERY QUIZ ====================
+function selectQuizQuestion(idx) {
+  if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+  appState.quizIndex = idx;
+  renderQuiz();
+  saveProgress();
+}
+
+function stepQuiz(delta) {
+  const next = appState.quizIndex + delta;
+  if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+    selectQuizQuestion(next);
+  }
+}
+
+function answerQuiz(optIdx) {
+  appState.quizAnswers[appState.quizIndex] = optIdx;
+  renderQuiz();
+  updateSummaryCounters();
+  saveProgress();
+}
+
+function renderQuiz() {
+  const q = QUIZ_QUESTIONS[appState.quizIndex];
+  if (!q) return;
+
+  const qLabel = document.getElementById(`quiz-q-label`);
+  const qTopic = document.getElementById(`quiz-q-topic`);
+  const qText = document.getElementById(`quiz-q-text`);
+  const optsEl = document.getElementById(`quiz-options`);
+  const fbEl = document.getElementById(`quiz-feedback`);
+  const prevBtn = document.getElementById(`quiz-prev-btn`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+  const scoreBig = document.getElementById(`quiz-score-big`);
+  const statusCap = document.getElementById(`quiz-status-caption`);
+  const dotsEl = document.getElementById(`quiz-dots`);
+
+  if (qLabel) qLabel.textContent = `Question ${appState.quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+  if (qTopic) qTopic.textContent = q.topic;
+  if (qText) qText.textContent = q.q;
+
+  const chosen = appState.quizAnswers[appState.quizIndex];
+  const hasAnswered = chosen !== undefined;
+  const letters = [`A`, `B`, `C`, `D`];
+
+  if (optsEl) {
+    optsEl.innerHTML = q.options.map((opt, idx) => {
+      let cls = `quiz-option`;
+      if (hasAnswered) {
+        if (idx === q.correct) cls += ` is-correct`;
+        else if (idx === chosen) cls += ` is-wrong`;
+      }
+      return `
+        <button type="button" class="${cls}" onclick="answerQuiz(${idx})">
+          <span class="option-letter">${letters[idx]}.</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join(``);
+  }
+
+  if (fbEl) {
+    if (hasAnswered) {
+      const isRight = chosen === q.correct;
+      fbEl.hidden = false;
+      fbEl.className = `quiz-feedback ${isRight ? `is-correct` : `is-wrong`}`;
+      fbEl.innerHTML = `<strong>${isRight ? `Correct.` : `Not quite — correct answer is ${letters[q.correct]}.`}</strong> ${q.explanation}`;
+    } else {
+      fbEl.hidden = true;
+      fbEl.textContent = ``;
+    }
+  }
+
+  if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+  if (nextBtn) nextBtn.disabled = appState.quizIndex === QUIZ_QUESTIONS.length - 1;
+
+  let correctCount = 0;
+  let answeredCount = 0;
+  QUIZ_QUESTIONS.forEach((item, idx) => {
+    if (appState.quizAnswers[idx] !== undefined) {
+      answeredCount++;
+      if (appState.quizAnswers[idx] === item.correct) correctCount++;
+    }
+  });
+
+  if (scoreBig) scoreBig.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+  if (statusCap) {
+    statusCap.textContent = answeredCount === 0
+      ? `Select an answer to check your understanding. Progress saves automatically in your notebook session.`
+      : `Answered ${answeredCount} of ${QUIZ_QUESTIONS.length} questions (${correctCount} correct).`;
+  }
+
+  if (dotsEl) {
+    dotsEl.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+      const ans = appState.quizAnswers[idx];
+      let cls = `quiz-dot`;
+      if (idx === appState.quizIndex) cls += ` is-current`;
+      else if (ans !== undefined) cls += (ans === item.correct ? ` is-correct` : ` is-wrong`);
+      return `<button type="button" class="${cls}" aria-label="Go to question ${idx + 1}" onclick="selectQuizQuestion(${idx})">${idx + 1}</button>`;
+    }).join(``);
+  }
+}
+
+// ==================== EXPORT & TWO-STEP RESET ====================
+function exportStudySummary() {
+  let correctCount = 0;
+  QUIZ_QUESTIONS.forEach((q, idx) => {
+    if (appState.quizAnswers[idx] === q.correct) correctCount++;
+  });
+
+  const lines = [
+    `CHAPTER 36: MISSIONS AND PLATOONS (9 A.H.) — STUDY SUMMARY`,
+    `==========================================================`,
+    `Emissaries Reviewed: ${appState.reviewedEmissaries.length} / ${EMISSARIES.length}`,
+    `Platoons Studied:    ${appState.studiedPlatoons.length} / ${PLATOONS.length}`,
+    `Mastery Quiz Score:  ${correctCount} / ${QUIZ_QUESTIONS.length}`,
+    ``,
+    `16 EMISSARIES ("THE BELIEVED ONES"):`,
+    ...EMISSARIES.map(e => `${appState.reviewedEmissaries.includes(e.id) ? `[x]` : `[ ]`} ${e.id}. ${e.agent} -> ${e.tribe} (${e.note})`),
+    ``,
+    `5 PLATOONS (9 A.H.):`,
+    ...PLATOONS.map(p => `${appState.studiedPlatoons.includes(p.id) ? `[x]` : `[ ]`} ${p.num}. ${p.commander} (${p.date}) -> ${p.target}: ${p.resolution}`)
+  ];
+
+  const content = lines.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `chapter-36-missions-platoons-notes.txt`
+    });
+    showStatusMessage(`Exported study summary to chapter-36-missions-platoons-notes.txt.`);
+  } else {
+    showStatusMessage(`Study summary prepared (${lines.length} lines).`);
+  }
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to reset`;
+    showStatusMessage(`Click "Click again to reset" to clear your reviewed emissaries, studied platoons, and quiz answers.`);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Progress`;
+
+  appState.reviewedEmissaries = [];
+  appState.studiedPlatoons = [];
+  appState.activePlatoonIdx = 0;
+  appState.activeAdiStage = 0;
+  appState.quizIndex = 0;
+  appState.quizAnswers = {};
+
+  renderEmissariesTable();
+  renderPlatoonDossier();
+  renderAdiStage();
+  renderQuiz();
+  updateSummaryCounters();
+  saveProgress();
+  showStatusMessage(`All Chapter 36 study progress has been reset.`);
+}
+
+// ==================== SCROLL REVEAL ====================
+function initRevealObserver() {
+  const els = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    els.forEach(el => el.classList.add(`is-visible`));
+    return;
+  }
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+}
+
+// ==================== INITIALIZATION ====================
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) restoreFromState(saved);
+    }
+  } catch (err) {
+    // Proceed with default state if host state unavailable
+  }
+
+  renderEmissariesTable();
+  renderPlatoonDossier();
+  renderPlatoonsComparisonTable();
+  renderAdiStage();
+  renderQuiz();
+  updateSummaryCounters();
+  initMap();
+  initRevealObserver();
+
+  if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+    lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

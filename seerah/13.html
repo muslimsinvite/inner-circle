@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Vanguard of Migration — Chapter 13 Interactive Study Briefing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing Surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eef4f6;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fef3f2;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #ebf5f0;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-rule: 1px solid var(--control-border);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      margin-top: var(--space-sm);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-sm);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+
+    /* Briefing Defining Treatment 1: Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Briefing Defining Treatment 3: Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Briefing Defining Treatment 4: Numbered index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* Briefing Defining Treatment 5: Warm stone aside / callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+
+    .tag-secondary {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .tag-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary-accent:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn svg, .icon-inline {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Layouts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .two-col-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Mastery Ledger Bar in Header */
+    .mastery-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .mastery-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .mastery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Chapter Jump Strip */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Section 01: Interactive Chronology */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .milestone-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .milestone-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .milestone-btn.active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+
+    .milestone-btn .m-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    .milestone-btn .m-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .milestone-detail {
+      border-left: 3px solid var(--primary-container);
+    }
+
+    /* Section 02: Case Studies */
+    .case-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .case-card-btn {
+      text-align: left;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .case-card-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .case-card-btn.active {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .case-card-btn h3 {
+      font-size: 1.25rem;
+    }
+
+    .case-detail-panel {
+      container-type: inline-size;
+    }
+
+    .case-detail-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .case-detail-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+
+    .quote-attribution {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    /* Section 03 & 04: SVG schematics */
+    .schematic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section 04: Clan Roll Call */
+    .clan-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .clan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .clan-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .clan-card.highlighted {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+
+    .delegate-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    .delegate-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 05: Proposals Simulator */
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .proposal-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .proposal-verdict {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--outline);
+      font-size: 0.9375rem;
+    }
+
+    .proposal-verdict.rejected {
+      border-left-color: var(--error);
+    }
+
+    .proposal-verdict.adopted {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-tint);
+    }
+
+    /* Section 06: Mastery Lab (Flashcards + Quiz) */
+    .flashcard-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .flashcard-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .fc-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .fc-dot.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .fc-dot.mastered {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .fc-dot.active.mastered {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .flashcard-face {
+      padding: var(--space-md) 0;
+    }
+
+    .flashcard-answer {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Quiz */
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt-btn.selected-correct {
+      background: var(--positive-tint);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-tint);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-feedback.correct {
+      background: var(--positive-tint);
+      border-left: 3px solid var(--positive);
+    }
+
+    .quiz-feedback.incorrect {
+      background: var(--error-tint);
+      border-left: 3px solid var(--error);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .two-col-asymmetric,
+      .two-col-balanced,
+      .case-selector-grid,
+      .proposal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .flashcard-shell,
+      .quiz-container {
+        padding: var(--space-md);
+      }
+      .mastery-strip {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 13: The Vanguard of Migration (622 CE · Makkah to Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/13.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 13: The Vanguard of Migration | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 13: The Vanguard of Migration (622 CE · Makkah to Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/13.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 13 — The Vanguard of Migration","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 13: The Vanguard of Migration (622 CE · Makkah to Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/13.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-13';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-13.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 13)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="12.html" title="Previous Chapter">&#8592; Ch. 12</a>
+    <a class="mi-sb-btn" href="14.html" title="Next Chapter">Ch. 14 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapter 13 Dossier</span>
+          <span class="dossier-meta">Sirah Study Briefing · Post-‘Aqabah Migration · 622 A.D.</span>
+        </div>
+        <span class="dossier-meta" id="saved-indicator">Progress Synced</span>
+      </div>
+
+      <h1 class="title">The Vanguard of Migration</h1>
+      <p class="standfirst">
+        After the Second ‘Aqabah Pledge established a nascent Muslim state in Madinah, quiet departures emptied entire quarters of Makkah within two months—triggering an unprecedented geopolitical panic at the Parliament of Quraish.
+      </p>
+
+      <!-- Mastery Telemetry & Quick Actions -->
+      <div class="mastery-strip" aria-label="Chapter 13 Mastery Progress">
+        <div class="mastery-stats">
+          <div class="stat-item">
+            <span class="dossier-meta">Flashcards Mastered</span>
+            <span class="stat-value" id="stat-flashcards">0 / 10</span>
+          </div>
+          <div class="stat-item">
+            <span class="dossier-meta">Proposals Evaluated</span>
+            <span class="stat-value" id="stat-proposals">0 / 3</span>
+          </div>
+          <div class="stat-item">
+            <span class="dossier-meta">Quiz Score</span>
+            <span class="stat-value" id="stat-quiz">0 / 10</span>
+          </div>
+        </div>
+        <div class="mastery-actions">
+          <span class="inline-status" id="header-feedback" aria-live="polite"></span>
+          <button type="button" class="btn btn-sm" onclick="exportStudySummary()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Export Study Sheet</span>
+          </button>
+          <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Headline Quantitative Cards -->
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <span class="index-num">01 · Solo Journey</span>
+          <div class="value">500 km</div>
+          <p class="dossier-meta" style="margin: 0; text-transform: none; letter-spacing: 0;">
+            Umm Salamah’s desert trek toward Madinah after a year of forced separation before meeting ‘Uthman bin Talhah at At-Tan‘im.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 · Exodus Velocity</span>
+          <div class="value">2 Months</div>
+          <p class="dossier-meta" style="margin: 0; text-transform: none; letter-spacing: 0;">
+            Time after the Second ‘Aqabah Pledge before entire quarters of Makkah were deserted.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 · Caravan Exposure</span>
+          <div class="value">250,000</div>
+          <p class="dossier-meta" style="margin: 0; text-transform: none; letter-spacing: 0;">
+            Gold dinars in annual Makkan trade whose routes ran within Madinah’s strategic reach.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">04 · Council Date</span>
+          <div class="value">12 Sep 622</div>
+          <p class="dossier-meta" style="margin: 0; text-transform: none; letter-spacing: 0;">
+            Thursday, 26th Safar, Year 14 of Prophethood—2.5 months after the Great ‘Aqabah Pledge.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section Orientation Strip -->
+      <nav class="jump-nav" aria-label="Chapter sections">
+        <a class="jump-link" href="#sec-calculus"><span class="index-num">01</span> Calculus &amp; Timeline</a>
+        <a class="jump-link" href="#sec-cases"><span class="index-num">02</span> Three Trials</a>
+        <a class="jump-link" href="#sec-holdouts"><span class="index-num">03</span> Holdouts &amp; Preparation</a>
+        <a class="jump-link" href="#sec-nadwah"><span class="index-num">04</span> An-Nadwah Council</a>
+        <a class="jump-link" href="#sec-proposals"><span class="index-num">05</span> Three Proposals</a>
+        <a class="jump-link" href="#sec-mastery"><span class="index-num">06</span> Mastery Lab</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: CALCULUS & CHRONOLOGY -->
+    <section id="sec-calculus" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Strategic Context</span>
+          <span class="dossier-meta">The Calculus of Leaving &amp; Sequence of Events</span>
+        </div>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <h2>Migration traded worldly wealth for uncertain safety</h2>
+          <p>
+            With the endorsement of the Second ‘Aqabah Pledge, a small Muslim polity took shape in Madinah—a "petite Muslim state in a vast desert surging with disbelief and ignorance," marking the most consequential strategic gain for Islam. The Prophet Muhammad [pbuh] granted permission for believers in Makkah to migrate northward.
+          </p>
+          <p>
+            From the standpoint of material self-interest, the journey offered no commercial reward. Migrants forfeited homes, property, and wealth in exchange for personal safety alone—and even that safety remained precarious. Travellers faced robbery or assassination at the outset or end of the road, stepping into a future clouded by unpredictable crises.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="index-num">Why Quraish Intervened</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Foreseeing systemic danger</h3>
+          <p style="font-size: 0.9375rem;">
+            The polytheists spared no effort to hinder and block departures because they recognized in advance that a consolidated Muslim community outside Makkah posed unimaginable threats and destructive dangers to their entire pagan and commercial order.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Chronology Explorer -->
+      <div style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3>Interactive Chapter Chronology</h3>
+          <span class="dossier-meta">Select any phase to inspect timing &amp; key actors</span>
+        </div>
+
+        <div class="timeline-rail" role="tablist" aria-label="Chapter 13 chronology milestones">
+          <button type="button" class="milestone-btn active" data-milestone="0" onclick="selectMilestone(0)">
+            <span class="m-time">1 Year Pre-‘Aqabah</span>
+            <span class="m-title">Abu Salamah Departs First</span>
+          </button>
+          <button type="button" class="milestone-btn" data-milestone="1" onclick="selectMilestone(1)">
+            <span class="m-time">4 Months Prior Prep</span>
+            <span class="m-title">Abu Bakr’s Two Camels</span>
+          </button>
+          <button type="button" class="milestone-btn" data-milestone="2" onclick="selectMilestone(2)">
+            <span class="m-time">Second ‘Aqabah Pledge</span>
+            <span class="m-title">Leave Granted to Migrate</span>
+          </button>
+          <button type="button" class="milestone-btn" data-milestone="3" onclick="selectMilestone(3)">
+            <span class="m-time">Within 2 Months</span>
+            <span class="m-title">Makkan Quarters Deserted</span>
+          </button>
+          <button type="button" class="milestone-btn" data-milestone="4" onclick="selectMilestone(4)">
+            <span class="m-time">2.5 Months Post-‘Aqabah</span>
+            <span class="m-title">An-Nadwah Emergency Council</span>
+          </button>
+        </div>
+
+        <div class="figure-card milestone-detail" id="milestone-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THREE PARADIGMS OF PERSECUTION -->
+    <section id="sec-cases" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Case Studies</span>
+          <span class="dossier-meta">Three Documented Trials of Early Migrants</span>
+        </div>
+      </div>
+
+      <h2>Obstruction took three forms: familial rupture, extortion, and deception</h2>
+      <p style="margin-bottom: var(--space-lg);">
+        The source narrative highlights three self-explanatory cases illustrating how Makkan polytheists attempted to halt migration—and how the believers responded. Select any case below to inspect its complete sequence, verbatim prophetic remarks, and historical sources.
+      </p>
+
+      <div class="case-selector-grid">
+        <button type="button" class="case-card-btn active" data-case="0" onclick="selectCase(0)">
+          <span class="index-num">Case 01 · Familial Rupture</span>
+          <h3>Abu Salamah &amp; Umm Salamah</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+            The very first migrant, separated from wife and son for a year before a 500 km solo desert crossing.
+          </p>
+          <span class="tag">Ibn Hisham 1/468</span>
+        </button>
+
+        <button type="button" class="case-card-btn" data-case="1" onclick="selectCase(1)">
+          <span class="index-num">Case 02 · Economic Extortion</span>
+          <h3>Suhaib’s Ransomed Wealth</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+            Barred from leaving with the wealth he earned in Makkah, he surrendered everything for passage.
+          </p>
+          <span class="tag">Ibn Hisham 1/477</span>
+        </button>
+
+        <button type="button" class="case-card-btn" data-case="2" onclick="selectCase(2)">
+          <span class="index-num">Case 03 · Psychological Trap</span>
+          <h3>‘Umar, ‘Ayyash &amp; Hisham</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+            Hisham was detained; ‘Ayyash reached Madinah, only to be lured back by Abu Jahl’s fabricated vow.
+          </p>
+          <span class="tag">Ibn Hisham 1/474 · Bukhari 1/558</span>
+        </button>
+      </div>
+
+      <div class="figure-card case-detail-panel" id="case-detail-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Synthesis Table -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="margin-bottom: var(--space-sm);">Side-by-Side Analytical Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Migrant(s)</th>
+                <th>Makkan Obstruction Tactic</th>
+                <th>Cost Paid</th>
+                <th>Critical Turning Point</th>
+                <th>Destination / Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Abu Salamah &amp; Umm Salamah</strong></td>
+                <td>In-laws detained wife, snatched son, and dislocated Abu Salamah’s hand.</td>
+                <td>1 year of solitary weeping; 500 km unassisted journey.</td>
+                <td>A sympathetic relative urged release; ‘Uthman bin Talhah escorted her from At-Tan‘im.</td>
+                <td>Reunited as a family in <strong>Quba’</strong>, a suburb of Madinah.</td>
+              </tr>
+              <tr>
+                <td><strong>Suhaib</strong></td>
+                <td>Insulted as a former "worthless tramp" and forbidden to depart with his Makkan fortune.</td>
+                <td>Surrendered <strong>all his wealth</strong> to buy release.</td>
+                <td>The Prophet [pbuh] declared: <em>"Suhaib is the winner, after all."</em></td>
+                <td>Spiritual victory and safe arrival in Madinah.</td>
+              </tr>
+              <tr>
+                <td><strong>‘Umar, ‘Ayyash &amp; Hisham</strong></td>
+                <td>Hisham detained; Abu Jahl &amp; Al-Harith exploited ‘Ayyash’s pity for his mother’s fabricated vow.</td>
+                <td>‘Ayyash ignored ‘Umar’s warning and rode back toward Makkah.</td>
+                <td>Abu Jahl asked to share ‘Ayyash’s camel; when it knelt, both brothers tied him up.</td>
+                <td>‘Umar reached Madinah; ‘Ayyash paraded in Makkah as an example of "fools."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: HOLDOUTS, ABYSSINIAN CONVERGENCE & PREPARATION -->
+    <section id="sec-holdouts" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Quiet Readiness</span>
+          <span class="dossier-meta">Holdouts in Makkah &amp; Returnees from Abyssinia</span>
+        </div>
+      </div>
+
+      <h2>While Makkah emptied, the Prophet awaited Divine leave</h2>
+      <div class="two-col-asymmetric" style="margin-top: var(--space-md);">
+        <div>
+          <p>
+            Despite harsh obstacles, believers slipped away in successive waves so rapidly that within two months of the Second ‘Aqabah Pledge, entire residential quarters of Makkah stood deserted. Simultaneously, most of the Muslims who had previously migrated to Abyssinia (Ethiopia) returned to Madinah to converge with the growing community.
+          </p>
+          <p>
+            Almost every follower had departed except three central figures—the Prophet [pbuh], Abu Bakr, and ‘Ali—alongside helpless noble believers held in confinement or physically unable to escape. Although the situation in Makkah grew critical, Muhammad [pbuh] remained entirely unperturbed.
+          </p>
+          <p>
+            Abu Bakr repeatedly urged departure, eager to accompany the Prophet [pbuh] on the historic journey. Yet the Prophet explained that the command from Allâh had not yet arrived. Anticipating that command, Abu Bakr had already purchased two swift camels and fed them properly for four months so they could endure the rigors of the long desert crossing.
+          </p>
+        </div>
+
+        <div class="schematic-card">
+          <span class="index-num">Convergence &amp; Readiness Summary</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Status in Makkah (Month 2 Post-‘Aqabah)</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="dossier-meta" style="color: var(--secondary);">Migrated</span>
+              <div style="font-weight: 600;">Almost all Makkan followers + most Abyssinian returnees</div>
+            </div>
+            <div style="padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="dossier-meta" style="color: var(--tertiary);">Awaiting Command</span>
+              <div style="font-weight: 600;">The Prophet [pbuh], Abu Bakr &amp; ‘Ali (all preparations complete)</div>
+            </div>
+            <div style="padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded);">
+              <span class="dossier-meta" style="color: var(--error);">Detained</span>
+              <div style="font-weight: 600;">Helpless noble souls in confinement or unable to escape (including Hisham &amp; ‘Ayyash)</div>
+            </div>
+            <div style="padding: var(--space-sm) var(--space-md); background: var(--tertiary-tint); border-radius: var(--rounded);">
+              <span class="dossier-meta" style="color: var(--tertiary);">Logistic Asset</span>
+              <div style="font-weight: 600;">2 swift camels purchased &amp; conditioned for 4 months by Abu Bakr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: IN AN-NADWAH HOUSE — THE PARLIAMENT OF QURAISH -->
+    <section id="sec-nadwah" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · An-Nadwah House</span>
+          <span class="dossier-meta">Thursday, 26th Safar, Year 14 · 12th September 622 A.D.</span>
+        </div>
+      </div>
+
+      <h2>Why the Parliament of Quraish saw an existential threat</h2>
+      <p style="margin-bottom: var(--space-lg);">
+        Paralyzed by the disciplined, rapid relocation of Muhammad’s followers, Makkan leaders recognized four interlocking threats to their religious and economic survival. Two and a half months after the Great ‘Aqabah Pledge, Quraish convened its most grave assembly in An-Nadwah (Council) House with a single agenda item: how to halt the tidal wave.
+      </p>
+
+      <!-- Four Drivers of Quraish Panic -->
+      <div class="two-col-balanced" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <span class="index-num">Threat 01 · Systemic Survival</span>
+          <h3 style="margin: var(--space-xs) 0;">Pagan &amp; Economic Entity</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            The carefully planned and swift exodus left Quraish in unprecedented anxiety over the collapse of their traditional religious authority and commercial order.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Threat 02 · Leadership &amp; Devotion</span>
+          <h3 style="margin: var(--space-xs) 0;">Influential Leader, Unyielding Followers</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Quraish already knew Muhammad [pbuh] as a magnetic leader whose followers were determined, decent, and willing to sacrifice all they owned for his sake.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Threat 03 · Madinan Hosts</span>
+          <h3 style="margin: var(--space-xs) 0;">Al-Aws &amp; Al-Khazraj Discipline</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Known across Arabia for warlike might and judicious peace-making, these two tribes were averse to rancour and prejudice after enduring bitter inter-tribal wars.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Threat 04 · Caravan Leverage</span>
+          <h3 style="margin: var(--space-xs) 0;">250,000 Gold Dinars at Risk</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Madinah commanded the trade routes leading to Makkah, whose merchants traded roughly a quarter of a million gold dinars in commodities annually.
+          </p>
+        </div>
+      </div>
+
+      <!-- Strategic Corridor Vector Schematic (Zero external tiles) -->
+      <div class="schematic-card" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">Geostrategic Diagram</span>
+            <h3>The Migration Corridor &amp; Trade Chokepoint</h3>
+          </div>
+          <span class="dossier-meta">Conceptual Spatial Schematic · Chapter 13 Geography</span>
+        </div>
+        <svg class="schematic-svg" viewBox="0 0 880 260" role="img" aria-label="Conceptual schematic showing Makkah, At-Tan'im, Quba', Madinah, the 500 km migration route, Abyssinia returnees, and Makkah's 250,000 gold dinar trade corridor.">
+          <!-- Background grid lines -->
+          <line x1="40" y1="60" x2="840" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="40" y1="130" x2="840" y2="130" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="40" y1="200" x2="840" y2="200" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Caravan trade corridor risk zone -->
+          <rect x="460" y="34" width="350" height="72" rx="6" fill="var(--tertiary-tint)" stroke="var(--data-2)" stroke-width="1.5"/>
+          <text x="480" y="60" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12" font-weight="600">ANNUAL MAKKAN CARAVAN TRADE</text>
+          <text x="480" y="84" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="20" font-weight="600">~250,000 Gold Dinars / Year</text>
+
+          <!-- Main Migration Corridor Line: Makkah -> At-Tan'im -> Quba -> Madinah -->
+          <path d="M 120 165 L 250 165 L 540 165 L 680 165" stroke="var(--data-1)" stroke-width="3" fill="none"/>
+          <path d="M 120 165 C 280 110, 480 110, 680 120" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+
+          <!-- Abyssinia Convergence Arrow -->
+          <path d="M 120 232 C 300 232, 540 225, 675 182" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+          <text x="260" y="222" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">RETURN OF ABYSSINIA (ETHIOPIA) MIGRANTS</text>
+
+          <!-- Distance label -->
+          <rect x="330" y="150" width="140" height="28" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="400" y="168" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="600">~500 KM ROUTE</text>
+
+          <!-- Nodes -->
+          <!-- Makkah -->
+          <circle cx="120" cy="165" r="10" fill="var(--primary)"/>
+          <circle cx="120" cy="165" r="4" fill="var(--primary-container)"/>
+          <text x="120" y="196" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">Makkah</text>
+          <text x="120" y="212" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Quarters Deserted</text>
+
+          <!-- At-Tan'im -->
+          <circle cx="250" cy="165" r="7" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <text x="250" y="196" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">At-Tan‘im</text>
+          <text x="250" y="212" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">‘Uthman meets Umm Salamah</text>
+
+          <!-- Quba' -->
+          <circle cx="555" cy="165" r="7" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2.5"/>
+          <text x="555" y="196" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">Quba’</text>
+          <text x="555" y="212" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Suburb · Salamah Reunion</text>
+
+          <!-- Madinah -->
+          <circle cx="685" cy="165" r="11" fill="var(--secondary)"/>
+          <circle cx="685" cy="165" r="4" fill="var(--primary-container)"/>
+          <text x="685" y="196" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">Madinah</text>
+          <text x="685" y="212" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">Al-Aws &amp; Al-Khazraj</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Council Roll Call -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3>Parliament of Quraish: Tribal Delegates &amp; The Najd Intruder</h3>
+          <span class="dossier-meta">7 Quraishite Clans · 14 Named Leaders + Iblis in Disguise</span>
+        </div>
+
+        <div class="clan-filter-row" role="group" aria-label="Filter Quraishite council delegates">
+          <button type="button" class="btn btn-sm btn-primary" data-clan-filter="all" onclick="filterClans('all', this)">All Attendees (8 Entries)</button>
+          <button type="button" class="btn btn-sm" data-clan-filter="instigator" onclick="filterClans('instigator', this)">Plot Architect &amp; Intruder</button>
+          <button type="button" class="btn btn-sm" data-clan-filter="multi" onclick="filterClans('multi', this)">Multi-Delegate Clans</button>
+        </div>
+
+        <div class="clan-grid" id="clan-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: THE THREE PROPOSALS SIMULATOR -->
+    <section id="sec-proposals" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Council Debate</span>
+          <span class="dossier-meta">Interactive Decision Analysis · Ibn Hisham 1/480–482</span>
+        </div>
+      </div>
+
+      <h2>Why expulsion and imprisonment failed Quraish’s test</h2>
+      <p style="margin-bottom: var(--space-lg);">
+        Inside An-Nadwah House, delegates debated three successive measures. Test your understanding of Quraish’s political calculus by evaluating each proposal below to uncover why two were dismissed and why Abu Jahl’s collective assassination formula won unanimous approval.
+      </p>
+
+      <div class="proposal-grid" id="proposal-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 06: ACTIVE MASTERY LAB -->
+    <section id="sec-mastery" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Mastery Lab</span>
+          <span class="dossier-meta">Active-Recall Flashcards &amp; Comprehensive Assessment</span>
+        </div>
+      </div>
+
+      <h2>Master every fact, delegate, and strategic argument</h2>
+      <p style="margin-bottom: var(--space-lg);">
+        Use the 10 active-recall flashcards to lock in names, numbers, and source quotes, then verify complete mastery with the 10-question assessment. Your progress saves automatically in your workspace.
+      </p>
+
+      <!-- Part A: Flashcards -->
+      <div style="margin-bottom: var(--space-2xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3>Part A · Active-Recall Flashcards (10 Cards)</h3>
+          <div class="flashcard-dots" id="flashcard-dots" aria-label="Flashcard selector">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="flashcard-shell" id="flashcard-shell">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Part B: Quiz -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3>Part B · Comprehensive Chapter 13 Assessment (10 Questions)</h3>
+          <span class="dossier-meta" id="quiz-progress-label">Question 1 of 10</span>
+        </div>
+
+        <div class="quiz-container" id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES & CHAPTER ATTRIBUTION -->
+    <footer class="aside-box">
+      <span class="index-num">Sources &amp; Grounding Note</span>
+      <p style="font-size: 0.9375rem; margin-top: var(--space-xs); margin-bottom: 0;">
+        All narrative details, dates, figures, tribal delegates, and quotations are drawn directly from Chapter 13, <em>The Vanguard of Migration</em>, which cites classical historical sources: Ibn Hisham (1/468, 1/474, 1/477, 1/480–482), Sahih Al-Bukhari (1/553, 1/558), Za'd Al-Ma'ad (2/52), and Rahmat-al-lil'alameen (1/95–102).
+      </p>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2013%3A%20The%20Vanguard%20of%20Migration">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================
+       CHAPTER 13 DATA (Template literals used for all strings)
+       ========================================================== */
+    const MILESTONES = [
+      {
+        time: `1 Year Before Great ‘Aqabah Pledge`,
+        title: `Abu Salamah becomes the first Muslim to migrate`,
+        detail: `Abu Salamah set out a full year ahead of the Great ‘Aqabah Pledge. His in-laws intervened aggressively—detaining his wife Umm Salamah, snatching his son, and dislocating his hand. Umm Salamah endured a year of solitary weeping before a compassionate relative persuaded the clan to release her son and let her leave.`,
+        tag: `Source: Ibn Hisham 1/468`
+      },
+      {
+        time: `4 Months of Preparation`,
+        title: `Abu Bakr conditions two swift camels for the desert crossing`,
+        detail: `Anticipating Divine permission for the Prophet’s departure, Abu Bakr purchased two swift camels and fed them carefully for four months so they could sustain the severe desert journey. He eagerly asked to leave, but the Prophet [pbuh] informed him that the Lord had not yet granted the command.`,
+        tag: `Source: Bukhari 1/553`
+      },
+      {
+        time: `Second (Great) ‘Aqabah Pledge`,
+        title: `Nascent Muslim state established; migration authorized`,
+        detail: `Following the pledge, a small Muslim polity emerged in Madinah amid surrounding disbelief. The Prophet [pbuh] granted permission for believers to migrate despite the prospect of material ruin, road ambush, and an uncertain future. Meanwhile, most Muslims who had earlier migrated to Abyssinia (Ethiopia) returned to Madinah to unite with the community.`,
+        tag: `Turning Point`
+      },
+      {
+        time: `Within 2 Months of Pledge`,
+        title: `Successive escapes leave Makkan quarters deserted`,
+        detail: `Despite severe Makkan interference, believers departed in successive groups so quickly that within two months, entire quarters of Makkah stood empty. Only the Prophet [pbuh], Abu Bakr, ‘Ali, and helpless believers held in confinement or unable to escape remained behind.`,
+        tag: `Source: Za'd Al-Ma'ad 2/52`
+      },
+      {
+        time: `Thursday, 26th Safar, Year 14 / 12 Sep 622 A.D.`,
+        title: `Quraish convenes its emergency council at An-Nadwah House`,
+        detail: `Two and a half months after the Great ‘Aqabah Pledge, delegates from seven Quraishite clans—joined at the door by Iblis disguised as a venerable elder from Najd—held their most critical assembly to stop the Islamic movement before Madinah could threaten Makkah’s existence and trade.`,
+        tag: `Source: Ibn Hisham 1/480–482 · Rahmat-al-lil'alameen 1/95–102`
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        index: `Case 01 · Familial Rupture`,
+        title: `Abu Salamah & Umm Salamah`,
+        source: `Ibn Hisham 1/468`,
+        summary: `The earliest departure, marked by physical violence, a year-long separation of mother and child, and an unassisted 500-kilometre trek.`,
+        steps: [
+          `Abu Salamah resolved to migrate a year before the Great ‘Aqabah Pledge, becoming the very first Muslim to depart.`,
+          `His in-laws tried to stop him by detaining his wife (Umm Salamah), snatching his son, and dislocating his hand.`,
+          `For an entire year after losing both husband and child, Umm Salamah remained alone, weeping and lamenting.`,
+          `A relative eventually took pity on her and urged the family to release her son and allow her to rejoin Abu Salamah.`,
+          `She set out alone across 500 kilometres with no help whatsoever until ‘Uthman bin Talhah encountered her at At-Tan‘im and offered her a ride to Madinah.`,
+          `Mother and son safely reunited with Abu Salamah in Quba’, a suburb of Madinah.`
+        ],
+        quote: `She then set out on a journey of 500 kilometres with no help whatsoever. At a spot called At-Tan‘im, ‘Uthman bin Talhah came across her and offered to give her a ride to Madinah.`,
+        quoteAttr: `Chapter 13 Narrative · Ibn Hisham 1/468`,
+        keyFactLabel: `Total Solo Distance`,
+        keyFactValue: `500 km to Quba’`
+      },
+      {
+        index: `Case 02 · Economic Extortion`,
+        title: `Suhaib’s Ransomed Wealth`,
+        source: `Ibn Hisham 1/477`,
+        summary: `When Makkans blocked his departure out of resentment over the fortune he had built there, Suhaib traded every coin for freedom.`,
+        steps: [
+          `Suhaib openly expressed his intention to migrate, sparking intense indignation among the Makkan disbelievers.`,
+          `They insulted him, claiming he had entered Makkah as a "worthless tramp" and only grew wealthy thanks to their town’s grace.`,
+          `They issued orders forbidding him from leaving Makkah with his property.`,
+          `Seeing their resolve, Suhaib offered to surrender all of his wealth in exchange for permission to depart.`,
+          `The polytheists agreed to release him on that condition, stripping him of his material fortune.`
+        ],
+        quote: `"Suhaib is the winner, after all."`,
+        quoteAttr: `Prophet Muhammad [pbuh] · Ibn Hisham 1/477`,
+        keyFactLabel: `Price of Passage`,
+        keyFactValue: `100% of Wealth`
+      },
+      {
+        index: `Case 03 · Psychological Deception`,
+        title: `‘Umar, ‘Ayyash & Hisham`,
+        source: `Ibn Hisham 1/474 · Bukhari 1/558`,
+        summary: `A coordinated dawn departure thwarted first by detention, then by a cunning appeal to filial piety that ended in ambush.`,
+        steps: [
+          `‘Umar bin Al-Khattab, ‘Ayyash bin Abi Rabi‘a, and Hisham bin Al-‘Asi agreed to meet one morning to depart together for Madinah.`,
+          `‘Umar and ‘Ayyash arrived at the rendezvous, but Hisham was detained by the Makkans before he could leave.`,
+          `After ‘Ayyash reached Madinah, his half-brothers Abu Jahl and Al-Harith travelled there to target his deepest emotional tie—his mother.`,
+          `They claimed their mother had sworn never to comb her hair or take shade from the sun until she saw him again.`,
+          `‘Umar saw through the ruse and warned ‘Ayyash against their tricks, giving him a manageable, docile camel to stay mounted upon for escape if anything seemed suspicious.`,
+          `Along the return road, Abu Jahl complained about his own camel and asked to ride behind ‘Ayyash. Once the camel knelt to the ground, both brothers fell upon ‘Ayyash, tied him, and paraded him into Makkah shouting at people to treat "fools" likewise.`
+        ],
+        quote: `"Your mother would comb her hair if lice pestered her, and would shade herself off if the sun of Makkah got too hot for her."`,
+        quoteAttr: `‘Umar bin Al-Khattab cautioning ‘Ayyash · Bukhari 1/558`,
+        keyFactLabel: `Deceivers`,
+        keyFactValue: `Abu Jahl & Al-Harith`
+      }
+    ];
+
+    const COUNCIL_ATTENDEES = [
+      {
+        clan: `Bani Makhzum`,
+        delegates: [`Abu Jahl bin Hisham`],
+        note: `Described as the arch-criminal of Makkah; authored the simultaneous multi-tribe assassination plan after earlier options failed.`,
+        category: `instigator`
+      },
+      {
+        clan: `Bani Naufal bin ‘Abd Munaf`,
+        delegates: [`Jubair bin Mut‘im`, `Tuaima bin ‘Adi`, `Al-Harith bin ‘Amir`],
+        note: `Three delegates representing Bani Naufal in the unanimous vote.`,
+        category: `multi`
+      },
+      {
+        clan: `Bani ‘Abd Shams bin ‘Abd Munaf`,
+        delegates: [`Shaibah bin Rabi‘a`, `‘Utbah bin Rabi‘a`, `Abu Sufyan bin Harb`],
+        note: `Three senior figures—Rabi‘a’s two sons alongside Abu Sufyan bin Harb.`,
+        category: `multi`
+      },
+      {
+        clan: `Bani ‘Abd Ad-Dar`,
+        delegates: [`An-Nadr bin Al-Harith`],
+        note: `Noted in Chapter 13 as the man who had previously besmeared the Prophet [pbuh] with animal entrails.`,
+        category: `single`
+      },
+      {
+        clan: `Bani Asad bin ‘Abd Al-‘Uzza`,
+        delegates: [`Abul Bukhtary bin Hisham`, `Zama‘a bin Al-Aswad`, `Hakeem bin Hizam`],
+        note: `Three delegates representing Bani Asad inside An-Nadwah House.`,
+        category: `multi`
+      },
+      {
+        clan: `Bani Sahm`,
+        delegates: [`Nabih bin Al-Hajjaj`, `Munbih bin Al-Hajjaj`],
+        note: `Al-Hajjaj’s two sons representing Bani Sahm.`,
+        category: `multi`
+      },
+      {
+        clan: `Bani Jumah`,
+        delegates: [`Omaiyah bin Khalaf`],
+        note: `Sole named representative from Bani Jumah.`,
+        category: `single`
+      },
+      {
+        clan: `Uninvited Observer ("Man from Najd")`,
+        delegates: [`Iblis (Satan) in the guise of a venerable elderly man`],
+        note: `Interrupted the delegates at the door, claiming to be a curious elder from Najd wishing them a sound opinion; readily admitted.`,
+        category: `instigator`
+      }
+    ];
+
+    const PROPOSALS = [
+      {
+        id: `expulsion`,
+        num: `Proposal 01`,
+        title: `Expulsion from Makkah`,
+        summary: `Banish Muhammad [pbuh] from the city so his presence no longer disrupts Makkan society.`,
+        outcome: `Rejected`,
+        reasoning: `Turned down on the grounds that his sweet, heart-touching speech could win over other Arab tribes outside Makkah and entice them to attack Quraish inside their own city.`
+      },
+      {
+        id: `imprisonment`,
+        num: `Proposal 02`,
+        title: `Imprisonment for Life`,
+        summary: `Confine him permanently under lock and key within Makkah until his movement fades.`,
+        outcome: `Rejected`,
+        reasoning: `Refused out of fear that his followers would continue to grow in number, eventually overpower Quraish, and break him out by force.`
+      },
+      {
+        id: `assassination`,
+        num: `Proposal 03`,
+        title: `Collective Multi-Tribe Assassination`,
+        summary: `Suggested by Abu Jahl: first as assassination, then refined into a simultaneous strike by one young man from every tribe.`,
+        outcome: `Unanimously Adopted`,
+        reasoning: `A lone assassin would expose his family to blood vengeance. Striking simultaneously dispersed the blood-money across every clan so vengeance could not be exacted, forcing the Prophet’s people to accept a mind-based settlement.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        q: `Who was the very first Muslim to migrate to Madinah, and how early did he set out?`,
+        a: `Abu Salamah, who decided to migrate a full year before the Great ‘Aqabah Pledge. His in-laws dislocated his hand, detained Umm Salamah, and snatched his son (Ibn Hisham 1/468).`
+      },
+      {
+        q: `How far did Umm Salamah travel alone, and who helped her complete the journey?`,
+        a: `After weeping alone for a year until her son was released, she set out on a 500-kilometre journey without help. At At-Tan‘im, ‘Uthman bin Talhah encountered her and gave her a ride to rejoin Abu Salamah in Quba’, a suburb of Madinah.`
+      },
+      {
+        q: `What condition did the polytheists impose on Suhaib, and how did the Prophet [pbuh] respond?`,
+        a: `They insulted him as a former "worthless tramp" and refused to let him leave with his wealth. Suhaib gave away all his wealth for freedom, and the Prophet [pbuh] remarked: "Suhaib is the winner, after all." (Ibn Hisham 1/477)`
+      },
+      {
+        q: `What happened to the three companions—‘Umar, ‘Ayyash, and Hisham—who planned a morning departure?`,
+        a: `‘Umar and ‘Ayyash met, while Hisham bin Al-‘Asi was detained in Makkah. Later, Abu Jahl and Al-Harith lured ‘Ayyash back from Madinah with a fake story about their mother’s vow, tricked him off ‘Umar’s docile camel, tied him up, and paraded him in Makkah.`
+      },
+      {
+        q: `How quickly did Makkah empty after the Second ‘Aqabah Pledge, and who remained behind?`,
+        a: `Within two months, entire quarters of Makkah were deserted. Almost all believers migrated—including most who returned from Abyssinia (Ethiopia)—except the Prophet [pbuh], Abu Bakr, ‘Ali, and helpless detainees unable to escape.`
+      },
+      {
+        q: `How did Abu Bakr prepare practically while the Prophet [pbuh] awaited Divine command?`,
+        a: `Abu Bakr purchased two swift camels and fed them properly for four months so they could endure the desert ordeal, while the Prophet [pbuh] remained unperturbed waiting for Allâh’s leave (Bukhari 1/553).`
+      },
+      {
+        q: `What four strategic anxieties drove Quraish to convene at An-Nadwah House?`,
+        a: `1) Threat to their pagan and economic entity; 2) Muhammad’s proven leadership and his followers’ sacrificial devotion; 3) Al-Aws and Al-Khazraj’s military might and diplomatic discipline; 4) Madinah’s control over caravan routes handling ~250,000 gold dinars annually.`
+      },
+      {
+        q: `On what exact date did the Parliament of Quraish meet at An-Nadwah House?`,
+        a: `Thursday, 26th Safar, Year 14 of Prophethood / 12th September 622 A.D.—two and a half months after the Great ‘Aqabah Pledge.`
+      },
+      {
+        q: `Name the 7 Quraishite clans represented at An-Nadwah and the unusual visitor admitted at the door.`,
+        a: `Bani Makhzum, Bani Naufal, Bani ‘Abd Shams, Bani ‘Abd Ad-Dar, Bani Asad, Bani Sahm, and Bani Jumah. At the door, Iblis (Satan) appeared disguised as a venerable elderly man from Najd and was readily admitted.`
+      },
+      {
+        q: `Why did An-Nadwah reject expulsion and imprisonment, and how did Abu Jahl solve the flaw in assassination?`,
+        a: `Expulsion risked his heart-touching speech rallying other Arabs to attack Makkah; imprisonment risked his growing followers breaking him out by force. To avoid blood vengeance on one family, Abu Jahl proposed one young man from each tribe strike simultaneously, dispersing blood-money across all clans.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `How long before the Great ‘Aqabah Pledge did Abu Salamah—the first migrant—decide to leave Makkah?`,
+        options: [
+          `Two months before the pledge`,
+          `One year before the pledge`,
+          `Four months before the pledge`,
+          `Two and a half months after the pledge`
+        ],
+        correct: 1,
+        explanation: `Abu Salamah was the first to migrate, a year before the Great ‘Aqabah Pledge. His wife Umm Salamah then spent a year weeping alone before rejoining him (Ibn Hisham 1/468).`
+      },
+      {
+        question: `At which location did ‘Uthman bin Talhah meet Umm Salamah during her 500 km solo journey, and where did she reunite with her husband?`,
+        options: [
+          `Met at Quba’; reunited at At-Tan‘im`,
+          `Met at Abyssinia; reunited in Makkah`,
+          `Met at At-Tan‘im; reunited at Quba’`,
+          `Met at An-Nadwah; reunited in Madinah’s central market`
+        ],
+        correct: 2,
+        explanation: `‘Uthman bin Talhah came across Umm Salamah at At-Tan‘im and offered her a ride to Madinah, where she and her son joined Abu Salamah in the suburb village of Quba’.`
+      },
+      {
+        question: `What did the Prophet [pbuh] say when he heard that Suhaib had surrendered all his wealth to secure passage out of Makkah?`,
+        options: [
+          `"Your wealth will be returned twofold in Quba’."`,
+          `"Suhaib is the winner, after all."`,
+          `"No migrant forfeits security without recompense."`,
+          `"Stick to the back of your mount until Madinah."`
+        ],
+        correct: 1,
+        explanation: `Hearing that Suhaib bought his release by giving away his entire fortune, the Prophet [pbuh] commented: "Suhaib is the winner, after all." (Ibn Hisham 1/477)`
+      },
+      {
+        question: `Why did Abu Jahl ask to ride behind ‘Ayyash bin Abi Rabi‘a on the return road toward Makkah?`,
+        options: [
+          `To guide ‘Ayyash away from Makkan scouts`,
+          `To verify ‘Umar’s camel was swift enough for desert travel`,
+          `To force the camel to kneel so he and Al-Harith could overpower and tie ‘Ayyash`,
+          `To negotiate a blood-money settlement with Hisham bin Al-‘Asi`
+        ],
+        correct: 2,
+        explanation: `‘Umar had warned ‘Ayyash to stay on the docile camel’s back. Complaining about his own camel, Abu Jahl got ‘Ayyash to kneel the mount to ground level, allowing both brothers to seize and bind him.`
+      },
+      {
+        question: `How rapidly were entire quarters of Makkah deserted after the Second ‘Aqabah Pledge, and what happened to the Abyssinian migrants?`,
+        options: [
+          `Within two months; most Abyssinian migrants returned to Madinah`,
+          `Within four months; Abyssinian migrants remained in Ethiopia`,
+          `Within two and a half months; Abyssinian migrants returned to Makkah`,
+          `Within one year; all Muslims remained confined in Makkah`
+        ],
+        correct: 0,
+        explanation: `Within two months of the Second ‘Aqabah Pledge, entire quarters of Makkah were deserted, and most Muslims who had migrated to Abyssinia (Ethiopia) came back to Madinah.`
+      },
+      {
+        question: `How long did Abu Bakr feed and prepare his two swift camels in anticipation of the Prophet’s migration?`,
+        options: [
+          `Two months`,
+          `Two and a half months`,
+          `Four months`,
+          `One full year`
+        ],
+        correct: 2,
+        explanation: `Abu Bakr had purchased two swift camels and fed them properly for four months so they could withstand the rigors of the long desert journey (Bukhari 1/553).`
+      },
+      {
+        question: `Approximately how much annual trade depended on the caravan routes commanded by Madinah’s strategic position?`,
+        options: [
+          `Fifty thousand gold dinars`,
+          `One hundred thousand silver dirhams`,
+          `A quarter of a million (250,000) gold dinars`,
+          `One million gold dinars`
+        ],
+        correct: 2,
+        explanation: `Makkah’s merchants dealt in roughly a quarter of a million gold dinar-worth of commodities every year along routes commanded by Madinah.`
+      },
+      {
+        question: `When did the Parliament of Makkah convene at An-Nadwah House?`,
+        options: [
+          `Monday, 12th Rabi‘ Al-Awwal, Year 13`,
+          `Thursday, 26th Safar, Year 14 of Prophethood / 12th September 622 A.D.`,
+          `Friday, 1st Muharram, Year 14 / 16th July 622 A.D.`,
+          `Saturday, 10th Dhul-Hijjah, two months after ‘Aqabah`
+        ],
+        correct: 1,
+        explanation: `Quraish convened on Thursday, 26th Safar, Year 14 of Prophethood (12th September 622 A.D.), two and a half months after the Great ‘Aqabah Pledge.`
+      },
+      {
+        question: `Which An-Nadwah delegate represented Bani ‘Abd Ad-Dar and is noted for having besmeared the Prophet [pbuh] with animal entrails?`,
+        options: [
+          `Omaiyah bin Khalaf`,
+          `Hakeem bin Hizam`,
+          `An-Nadr bin Al-Harith`,
+          `Jubair bin Mut‘im`
+        ],
+        correct: 2,
+        explanation: `An-Nadr bin Al-Harith spoke for Bani ‘Abd Ad-Dar and is identified in the chapter list as the one who had besmeared the Prophet [pbuh] with animal entrails.`
+      },
+      {
+        question: `Why did the An-Nadwah delegates reject life imprisonment and instead adopt Abu Jahl’s simultaneous-strike plan?`,
+        options: [
+          `They feared his followers would grow and rescue him by force, while spreading blood-money across all tribes prevented vengeance on one family`,
+          `They lacked prison cells in Makkah and wanted to banish him to At-Tan‘im`,
+          `The elder from Najd warned them that imprisonment violated caravan treaties with Al-Aws`,
+          `They believed a single assassin from Bani Sahm could collect blood-money from Banu Hashim`
+        ],
+        correct: 0,
+        explanation: `Imprisonment risked an eventual forced rescue as followers multiplied; simultaneous assassination by one youth per tribe dispersed the blood-money so no single family faced blood vengeance.`
+      }
+    ];
+
+    /* ==========================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ========================================================== */
+    let appState = {
+      selectedMilestone: 0,
+      selectedCase: 0,
+      clanFilter: `all`,
+      evaluatedProposals: [],
+      currentFlashcard: 0,
+      flashcardFlipped: false,
+      masteredCards: [],
+      currentQuizIdx: 0,
+      quizAnswers: {}
+    };
+
+    function updateProgressSummary() {
+      const fcEl = document.getElementById('stat-flashcards');
+      const propEl = document.getElementById('stat-proposals');
+      const quizEl = document.getElementById('stat-quiz');
+
+      if (fcEl) fcEl.textContent = `${appState.masteredCards.length} / ${FLASHCARDS.length}`;
+      if (propEl) propEl.textContent = `${appState.evaluatedProposals.length} / ${PROPOSALS.length}`;
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.correct) score += 1;
+      });
+      if (quizEl) quizEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    async function persistState() {
+      updateProgressSummary();
+      const indicator = document.getElementById('saved-indicator');
+      if (indicator) indicator.textContent = `Saving…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (indicator) indicator.textContent = `Progress Synced`;
+      } catch (err) {
+        if (indicator) indicator.textContent = `Session Active`;
+      }
+    }
+
+    /* ==========================================================
+       SECTION 01: CHRONOLOGY
+       ========================================================== */
+    function renderMilestone() {
+      const idx = appState.selectedMilestone;
+      const item = MILESTONES[idx] || MILESTONES[0];
+
+      document.querySelectorAll('.milestone-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+        btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+
+      const container = document.getElementById('milestone-detail');
+      if (!container) return;
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+          <span class="index-num">${item.time}</span>
+          <span class="tag tag-secondary">${item.tag}</span>
+        </div>
+        <h3 style="margin-bottom: var(--space-sm);">${item.title}</h3>
+        <p style="margin: 0;">${item.detail}</p>
+      `;
+    }
+
+    function selectMilestone(idx) {
+      appState.selectedMilestone = idx;
+      renderMilestone();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION 02: CASE STUDIES
+       ========================================================== */
+    function renderCaseStudy() {
+      const idx = appState.selectedCase;
+      const c = CASE_STUDIES[idx] || CASE_STUDIES[0];
+
+      document.querySelectorAll('.case-card-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+
+      const panel = document.getElementById('case-detail-panel');
+      if (!panel) return;
+
+      const stepsHtml = c.steps.map((step, i) => `
+        <li style="margin-bottom: var(--space-sm);">
+          <span class="index-num" style="margin-right: var(--space-xs);">0${i + 1}</span> ${step}
+        </li>
+      `).join('');
+
+      panel.innerHTML = `
+        <div class="case-detail-inner">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="index-num">${c.index}</span>
+              <span class="tag">${c.source}</span>
+            </div>
+            <h3 style="font-size: 1.5rem; margin-bottom: var(--space-sm);">${c.title}</h3>
+            <p style="color: var(--on-surface-variant);">${c.summary}</p>
+            <ol style="margin: var(--space-md) 0 0; padding-left: var(--space-lg); list-style: none;">
+              ${stepsHtml}
+            </ol>
+          </div>
+          <div>
+            <div class="aside-box" style="border-radius: var(--rounded-lg);">
+              <span class="index-num">${c.keyFactLabel}</span>
+              <div class="value" style="font-size: 1.75rem; margin: var(--space-xs) 0 var(--space-sm);">${c.keyFactValue}</div>
+              <blockquote class="quote-callout" style="margin: 0;">
+                ${c.quote}
+                <span class="quote-attribution">${c.quoteAttr}</span>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCase(idx) {
+      appState.selectedCase = idx;
+      renderCaseStudy();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION 04: CLAN ROLL CALL
+       ========================================================== */
+    function renderClans() {
+      const grid = document.getElementById('clan-grid');
+      if (!grid) return;
+
+      const filter = appState.clanFilter || 'all';
+      const filtered = COUNCIL_ATTENDEES.filter((entry) => {
+        if (filter === 'all') return true;
+        return entry.category === filter;
+      });
+
+      grid.innerHTML = filtered.map((entry) => {
+        const delegatesHtml = entry.delegates.map((d) => `<li><strong>${d}</strong></li>`).join('');
+        const isHighlighted = entry.category === 'instigator';
+        return `
+          <div class="clan-card ${isHighlighted ? 'highlighted' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="index-num">${entry.clan}</span>
+              ${isHighlighted ? `<span class="tag">Key Architect / Intruder</span>` : ``}
+            </div>
+            <ul class="delegate-list">${delegatesHtml}</ul>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+              ${entry.note}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterClans(filterKey, btn) {
+      appState.clanFilter = filterKey;
+      document.querySelectorAll('[data-clan-filter]').forEach((b) => {
+        b.classList.remove('btn-primary');
+      });
+      if (btn) btn.classList.add('btn-primary');
+      renderClans();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION 05: PROPOSALS SIMULATOR
+       ========================================================== */
+    function renderProposals() {
+      const grid = document.getElementById('proposal-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PROPOSALS.map((p) => {
+        const evaluated = appState.evaluatedProposals.includes(p.id);
+        const isAdopted = p.outcome === 'Unanimously Adopted';
+        return `
+          <div class="proposal-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                <span class="index-num">${p.num}</span>
+                ${evaluated ? `<span class="tag ${isAdopted ? '' : 'tag-error'}">${p.outcome}</span>` : `<span class="tag tag-secondary">Pending Review</span>`}
+              </div>
+              <h3 style="margin-bottom: var(--space-xs);">${p.title}</h3>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">${p.summary}</p>
+              ${evaluated ? `
+                <div class="proposal-verdict ${isAdopted ? 'adopted' : 'rejected'}">
+                  <strong>Council Verdict: ${p.outcome}.</strong> ${p.reasoning}
+                </div>
+              ` : ``}
+            </div>
+            <div>
+              <button type="button" class="btn ${evaluated ? '' : 'btn-primary'}" style="width: 100%;" onclick="evaluateProposal('${p.id}')">
+                ${evaluated ? `Reviewed · Hide Analysis` : `Evaluate Council Reasoning`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function evaluateProposal(id) {
+      const idx = appState.evaluatedProposals.indexOf(id);
+      if (idx === -1) {
+        appState.evaluatedProposals.push(id);
+      } else {
+        appState.evaluatedProposals.splice(idx, 1);
+      }
+      renderProposals();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION 06A: FLASHCARDS
+       ========================================================== */
+    function renderFlashcards() {
+      const dotsEl = document.getElementById('flashcard-dots');
+      const shellEl = document.getElementById('flashcard-shell');
+      if (!dotsEl || !shellEl) return;
+
+      dotsEl.innerHTML = FLASHCARDS.map((_, i) => {
+        const isActive = i === appState.currentFlashcard;
+        const isMastered = appState.masteredCards.includes(i);
+        return `
+          <button type="button"
+            class="fc-dot ${isActive ? 'active' : ''} ${isMastered ? 'mastered' : ''}"
+            onclick="goToFlashcard(${i})"
+            aria-label="Card ${i + 1}${isMastered ? ' (Mastered)' : ''}">
+            ${String(i + 1).padStart(2, '0')}
+          </button>
+        `;
+      }).join('');
+
+      const idx = appState.currentFlashcard;
+      const card = FLASHCARDS[idx] || FLASHCARDS[0];
+      const isMastered = appState.masteredCards.includes(idx);
+
+      shellEl.innerHTML = `
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="index-num">Card ${String(idx + 1).padStart(2, '0')} of ${FLASHCARDS.length}</span>
+            ${isMastered ? `<span class="tag tag-positive">Mastered</span>` : `<span class="tag tag-secondary">In Review</span>`}
+          </div>
+          <div class="flashcard-face">
+            <h3 style="font-size: 1.375rem; line-height: 1.3;">${card.q}</h3>
+            ${appState.flashcardFlipped ? `
+              <div class="flashcard-answer">
+                <span class="index-num" style="display: block; margin-bottom: var(--space-xs);">Grounded Answer</span>
+                <p style="margin: 0;">${card.a}</p>
+              </div>
+            ` : ``}
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--card-border);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="toggleFlashcardFlip()">
+              ${appState.flashcardFlipped ? `Hide Answer` : `Reveal Answer`}
+            </button>
+            <button type="button" class="btn ${isMastered ? 'btn-secondary-accent' : ''}" onclick="toggleCardMastered(${idx})">
+              ${isMastered ? `Unmark Mastered` : `Mark as Mastered`}
+            </button>
+          </div>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn" onclick="stepFlashcard(-1)" ${idx === 0 ? 'disabled' : ''}>Previous</button>
+            <button type="button" class="btn" onclick="stepFlashcard(1)" ${idx === FLASHCARDS.length - 1 ? 'disabled' : ''}>Next Card</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function goToFlashcard(idx) {
+      appState.currentFlashcard = idx;
+      appState.flashcardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function stepFlashcard(delta) {
+      const next = appState.currentFlashcard + delta;
+      if (next >= 0 && next < FLASHCARDS.length) {
+        appState.currentFlashcard = next;
+        appState.flashcardFlipped = false;
+        renderFlashcards();
+        persistState();
+      }
+    }
+
+    function toggleFlashcardFlip() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcards();
+    }
+
+    function toggleCardMastered(idx) {
+      const pos = appState.masteredCards.indexOf(idx);
+      if (pos === -1) {
+        appState.masteredCards.push(idx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    /* ==========================================================
+       SECTION 06B: COMPREHENSIVE QUIZ
+       ========================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const label = document.getElementById('quiz-progress-label');
+      if (!container) return;
+
+      const idx = appState.currentQuizIdx;
+      const q = QUIZ_QUESTIONS[idx] || QUIZ_QUESTIONS[0];
+      const userChoice = appState.quizAnswers[idx];
+      const hasAnswered = typeof userChoice === 'number';
+      const totalAnswered = Object.keys(appState.quizAnswers).length;
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        if (appState.quizAnswers[i] === item.correct) score += 1;
+      });
+
+      if (label) {
+        label.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length} · Answered ${totalAnswered}/${QUIZ_QUESTIONS.length} · Score ${score}`;
+      }
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        let cls = 'quiz-opt-btn';
+        if (hasAnswered) {
+          if (optIdx === q.correct) cls += ' selected-correct';
+          else if (optIdx === userChoice) cls += ' selected-wrong';
+        }
+        const letter = String.fromCharCode(65 + optIdx);
+        return `
+          <button type="button"
+            class="${cls}"
+            onclick="answerQuiz(${idx}, ${optIdx})"
+            ${hasAnswered ? 'disabled' : ''}>
+            <span class="index-num" style="margin-top: 2px;">${letter}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const qNavDots = QUIZ_QUESTIONS.map((item, i) => {
+        const ans = appState.quizAnswers[i];
+        const isCurrent = i === idx;
+        let dotStyle = '';
+        if (typeof ans === 'number') {
+          dotStyle = ans === item.correct ? 'mastered' : '';
+        }
+        return `
+          <button type="button"
+            class="fc-dot ${isCurrent ? 'active' : ''} ${dotStyle}"
+            onclick="goToQuizQuestion(${i})"
+            aria-label="Quiz question ${i + 1}">
+            ${String(i + 1).padStart(2, '0')}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div class="flashcard-dots">${qNavDots}</div>
+          <span class="dossier-meta">Current Score: ${score} / ${QUIZ_QUESTIONS.length}</span>
+        </div>
+
+        <h3 style="font-size: 1.3125rem; line-height: 1.35; margin-bottom: var(--space-sm);">
+          ${idx + 1}. ${q.question}
+        </h3>
+
+        <div class="quiz-options">${optionsHtml}</div>
+
+        ${hasAnswered ? `
+          <div class="quiz-feedback ${userChoice === q.correct ? 'correct' : 'incorrect'}">
+            <strong>${userChoice === q.correct ? 'Correct.' : 'Review Note.'}</strong> ${q.explanation}
+          </div>
+        ` : ``}
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--card-border);">
+          <button type="button" class="btn" onclick="clearQuizAnswers(this)">Retake Assessment</button>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn" onclick="stepQuiz(-1)" ${idx === 0 ? 'disabled' : ''}>Previous</button>
+            <button type="button" class="btn btn-primary" onclick="stepQuiz(1)" ${idx === QUIZ_QUESTIONS.length - 1 ? 'disabled' : ''}>Next Question</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function goToQuizQuestion(idx) {
+      appState.currentQuizIdx = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.currentQuizIdx + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.currentQuizIdx = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function clearQuizAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm Retake?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Retake Assessment`;
+      }
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    /* ==========================================================
+       RESET & EXPORT (No browser dialogs)
+       ========================================================== */
+    function handleResetProgress(btn) {
+      const fb = document.getElementById('header-feedback');
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        if (fb) fb.textContent = `Confirm full reset?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progress</span>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      appState = {
+        selectedMilestone: 0,
+        selectedCase: 0,
+        clanFilter: `all`,
+        evaluatedProposals: [],
+        currentFlashcard: 0,
+        flashcardFlipped: false,
+        masteredCards: [],
+        currentQuizIdx: 0,
+        quizAnswers: {}
+      };
+      document.querySelectorAll('[data-clan-filter]').forEach((b) => {
+        b.classList.toggle('btn-primary', b.dataset.clanFilter === 'all');
+      });
+      renderAll();
+      persistState();
+      if (fb) fb.textContent = `Progress cleared.`;
+    }
+
+    function exportStudySummary() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        if (appState.quizAnswers[i] === item.correct) score += 1;
+      });
+
+      const lines = [
+        `CHAPTER 13: THE VANGUARD OF MIGRATION — STUDY SUMMARY`,
+        `====================================================`,
+        `Mastery Status: ${appState.masteredCards.length}/10 Flashcards Mastered | Quiz Score: ${score}/10`,
+        ``,
+        `1. KEY DATES & QUANTITIES`,
+        `- First Migrant: Abu Salamah (1 year before Great ‘Aqabah Pledge)`,
+        `- Umm Salamah’s Solo Trek: 500 km to Quba’ (aided from At-Tan‘im by ‘Uthman bin Talhah)`,
+        `- Makkan Quarters Deserted: Within 2 months of Second ‘Aqabah Pledge`,
+        `- Abu Bakr’s Camel Preparation: 2 swift camels fed properly for 4 months`,
+        `- Trade Routes Commanded by Madinah: ~250,000 gold dinars/year`,
+        `- An-Nadwah Council: Thursday, 26th Safar, Year 14 / 12th September 622 A.D. (2.5 months post-‘Aqabah)`,
+        ``,
+        `2. THREE CASE STUDIES`,
+        `- Abu Salamah & Umm Salamah: Hand dislocated, 1-year separation, 500 km crossing (Ibn Hisham 1/468)`,
+        `- Suhaib: Surrendered all wealth; Prophet said "Suhaib is the winner, after all." (Ibn Hisham 1/477)`,
+        `- ‘Umar, ‘Ayyash & Hisham: Hisham detained; ‘Ayyash lured by Abu Jahl & Al-Harith and bound on dismount (Ibn Hisham 1/474; Bukhari 1/558)`,
+        ``,
+        `3. AN-NADWAH COUNCIL PROPOSALS`,
+        `- Expulsion: Rejected (his speech could entice other Arabs to attack Makkah)`,
+        `- Life Imprisonment: Rejected (growing followers might free him by force)`,
+        `- Collective Assassination (Abu Jahl): Accepted (one youth per tribe spreads blood-money across all clans)`
+      ];
+
+      const content = lines.join('\n');
+      const fb = document.getElementById('header-feedback');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'chapter-13-vanguard-of-migration-notes.txt'
+        });
+        if (fb) fb.textContent = `Study sheet exported.`;
+      } else {
+        if (fb) fb.textContent = `Export requires host download API.`;
+      }
+    }
+
+    function renderAll() {
+      renderMilestone();
+      renderCaseStudy();
+      renderClans();
+      renderProposals();
+      renderFlashcards();
+      renderQuiz();
+      updateProgressSummary();
+    }
+
+    /* ==========================================================
+       SCROLL REVEAL & INITIALIZATION
+       ========================================================== */
+    function setupScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Fallback cleanly to default state */
+      }
+
+      document.querySelectorAll('[data-clan-filter]').forEach((b) => {
+        b.classList.toggle('btn-primary', b.dataset.clanFilter === (appState.clanFilter || 'all'));
+      });
+
+      renderAll();
+      setupScrollReveal();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

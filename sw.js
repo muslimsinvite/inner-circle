@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v11';
+const CACHE_NAME = 'muslims-invite-pwa-v12';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -8,7 +8,8 @@ const CORE_ASSETS = [
   '/quran-editorial.css',
   '/catalog.js',
   '/quran-catalog.js',
-  '/riyad-catalog.js'
+  '/riyad-catalog.js',
+  '/seerah-catalog.js'
 ];
 
 self.addEventListener('install', function(event) {

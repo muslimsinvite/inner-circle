@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="terracotta">
+<title>The Prophet’s Household — Interactive Study of Chapter 43</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/vendor/lucide.min.js" defer></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Terracotta style tokens */
+  --background: #f9f3eb;
+  --surface-container-low: #f3e9dc;
+  --surface-container: #ede0d0;
+  --surface-container-high: #e4d4c0;
+
+  --on-surface: #261b15;
+  --on-surface-variant: #57483f;
+
+  --outline: #9e8a78;
+  --outline-variant: #dfd0be;
+
+  --primary: #b84a24;
+  --on-primary: #ffffff;
+  --primary-container: #f7ebe0;
+  --on-primary-container: #7d2e12;
+  --primary-border: #c98a6b;
+
+  --secondary: #8f6524;
+  --secondary-container: #f2e7d2;
+  --secondary-btn-border: #c4b29e;
+
+  --tertiary: #1d6356;
+  --tertiary-container: #e1efe9;
+  --on-tertiary-container: #13473d;
+  --tertiary-border: #b5d6c9;
+
+  --error: #b82929;
+  --on-error: #ffffff;
+  --error-container: #fae5e5;
+
+  --data-1: #b84a24;
+  --data-2: #1d6356;
+  --data-3: #b5893e;
+  --data-4: #8c3838;
+  --data-context: #a39384;
+
+  --font-headline: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --rounded: 0.375rem;
+  --rounded-lg: 0.75rem;
+  --rounded-arch: 28px 28px 6px 6px;
+  --rounded-full: 9999px;
+
+  --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+  --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+  --warm-hairline: 1px solid var(--outline-variant);
+  --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+  /* 2. Shared semantic, focus, type scale, spacing, and motion tokens */
+  --positive: #1d6356;
+  --positive-container: #e1efe9;
+  --warning: #8f6524;
+  --warning-container: #f4ead6;
+  --focus: #b84a24;
+
+  --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+  --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+  --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  --body-size: clamp(1.025rem, 0.98rem + 0.22vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  --space-2xs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--on-surface);
+  text-align: center;
+}
+.title em, .section-heading em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.22;
+}
+
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+}
+.prose-muted {
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+}
+
+.kicker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.kicker-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+/* Hero & Ornamental Rule */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  text-align: center;
+}
+
+.hero-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.hero-lede {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: var(--on-surface-variant);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 680px;
+  margin-block: var(--space-sm);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass-gradient);
+}
+
+/* Quick Jump Strip */
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--secondary-btn-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.jump-link:hover {
+  background: var(--primary-container);
+  box-shadow: var(--soft-shadow);
+  transform: translateY(-1px);
+}
+
+/* Riad Arch Key-Figure Cards */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.arch-card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.arch-card:hover {
+  box-shadow: var(--soft-shadow-raised);
+  transform: translateY(-2px);
+}
+.arch-card.is-featured {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+}
+.arch-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.arch-figure {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  line-height: 1.08;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+.arch-card.is-featured .arch-figure {
+  color: var(--on-primary-container);
+}
+.arch-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+
+/* Badges & Buttons */
+.badge-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-terracotta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary-border);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--secondary-container);
+  color: var(--secondary);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+  box-shadow: var(--soft-shadow);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--on-surface);
+  border-color: var(--secondary-btn-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-low);
+}
+.btn-tertiary {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary-border);
+}
+.btn-tertiary:hover:not(:disabled) {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.btn-danger-armed {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+
+/* Section Layout & Tonal Bands */
+.narrative-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.tonal-band {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--soft-shadow);
+}
+.tonal-band-deep {
+  background: var(--surface-container);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+}
+
+/* Kinship SVG & Detail Split */
+.kinship-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.svg-frame {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  overflow-x: auto;
+}
+.svg-frame svg {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  display: block;
+}
+.kinship-node-btn {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.kinship-node-btn:hover {
+  opacity: 0.88;
+}
+.kinship-node-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.node-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.node-pill[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.detail-card {
+  background: var(--background);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Chronology Ribbon */
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--space-sm);
+}
+.timeline-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.timeline-btn:hover {
+  background: var(--primary-container);
+  transform: translateY(-1px);
+}
+.timeline-btn.is-active {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  box-shadow: var(--soft-shadow);
+}
+.timeline-year {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.timeline-title {
+  font-family: var(--font-headline);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Explorer Controls & Filterable Grid */
+.explorer-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: end;
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.field-input,
+.field-select,
+.field-textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  width: 100%;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-container);
+}
+.field-textarea {
+  min-height: 108px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.filter-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.filter-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.filter-pill:hover {
+  background: var(--primary-container);
+}
+.filter-pill[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.explorer-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.wives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.wife-card-wrapper {
+  container-type: inline-size;
+}
+
+.wife-card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  height: 100%;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.wife-card:hover {
+  box-shadow: var(--soft-shadow-raised);
+  transform: translateY(-2px);
+}
+.wife-card.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  box-shadow: var(--soft-shadow-raised);
+}
+.wife-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.wife-num {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--primary);
+  line-height: 1;
+}
+.wife-name {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.wife-meta {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.wife-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: var(--warm-hairline);
+}
+.study-toggle-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.study-toggle-btn.is-studied {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary-border);
+}
+
+.inspector-panel {
+  background: var(--surface-container-low);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  box-shadow: var(--soft-shadow-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.inspector-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.fact-box {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.fact-box-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.fact-box-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-top: var(--space-2xs);
+}
+
+/* Collapsible Secondary Disclosures */
+details.scholarly-note {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+details.scholarly-note summary {
+  cursor: pointer;
+  font-family: var(--font-headline);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+details.scholarly-note[open] summary {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--warm-hairline);
+}
+
+/* Pillars of Wisdom & Diplomatic Table */
+.wisdom-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-sm);
+}
+.wisdom-tab {
+  min-height: 44px;
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.wisdom-tab[aria-selected="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  box-shadow: var(--soft-shadow);
+}
+.wisdom-panel {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.quran-quote {
+  background: var(--primary-container);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  padding: var(--space-md) var(--space-lg);
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+.quran-cite {
+  display: block;
+  margin-top: var(--space-xs);
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+}
+.terracotta-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.terracotta-table th {
+  background: var(--surface-container);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  padding: var(--space-md);
+  border-bottom: var(--warm-hairline);
+}
+.terracotta-table td {
+  padding: var(--space-md);
+  border-bottom: var(--warm-hairline);
+  vertical-align: top;
+  font-size: 0.95rem;
+}
+.terracotta-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Domestic Life Grid */
+.austerity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.narration-card {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  box-shadow: var(--soft-shadow);
+}
+
+/* Reflection & Quiz */
+.reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.reflection-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.quiz-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.quiz-question-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.quiz-option-btn {
+  min-height: 44px;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.quiz-option-btn:hover:not(:disabled) {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+}
+.quiz-option-btn.is-correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-tertiary-container);
+  font-weight: 600;
+}
+.quiz-option-btn.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--error);
+}
+.quiz-feedback {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  font-size: 0.95rem;
+}
+.quiz-feedback.is-correct {
+  border-color: var(--positive);
+  background: var(--positive-container);
+  color: var(--on-tertiary-container);
+}
+.quiz-feedback.is-wrong {
+  border-color: var(--error);
+  background: var(--error-container);
+  color: var(--on-surface);
+}
+.quiz-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.quiz-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.quiz-dots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.quiz-dot {
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.quiz-dot.is-current {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-container);
+}
+.quiz-dot.is-correct {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary-border);
+}
+.quiz-dot.is-wrong {
+  background: var(--error-container);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.status-banner {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+  min-height: 1.4em;
+}
+
+.source-footer {
+  border-top: var(--warm-hairline);
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+}
+
+/* Container queries for compact cards */
+@container (min-width: 340px) {
+  .wife-card-body-cols {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kinship-split,
+  .explorer-workspace,
+  .quiz-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tonal-band,
+  .tonal-band-deep,
+  .wisdom-panel,
+  .quiz-question-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .inspector-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 43: The Prophet’s Household (Makkah &amp; Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/43.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 43: The Prophet’s Household | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 43: The Prophet’s Household (Makkah &amp; Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/43.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 43 — The Prophet’s Household","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 43: The Prophet’s Household (Makkah & Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/43.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-43';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-43.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 43)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="42.html" title="Previous Chapter">&#8592; Ch. 42</a>
+    <a class="mi-sb-btn" href="44.html" title="Next Chapter">Ch. 44 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+
+<div class="page-grid">
+
+  <!-- HERO & KEY FIGURES -->
+  <header class="hero-header">
+    <div class="hero-top-meta">
+      <span>Chapter 43 Study Guide</span>
+      <span>•</span>
+      <span>Makkah &amp; Madinah</span>
+    </div>
+    <h1 class="title">The Prophet’s <em>Household</em></h1>
+    <p class="hero-lede">
+      After nearly thirty years of his prime youth spent with one older wife, Khadijah, and then Sawdah, the Messenger of Allah formed a Madinan household rooted not in indulgence, but in companionship, tribal reconciliation, legislative reform, and the systematic education of a new society.
+    </p>
+    <div class="ornament-rule" aria-hidden="true">◆ Mothers of the Believers &amp; Prophetic Lineage ◆</div>
+
+    <nav class="jump-nav" aria-label="Chapter sections">
+      <a class="jump-link" href="#section-lineage">Prophetic Lineage</a>
+      <a class="jump-link" href="#section-chronology">Chronology</a>
+      <a class="jump-link" href="#section-mothers">The 11 Mothers Explorer</a>
+      <a class="jump-link" href="#section-wisdom">Four Pillars of Wisdom</a>
+      <a class="jump-link" href="#section-domestic">Domestic Character</a>
+      <a class="jump-link" href="#section-review">Reflections &amp; Quiz</a>
+    </nav>
+
+    <div class="arch-grid" role="region" aria-label="Key figures of the Prophetic household">
+      <div class="arch-card is-featured">
+        <span class="arch-label">Consummated Marriages</span>
+        <span class="arch-figure">11</span>
+        <span class="arch-caption">9 outlived him · 2 passed earlier</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">Monogamous Prime</span>
+        <span class="arch-figure">~30 yrs</span>
+        <span class="arch-caption">With Khadijah, then Sawdah</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">Children Recorded</span>
+        <span class="arch-figure">4 + 1</span>
+        <span class="arch-caption">4 daughters · Son Ibrahim (10 A.H.)</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">Families Freed</span>
+        <span class="arch-figure">100</span>
+        <span class="arch-caption">Bani Al-Mustaliq after Juwairiyah</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: MAKKAN HOUSEHOLD & LINEAGE -->
+  <section id="section-lineage" class="narrative-section">
+    <div class="section-header">
+      <span class="kicker-label">Part I · Makkah Before the Hijra</span>
+      <h2 class="section-heading">Khadijah’s Home and the <em>Prophetic Lineage</em></h2>
+      <p class="prose">
+        Prior to the Hijra, the Prophet’s household consisted solely of himself and <strong>Khadijah bint Khuwailid</strong>. He was twenty-five and she was forty when they married; she was the first woman he married and his only wife until her passing. All of their sons died early in childhood, while their four daughters — <strong>Zainab</strong>, <strong>Ruqaiyah</strong>, <strong>Umm Kulthum</strong>, and <strong>Fatimah</strong> — grew to link the Prophet by marriage to key Companions, alongside his later son <strong>Ibrahim</strong> born to Mariyah the Coptic in Madinah.
+      </p>
+    </div>
+
+    <div class="tonal-band">
+      <div class="kinship-split">
+        <div>
+          <div class="svg-frame" role="region" aria-label="Interactive Prophetic Household Lineage Schematic">
+            <svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lineage diagram of the Prophet's household, daughters, grandchildren, and Mariyah's son Ibrahim">
+              <!-- Connectors -->
+              <path d="M360 66 L360 98" stroke="var(--secondary)" stroke-width="2" fill="none"/>
+              <path d="M180 98 L540 98" stroke="var(--secondary)" stroke-width="2" fill="none"/>
+              <path d="M180 98 L180 124" stroke="var(--secondary)" stroke-width="2" fill="none"/>
+              <path d="M540 98 L540 124" stroke="var(--secondary)" stroke-width="2" fill="none"/>
+
+              <!-- Khadijah to children -->
+              <path d="M180 176 L180 206" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M55 206 L445 206" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M55 206 L55 232" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M155 206 L155 232" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M255 206 L255 232" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M355 206 L355 232" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+              <path d="M445 206 L445 232" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+
+              <!-- Mariyah to Ibrahim -->
+              <path d="M540 176 L540 232" stroke="var(--tertiary)" stroke-width="1.5" fill="none"/>
+
+              <!-- Marriages & Grandchildren -->
+              <path d="M55 282 L55 318" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              <path d="M155 282 L205 318" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              <path d="M255 282 L205 318" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              <path d="M355 282 L355 318" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              <path d="M355 366 L355 384" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+
+              <!-- Root Node: Prophet -->
+              <g class="kinship-node-btn" onclick="selectKinship('prophet')">
+                <rect x="240" y="18" width="240" height="48" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="360" y="38" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" font-weight="700" fill="var(--on-surface)">The Prophet Muhammad</text>
+                <text x="360" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--primary)">Makkah (age 25 at first marriage)</text>
+              </g>
+
+              <!-- Khadijah -->
+              <g class="kinship-node-btn" onclick="selectKinship('khadijah_root')">
+                <rect x="70" y="124" width="220" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--primary-border)" stroke-width="1.5"/>
+                <text x="180" y="146" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="var(--on-surface)">Khadijah bint Khuwailid</text>
+                <text x="180" y="164" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Age 40 at marriage · Only wife till death</text>
+              </g>
+
+              <!-- Mariyah -->
+              <g class="kinship-node-btn" onclick="selectKinship('mariyah')">
+                <rect x="435" y="124" width="210" height="52" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary-border)" stroke-width="1.5"/>
+                <text x="540" y="146" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="var(--on-tertiary-container)">Mariyah the Coptic</text>
+                <text x="540" y="164" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--tertiary)">Gift from Al-Muqauqis of Egypt</text>
+              </g>
+
+              <!-- Zainab -->
+              <g class="kinship-node-btn" onclick="selectKinship('zainab_d')">
+                <rect x="10" y="232" width="90" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="55" y="254" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Zainab</text>
+                <text x="55" y="271" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Daughter</text>
+              </g>
+
+              <!-- Ruqaiyah -->
+              <g class="kinship-node-btn" onclick="selectKinship('ruqaiyah_umk')">
+                <rect x="110" y="232" width="90" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="155" y="254" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Ruqaiyah</text>
+                <text x="155" y="271" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Daughter</text>
+              </g>
+
+              <!-- Umm Kulthum -->
+              <g class="kinship-node-btn" onclick="selectKinship('ruqaiyah_umk')">
+                <rect x="210" y="232" width="90" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="255" y="254" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Umm Kulthum</text>
+                <text x="255" y="271" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Daughter</text>
+              </g>
+
+              <!-- Fatimah -->
+              <g class="kinship-node-btn" onclick="selectKinship('fatimah')">
+                <rect x="310" y="232" width="90" height="50" rx="6" fill="var(--primary-container)" stroke="var(--primary-border)"/>
+                <text x="355" y="254" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="var(--on-primary-container)">Fatimah</text>
+                <text x="355" y="271" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--primary)">Daughter</text>
+              </g>
+
+              <!-- Sons -->
+              <g class="kinship-node-btn" onclick="selectKinship('sons_early')">
+                <rect x="408" y="232" width="76" height="50" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <text x="446" y="253" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Sons</text>
+                <text x="446" y="270" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Died early</text>
+              </g>
+
+              <!-- Ibrahim -->
+              <g class="kinship-node-btn" onclick="selectKinship('ibrahim')">
+                <rect x="494" y="232" width="102" height="50" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary-border)"/>
+                <text x="545" y="254" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">Ibrahim</text>
+                <text x="545" y="271" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--tertiary)">Passed 10 A.H.</text>
+              </g>
+
+              <!-- Spouses Row -->
+              <g class="kinship-node-btn" onclick="selectKinship('zainab_d')">
+                <rect x="8" y="318" width="96" height="48" rx="6" fill="var(--background)" stroke="var(--outline)"/>
+                <text x="56" y="338" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Abu Al-‘As</text>
+                <text x="56" y="354" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Pre-Hijra</text>
+              </g>
+
+              <g class="kinship-node-btn" onclick="selectKinship('ruqaiyah_umk')">
+                <rect x="135" y="318" width="140" height="48" rx="6" fill="var(--background)" stroke="var(--outline)"/>
+                <text x="205" y="338" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">‘Uthman bin ‘Affan</text>
+                <text x="205" y="354" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Successive marriages</text>
+              </g>
+
+              <g class="kinship-node-btn" onclick="selectKinship('fatimah')">
+                <rect x="290" y="318" width="130" height="48" rx="6" fill="var(--background)" stroke="var(--primary)"/>
+                <text x="355" y="338" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">‘Ali bin Abi Talib</text>
+                <text x="355" y="354" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--primary)">Between Badr &amp; Uhud</text>
+              </g>
+
+              <!-- Grandchildren -->
+              <g class="kinship-node-btn" onclick="selectKinship('fatimah')">
+                <rect x="220" y="384" width="270" height="36" rx="18" fill="var(--secondary-container)" stroke="var(--secondary)"/>
+                <text x="355" y="406" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Al-Hasan · Al-Husain · Zainab · Umm Kulthum</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="kinship-node-list" role="group" aria-label="Select a household lineage node">
+            <button type="button" class="node-pill" data-kin="khadijah_root" aria-pressed="true" onclick="selectKinship('khadijah_root')">Khadijah’s Household</button>
+            <button type="button" class="node-pill" data-kin="zainab_d" aria-pressed="false" onclick="selectKinship('zainab_d')">Zainab &amp; Abu Al-‘As</button>
+            <button type="button" class="node-pill" data-kin="ruqaiyah_umk" aria-pressed="false" onclick="selectKinship('ruqaiyah_umk')">Ruqaiyah, Umm Kulthum &amp; ‘Uthman</button>
+            <button type="button" class="node-pill" data-kin="fatimah" aria-pressed="false" onclick="selectKinship('fatimah')">Fatimah &amp; ‘Ali</button>
+            <button type="button" class="node-pill" data-kin="ibrahim" aria-pressed="false" onclick="selectKinship('ibrahim')">Ibrahim &amp; Mariyah</button>
+          </div>
+        </div>
+
+        <aside class="detail-card" id="kinship-inspector" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CHRONOLOGY -->
+  <section id="section-chronology" class="narrative-section">
+    <div class="section-header">
+      <span class="kicker-label">Part II · Across Prophethood &amp; the Madinan Era</span>
+      <h2 class="section-heading">Timeline of the <em>Prophetic Marriages</em></h2>
+      <p class="prose">
+        For nearly thirty years of his youth and early prophethood, the Prophet lived in monogamy with Khadijah, followed by Sawdah. Only in Madinah — amid community-building, military trials, and tribal diplomacy — did the later marriages unfold between 1 A.H. and 7 A.H. Select any period below to inspect the milestones.
+      </p>
+    </div>
+
+    <div class="timeline-strip" role="group" aria-label="Chronological periods of the Prophetic household">
+      <button type="button" class="timeline-btn is-active" data-era-step="0" onclick="selectTimelineStep(0)">
+        <span class="timeline-year">Pre-Prophethood</span>
+        <span class="timeline-title">Khadijah (Age 25)</span>
+      </button>
+      <button type="button" class="timeline-btn" data-era-step="1" onclick="selectTimelineStep(1)">
+        <span class="timeline-year">10–11 Prophethood</span>
+        <span class="timeline-title">Sawdah &amp; ‘A’ishah</span>
+      </button>
+      <button type="button" class="timeline-btn" data-era-step="2" onclick="selectTimelineStep(2)">
+        <span class="timeline-year">1–4 A.H.</span>
+        <span class="timeline-title">Madinan Consolidation</span>
+      </button>
+      <button type="button" class="timeline-btn" data-era-step="3" onclick="selectTimelineStep(3)">
+        <span class="timeline-year">5–6 A.H.</span>
+        <span class="timeline-title">Law &amp; Reconciliation</span>
+      </button>
+      <button type="button" class="timeline-btn" data-era-step="4" onclick="selectTimelineStep(4)">
+        <span class="timeline-year">7–10 A.H.</span>
+        <span class="timeline-title">Diplomacy &amp; Ibrahim</span>
+      </button>
+    </div>
+
+    <div class="tonal-band" id="timeline-detail" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- SECTION 3: BIOLOGICAL EXPLORER FOR THE 11 MOTHERS -->
+  <section id="section-mothers" class="narrative-section">
+    <div class="section-header">
+      <div class="kicker-row">
+        <span>Part III · Biographical Explorer</span>
+        <span class="badge-emerald" id="studied-counter-badge">0 / 11 Studied</span>
+      </div>
+      <h2 class="section-heading">The Eleven <em>Mothers of the Believers</em></h2>
+      <p class="prose">
+        Filter the eleven consummated marriages by historical wisdom, era, or whether they outlived the Prophet. Select any card to examine her lineage, prior marriage, date, and transformative contribution to Islamic society.
+      </p>
+    </div>
+
+    <div class="explorer-controls">
+      <div class="field-group">
+        <label class="field-label" for="search-wives">Search by Name, Tribe, or Context</label>
+        <input type="search" id="search-wives" class="field-input" oninput="handleFilterChange()" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="filter-era">Era</label>
+        <select id="filter-era" class="field-select" onchange="handleFilterChange()">
+          <option value="all">All Eras (Makkah &amp; Madinah)</option>
+          <option value="Makkah">Makkah (Pre-Hijra)</option>
+          <option value="Madinah">Madinah (1–7 A.H.)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="filter-survival">Lifetime Span</label>
+        <select id="filter-survival" class="field-select" onchange="handleFilterChange()">
+          <option value="all">All Eleven Mothers</option>
+          <option value="outlived">Outlived the Prophet (9)</option>
+          <option value="predeceased">Passed in His Lifetime (2)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-pills-row" role="group" aria-label="Filter by thematic wisdom">
+      <button type="button" class="filter-pill" data-theme="all" aria-pressed="true" onclick="setThemeFilter('all')">All Themes (11)</button>
+      <button type="button" class="filter-pill" data-theme="Makkan Foundation" aria-pressed="false" onclick="setThemeFilter('Makkan Foundation')">Makkan Foundation</button>
+      <button type="button" class="filter-pill" data-theme="Companionship & Alliance" aria-pressed="false" onclick="setThemeFilter('Companionship & Alliance')">Companionship &amp; Alliance</button>
+      <button type="button" class="filter-pill" data-theme="Care for Widows" aria-pressed="false" onclick="setThemeFilter('Care for Widows')">Care for Widows</button>
+      <button type="button" class="filter-pill" data-theme="Tribal Reconciliation" aria-pressed="false" onclick="setThemeFilter('Tribal Reconciliation')">Tribal Reconciliation</button>
+      <button type="button" class="filter-pill" data-theme="Legislation & Reform" aria-pressed="false" onclick="setThemeFilter('Legislation & Reform')">Legislation &amp; Reform</button>
+      <button type="button" class="filter-pill" data-theme="Education & Ahadith" aria-pressed="false" onclick="setThemeFilter('Education & Ahadith')">Education &amp; Ahadith</button>
+    </div>
+
+    <div class="explorer-workspace">
+      <div>
+        <div class="wives-grid" id="wives-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div id="wives-empty" class="tonal-band" hidden>
+          <p class="prose"><strong>No profiles match your active filters.</strong> Try clearing the search term or switching back to “All Themes.”</p>
+          <button type="button" class="btn btn-secondary" onclick="resetExplorerFilters()">Reset Filters</button>
+        </div>
+      </div>
+
+      <aside class="inspector-panel" id="wife-inspector" aria-live="polite">
+        <!-- Populated by JS -->
+      </aside>
+    </div>
+
+    <details class="scholarly-note">
+      <summary>Additional Household Records: Unconsummated Marriages &amp; Concubines</summary>
+      <div class="austerity-grid">
+        <div class="narration-card">
+          <span class="badge-brass">Unconsummated Marriages (2)</span>
+          <h3 class="subhead">Bani Kilab &amp; Al-Jauniyah</h3>
+          <p class="prose-muted">
+            Besides the eleven wives with whom the Prophet consummated marriage, Chapter 43 records two other women whom he married without consummation: one from <strong>Bani Kilab</strong>, and one from <strong>Kindah</strong> known as <strong>Al-Jauniyah</strong>.
+          </p>
+        </div>
+        <div class="narration-card">
+          <span class="badge-emerald">Concubines Recorded</span>
+          <h3 class="subhead">Mariyah, Raihanah &amp; Historical Notes</h3>
+          <p class="prose-muted">
+            <strong>Mariyah the Coptic</strong> (an Egyptian Christian gifted by Al-Muqauqis, vicegerent of Egypt) bore the Prophet’s son <strong>Ibrahim</strong>, who passed away in Madinah in childhood on 28 or 29 Shawwal 10 A.H. (27 January 632 A.D.). <strong>Raihanah bint Zaid An-Nadriyah or Quraziyah</strong> was a captive from Bani Quraiza; some scholars held she was a wife, while Ibn Al-Qaiyim gave greater weight to concubinage. Abu ‘Ubaidah also mentioned two more concubines: <strong>Jameelah</strong> (a captive) and a bondwoman granted to him by Zainab bint Jahsh (<em>Zad Al-Ma‘ad</em>).
+          </p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 4: FOUR PILLARS OF WISDOM -->
+  <section id="section-wisdom" class="narrative-section">
+    <div class="section-header">
+      <span class="kicker-label">Part IV · Underlying Wisdom &amp; Revelation</span>
+      <h2 class="section-heading">Why the Later Marriages Took Place: <em>Four Pillars</em></h2>
+      <p class="prose">
+        Chapter 43 emphasizes that anyone reflecting on the Prophet’s life recognizes that marrying multiple women late in life — after spending thirty years of his youth with one older wife and then Sawdah — could not stem from lustful desire. Rather, these marriages served profound religious, social, educational, and legislative objectives.
+      </p>
+    </div>
+
+    <div class="wisdom-tabs" role="tablist" aria-label="Four pillars of wisdom behind the Prophet's marriages">
+      <button type="button" class="wisdom-tab" role="tab" aria-selected="true" data-pillar="0" onclick="selectWisdomPillar(0)">
+        <span class="kicker-label">Pillar 01</span>
+        <span class="subhead">The Four Companions</span>
+      </button>
+      <button type="button" class="wisdom-tab" role="tab" aria-selected="false" data-pillar="1" onclick="selectWisdomPillar(1)">
+        <span class="kicker-label">Pillar 02</span>
+        <span class="subhead">Tribal Reconciliation</span>
+      </button>
+      <button type="button" class="wisdom-tab" role="tab" aria-selected="false" data-pillar="2" onclick="selectWisdomPillar(2)">
+        <span class="kicker-label">Pillar 03</span>
+        <span class="subhead">Educating Women</span>
+      </button>
+      <button type="button" class="wisdom-tab" role="tab" aria-selected="false" data-pillar="3" onclick="selectWisdomPillar(3)">
+        <span class="kicker-label">Pillar 04</span>
+        <span class="subhead">Uprooting Adoption</span>
+      </button>
+    </div>
+
+    <div class="wisdom-panel" id="wisdom-panel" role="tabpanel" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="terracotta-table">
+        <thead>
+          <tr>
+            <th>Mother of the Believers</th>
+            <th>Tribe / Clan Affinity</th>
+            <th>Immediate Socio-Political Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Umm Salamah</strong> (Hind bint Abi Omaiyah)</td>
+            <td>Bani Makhzum (clan of Abu Jahl &amp; Khalid bin Al-Waleed)</td>
+            <td>Influenced Khalid bin Al-Waleed’s deliberately indecisive stance at Uhud; shortly thereafter, Khalid willingly embraced Islam.</td>
+          </tr>
+          <tr>
+            <td><strong>Umm Habibah</strong> (Ramlah bint Abu Sufyan)</td>
+            <td>Daughter of Quraysh leader Abu Sufyan</td>
+            <td>After this marriage, Abu Sufyan did not encounter the Prophet with hostility again.</td>
+          </tr>
+          <tr>
+            <td><strong>Juwairiyah bint Al-Harith</strong></td>
+            <td>Daughter of the chief of Bani Al-Mustaliq (Khuza‘ah)</td>
+            <td>Companions freed 100 families of her people out of respect for their new affinity with the Messenger of Allah.</td>
+          </tr>
+          <tr>
+            <td><strong>Safiyah bint Huyai</strong></td>
+            <td>Children of Israel (post-Khaibar conquest)</td>
+            <td>Ended provocation, aggression, and hostility from her tribe against Islam.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DOMESTIC CHARACTER, AUSTERITY & CHOICE -->
+  <section id="section-domestic" class="narrative-section">
+    <div class="tonal-band-deep">
+      <div class="section-header">
+        <span class="kicker-label">Part V · Noble Character in Scarcity</span>
+        <h2 class="section-heading">Patience, Simplicity &amp; <em>The Choice</em></h2>
+        <p class="prose">
+          The Prophet’s treatment of his wives was noble and honorable, and his wives excelled in modesty, patience, satisfaction, and domestic service — even through intense material hardship.
+        </p>
+      </div>
+
+      <div class="austerity-grid" style="margin-top: var(--space-lg);">
+        <article class="narration-card">
+          <span class="badge-terracotta">Sahih Al-Bukhari</span>
+          <h3 class="subhead">Anas’s Testimony</h3>
+          <blockquote class="quran-quote">
+            “According to my knowledge, the Messenger of Allah has never tasted a thin flattened loaf in all his lifetime, nor has he ever seen with his own eyes roasted mutton.”
+            <cite class="quran-cite">Narrated by Anas bin Malik</cite>
+          </blockquote>
+        </article>
+
+        <article class="narration-card">
+          <span class="badge-terracotta">Sahih Al-Bukhari</span>
+          <h3 class="subhead">Three Crescents Without Fire</h3>
+          <blockquote class="quran-quote">
+            “Over two months have elapsed — during which we have seen three crescents — and yet no fire has been kindled in the houses of the Messenger of Allah.” Asked what sustained them, ‘A’ishah replied: “The two blacks: dates and water.”
+            <cite class="quran-cite">Narrated by ‘A’ishah to ‘Urwah</cite>
+          </blockquote>
+        </article>
+
+        <article class="narration-card">
+          <span class="badge-emerald">Al-Ahzab 33:28–29 &amp; At-Tahreem 66:1–5</span>
+          <h3 class="subhead">Choosing the Hereafter</h3>
+          <p class="prose-muted">
+            In the one human moment of complaint over hardship, Allah offered the Prophet’s wives a clear choice: worldly glitter and generous release, or Allah, His Messenger, and the Hereafter. Not one of them chose worldly glitter. When minor co-wife friction later surfaced, Allah gently reproached them in Surah At-Tahreem (66:1–5), and they immediately ceased.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: REFLECTIONS & REVIEW QUIZ -->
+  <section id="section-review" class="narrative-section">
+    <div class="section-header">
+      <div class="kicker-row">
+        <span>Part VI · Reflection &amp; Assessment</span>
+        <span class="status-banner" id="persistence-status" role="status" aria-live="polite">Notes &amp; quiz progress ready</span>
+      </div>
+      <h2 class="section-heading">Reflect &amp; Test Your <em>Understanding</em></h2>
+      <p class="prose">
+        Record your reflections on the chapter’s core themes — saved automatically to your notebook session — and verify your recall with the ten-question chapter review quiz.
+      </p>
+    </div>
+
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <label class="field-label" for="reflect-1">Reflection 1 · Beyond Misconceptions</label>
+        <p class="prose-muted">How does the Prophet’s ~30-year devotion to Khadijah and Sawdah reshape how we interpret his later Madinan marriages?</p>
+        <textarea id="reflect-1" class="field-textarea" oninput="saveReflection(0, this.value)"></textarea>
+      </div>
+      <div class="reflection-card">
+        <label class="field-label" for="reflect-2">Reflection 2 · Actions Over Words</label>
+        <p class="prose-muted">Compare the legislative lesson of Zainab bint Jahsh’s marriage with Umm Salamah’s counsel at Al-Hudaibiyah.</p>
+        <textarea id="reflect-2" class="field-textarea" oninput="saveReflection(1, this.value)"></textarea>
+      </div>
+      <div class="reflection-card">
+        <label class="field-label" for="reflect-3">Reflection 3 · Women’s Education</label>
+        <p class="prose-muted">Why was establishing an educated circle of Mothers of the Believers essential for transmitting Islamic knowledge to society?</p>
+        <textarea id="reflect-3" class="field-textarea" oninput="saveReflection(2, this.value)"></textarea>
+      </div>
+    </div>
+
+    <div class="quiz-nav-row">
+      <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">Export Reflections &amp; Score (.txt)</button>
+      <span class="status-banner" id="export-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="quiz-shell" id="quiz-container">
+      <div class="quiz-question-card" id="quiz-card">
+        <!-- Populated by JS -->
+      </div>
+
+      <aside class="quiz-sidebar">
+        <div class="arch-card is-featured">
+          <span class="arch-label">Chapter Mastery Score</span>
+          <span class="arch-figure" id="quiz-score-display">0 / 10</span>
+          <span class="arch-caption" id="quiz-progress-caption">0 answered so far</span>
+        </div>
+
+        <div class="tonal-band" style="padding: var(--space-md);">
+          <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">Question Navigator</span>
+          <div class="quiz-dots" id="quiz-dots" role="group" aria-label="Quiz question selector">
+            <!-- Populated by JS -->
+          </div>
+          <div class="quiz-nav-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">Reset Quiz</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="source-footer">
+    <span>Prepared from Chapter 43: “The Prophet Household”, citing Sahih Al-Bukhari (2/956), Zad Al-Ma‘ad (1/29), and Al-Qur’an (Surah Al-Ahzab 33:5, 28–29, 37, 40; Surah At-Tahreem 66:1–5).</span>
+    <span>Interactive Learning Experience</span>
+  
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2043%3A%20The%20Prophet%E2%80%99s%20Household">Report a Seerah or citation typo</a></div>
+</footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// Data Arrays (using template literals to prevent apostrophe syntax errors)
+const KINSHIP_DATA = {
+  prophet: {
+    tag: `Household Center`,
+    title: `The Prophet Muhammad`,
+    subtitle: `Makkah & Madinah`,
+    body: `Prior to the Hijra, the Prophet’s household consisted exclusively of himself and Khadijah bint Khuwailid. Exceptionally authorized by Allah to marry more than four wives for noble legislative, educational, and diplomatic aims, he married thirteen wives in total (eleven consummated, two unconsummated).`
+  },
+  khadijah_root: {
+    tag: `Makkan Foundation`,
+    title: `Khadijah bint Khuwailid`,
+    subtitle: `Married at 40 (Prophet aged 25)`,
+    body: `She was the first woman the Prophet married and his only wife until her passing. All of their sons died early in childhood, while their four daughters — Zainab, Ruqaiyah, Umm Kulthum, and Fatimah — grew up and carried the Prophet’s household bonds into the early Muslim community.`
+  },
+  zainab_d: {
+    tag: `Eldest Daughter`,
+    title: `Zainab & Abu Al-‘As bin Al-Rabi‘`,
+    subtitle: `Married prior to Al-Hijra`,
+    body: `Zainab, daughter of the Prophet and Khadijah, was married to her maternal cousin Abu Al-‘As bin Al-Rabi‘ before the Hijra to Madinah.`
+  },
+  ruqaiyah_umk: {
+    tag: `Successive Marriages`,
+    title: `Ruqaiyah, Umm Kulthum & ‘Uthman bin ‘Affan`,
+    subtitle: `Daughters married successively to ‘Uthman`,
+    body: `Ruqaiyah and Umm Kulthum were both married to ‘Uthman bin ‘Affan successively — he married one after the passing of her sister. This bond forged one of the core in-law relationships tying the Prophet to his four closest Companions.`
+  },
+  fatimah: {
+    tag: `Grandchildren`,
+    title: `Fatimah & ‘Ali bin Abi Talib`,
+    subtitle: `Married between Badr and Uhud`,
+    body: `Fatimah married ‘Ali bin Abi Talib in the period between the Battles of Badr and Uhud. Their four children listed in the chapter were Al-Hasan, Al-Husain, Zainab, and Umm Kulthum.`
+  },
+  sons_early: {
+    tag: `Makkan Loss`,
+    title: `Sons of Khadijah`,
+    subtitle: `Passed away in early childhood`,
+    body: `The Prophet had sons and daughters with Khadijah, but none of their sons lived long; they all died in infancy or early childhood.`
+  },
+  ibrahim: {
+    tag: `Madinan Son`,
+    title: `Ibrahim & Mariyah the Coptic`,
+    subtitle: `Passed 28/29 Shawwal 10 A.H. (27 Jan 632 A.D.)`,
+    body: `Mariyah the Coptic, an Egyptian Christian sent as a gift by Al-Muqauqis, vicegerent of Egypt, bore the Prophet’s son Ibrahim. Ibrahim died in Madinah while still a little child on 28 or 29 Shawwal in 10 A.H. (27 January 632 A.D.).`
+  },
+  mariyah: {
+    tag: `Mother of Ibrahim`,
+    title: `Mariyah the Coptic`,
+    subtitle: `Gift from Al-Muqauqis of Egypt`,
+    body: `Recorded among the Prophet’s concubines alongside Raihanah bint Zaid, Mariyah gave birth to his son Ibrahim in Madinah.`
+  }
+};
+
+const TIMELINE_STEPS = [
+  {
+    period: `Prior to Prophethood · Makkah`,
+    title: `Twenty-Five Years of Devotion with Khadijah`,
+    summary: `At age twenty-five, the Prophet married Khadijah bint Khuwailid, who was forty. She remained his sole wife until her death in the tenth year of Prophethood, bearing their sons (who died early) and four daughters: Zainab, Ruqaiyah, Umm Kulthum, and Fatimah.`
+  },
+  {
+    period: `10th–11th Year of Prophethood · Makkah`,
+    title: `Sawdah bint Zam‘a & ‘A’ishah’s Marriage Contract`,
+    summary: `A few days after Khadijah’s passing in Shawwal of the 10th year of Prophethood, he married Sawdah bint Zam‘a (widow of As-Sakran bin ‘Amr). A year later — two years and five months before Hijra — he contracted marriage with six-year-old ‘A’ishah bint Abu Bakr, consummating it seven months after Hijra in Madinah when she was nine.`
+  },
+  {
+    period: `1–4 A.H. · Madinah`,
+    title: `Companions’ Ties & Caring for Martyrs’ Widows`,
+    summary: `After ‘A’ishah’s marriage was consummated in Shawwal 1 A.H., the Prophet married Hafsah bint ‘Umar in 3 A.H. (widow of Khunais bin Hudhafa). In 4 A.H., following Uhud, he married Zainab bint Khuzaimah (“Mother of the Poor”, widow of ‘Abdullah bin Jahsh, who passed away 2–3 months later) and Umm Salamah in Shawwal (widow of Abu Salamah).`
+  },
+  {
+    period: `5–6 A.H. · Al-Ahzab & Bani Al-Mustaliq`,
+    title: `Legislative Reform & Tribal Freedom`,
+    summary: `In Dhul-Qa‘dah 5 A.H., during the siege of Bani Quraiza and following Surah Al-Ahzab’s revelation, he married his cousin Zainab bint Jahsh after Zaid bin Haritha divorced her — uprooting pre-Islamic child adoption. In Sha‘ban 6 A.H., he fulfilled Juwairiyah bint Al-Harith’s freedom covenant and married her, prompting the Companions to free 100 families of Bani Al-Mustaliq.`
+  },
+  {
+    period: `7–10 A.H. · Abyssinia, Khaibar & Farewell Years`,
+    title: `Diplomatic Peace & Ibrahim’s Passing`,
+    summary: `In Muharram 7 A.H., Negus of Abyssinia arranged Umm Habibah’s marriage on the Prophet’s letter via ‘Amr bin Omaiyah, ending Abu Sufyan’s hostility. Later in 7 A.H., he freed and married Safiyah bint Huyai after Khaibar, and married Maimunah bint Al-Harith after the Compensatory ‘Umrah in Dhul-Qa‘dah. In 10 A.H. (27 Jan 632 A.D.), his young son Ibrahim passed away in Madinah.`
+  }
+];
+
+const WIVES_DATA = [
+  {
+    id: `khadijah`,
+    order: `01`,
+    name: `Khadijah bint Khuwailid`,
+    era: `Makkah`,
+    date: `Pre-Prophethood (Prophet 25, Khadijah 40)`,
+    priorMarriage: `First wife of the Prophet; he married no other while she lived`,
+    tribe: `Quraysh (Makkah)`,
+    survival: `predeceased`,
+    survivalLabel: `Passed in his lifetime (10th year of Prophethood)`,
+    themes: [`Makkan Foundation`],
+    primaryTheme: `Makkan Foundation`,
+    summary: `First wife, lifelong companion in Makkah, and mother of all four daughters.`,
+    wisdomDetail: `Before the Hijra, the Prophet’s household was solely him and Khadijah. She was his only wife until her death, bearing sons who died young and four daughters (Zainab, Ruqaiyah, Umm Kulthum, and Fatimah) who established the Prophetic family’s enduring bonds.`
+  },
+  {
+    id: `sawdah`,
+    order: `02`,
+    name: `Sawdah bint Zam‘a`,
+    era: `Makkah`,
+    date: `Shawwal, 10th Year of Prophethood`,
+    priorMarriage: `Widow of her paternal cousin As-Sakran bin ‘Amr`,
+    tribe: `Quraysh`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Makkan Foundation`, `Care for Widows`],
+    primaryTheme: `Care for Widows`,
+    summary: `Married days after Khadijah’s passing; anchored the household through the Hijra transition.`,
+    wisdomDetail: `Married in Shawwal of the 10th year of Prophethood just days after Khadijah died. Together, Khadijah and Sawdah were the Prophet’s sole wives across nearly thirty years of his prime youth and early mission, refuting claims of unrestrained desire.`
+  },
+  {
+    id: `aishah`,
+    order: `03`,
+    name: `‘A’ishah bint Abu Bakr`,
+    era: `Makkah`,
+    date: `Contracted 11th Year of Prophethood · Consummated Shawwal 1 A.H.`,
+    priorMarriage: `Only virgin the Prophet married`,
+    tribe: `Daughter of Abu Bakr As-Siddiq`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Companionship & Alliance`, `Education & Ahadith`],
+    primaryTheme: `Education & Ahadith`,
+    summary: `Most beloved to the Prophet, foremost woman scholar of jurisprudence, and prolific narrator of Hadith.`,
+    wisdomDetail: `Contracted two years and five months before Hijra (aged six) and consummated seven months after Hijra in Madinah (aged nine). She bound Abu Bakr to the Prophet by marriage and became the most learned woman in Islamic jurisprudence, transmitting a vast body of Prophetic sayings and household practice.`
+  },
+  {
+    id: `hafsah`,
+    order: `04`,
+    name: `Hafsah bint ‘Umar bin Al-Khattab`,
+    era: `Madinah`,
+    date: `3rd Year of Al-Hijra`,
+    priorMarriage: `Aiyim (widow) of Khunais bin Hudhafa As-Sahmi`,
+    tribe: `Daughter of ‘Umar bin Al-Khattab`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Companionship & Alliance`, `Care for Widows`],
+    primaryTheme: `Companionship & Alliance`,
+    summary: `Widowed between Badr and Uhud; her marriage cemented the in-law bond with ‘Umar bin Al-Khattab.`,
+    wisdomDetail: `Following the death of her husband Khunais bin Hudhafa between Badr and Uhud, the Prophet married Hafsah in 3 A.H. Alongside ‘A’ishah, Fatimah, and Ruqaiyah/Umm Kulthum, this union solidified kinship among the four foremost Companions.`
+  },
+  {
+    id: `zainab_khuzaimah`,
+    order: `05`,
+    name: `Zainab bint Khuzaimah`,
+    era: `Madinah`,
+    date: `4th Year of Al-Hijra`,
+    priorMarriage: `Widow of ‘Abdullah bin Jahsh (martyred at Uhud)`,
+    tribe: `Bani Hilal bin ‘Amir bin Sa‘sa‘a`,
+    survival: `predeceased`,
+    survivalLabel: `Passed 2–3 months after marriage`,
+    themes: [`Care for Widows`],
+    primaryTheme: `Care for Widows`,
+    summary: `Nicknamed “Umm Al-Masakeen” (Mother of the Poor) for her remarkable kindness and care.`,
+    wisdomDetail: `After her husband ‘Abdullah bin Jahsh was martyred at Uhud, the Prophet honored and sheltered her in 4 A.H. She lived only two or three months after the marriage, becoming the only wife other than Khadijah to die during the Prophet’s lifetime.`
+  },
+  {
+    id: `umm_salamah`,
+    order: `06`,
+    name: `Umm Salamah (Hind bint Abi Omaiyah)`,
+    era: `Madinah`,
+    date: `Shawwal, 4th Year of Al-Hijra`,
+    priorMarriage: `Widow of Abu Salamah (died Jumada Al-Akhir 4 A.H.)`,
+    tribe: `Bani Makhzum (clan of Abu Jahl & Khalid bin Al-Waleed)`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Tribal Reconciliation`, `Care for Widows`, `Education & Ahadith`],
+    primaryTheme: `Tribal Reconciliation`,
+    summary: `Softened Bani Makhzum hostility toward Islam and gave decisive counsel at Al-Hudaibiyah.`,
+    wisdomDetail: `From Bani Makhzum, her marriage helped neutralize her clan’s enmity — influencing Khalid bin Al-Waleed’s restrained stance at Uhud and eventual willing conversion to Islam. Later at Al-Hudaibiyah, her advice led the Prophet to sacrifice his animals first, inspiring the Companions to follow immediately.`
+  },
+  {
+    id: `zainab_jahsh`,
+    order: `07`,
+    name: `Zainab bint Jahsh bin Riyab`,
+    era: `Madinah`,
+    date: `Dhul-Qa‘dah, 5th Year of Al-Hijra`,
+    priorMarriage: `Divorced wife of Zaid bin Haritha (Prophet’s freed slave & former adopted son)`,
+    tribe: `Bani Asad bin Khuzaimah (Prophet’s paternal cousin)`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Legislation & Reform`],
+    primaryTheme: `Legislation & Reform`,
+    summary: `Ordained directly by Allah in Surah Al-Ahzab to abolish pre-Islamic adoption practices.`,
+    wisdomDetail: `In Al-Jahiliyah, adopted sons carried identical marriage, divorce, and inheritance sanctities as biological sons. After Zaid divorced Zainab and her Iddat ended during the siege of Bani Quraiza, Allah commanded the Prophet to marry her (Al-Qur’an 33:37) to eradicate adoption in practice as well as word.`
+  },
+  {
+    id: `juwairiyah`,
+    order: `08`,
+    name: `Juwairiyah bint Al-Harith`,
+    era: `Madinah`,
+    date: `Sha‘ban, 6th Year of Al-Hijra`,
+    priorMarriage: `Captive in Thabit bin Qais’s share; Prophet fulfilled her emancipation covenant`,
+    tribe: `Daughter of Al-Harith, chief of Bani Al-Mustaliq (Khuza‘ah)`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Tribal Reconciliation`],
+    primaryTheme: `Tribal Reconciliation`,
+    summary: `Her marriage became a blessing to her people when Companions freed 100 Bani Al-Mustaliq families.`,
+    wisdomDetail: `When the Prophet fulfilled her freedom covenant with Thabit bin Qais bin Shammas and married her, the Companions declared, “It is for their affinity with the Messenger of Allah,” and emancipated one hundred families of her tribe, transforming enmity into lasting gratitude.`
+  },
+  {
+    id: `umm_habibah`,
+    order: `09`,
+    name: `Umm Habibah (Ramlah bint Abu Sufyan)`,
+    era: `Madinah`,
+    date: `Muharram, 7th Year of Al-Hijra`,
+    priorMarriage: `Widow of ‘Ubaidullah bin Jahsh (who apostatized and died in Abyssinia)`,
+    tribe: `Daughter of Abu Sufyan (Quraysh)`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Tribal Reconciliation`, `Care for Widows`],
+    primaryTheme: `Tribal Reconciliation`,
+    summary: `Stood steadfast in faith in Abyssinia; Negus arranged her marriage, halting Abu Sufyan’s hostility.`,
+    wisdomDetail: `When her husband converted to Christianity and died in Abyssinia, she remained firm in Islam. The Prophet sent ‘Amr bin Omaiyah Ad-Damri to Negus to ask for her hand; Negus sent her back with Sharhabeel bin Hasnah. Thereafter, her father Abu Sufyan did not oppose the Prophet with hostility.`
+  },
+  {
+    id: `safiyah`,
+    order: `10`,
+    name: `Safiyah bint Huyai bin Akhtab`,
+    era: `Madinah`,
+    date: `7th Year of Al-Hijra (post-Khaibar)`,
+    priorMarriage: `Taken among Khaibar captives; freed by the Prophet before marriage`,
+    tribe: `Children of Israel`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Tribal Reconciliation`],
+    primaryTheme: `Tribal Reconciliation`,
+    summary: `Set free and honored in marriage after Khaibar, halting tribal provocation against Islam.`,
+    wisdomDetail: `Following the conquest of Khaibar in 7 A.H., the Prophet chose Safiyah, emancipated her, and married her. Like Juwairiyah’s union, this affinity curbed further aggression and provocation from her people against the Muslim community.`
+  },
+  {
+    id: `maimunah`,
+    order: `11`,
+    name: `Maimunah bint Al-Harith`,
+    era: `Madinah`,
+    date: `Dhul-Qa‘dah, 7th Year of Al-Hijra`,
+    priorMarriage: `Sister of Umm Al-Fadl Lubabah bint Al-Harith`,
+    tribe: `Daughter of Al-Harith`,
+    survival: `outlived`,
+    survivalLabel: `Outlived the Prophet`,
+    themes: [`Education & Ahadith`, `Tribal Reconciliation`],
+    primaryTheme: `Education & Ahadith`,
+    summary: `Married after the Compensatory ‘Umrah in 7 A.H., concluding the eleven consummated unions.`,
+    wisdomDetail: `The Prophet married Maimunah upon completing the Compensatory ‘Umrah (Lesser Pilgrimage) in Dhul-Qa‘dah 7 A.H. She was the last of the eleven women with whom he consummated marriage and was among the nine wives who outlived him.`
+  }
+];
+
+const WISDOM_PILLARS = [
+  {
+    badge: `Pillar 01 · Core Brotherhood`,
+    title: `Confirming the Bond Among the Four Foremost Companions`,
+    body: `The Prophet deliberately wove marriage ties with the four men whose sacrifices and achievements in the cause of Islam stood foremost: he married ‘A’ishah (daughter of Abu Bakr) and Hafsah (daughter of ‘Umar), married his daughter Fatimah to ‘Ali bin Abi Talib, and married his two daughters Ruqaiyah and Umm Kulthum successively to ‘Uthman bin ‘Affan.`,
+    quote: null
+  },
+  {
+    badge: `Pillar 02 · Arab In-Law Honor`,
+    title: `Dissolving Tribal Enmity Through Kinship Affinity`,
+    body: `Arab custom deeply honored in-law relationships; fighting against an affine brought lasting shame and disgrace. By marrying into opposing clans and tribes — Bani Makhzum (Umm Salamah), Abu Sufyan’s house (Umm Habibah), Bani Al-Mustaliq (Juwairiyah), and the Children of Israel at Khaibar (Safiyah) — the Prophet dismantled entrenched hostility and secured peace.`,
+    quote: {
+      text: `“It is for their affinity with the Messenger of Allah.”`,
+      cite: `The Companions upon freeing 100 families of Bani Al-Mustaliq`
+    }
+  },
+  {
+    badge: `Pillar 03 · Teaching & Transmission`,
+    title: `Educating Women & Preserving the Sunnah`,
+    body: `Because Islamic social norms prohibit unrestricted mixing between unrelated men and women, direct instruction for women required an inner circle of teachers. The Prophet selected wives of varied ages and talents, systematically educating them so they could instruct Bedouin and townswomen alike and convey both his public rulings and private household example — with ‘A’ishah becoming the leading woman scholar of jurisprudence.`,
+    quote: null
+  },
+  {
+    badge: `Pillar 04 · Legislation in Action`,
+    title: `Uprooting Pre-Islamic Adoption via Zainab bint Jahsh`,
+    body: `In Al-Jahiliyah, adopted children were treated as biological offspring in inheritance, divorce, and marriage prohibitions — generating social injustices Islam sought to abolish. When Zaid bin Haritha intended to divorce Zainab, the Prophet initially hesitated out of concern for hypocrite propaganda, for which Allah gently admonished him and directly ordained the marriage once her Iddat ended. Just as Umm Salamah later advised at Al-Hudaibiyah that he sacrifice first so others would follow, deeply rooted traditions are overturned only when words are matched by the Messenger’s own action.`,
+    quote: {
+      text: `“So when Zaid had accomplished his desire from her (i.e., divorced her), We gave her to you in marriage, so that there may be no difficulty to the believers in respect of the wives of their adopted sons when the latter have no desire to keep them.”`,
+      cite: `Al-Qur’an · Surah Al-Ahzab 33:37 (also 33:5 & 33:40)`
+    }
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    q: `At what ages did the Prophet and Khadijah bint Khuwailid marry in Makkah?`,
+    options: [
+      `Prophet aged 25 and Khadijah aged 40`,
+      `Prophet aged 30 and Khadijah aged 35`,
+      `Prophet aged 25 and Khadijah aged 28`,
+      `Prophet aged 40 and Khadijah aged 25`
+    ],
+    answer: 0,
+    explanation: `Chapter 43 states clearly that the Prophet was twenty-five and Khadijah was forty when they married; she was his first and only wife until she died.`
+  },
+  {
+    q: `Which two wives passed away during the Prophet’s lifetime?`,
+    options: [
+      `Khadijah bint Khuwailid and Sawdah bint Zam‘a`,
+      `Khadijah bint Khuwailid and Zainab bint Khuzaimah`,
+      `Zainab bint Jahsh and Hafsah bint ‘Umar`,
+      `Ruqaiyah and Umm Kulthum`
+    ],
+    answer: 1,
+    explanation: `Out of the eleven consummated marriages, nine outlived the Prophet and two died during his lifetime: Khadijah and Zainab bint Khuzaimah (Umm Al-Masakeen, who died 2–3 months after marrying him).`
+  },
+  {
+    q: `Who was the Prophet’s first marriage after Khadijah’s passing?`,
+    options: [
+      `‘A’ishah bint Abu Bakr`,
+      `Hafsah bint ‘Umar`,
+      `Sawdah bint Zam‘a`,
+      `Umm Salamah`
+    ],
+    answer: 2,
+    explanation: `He married Sawdah bint Zam‘a in Shawwal of the tenth year of Prophethood, a few days after Khadijah’s death.`
+  },
+  {
+    q: `Which two daughters of the Prophet were married successively to ‘Uthman bin ‘Affan?`,
+    options: [
+      `Zainab and Fatimah`,
+      `Ruqaiyah and Umm Kulthum`,
+      `Zainab and Umm Kulthum`,
+      `Ruqaiyah and Fatimah`
+    ],
+    answer: 1,
+    explanation: `Ruqaiyah and Umm Kulthum were both married to ‘Uthman bin ‘Affan successively (he married one after the death of her sister), while Zainab married Abu Al-‘As and Fatimah married ‘Ali.`
+  },
+  {
+    q: `What major pre-Islamic tradition was eradicated in practice through the Prophet’s marriage to Zainab bint Jahsh?`,
+    options: [
+      `Tribal blood feuds in Makkah`,
+      `Treating adopted sons as biological sons in marriage, divorce, and inheritance`,
+      `Prohibiting widows from remarrying`,
+      `Pilgrimage restrictions before the Treaty of Al-Hudaibiyah`
+    ],
+    answer: 1,
+    explanation: `Zainab had been married to Zaid bin Haritha, previously regarded as the Prophet’s adopted son. Surah Al-Ahzab (33:5, 33:37, 33:40) abolished Al-Jahiliyah adoption norms in both word and action.`
+  },
+  {
+    q: `What immediate blessing followed the Prophet’s marriage to Juwairiyah bint Al-Harith?`,
+    options: [
+      `Negus sent gifts from Abyssinia`,
+      `Khalid bin Al-Waleed led a delegation to Makkah`,
+      `The Companions freed 100 families of Bani Al-Mustaliq`,
+      `Abu Sufyan signed the Treaty of Khaibar`
+    ],
+    answer: 2,
+    explanation: `Recognizing her people’s new affinity with the Messenger of Allah, the Companions set one hundred families of Bani Al-Mustaliq free.`
+  },
+  {
+    q: `Who acted on the Prophet’s letter to arrange his marriage with Umm Habibah in 7 A.H.?`,
+    options: [
+      `Al-Muqauqis of Egypt`,
+      `Negus, the king of Abyssinia`,
+      `Al-Harith of Khuza‘ah`,
+      `Thabit bin Qais bin Shammas`
+    ],
+    answer: 1,
+    explanation: `The Prophet sent ‘Amr bin Omaiyah Ad-Damri with a letter to Negus, king of Abyssinia, who agreed and dispatched Umm Habibah in the company of Sharhabeel bin Hasnah.`
+  },
+  {
+    q: `Which Mother of the Believers advised the Prophet at Al-Hudaibiyah to take the initiative and sacrifice his animals first?`,
+    options: [
+      `‘A’ishah bint Abu Bakr`,
+      `Umm Salamah`,
+      `Maimunah bint Al-Harith`,
+      `Hafsah bint ‘Umar`
+    ],
+    answer: 1,
+    explanation: `When Companions hesitated after the Peace Treaty of Al-Hudaibiyah, Umm Salamah advised the Prophet to initiate the sacrifice himself; immediately, his followers raced to follow his example.`
+  },
+  {
+    q: `According to ‘A’ishah’s narration in Sahih Al-Bukhari, what sustained the Prophet’s household during two-month stretches with no cooking fire?`,
+    options: [
+      `Barley bread and olive oil`,
+      `Roasted mutton and thin flattened loaves`,
+      `“The two blacks: dates and water”`,
+      `Dried figs and honey`
+    ],
+    answer: 2,
+    explanation: `‘A’ishah reported that over two months (three crescents) passed with no fire kindled in the Prophet’s houses, sustained solely by “the two blacks: dates and water.”`
+  },
+  {
+    q: `Who was the mother of the Prophet’s son Ibrahim, who passed away in Madinah in 10 A.H.?`,
+    options: [
+      `Khadijah bint Khuwailid`,
+      `Raihanah bint Zaid`,
+      `Mariyah the Coptic`,
+      `Safiyah bint Huyai`
+    ],
+    answer: 2,
+    explanation: `Mariyah the Coptic (a gift from Al-Muqauqis of Egypt) gave birth to Ibrahim, who died in Madinah while still a small child on 28 or 29 Shawwal 10 A.H. (27 January 632 A.D.).`
+  }
+];
+
+// Application State (persisted via window.notebookAppApi)
+let appState = {
+  selectedWifeId: `khadijah`,
+  studiedWives: [],
+  reflections: [``, ``, ``],
+  quizAnswers: Array(QUIZ_QUESTIONS.length).fill(null),
+  currentQuizIdx: 0,
+  activeTheme: `all`,
+  activePillar: 0,
+  activeTimeline: 0,
+  activeKinship: `khadijah_root`
+};
+
+// Filter State
+let filterState = {
+  search: ``,
+  era: `all`,
+  survival: `all`,
+  theme: `all`
+};
+
+async function saveAppState(labelText) {
+  const statusEl = document.getElementById(`persistence-status`);
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+    if (statusEl && labelText) {
+      statusEl.textContent = labelText;
+    }
+  } catch (err) {
+    if (statusEl) {
+      statusEl.textContent = `Could not save session state`;
+    }
+  }
+}
+
+// Hoisted Event Handlers
+function selectKinship(key) {
+  const data = KINSHIP_DATA[key];
+  if (!data) return;
+  appState.activeKinship = key;
+
+  document.querySelectorAll(`.node-pill`).forEach((btn) => {
+    btn.setAttribute(`aria-pressed`, btn.dataset.kin === key ? `true` : `false`);
+  });
+
+  const panel = document.getElementById(`kinship-inspector`);
+  if (panel) {
+    panel.innerHTML = `
+      <span class="badge-terracotta">${data.tag}</span>
+      <h3 class="subhead">${data.title}</h3>
+      <span class="kicker-label">${data.subtitle}</span>
+      <p class="prose-muted" style="margin: 0;">${data.body}</p>
+    `;
+  }
+  saveAppState();
+}
+
+function selectTimelineStep(idx) {
+  const step = TIMELINE_STEPS[idx];
+  if (!step) return;
+  appState.activeTimeline = idx;
+
+  document.querySelectorAll(`.timeline-btn`).forEach((btn) => {
+    btn.classList.toggle(`is-active`, Number(btn.dataset.eraStep) === idx);
+  });
+
+  const detail = document.getElementById(`timeline-detail`);
+  if (detail) {
+    detail.innerHTML = `
+      <span class="badge-brass">${step.period}</span>
+      <h3 class="subhead" style="margin-top: var(--space-sm);">${step.title}</h3>
+      <p class="prose" style="margin: var(--space-xs) 0 0;">${step.summary}</p>
+    `;
+  }
+  saveAppState();
+}
+
+function setThemeFilter(theme) {
+  filterState.theme = theme;
+  appState.activeTheme = theme;
+  document.querySelectorAll(`.filter-pill`).forEach((pill) => {
+    pill.setAttribute(`aria-pressed`, pill.dataset.theme === theme ? `true` : `false`);
+  });
+  renderWivesGrid();
+  saveAppState();
+}
+
+function handleFilterChange() {
+  const searchEl = document.getElementById(`search-wives`);
+  const eraEl = document.getElementById(`filter-era`);
+  const survEl = document.getElementById(`filter-survival`);
+  filterState.search = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  filterState.era = eraEl ? eraEl.value : `all`;
+  filterState.survival = survEl ? survEl.value : `all`;
+  renderWivesGrid();
+}
+
+function resetExplorerFilters() {
+  const searchEl = document.getElementById(`search-wives`);
+  const eraEl = document.getElementById(`filter-era`);
+  const survEl = document.getElementById(`filter-survival`);
+  if (searchEl) searchEl.value = ``;
+  if (eraEl) eraEl.value = `all`;
+  if (survEl) survEl.value = `all`;
+  filterState = { search: ``, era: `all`, survival: `all`, theme: `all` };
+  setThemeFilter(`all`);
+}
+
+function selectWife(id) {
+  appState.selectedWifeId = id;
+  renderWivesGrid();
+  renderWifeInspector();
+  saveAppState();
+}
+
+function toggleStudied(id, ev) {
+  if (ev && typeof ev.stopPropagation === `function`) {
+    ev.stopPropagation();
+  }
+  const idx = appState.studiedWives.indexOf(id);
+  if (idx === -1) {
+    appState.studiedWives.push(id);
+  } else {
+    appState.studiedWives.splice(idx, 1);
+  }
+  updateStudiedCounter();
+  renderWivesGrid();
+  renderWifeInspector();
+  saveAppState(`Progress updated (${appState.studiedWives.length}/11 studied)`);
+}
+
+function selectWisdomPillar(idx) {
+  const pillar = WISDOM_PILLARS[idx];
+  if (!pillar) return;
+  appState.activePillar = idx;
+
+  document.querySelectorAll(`.wisdom-tab`).forEach((tab) => {
+    tab.setAttribute(`aria-selected`, Number(tab.dataset.pillar) === idx ? `true` : `false`);
+  });
+
+  const panel = document.getElementById(`wisdom-panel`);
+  if (panel) {
+    const quoteHtml = pillar.quote
+      ? `<blockquote class="quran-quote">${pillar.quote.text}<cite class="quran-cite">${pillar.quote.cite}</cite></blockquote>`
+      : ``;
+    panel.innerHTML = `
+      <div><span class="badge-emerald">${pillar.badge}</span></div>
+      <h3 class="subhead">${pillar.title}</h3>
+      <p class="prose" style="margin: 0;">${pillar.body}</p>
+      ${quoteHtml}
+    `;
+  }
+  saveAppState();
+}
+
+function saveReflection(index, value) {
+  appState.reflections[index] = value;
+  saveAppState(`Reflection ${index + 1} saved`);
+}
+
+function exportStudyNotes() {
+  const exportStatus = document.getElementById(`export-status`);
+  const score = appState.quizAnswers.reduce((acc, ans, i) => {
+    return acc + (ans === QUIZ_QUESTIONS[i].answer ? 1 : 0);
+  }, 0);
+  const answered = appState.quizAnswers.filter((a) => a !== null).length;
+
+  const lines = [
+    `CHAPTER 43: THE PROPHET HOUSEHOLD — STUDY NOTES`,
+    `================================================`,
+    `Biographies Studied: ${appState.studiedWives.length} / 11`,
+    `Review Quiz Score: ${score} / ${QUIZ_QUESTIONS.length} (${answered} answered)`,
+    ``,
+    `1. Beyond Misconceptions:`,
+    appState.reflections[0] || `(No entry yet)`,
+    ``,
+    `2. Actions Over Words (Zainab bint Jahsh & Umm Salamah):`,
+    appState.reflections[1] || `(No entry yet)`,
+    ``,
+    `3. Women's Education & Sunnah Transmission:`,
+    appState.reflections[2] || `(No entry yet)`
+  ];
+  const content = lines.join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `chapter-43-prophet-household-notes.txt`
+    });
+    if (exportStatus) exportStatus.textContent = `Exported study notes (.txt)`;
+  } else {
+    if (exportStatus) exportStatus.textContent = `Download ready inside Notebook host`;
+  }
+}
+
+function selectQuizQuestion(idx) {
+  if (idx < 0 || idx >= QUIZ_QUESTIONS.length) return;
+  appState.currentQuizIdx = idx;
+  renderQuiz();
+  saveAppState();
+}
+
+function answerQuizQuestion(optionIdx) {
+  const qIdx = appState.currentQuizIdx;
+  appState.quizAnswers[qIdx] = optionIdx;
+  renderQuiz();
+  saveAppState(`Quiz answer recorded`);
+}
+
+function handleResetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    btn.classList.add(`btn-danger-armed`);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Quiz`;
+  btn.classList.remove(`btn-danger-armed`);
+  appState.quizAnswers = Array(QUIZ_QUESTIONS.length).fill(null);
+  appState.currentQuizIdx = 0;
+  renderQuiz();
+  saveAppState(`Quiz reset`);
+}
+
+// Rendering Helpers
+function updateStudiedCounter() {
+  const badge = document.getElementById(`studied-counter-badge`);
+  if (badge) {
+    badge.textContent = `${appState.studiedWives.length} / 11 Studied`;
+  }
+}
+
+function renderWivesGrid() {
+  const grid = document.getElementById(`wives-grid`);
+  const empty = document.getElementById(`wives-empty`);
+  if (!grid || !empty) return;
+
+  const filtered = WIVES_DATA.filter((w) => {
+    const matchesEra = filterState.era === `all` || w.era === filterState.era;
+    const matchesSurv = filterState.survival === `all` || w.survival === filterState.survival;
+    const matchesTheme = filterState.theme === `all` || w.themes.includes(filterState.theme);
+    const matchesSearch = !filterState.search ||
+      w.name.toLowerCase().includes(filterState.search) ||
+      w.tribe.toLowerCase().includes(filterState.search) ||
+      w.summary.toLowerCase().includes(filterState.search) ||
+      w.wisdomDetail.toLowerCase().includes(filterState.search);
+    return matchesEra && matchesSurv && matchesTheme && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = ``;
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  grid.innerHTML = filtered.map((w) => {
+    const isSelected = appState.selectedWifeId === w.id;
+    const isStudied = appState.studiedWives.includes(w.id);
+    return `
+      <div class="wife-card-wrapper">
+        <article class="wife-card ${isSelected ? `is-selected` : ``}" onclick="selectWife('${w.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectWife('${w.id}');}">
+          <div>
+            <div class="wife-card-head">
+              <span class="wife-num">${w.order}</span>
+              <span class="badge-emerald">${w.primaryTheme}</span>
+            </div>
+            <h3 class="wife-name" style="margin-top: var(--space-sm);">${w.name}</h3>
+            <p class="wife-meta" style="margin: var(--space-xs) 0 0;">${w.date}</p>
+            <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 0.92rem;">${w.summary}</p>
+          </div>
+          <div class="wife-actions">
+            <span class="kicker-label" style="font-size: 0.72rem;">${w.era}</span>
+            <button type="button" class="study-toggle-btn ${isStudied ? `is-studied` : ``}" onclick="toggleStudied('${w.id}', event)" aria-pressed="${isStudied}">
+              ${isStudied ? `Studied` : `Mark Studied`}
+            </button>
+          </div>
+        </article>
+      </div>
+    `;
+  }).join(``);
+}
+
+function renderWifeInspector() {
+  const inspector = document.getElementById(`wife-inspector`);
+  if (!inspector) return;
+  const wife = WIVES_DATA.find((w) => w.id === appState.selectedWifeId) || WIVES_DATA[0];
+  const isStudied = appState.studiedWives.includes(wife.id);
+  const themeTags = wife.themes.map((t) => `<span class="badge-emerald">${t}</span>`).join(` `);
+
+  inspector.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+      <span class="badge-terracotta">Mother ${wife.order} · ${wife.era}</span>
+      <button type="button" class="study-toggle-btn ${isStudied ? `is-studied` : ``}" onclick="toggleStudied('${wife.id}', event)" aria-pressed="${isStudied}">
+        ${isStudied ? `Studied` : `Mark Studied`}
+      </button>
+    </div>
+    <h3 class="section-heading" style="font-size: clamp(1.65rem, 1.3rem + 1vw, 2.15rem);">${wife.name}</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">${themeTags}</div>
+    <div class="inspector-facts">
+      <div class="fact-box">
+        <div class="fact-box-label">Date / Period</div>
+        <div class="fact-box-val">${wife.date}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box-label">Tribe / Lineage</div>
+        <div class="fact-box-val">${wife.tribe}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box-label">Prior Context</div>
+        <div class="fact-box-val">${wife.priorMarriage}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-box-label">Span</div>
+        <div class="fact-box-val">${wife.survivalLabel}</div>
+      </div>
+    </div>
+    <div>
+      <span class="kicker-label">Historical Role &amp; Wisdom</span>
+      <p class="prose" style="margin: var(--space-xs) 0 0;">${wife.wisdomDetail}</p>
+    </div>
+  `;
+}
+
+function renderQuiz() {
+  const card = document.getElementById(`quiz-card`);
+  const dots = document.getElementById(`quiz-dots`);
+  const scoreEl = document.getElementById(`quiz-score-display`);
+  const captionEl = document.getElementById(`quiz-progress-caption`);
+  if (!card || !dots || !scoreEl || !captionEl) return;
+
+  const qIdx = appState.currentQuizIdx;
+  const qObj = QUIZ_QUESTIONS[qIdx];
+  const userAns = appState.quizAnswers[qIdx];
+  const isAnswered = userAns !== null;
+  const isCorrect = isAnswered && userAns === qObj.answer;
+
+  const optionsHtml = qObj.options.map((opt, i) => {
+    let cls = `quiz-option-btn`;
+    if (isAnswered) {
+      if (i === qObj.answer) cls += ` is-correct`;
+      else if (i === userAns) cls += ` is-wrong`;
+    }
+    return `
+      <button type="button" class="${cls}" onclick="answerQuizQuestion(${i})" ${isAnswered ? `disabled` : ``}>
+        <span class="kicker-label" style="min-width: 1.5rem;">${String.fromCharCode(65 + i)}.</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  }).join(``);
+
+  const feedbackHtml = isAnswered
+    ? `<div class="quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+         <strong>${isCorrect ? `Correct.` : `Not quite.`}</strong> ${qObj.explanation}
+       </div>`
+    : ``;
+
+  card.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+      <span class="badge-brass">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+      <span class="kicker-label">${isAnswered ? (isCorrect ? `Mastered` : `Reviewed`) : `Select One Answer`}</span>
+    </div>
+    <h3 class="subhead" style="font-size: 1.4rem;">${qObj.q}</h3>
+    <div class="quiz-options">${optionsHtml}</div>
+    ${feedbackHtml}
+    <div class="quiz-nav-row">
+      <button type="button" class="btn btn-secondary" onclick="selectQuizQuestion(${qIdx - 1})" ${qIdx === 0 ? `disabled` : ``}>Previous</button>
+      <button type="button" class="btn btn-primary" onclick="selectQuizQuestion(${qIdx + 1})" ${qIdx === QUIZ_QUESTIONS.length - 1 ? `disabled` : ``}>Next Question</button>
+    </div>
+  `;
+
+  dots.innerHTML = QUIZ_QUESTIONS.map((_, i) => {
+    const ans = appState.quizAnswers[i];
+    let cls = `quiz-dot`;
+    if (i === qIdx) cls += ` is-current`;
+    if (ans !== null) {
+      cls += ans === QUIZ_QUESTIONS[i].answer ? ` is-correct` : ` is-wrong`;
+    }
+    return `<button type="button" class="${cls}" onclick="selectQuizQuestion(${i})" aria-label="Go to question ${i + 1}">${i + 1}</button>`;
+  }).join(``);
+
+  const score = appState.quizAnswers.reduce((acc, ans, i) => {
+    return acc + (ans === QUIZ_QUESTIONS[i].answer ? 1 : 0);
+  }, 0);
+  const answeredCount = appState.quizAnswers.filter((a) => a !== null).length;
+  scoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+  captionEl.textContent = `${answeredCount} of ${QUIZ_QUESTIONS.length} answered`;
+}
+
+function hydrateReflections() {
+  [0, 1, 2].forEach((i) => {
+    const el = document.getElementById(`reflect-${i + 1}`);
+    if (el && typeof appState.reflections[i] === `string`) {
+      el.value = appState.reflections[i];
+    }
+  });
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.selectedWifeId === `string`) appState.selectedWifeId = saved.selectedWifeId;
+        if (Array.isArray(saved.studiedWives)) appState.studiedWives = saved.studiedWives;
+        if (Array.isArray(saved.reflections)) appState.reflections = saved.reflections;
+        if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === QUIZ_QUESTIONS.length) {
+          appState.quizAnswers = saved.quizAnswers;
+        }
+        if (typeof saved.currentQuizIdx === `number`) appState.currentQuizIdx = saved.currentQuizIdx;
+        if (typeof saved.activeTheme === `string`) {
+          appState.activeTheme = saved.activeTheme;
+          filterState.theme = saved.activeTheme;
+        }
+        if (typeof saved.activePillar === `number`) appState.activePillar = saved.activePillar;
+        if (typeof saved.activeTimeline === `number`) appState.activeTimeline = saved.activeTimeline;
+        if (typeof saved.activeKinship === `string`) appState.activeKinship = saved.activeKinship;
+      }
+    }
+  } catch (err) {
+    // Proceed with default state if host state unavailable
+  }
+
+  selectKinship(appState.activeKinship);
+  selectTimelineStep(appState.activeTimeline);
+  selectWisdomPillar(appState.activePillar);
+  updateStudiedCounter();
+
+  document.querySelectorAll(`.filter-pill`).forEach((pill) => {
+    pill.setAttribute(`aria-pressed`, pill.dataset.theme === filterState.theme ? `true` : `false`);
+  });
+
+  renderWivesGrid();
+  renderWifeInspector();
+  hydrateReflections();
+  renderQuiz();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

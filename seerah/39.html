@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 39: The Delegations — Interactive Historical Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-secondary-btn: #c4b29e;
+      --border-warning: #d8c096;
+      --border-error: #e2b4b4;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead8;
+      --on-secondary-container: #5f4112;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --map-sea: #e9e3d8;
+      --map-land: #f3e9dc;
+      --map-ridge: #dfd0be;
+      --brass-edge: #d8c3b0;
+      --brass-mid: #b5893e;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-tint: rgba(38, 27, 21, 0.04);
+      --shadow-tint-raised: rgba(38, 27, 21, 0.08);
+      --soft-shadow: 0 4px 18px var(--shadow-tint);
+      --soft-shadow-raised: 0 8px 28px var(--shadow-tint-raised);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--brass-mid), var(--brass-edge));
+
+      /* Type scale (Narrative, stepped for Cormorant Garamond x-height) */
+      --display-size: clamp(2.5rem, 1.8rem + 3.2vw, 4.125rem);
+      --headline-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.625rem);
+      --subhead-size: clamp(1.3125rem, 1.12rem + 0.65vw, 1.625rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .hero-header {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-block {
+      max-width: 65ch;
+    }
+
+    /* Brass diamond rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick section index */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-block: var(--space-xs);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .arch-card.is-featured .arch-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Zellige Emerald Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--border-warning);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Narrative section bands */
+    .narrative-band {
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+
+    .tonal-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .tonal-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary-btn);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-studied {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-emerald);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-studied.is-done {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Act I: Chronology Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .timeline-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-item:hover {
+      background: var(--surface-container);
+    }
+
+    .timeline-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .timeline-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .timeline-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .studied-dot {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .dossier-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+
+    .fact-cell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .fact-cell-val {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-callout {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    /* Act II: Interactive Vector Map */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .map-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .arabia-svg {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--map-sea);
+    }
+
+    .map-pin-btn {
+      cursor: pointer;
+    }
+
+    .map-pin-ring {
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: center;
+    }
+
+    .map-region-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .region-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .region-chip:hover {
+      background: var(--surface-container);
+    }
+    .region-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Act III: Four Turning-Point Case Studies */
+    .case-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .case-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .case-tab:hover {
+      background: var(--surface-container);
+    }
+    .case-tab.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .case-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .case-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .case-step-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .reveal-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .reveal-answer {
+      padding: var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--rounded);
+    }
+
+    /* Act IV: Directory Table + 20 Tribes + Bedouin Contrast */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .ledger-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .ledger-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .ledger-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ledger-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* 20 Yemeni & Late Tribes strip */
+    .tribes-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .tribe-pill {
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .tribe-pill.is-highlight {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Side-by-side Qur'anic contrast */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .contrast-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .contrast-card.is-warning {
+      border-top: 4px solid var(--secondary);
+    }
+
+    .contrast-card.is-positive {
+      border-top: 4px solid var(--tertiary);
+    }
+
+    /* Act V: Quiz & Study Notes */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .feedback-banner.is-correct {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      color: var(--on-primary-container);
+    }
+
+    .notes-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .status-line {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .footer-sources {
+      border-top: var(--warm-hairline);
+      padding-block: var(--space-xl) var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Container query for dossier facts */
+    .dossier-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 420px) {
+      .dossier-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .timeline-workbench,
+      .map-layout,
+      .case-workspace,
+      .quiz-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-list {
+        max-height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .tonal-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .arch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 39: The Year of Delegations (9–10 AH · All Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/39.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 39: The Year of Delegations | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 39: The Year of Delegations (9–10 AH · All Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/39.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 39 — The Year of Delegations","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 39: The Year of Delegations (9–10 AH · All Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/39.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-39';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-39.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 39)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="38.html" title="Previous Chapter">&#8592; Ch. 38</a>
+    <a class="mi-sb-btn" href="40.html" title="Next Chapter">Ch. 40 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- OPENING HERO -->
+    <header class="hero-header">
+      <div class="hero-meta-row">
+        <p class="eyebrow">Chapter 39 · Historical Study Studio</p>
+        <span class="badge-emerald" id="hero-status-badge">Ready to Explore</span>
+      </div>
+      <h1 class="title">The Year of <em>Delegations</em></h1>
+      <p class="lede">
+        Between the fifth and eleventh years of Al-Hijra, more than seventy tribal embassies traveled from Yemen, Bahrain, Yamama, At-Ta’if, and the Syrian frontier to Madinah—transforming the city into the political and spiritual heart of Arabia.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ Ahl Al-Maghazi · 5–11 A.H. ◆</div>
+
+      <nav class="jump-nav" aria-label="Study sections">
+        <a class="jump-link" href="#act-chronology">1. Chronology (16 Embassies)</a>
+        <a class="jump-link" href="#act-geography">2. Arabia Routes Map</a>
+        <a class="jump-link" href="#act-cases">3. Four Turning Points</a>
+        <a class="jump-link" href="#act-ledger">4. Full Ledger &amp; Bedouin Contrast</a>
+        <a class="jump-link" href="#act-quiz">5. Mastery Quiz &amp; Notes</a>
+      </nav>
+
+      <!-- FOUR RIAD ARCH METRIC CARDS -->
+      <div class="arch-grid" aria-label="Chapter 39 Key Metrics">
+        <div class="arch-card is-featured">
+          <span class="arch-label">Total Recorded</span>
+          <span class="arch-value">70+</span>
+          <span class="arch-caption">Delegations in Ahl Al-Maghazi</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Profiled Embassies</span>
+          <span class="arch-value">16</span>
+          <span class="arch-caption">Historically significant cases</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Peak Arrival Window</span>
+          <span class="arch-value">9–10 A.H.</span>
+          <span class="arch-caption">After Conquest &amp; Tabuk</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Study Mastery</span>
+          <span class="arch-value" id="metric-studied">0 / 16</span>
+          <span class="arch-caption" id="metric-quiz-score">Quiz: Not yet attempted</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACT I: CHRONOLOGICAL CONVERGENCE -->
+    <section id="act-chronology" class="narrative-band reveal-on-scroll">
+      <p class="eyebrow">Act I · Historical Progression</p>
+      <h2 class="section-heading">Madinah’s pull began <em>before</em> the Conquest and crested after Tabuk</h2>
+      <p class="section-intro">
+        While the majority of tribes arrived in the ninth and tenth years of Al-Hijra, pre-conquest embassies from Eastern Arabia, Yemen, and At-Ta’if’s neighbors signaled Islam’s growing reach years earlier. Filter by period and select any delegation to study its envoy, encounter, and outcome.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter delegations by historical era">
+        <button type="button" class="btn-secondary is-active" data-era="all" onclick="setEraFilter('all', this)">All 16 Embassies</button>
+        <button type="button" class="btn-secondary" data-era="early" onclick="setEraFilter('early', this)">Pre-Conquest &amp; 8 A.H. (5)</button>
+        <button type="button" class="btn-secondary" data-era="nine" onclick="setEraFilter('nine', this)">9 A.H. Surge (8)</button>
+        <button type="button" class="btn-secondary" data-era="late" onclick="setEraFilter('late', this)">9–10 A.H. Wave (3)</button>
+      </div>
+
+      <div class="timeline-workbench">
+        <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Profiled delegations"></div>
+        <div class="dossier-wrapper">
+          <article class="dossier-panel" id="dossier-panel" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: GEOGRAPHIC CONVERGENCE MAP -->
+    <section id="act-geography" class="narrative-band reveal-on-scroll">
+      <p class="eyebrow">Act II · Spatial Reach</p>
+      <h2 class="section-heading">Roads from <em>Mu‘an</em>, Yemen, and Yamama led to one headquarters</h2>
+      <p class="section-intro">
+        The delegations spanned the entire Arabian Peninsula and reached the Byzantine borderlands. Select a regional origin on the map—or choose a region button below—to trace its route to Madinah and review the tribes who traveled it.
+      </p>
+
+      <div class="map-layout">
+        <div class="map-frame">
+          <svg class="arabia-svg" viewBox="0 0 640 460" role="img" aria-label="Interactive vector map of Arabian Peninsula delegation routes to Madinah">
+            <title>Arabian Peninsula Delegation Routes to Madinah</title>
+            <!-- Stylized Arabian Peninsula landmass & neighboring seas -->
+            <path d="M 75,35 L 220,25 L 340,65 L 405,135 L 465,175 L 555,215 L 580,260 L 520,315 L 420,365 L 315,415 L 250,430 L 210,360 L 165,280 L 125,195 L 85,120 Z"
+                  fill="var(--map-land)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Hijaz mountain ridge line -->
+            <path d="M 118,125 Q 152,205 208,305 T 255,405"
+                  fill="none" stroke="var(--map-ridge)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Sea labels -->
+            <text x="86" y="295" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" transform="rotate(62 86 295)">RED SEA</text>
+            <text x="435" y="122" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" transform="rotate(34 435 122)">PERSIAN GULF</text>
+            <text x="410" y="405" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">ARABIAN SEA</text>
+
+            <!-- Route lines converging on Madinah (168, 198) -->
+            <g id="map-routes" fill="none" stroke-linecap="round"></g>
+
+            <!-- Madinah central anchor -->
+            <g>
+              <circle cx="168" cy="198" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <circle cx="168" cy="198" r="5" fill="var(--primary)"/>
+              <text x="186" y="195" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700">Madinah</text>
+              <text x="186" y="209" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">HEADQUARTERS</text>
+            </g>
+
+            <!-- Interactive origin pins injected by JS -->
+            <g id="map-pins"></g>
+          </svg>
+
+          <div class="map-region-buttons" id="map-region-buttons" role="group" aria-label="Select region on map"></div>
+        </div>
+
+        <aside class="dossier-panel" id="region-detail-panel" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ACT III: FOUR TURNING-POINT CASE STUDIES -->
+    <section id="act-cases" class="narrative-band reveal-on-scroll">
+      <div class="tonal-band">
+        <p class="eyebrow">Act III · Diplomatic &amp; Moral Crossroads</p>
+        <h2 class="section-heading">Four encounters that defined <em>principle</em> over expediency</h2>
+        <p class="section-intro">
+          Not every delegation arrived on equal terms. Some sought moral exemptions, others brought theological debate, one came seeking amnesty after years of satire, and two masked treachery or false prophethood. Step through each encounter and test your grasp of the historical turning point.
+        </p>
+
+        <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Case study selector"></div>
+        <div class="case-workspace" id="case-workspace" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ACT IV: COMPLETE DIRECTORY, 20 TRIBES & BEDOUIN CONTRAST -->
+    <section id="act-ledger" class="narrative-band reveal-on-scroll">
+      <p class="eyebrow">Act IV · Complete Reference Ledger</p>
+      <h2 class="section-heading">Every profiled tribe, the final wave, and the <em>inner test</em> of faith</h2>
+      <p class="section-intro">
+        Search or filter all sixteen detailed delegations below, review the twenty Yemeni and late-arriving tribes culminating in Muharram 11 A.H., and examine the Qur’ânic distinction between outward political submission and deeply rooted belief.
+      </p>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="ledger-search">Search tribe, leader, or place</label>
+          <input class="text-input" type="search" id="ledger-search" placeholder="e.g. Thaqif, Najran, Zaid, Al-Lat" oninput="renderLedger()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ledger-theme">Filter by core theme</label>
+          <select class="select-input" id="ledger-theme" onchange="renderLedger()">
+            <option value="all">All themes (16)</option>
+            <option value="Faith & Learning">Faith &amp; Learning</option>
+            <option value="Treaties & Rulings">Treaties &amp; Rulings</option>
+            <option value="Poetry & Mercy">Poetry &amp; Mercy</option>
+            <option value="Warnings & Adversaries">Warnings &amp; Adversaries</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Delegation</th>
+              <th>Timing</th>
+              <th>Key Figures</th>
+              <th>Size / Gift</th>
+              <th>Defining Outcome</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 20 Yemeni & Late Tribes -->
+      <div class="tonal-panel" style="margin-top: var(--space-lg);">
+        <div class="hero-meta-row">
+          <div>
+            <p class="eyebrow">Successive Arrivals · 9–11 A.H.</p>
+            <h3 class="subhead">Twenty Yemeni &amp; Late-Wave Delegations Recorded by Biographers</h3>
+          </div>
+          <span class="badge-brass">Final Arrival: Muharram 11 A.H.</span>
+        </div>
+        <p style="margin: var(--space-sm) 0 0 0; color: var(--on-surface-variant); max-width: 68ch;">
+          While most tribes came during the ninth and tenth years of Al-Hijra, several delegations arrived successively into the eleventh year. The final embassy was <strong>Nakh‘</strong>, numbering <strong>200 men</strong>, who arrived in mid-Muharram 11 A.H.
+        </p>
+        <div class="tribes-cloud" aria-label="Twenty recorded Yemeni and late delegations">
+          <span class="tribe-pill">Al-Azd</span>
+          <span class="tribe-pill">Bani Sa‘d Hadheem (Quda‘ah)</span>
+          <span class="tribe-pill">Bani ‘Amir bin Qais</span>
+          <span class="tribe-pill">Bani Asad</span>
+          <span class="tribe-pill">Bahra’</span>
+          <span class="tribe-pill">Khaulan</span>
+          <span class="tribe-pill">Muharib</span>
+          <span class="tribe-pill">Bani Al-Harith bin Ka‘b</span>
+          <span class="tribe-pill">Ghamid</span>
+          <span class="tribe-pill">Bani Al-Muntafiq</span>
+          <span class="tribe-pill">Salaman</span>
+          <span class="tribe-pill">Bani ‘Abs</span>
+          <span class="tribe-pill">Muzainah</span>
+          <span class="tribe-pill">Murad</span>
+          <span class="tribe-pill">Zabid</span>
+          <span class="tribe-pill">Kinda</span>
+          <span class="tribe-pill">Dhi Murrah</span>
+          <span class="tribe-pill">Ghassan</span>
+          <span class="tribe-pill">Bani ‘Aish</span>
+          <span class="tribe-pill is-highlight">Nakh‘ (200 men · Mid-Muharram 11 A.H.)</span>
+        </div>
+      </div>
+
+      <!-- Bedouin Qur'anic Contrast -->
+      <div class="contrast-grid">
+        <div class="contrast-card is-warning">
+          <span class="badge-brass">Al-Qur’ân 9:97–98 · Unsanctified Submission</span>
+          <h3 class="subhead">Submitting only because a master submitted</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Many hard-hearted bedouins accepted Islam outwardly because their tribal chiefs did so, while raiding habits remained deep-rooted and Islamic teachings had not yet crystallized in their souls:
+          </p>
+          <blockquote style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); border-left: 2px solid var(--secondary); font-family: var(--font-headline); font-style: italic; font-size: 1.15rem;">
+            “The bedouins are the worst in disbelief and hypocrisy, and more likely to be in ignorance of the limits which Allâh has revealed to His Messenger… And of the bedouins there are some who look upon what they spend (in Allâh’s cause) as a fine and watch for calamities for you…”
+          </blockquote>
+        </div>
+
+        <div class="contrast-card is-positive">
+          <span class="badge-emerald">Al-Qur’ân 9:99 · Firmly Rooted Faith</span>
+          <h3 class="subhead">Sincere devotion across settled &amp; nomadic lands</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            In contrast, believers in Makkah, Madinah, Thaqif, Al-Yemen, and Al-Bahrain—alongside sincere bedouins—internalized Islam deeply, producing great Companions and masters of Muslims:
+          </p>
+          <blockquote style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); border-left: 2px solid var(--tertiary); font-family: var(--font-headline); font-style: italic; font-size: 1.15rem;">
+            “And of the bedouins there are some who believe in Allâh and the Last Day, and look upon what they spend in Allâh’s cause as approaches to Allâh, and a cause of receiving the Messenger’s invocations. Indeed these are an approach for them. Allâh will admit them to His Mercy.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: MASTERY QUIZ & STUDY NOTES -->
+    <section id="act-quiz" class="narrative-band reveal-on-scroll">
+      <p class="eyebrow">Act V · Interactive Mastery Check</p>
+      <h2 class="section-heading">Test your recall and record your <em>takeaways</em></h2>
+      <p class="section-intro">
+        Answer eight historical questions drawn directly from Chapter 39. Your quiz progress, studied delegations, and personal reflection notes are saved automatically across sessions.
+      </p>
+
+      <div class="quiz-grid">
+        <div class="quiz-card" id="quiz-card" aria-live="polite"></div>
+
+        <aside class="notes-panel">
+          <div>
+            <p class="eyebrow">Personal Study Log</p>
+            <h3 class="subhead">Reflection &amp; Key Lessons</h3>
+          </div>
+
+          <div class="field-group" style="flex: none;">
+            <label class="field-label" for="study-notes">Your synthesis notes on Chapter 39</label>
+            <textarea class="textarea-input" id="study-notes" rows="6" placeholder="Write down historical parallels, names to remember, or reflections from these delegations..." oninput="handleNotesInput(this.value)"></textarea>
+          </div>
+
+          <div class="status-line" id="save-status" aria-live="polite"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn-primary" onclick="exportStudySummary()">Export Study Summary (.txt)</button>
+            <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="footer-sources">
+      <div class="ornament-rule" aria-hidden="true">◆ Sources &amp; Classical Authorities ◆</div>
+      <p style="margin: 0;">
+        <strong>Primary Source:</strong> Chapter 39, <em>The Delegations</em> (from <em>Ahl Al-Maghazi</em> accounts). Classical references cited within the chapter include <em>Sahih Al-Bukhari</em>, <em>Fath Al-Bari</em>, <em>Explanation of Sahih Muslim</em> by An-Nawawi, <em>Za’d Al-Ma’ad</em>, <em>Ibn Hisham</em>, <em>Mishkat Al-Masabeeh</em>, <em>Muhadarat Tareekh Al-Umam Al-Islamiyah</em>, <em>Rahmat-ul-lil’alameen</em>, <em>Tafheem-ul-Qur’an</em>, and <em>Al-Qur’an</em> (3:59–61, 7:128, and 9:97–99).
+      </p>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2039%3A%20The%20Year%20of%20Delegations">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DELEGATIONS = [
+      {
+        id: `abdul-qais`,
+        num: 1,
+        name: `‘Abdul Qais`,
+        era: `early`,
+        eraLabel: `Pre-Conquest & Year of Delegations`,
+        year: `5 A.H. (or before) & 9–10 A.H.`,
+        regionId: `bahrain`,
+        regionName: `Eastern Arabia (Al-Bahrain)`,
+        theme: `Faith & Learning`,
+        leaders: `Munqidh bin Haiyan, Al-Ashaj Al-Usri, Al-Jarud bin Al-‘Alâ’ Al-‘Abdi`,
+        size: `13–14 men (1st), 40 men (2nd)`,
+        quote: `“You have two qualities that Allâh likes: They are deliberateness and clemency.”`,
+        summary: `Munqidh bin Haiyan first embraced Islam while trading in Madinah and carried the pledge to his people. Thirteen or fourteen delegates later arrived during one of the Hurum Months to ask about Faith and drinks, led by Al-Ashaj Al-Usri. In the Year of Delegations, forty men returned—including Al-Jarud bin Al-‘Alâ’ Al-‘Abdi, a former Christian who became an exemplary Muslim.`,
+        outcome: `Early voluntary acceptance in Eastern Arabia; praise for Al-Ashaj’s deliberateness and clemency.`
+      },
+      {
+        id: `daws`,
+        num: 2,
+        name: `Daws`,
+        era: `early`,
+        eraLabel: `Pre-Conquest`,
+        year: `Early 7 A.H. (at Khaibar)`,
+        regionId: `yemen`,
+        regionName: `Southwestern Highlands`,
+        theme: `Faith & Learning`,
+        leaders: `At-Tufail bin ‘Amr Ad-Dawsi`,
+        size: `70–80 families`,
+        quote: `When At-Tufail despaired of his people and asked the Prophet to invoke Allâh against Daws, the Prophet instead invoked Allâh to guide Daws.`,
+        summary: `At-Tufail bin ‘Amr had embraced Islam back in Makkah and patiently called Daws until he nearly despaired. Rather than cursing the tribe, the Messenger of Allâh prayed for their guidance. Later, Daws embraced Islam, and At-Tufail arrived in Madinah with seventy or eighty families—overtaking the Prophet at Khaibar in early 7 A.H.`,
+        outcome: `Prophetic patience turned initial resistance into the conversion of 70–80 families.`
+      },
+      {
+        id: `farwah`,
+        num: 3,
+        name: `Farwah bin ‘Amr Al-Judhami`,
+        era: `early`,
+        eraLabel: `8 A.H. Turning Point`,
+        year: `8 A.H. (after Mu’tah)`,
+        regionId: `sham`,
+        regionName: `Mu‘an & Ash-Sham Frontier`,
+        theme: `Faith & Learning`,
+        leaders: `Farwah bin ‘Amr Al-Judhami (via messenger)`,
+        size: `1 messenger + white mule gift`,
+        quote: `Offered a choice between defecting from Islam or death, Farwah refused to defect and was martyred at ‘Afra’ in Palestine.`,
+        summary: `An Arab commander and Byzantine proxy ruler at Mu‘an, Farwah witnessed Muslim stamina and courage at the Battle of Mu’tah (8 A.H.) and embraced Islam. He sent a messenger with a white mule to inform the Prophet. When Byzantine authorities discovered his conversion, they imprisoned him, demanded recantation, and crucified and beheaded him at the fountain of ‘Afra’ in Palestine.`,
+        outcome: `Steadfast martyrdom on the Byzantine frontier after sending allegiance to Madinah.`
+      },
+      {
+        id: `suda`,
+        num: 4,
+        name: `Sudâ’`,
+        era: `early`,
+        eraLabel: `8 A.H. Turning Point`,
+        year: `8 A.H. (after Al-Ji‘ranah)`,
+        regionId: `yemen`,
+        regionName: `Sudâ’ Fountain, Yemen`,
+        theme: `Treaties & Rulings`,
+        leaders: `Ziyad bin Al-Harith As-Sudâ’i`,
+        size: `15 delegates; later 100 at Hajjatul-Wada‘`,
+        quote: `“I have come to you as a deputy of my people, so tell your army to go back and I guarantee of my people.”`,
+        summary: `After departing Al-Ji‘ranah, the Prophet dispatched a 400-man Muslim mission that camped near the canal of Sudâ’ in Yemen. Ziyad bin Al-Harith stepped forward as deputy, promising his tribe’s goodwill if the army withdrew. The Prophet recalled the mission; fifteen men soon came to pledge allegiance, Islam spread rapidly among them, and one hundred joined the Farewell Pilgrimage.`,
+        outcome: `A 400-man expedition was withdrawn in favor of peaceful diplomacy, yielding 100 pilgrims by 10 A.H.`
+      },
+      {
+        id: `kab`,
+        num: 5,
+        name: `Ka‘b bin Zuhair`,
+        era: `early`,
+        eraLabel: `8 A.H. Turning Point`,
+        year: `8 A.H. (after At-Ta’if)`,
+        regionId: `hijaz`,
+        regionName: `Hijaz / Madinah Arrival`,
+        theme: `Poetry & Mercy`,
+        leaders: `Ka‘b bin Zuhair bin Abi Sulma, Bujair bin Zuhair`,
+        size: `Individual poet (repentant)`,
+        quote: `“Leave him alone! He has become a repentant Muslim after his disposal of the past.”`,
+        summary: `After previously satirizing the Prophet, Ka‘b received urgent letters from his brother Bujair warning that repentant seekers were always spared. Arriving quietly in Madinah and praying Fajr alongside a Juhainah host, Ka‘b sat before the Prophet incognito, secured a promise of amnesty for “Ka‘b bin Zuhair,” and revealed his identity. Protected from a Helper’s sword, he recited his famous poem “Su‘ad appeared…”`,
+        outcome: `Forgiveness of a former satirist and the celebrated ode praising the Prophet’s mission.`
+      },
+      {
+        id: `udharah`,
+        num: 6,
+        name: `‘Udharah`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `Safar, 9 A.H.`,
+        regionId: `hijaz`,
+        regionName: `Northern Hijaz`,
+        theme: `Treaties & Rulings`,
+        leaders: `Hamza bin An-Nu‘man`,
+        size: `12 men (3 days’ stay)`,
+        quote: `The Prophet gave them glad tidings of Ash-Sham’s conquest while forbidding soothsayers and improperly slaughtered animals.`,
+        summary: `Twelve men arrived in Safar 9 A.H. and introduced themselves as foster brothers of Qusai’s mother who had once helped remove Khuza‘a and Bani Bakr from Makkah. The Prophet welcomed their kinship, foretold the conquest of Ash-Sham, and prohibited pre-Islamic customs—consulting soothsayers and eating animals slaughtered in pagan fashion. They embraced Islam and returned home.`,
+        outcome: `Kinship honored; clear prohibition of divination and pre-Islamic slaughter rites.`
+      },
+      {
+        id: `bali`,
+        num: 7,
+        name: `Bali`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `Rabi‘ Al-Awwal, 9 A.H.`,
+        regionId: `hijaz`,
+        regionName: `Northwestern Hijaz`,
+        theme: `Treaties & Rulings`,
+        leaders: `Abu Ad-Dabeeb`,
+        size: `Tribal delegation (3 days’ stay)`,
+        quote: `“What about the stray ewe?” “It is either yours or your brother’s, otherwise it goes to the wolf.”`,
+        summary: `Arriving in Rabi‘ Al-Awwal 9 A.H., the Bali delegation embraced Islam and stayed three days. Their chief Abu Ad-Dabeeb asked practical questions about daily ethics: the Prophet confirmed that hospitality to rich or poor counts as Sadaqah, set formal hospitality at three days, permitted taking a vulnerable stray ewe, and forbade taking a stray camel (which can defend itself until its owner finds it).`,
+        outcome: `Foundational civic rulings on hospitality (three days) and lost livestock.`
+      },
+      {
+        id: `thaqif`,
+        num: 8,
+        name: `Thaqif`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `Ramadan, 9 A.H. (after Tabuk)`,
+        regionId: `taif`,
+        regionName: `At-Ta’if`,
+        theme: `Treaties & Rulings`,
+        leaders: `‘Urwah bin Mas‘ud (martyred earlier), ‘Abd Yalail bin ‘Amr, ‘Uthman bin Abi Al-‘As`,
+        size: `6 delegates`,
+        quote: `“O, folkmen of Thaqif! You have been the latest at embracing Islam, so do not be the first to apostatize.”`,
+        summary: `Months after killing their own chief ‘Urwah bin Mas‘ud for calling them to Islam, Thaqif realized they could not stand against neighboring Muslim tribes and sent six delegates. Housed in a tent inside the mosque to hear the Qur’ân, they tried to negotiate exemptions for fornication, wine, usury, prayer, and their idol Al-Lat—all firmly refused. They accepted Islam on condition that Madinah send someone else to demolish Al-Lat. Young ‘Uthman bin Abi Al-‘As secretly studied Qur’ân every noon and was appointed their leader; later, Khalid bin Al-Waleed and Al-Mugheerah bin Shu‘bah leveled Al-Lat to its foundation.`,
+        outcome: `No compromises on core Islamic law; Al-Lat demolished and Thaqif kept firm during Ar-Riddah.`
+      },
+      {
+        id: `himyar`,
+        num: 9,
+        name: `Kings of Himyar (Yemen)`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `9 A.H. (after Tabuk)`,
+        regionId: `yemen`,
+        regionName: `Himyar, Yemen`,
+        theme: `Treaties & Rulings`,
+        leaders: `Kings Al-Harith, Na‘eem, An-Nu‘man, Hamdan & Mu‘afir; envoy Malik bin Murrah Ar-Rahawi`,
+        size: `Royal envoy message`,
+        quote: `The Prophet granted the pledge of Allâh and His Messenger provided overdue tribute was paid, sending Mu‘adh bin Jabal as commander and teacher.`,
+        summary: `Following the Prophet’s return from Tabuk, the kings of Himyar dispatched Malik bin Murrah Ar-Rahawi to announce their embrace of Islam and rejection of polytheism. In reply, the Prophet extended Allâh’s covenant on condition of fulfilling their overdue obligations and sent a company of Companions led by Mu‘adh bin Jabal to instruct them.`,
+        outcome: `Royal Yemeni alignment with Madinah and dispatch of Mu‘adh bin Jabal’s teaching mission.`
+      },
+      {
+        id: `hamdan`,
+        num: 10,
+        name: `Hamdan`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `9 A.H. (after Tabuk)`,
+        regionId: `yemen`,
+        regionName: `Hamdan, Yemen`,
+        theme: `Faith & Learning`,
+        leaders: `Malik bin An-Namt (chief), Khalid bin Al-Waleed, ‘Ali bin Abi Talib`,
+        size: `Tribal delegation`,
+        quote: `Upon reading ‘Ali’s letter, the Messenger of Allâh prostrated, raised his head, and said: “Peace be upon Hamdan. Peace be upon Hamdan.”`,
+        summary: `Hamdan’s delegation received a pledge after Tabuk, with Malik bin An-Namt appointed chief over those already Muslim. Khalid bin Al-Waleed spent six months calling the rest of the tribe without response. The Prophet then sent ‘Ali bin Abi Talib to replace him; upon hearing the Prophet’s message from ‘Ali, the people of Hamdan embraced Islam, prompting the Prophet to prostrate in gratitude.`,
+        outcome: `After six months of hesitation, ‘Ali’s mission won Hamdan’s full conversion.`
+      },
+      {
+        id: `fazarah`,
+        num: 11,
+        name: `Bani Fazarah`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `9 A.H. (after Tabuk)`,
+        regionId: `najd`,
+        regionName: `Central/Northern Najd`,
+        theme: `Faith & Learning`,
+        leaders: `Tribal delegates of Bani Fazarah`,
+        size: `Over 10 men`,
+        quote: `“O Allâh let it be rain of mercy and not rain of torture and chastisement. Let that rain not be destructive or floody.”`,
+        summary: `Returning after Tabuk, over ten men from Bani Fazarah came to profess Islam and plead for relief from severe drought. The Prophet ascended the pulpit, raised his hands, and offered an eloquent supplication asking Allâh for saving, comforting, grass-sprouting rain that waters lands and livestock without harm or destruction.`,
+        outcome: `Profession of Islam coupled with the famous Prophetic prayer for gentle, life-giving rain.`
+      },
+      {
+        id: `najran`,
+        num: 12,
+        name: `Najran`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `9 A.H.`,
+        regionId: `najran`,
+        regionName: `Najran (73 villages)`,
+        theme: `Treaties & Rulings`,
+        leaders: `Al-‘Aqib (‘Abdul Maseeh), As-Saiyid (Al-Aiham), Bishop Abu Haritha bin ‘Alqamah`,
+        size: `60 men (24 nobles)`,
+        quote: `“We shall not supplicate. For, I swear by Allâh, if he is really a Prophet and exchanges curses with us, we will never prosper…”`,
+        summary: `From a populous Christian region of 73 villages south of Makkah, sixty delegates arrived in Madinah. When they disputed about ‘Isa (Jesus), Al-Qur’an 3:59–61 was revealed comparing Jesus’s creation to Adam and proposing Al-Mubahala (mutual invocation of Allâh’s curse on falsehood). Seeing the Prophet step forward with Al-Hasan, Al-Husain, and Fatimah, Najran’s leaders declined Al-Mubahala and opted for a peace covenant under Al-Jizya: 2,000 garments yearly (1,000 in Rajab, 1,000 in Safar) plus an ounce of gold per garment, guaranteeing full religious freedom. Abu ‘Ubaidah bin Al-Jarrah was appointed trustee to collect it.`,
+        outcome: `Historic religious freedom covenant under Al-Jizya; Al-‘Aqib and As-Saiyid later embraced Islam.`
+      },
+      {
+        id: `haneefa`,
+        num: 13,
+        name: `Bani Haneefa (Musailima)`,
+        era: `nine`,
+        eraLabel: `9 A.H. Surge`,
+        year: `9 A.H.`,
+        regionId: `yamama`,
+        regionName: `Al-Yamama`,
+        theme: `Warnings & Adversaries`,
+        leaders: `Musailima bin Thumamah (with Thabit bin Qais present)`,
+        size: `17 men`,
+        quote: `“If you asked me to give you this (a piece of a palm leaf), I would not grant it to you. You are doomed.”`,
+        summary: `Seventeen delegates of Bani Haneefa embraced Islam in Madinah, except Musailima, who demanded to inherit leadership after the Prophet. Holding a palm leaf beside his orator Thabit bin Qais, the Prophet rejected Musailima outright and recognized him as one of the “two golden bracelets” (false prophets) from his dream—alongside Al-Aswad Al-‘Ansi in Yemen. In 10 A.H. Musailima claimed prophethood, legalized wine and adultery, and proposed splitting Arabia; the Prophet answered with Al-Qur’an 7:128 and still spared Musailima’s two envoys out of respect for diplomatic immunity.`,
+        outcome: `Ambition exposed; Al-Aswad was slain by Fairuz before the Prophet’s death, and Musailima by Wahshi at Al-Yamama (12 A.H.).`
+      },
+      {
+        id: `amir-sasaa`,
+        num: 14,
+        name: `Bani ‘Amir bin Sa‘sa‘a`,
+        era: `late`,
+        eraLabel: `9–10 A.H. Wave`,
+        year: `9–10 A.H.`,
+        regionId: `najd`,
+        regionName: `Central Arabia`,
+        theme: `Warnings & Adversaries`,
+        leaders: `‘Amir bin At-Tufail, Arbad bin Qais, Khalid bin Ja‘far, Jabbar bin Aslam`,
+        size: `Tribal leaders`,
+        quote: `“What! I have a gland similar to a camel’s, and here I am in a woman’s house of Bani Salul.”`,
+        summary: `Known for betraying the Muslims at Ma‘una well, ‘Amir bin At-Tufail and Arbad bin Qais conspired to assassinate the Prophet in Madinah. While ‘Amir kept the Prophet talking—audaciously demanding townspeople or succession—Arbad tried to draw his sword, but Allâh stilled his hand after a span’s length. The Prophet invoked Allâh against them: on their journey home, a thunderbolt killed Arbad and his camel, while ‘Amir succumbed to a fatal plague sore.`,
+        outcome: `Divine protection foiled the assassination plot; both conspirators perished on their return.`
+      },
+      {
+        id: `tujeeb`,
+        num: 15,
+        name: `Tujeeb`,
+        era: `late`,
+        eraLabel: `9–10 A.H. Wave`,
+        year: `9–10 A.H.`,
+        regionId: `yemen`,
+        regionName: `Southern Arabia / Yemen`,
+        theme: `Faith & Learning`,
+        leaders: `13 men + the young property guard`,
+        size: `13 men + 1 youth`,
+        quote: `“I have left my home for Madinah with a purpose that you invoke Allâh for me to forgive me, have mercy on me, and make my heart a source of content and sufficiency.”`,
+        summary: `Thirteen men of Tujeeb arrived bringing surplus Sadaqat left over after supporting their own poor, eager to learn the Qur’ân and Sunnah. Before departing, they sent a young boy left guarding their mounts to meet the Prophet. Instead of asking for wealth, the boy asked for a prayer for forgiveness, mercy, and a contented heart. He became the most contented of people and later kept his tribe steadfast against apostasy during Ar-Riddah.`,
+        outcome: `Surplus charity honored; one youth’s prayer for contentment anchored his tribe during Ar-Riddah.`
+      },
+      {
+        id: `tai`,
+        num: 16,
+        name: `Tai’`,
+        era: `late`,
+        eraLabel: `9–10 A.H. Wave`,
+        year: `9–10 A.H.`,
+        regionId: `hail`,
+        regionName: `Northern Najd (Tai’)`,
+        theme: `Poetry & Mercy`,
+        leaders: `Zaid Al-Khail (renamed Zaid Al-Khair)`,
+        size: `Tribal delegation`,
+        quote: `“They have never told me about the virtues of a man correctly; for when I see the man concerned I realize that they have overestimated him except Zaid Al-Khail, when I met him I knew that they had underestimated him.”`,
+        summary: `Among the Tai’ delegation that embraced Islam was the renowned chieftain Zaid Al-Khail. Struck by Zaid’s nobility and sincerity in person, the Prophet noted that reputation usually exaggerates men—except in Zaid’s case—and renamed him “Zaid Al-Khair” (Zaid, the bounteous).`,
+        outcome: `Sincere conversion and the honorific renaming of Zaid Al-Khair.`
+      }
+    ];
+
+    const REGIONS = [
+      {
+        id: `sham`,
+        name: `Mu‘an & Ash-Sham`,
+        coords: [132, 62],
+        era: `8 A.H. Frontier`,
+        tribes: [`Farwah bin ‘Amr Al-Judhami`],
+        highlight: `Farwah ruled Arabs as a Byzantine proxy agent near Mu‘an. Moved by Muslim courage at Mu’tah (8 A.H.), he sent a white mule to Madinah to declare his Islam and chose execution at ‘Afra’ in Palestine rather than recant.`
+      },
+      {
+        id: `bahrain`,
+        name: `Eastern Arabia (Al-Bahrain)`,
+        coords: [422, 174],
+        era: `5 A.H. & 9–10 A.H.`,
+        tribes: [`‘Abdul Qais (1st & 2nd Arrivals)`],
+        highlight: `Munqidh bin Haiyan carried Islam eastward after trading in Madinah. Later delegations of 13–14 men (led by Al-Ashaj Al-Usri) and 40 men (including Al-Jarud) rooted Islam deeply in Al-Bahrain.`
+      },
+      {
+        id: `yamama`,
+        name: `Al-Yamama`,
+        coords: [338, 206],
+        era: `9–12 A.H.`,
+        tribes: [`Bani Haneefa (17 men, incl. Musailima)`],
+        highlight: `While sixteen members of Bani Haneefa accepted Islam, Musailima sought political succession, was refused even a palm leaf, and later falsely claimed prophethood until his defeat at Al-Yamama under Abu Bakr.`
+      },
+      {
+        id: `najd`,
+        name: `Central Najd`,
+        coords: [272, 190],
+        era: `9–10 A.H.`,
+        tribes: [`Bani Fazarah`, `Bani ‘Amir bin Sa‘sa‘a`],
+        highlight: `A study in contrasts: Bani Fazarah came seeking Islam and rain during drought (prompting the Prophet’s pulpit prayer), while ‘Amir bin At-Tufail and Arbad bin Qais came plotting assassination and perished on their way home.`
+      },
+      {
+        id: `hail`,
+        name: `Northern Najd (Tai’)`,
+        coords: [224, 132],
+        era: `9–10 A.H.`,
+        tribes: [`Tai’ (Zaid Al-Khail)`],
+        highlight: `Home of Zaid Al-Khail, whose character exceeded even his Arab fame—earning him the title “Zaid Al-Khair” (the bounteous) upon embracing Islam.`
+      },
+      {
+        id: `hijaz`,
+        name: `Hijaz Corridor`,
+        coords: [148, 146],
+        era: `8–9 A.H.`,
+        tribes: [`Ka‘b bin Zuhair`, `‘Udharah`, `Bali`, `Muzainah`],
+        highlight: `Nearby Hijazi delegations came seeking amnesty (Ka‘b bin Zuhair), kinship recognition (‘Udharah, foster brothers of Qusai), and practical civic rulings on hospitality and stray livestock (Bali).`
+      },
+      {
+        id: `taif`,
+        name: `At-Ta’if`,
+        coords: [195, 255],
+        era: `8–9 A.H.`,
+        tribes: [`Thaqif (6 delegates)`],
+        highlight: `After killing their Muslim chief ‘Urwah bin Mas‘ud in 8 A.H., Thaqif yielded in Ramadan 9 A.H. They accepted full Islamic law, watched Al-Lat leveled by Khalid bin Al-Waleed and Al-Mugheerah, and held fast during Ar-Riddah under ‘Uthman bin Abi Al-‘As.`
+      },
+      {
+        id: `najran`,
+        name: `Najran`,
+        coords: [242, 336],
+        era: `9 A.H.`,
+        tribes: [`Najran Christian Delegation (60 men)`],
+        highlight: `A major region of 73 villages seven stages south of Makkah. After declining Al-Mubahala, its 60-man delegation signed a covenant providing full religious freedom for 2,000 garments + 2,000 oz of gold annually.`
+      },
+      {
+        id: `yemen`,
+        name: `Yemen & Southern Highlands`,
+        coords: [294, 392],
+        era: `7–11 A.H.`,
+        tribes: [`Daws`, `Sudâ’`, `Kings of Himyar`, `Hamdan`, `Tujeeb`, `Nakh‘ (+19 tribes)`],
+        highlight: `Yemen sent the largest wave of delegations—from Daws (70–80 families) and Sudâ’ (100 pilgrims) to Himyar’s kings, Hamdan (winning the Prophet’s prostration of joy), Tujeeb’s surplus Sadaqat, and Nakh‘ (200 men in Muharram 11 A.H.).`
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        id: `case-thaqif`,
+        title: `Thaqif of At-Ta’if`,
+        subtitle: `Ramadan 9 A.H. · Firmness Without Compromise`,
+        badge: `Treaty & Transformation`,
+        steps: [
+          {
+            label: `1. The Preceding Tragedy (Dhul-Qa‘dah 8 A.H.)`,
+            text: `Chief ‘Urwah bin Mas‘ud Ath-Thaqafi embraced Islam after At-Ta’if, confident his beloved tribe would follow him. Instead, when he called them to Islam, they shot arrows at him from every direction and killed him.`
+          },
+          {
+            label: `2. The Six-Man Embassy & Bargaining`,
+            text: `Realizing they could not resist surrounding Muslim tribes, Thaqif sent six delegates led by ‘Abd Yalail bin ‘Amr (including young ‘Uthman bin Abi Al-‘As). Pitched in a tent in the mosque to hear Qur’ân, they asked for a treaty permitting fornication, wine, usury, exemption from prayer, and leaving their idol Al-Lat untouched.`
+          },
+          {
+            label: `3. Quiet Devotion & Al-Lat’s Fall`,
+            text: `While the elders napped at noon, young ‘Uthman bin Abi Al-‘As visited the Prophet (or Abu Bakr) to study Qur’ân and jurisprudence—earning leadership over Thaqif. Back home, the delegates briefly tested their tribe’s resolve before revealing the peace terms.`
+          }
+        ],
+        promptTitle: `Check Your Grasp: What single condition did the Prophet accept?`,
+        promptQuestion: `After rejecting every moral exemption (wine, usury, adultery, skipping prayer), what single concession did the Prophet grant Thaqif?`,
+        revealText: `He agreed that Thaqif would not have to knock down Al-Lat with their own hands. Instead, he sent Khalid bin Al-Waleed and Al-Mugheerah bin Shu‘bah—who mocked the tribe’s fear by pretending to stumble, then demolished Al-Lat to its foundation and extracted its jewels.`
+      },
+      {
+        id: `case-najran`,
+        title: `Najran’s Christian Embassy`,
+        subtitle: `9 A.H. · Dialogue, Al-Mubahala & Covenant`,
+        badge: `Religious Freedom Pact`,
+        steps: [
+          {
+            label: `1. Delegation of 60 Men & 3 Leaders`,
+            text: `From 73 villages capable of fielding 100,000 fighters, Najran sent sixty delegates including 24 nobles and three top leaders: Al-‘Aqib (‘Abdul Maseeh) for governance, As-Saiyid (Al-Aiham) for politics and education, and Bishop Abu Haritha bin ‘Alqamah.`
+          },
+          {
+            label: `2. The Theological Debate & Al-Qur’an 3:59–61`,
+            text: `When asked about ‘Isa (Jesus), the Prophet awaited revelation: Jesus’s creation before Allâh is like Adam’s—created from dust with “Be!”—followed by the command to invite disputants to Al-Mubahala (sincerely invoking Allâh’s curse upon whoever lies).`
+          },
+          {
+            label: `3. The Morning of Al-Mubahala`,
+            text: `The next morning, the Prophet stepped forward wrapping Al-Hasan and Al-Husain beneath his garment with Fatimah walking behind him—demonstrating absolute certainty and readiness.`
+          }
+        ],
+        promptTitle: `Check Your Grasp: How did Al-‘Aqib & As-Saiyid respond?`,
+        promptQuestion: `Seeing the Prophet’s seriousness, why did Najran’s leaders refuse Al-Mubahala and what terms did they accept instead?`,
+        revealText: `They warned each other that if he truly were a Prophet, exchanging curses would destroy them and their descendants forever. They chose peaceful submission under Al-Jizya: 2,000 garments (1,000 in Rajab, 1,000 in Safar) plus 1 oz of gold each, receiving a covenant protecting their freedom of worship, with Abu ‘Ubaidah bin Al-Jarrah appointed to collect it.`
+      },
+      {
+        id: `case-mercy`,
+        title: `Ka‘b bin Zuhair & Farwah`,
+        subtitle: `8 A.H. · Repentance at Dawn vs. Frontier Martyrdom`,
+        badge: `Courage & Amnesty`,
+        steps: [
+          {
+            label: `1. Bujair’s Warning to His Poet Brother`,
+            text: `Ka‘b bin Zuhair had satirized the Prophet, while other hostile poets in Makkah had faced execution or fled. His brother Bujair urged him to come repentant, assuring him: “He never kills those who resort to him as repentant.”`
+          },
+          {
+            label: `2. Dawn Prayer Incognito in Madinah`,
+            text: `After praying Fajr beside a Juhainah host, Ka‘b sat before the Prophet—who did not know his face—and asked: “If I fetch Ka‘b bin Zuhair as a repentant Muslim, will he be secure?” Upon hearing “Yes,” he declared: “I am Ka‘b bin Zuhair,” and recited “Su‘ad appeared…”`
+          },
+          {
+            label: `3. Farwah’s Witness at Mu‘an (Ash-Sham)`,
+            text: `In that same 8th year after Mu’tah, Farwah bin ‘Amr Al-Judhami—a Byzantine proxy commander—embraced Islam and sent a white mule to Madinah, refusing Byzantine offers of life in exchange for apostasy.`
+          }
+        ],
+        promptTitle: `Check Your Grasp: How did the Prophet handle the Helper’s outcry?`,
+        promptQuestion: `When Ka‘b revealed his identity and a Helper rose asking permission to strike him, how did the Prophet respond—and what minor tension appeared in Ka‘b’s poem?`,
+        revealText: `The Prophet commanded: “Leave him alone! He has become a repentant Muslim after his disposal of the past.” In “Su‘ad appeared…”, Ka‘b praised the Emigrants while criticizing the Helpers over that incident—though he later wrote another poem praising the Helpers to compensate.`
+      },
+      {
+        id: `case-adversaries`,
+        title: `Musailima & Bani ‘Amir`,
+        subtitle: `9–10 A.H. · Ambition, Treachery & Prophecy`,
+        badge: `Warnings & Protection`,
+        steps: [
+          {
+            label: `1. The Palm Leaf & Two Golden Bracelets`,
+            text: `When Musailima of Bani Haneefa demanded to succeed the Prophet, the Prophet (holding a palm leaf beside orator Thabit bin Qais) refused him even that leaf—recognizing Musailima as one of two liars symbolized by golden bracelets in his dream (alongside Al-Aswad Al-‘Ansi in Yemen).`
+          },
+          {
+            label: `2. Diplomatic Immunity Despite Blasphemy`,
+            text: `Later, Musailima legalized wine and adultery and wrote claiming half of Arabia. The Prophet replied with Al-Qur’an 7:128 (“Verily, the earth is Allâh’s…”), and when Musailima’s two envoys testified to Musailima, he spared them solely because messengers are never killed.`
+          },
+          {
+            label: `3. The Plot of ‘Amir & Arbad`,
+            text: `Similarly, ‘Amir bin At-Tufail (who betrayed Ma‘una well) distracted the Prophet in conversation while Arbad bin Qais reached for his sword—only for Allâh to freeze Arbad’s hand.`
+          }
+        ],
+        promptTitle: `Check Your Grasp: How did each false claimant & conspirator end?`,
+        promptQuestion: `What became of Al-Aswad Al-‘Ansi, Musailima, Arbad bin Qais, and ‘Amir bin At-Tufail?`,
+        revealText: `Fairuz killed Al-Aswad Al-‘Ansi in Yemen a day and night before the Prophet’s passing (revealed to Madinah via Revelation). Musailima was slain by Wahshi at Al-Yamama in Rabi‘ Al-Awwal 12 A.H. Arbad was struck by a thunderbolt with his camel, and ‘Amir died of a camel-like plague sore in a woman’s house of Bani Salul.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `Approximately how many delegations are listed in Ahl Al-Maghazi, and when did the majority arrive?`,
+        options: [
+          `About 16 delegations, mostly before the migration to Madinah`,
+          `Over 70 delegations, with the majority arriving after the Conquest (especially 9–10 A.H.)`,
+          `Exactly 40 delegations, all arriving during the Farewell Pilgrimage`
+        ],
+        correctIndex: 1,
+        explanation: `Ahl Al-Maghazi lists over seventy delegations. While pre-conquest arrivals occurred, the majority reached Madinah after the Conquest during the ninth and tenth years of Al-Hijra.`
+      },
+      {
+        id: `q2`,
+        question: `What two qualities did the Prophet [pbuh] praise in Al-Ashaj Al-Usri, chief of ‘Abdul Qais?`,
+        options: [
+          `Eloquence and horsemanship`,
+          `Deliberateness and clemency`,
+          `Generosity and poetic skill`
+        ],
+        correctIndex: 1,
+        explanation: `When the first delegation of ‘Abdul Qais arrived in a Hurum month, the Prophet told Al-Ashaj Al-Usri: “You have two qualities that Allâh likes: They are deliberateness and clemency.”`
+      },
+      {
+        id: `q3`,
+        question: `Which delegation was the final group of delegates to reach Madinah, and when did they arrive?`,
+        options: [
+          `Nakh‘, comprising 200 men, in mid-Muharram of 11 A.H.`,
+          `Thaqif, comprising 6 men, in Ramadan of 9 A.H.`,
+          `Sudâ’, comprising 100 men, at Al-Ji‘ranah in 8 A.H.`
+        ],
+        correctIndex: 0,
+        explanation: `Nakh‘ was the last delegation, comprising two hundred men arriving in the middle of Muharram in the eleventh year of Al-Hijra.`
+      },
+      {
+        id: `q4`,
+        question: `How did ‘Uthman bin Abi Al-‘As distinguish himself during the Thaqif delegation’s stay?`,
+        options: [
+          `He negotiated an exemption allowing Thaqif to keep Al-Lat for five years`,
+          `He stayed behind with the camels in the morning and quietly visited the Prophet (or Abu Bakr) at noon to learn Qur’ân and jurisprudence`,
+          `He led Khalid bin Al-Waleed’s troop to demolish Al-Lat himself`
+        ],
+        correctIndex: 1,
+        explanation: `As the youngest delegate, ‘Uthman guarded the camels while the others visited in the morning, then slipped away at noon to learn Qur’ân and jurisprudence—earning appointment as leader and later preventing Thaqif from apostatizing during Ar-Riddah.`
+      },
+      {
+        id: `q5`,
+        question: `In the Najran peace agreement, who was appointed as “the trustworthy man of this nation” to receive the agreed tribute?`,
+        options: [
+          `Mu‘adh bin Jabal`,
+          `Abu ‘Ubaidah bin Al-Jarrah`,
+          `Thabit bin Qais bin Shammas`
+        ],
+        correctIndex: 1,
+        explanation: `When Najran asked the Prophet to appoint a trustworthy man to collect the annual 2,000 garments and gold ounces, he sent Abu ‘Ubaidah bin Al-Jarrah (and later ‘Ali as well).`
+      },
+      {
+        id: `q6`,
+        question: `What did the young property guard of the Tujeeb delegation ask the Prophet [pbuh] to supplicate for him?`,
+        options: [
+          `Leadership over Yemen and relief from drought`,
+          `Forgiveness, mercy, and a heart filled with content and sufficiency`,
+          `A pledge exempting his people from surplus Sadaqat`
+        ],
+        correctIndex: 1,
+        explanation: `After the thirteen men of Tujeeb delivered their surplus Sadaqat, the youth asked for forgiveness, mercy, and a contented heart—becoming the most contented person and keeping his tribe steadfast during Ar-Riddah.`
+      },
+      {
+        id: `q7`,
+        question: `Why did the Prophet [pbuh] spare Musailima’s two envoys even after they testified that Musailima was a messenger?`,
+        options: [
+          `Because they brought a white mule as a peace gift`,
+          `Out of strict adherence to diplomatic immunity: messengers are never killed`,
+          `Because they belonged to the same family as Bujair bin Zuhair`
+        ],
+        correctIndex: 1,
+        explanation: `The Prophet said to Ibn An-Nawaha and Ibn Athal: “If I had ever thought of killing a messenger I would have killed you both.”`
+      },
+      {
+        id: `q8`,
+        question: `Why did the Prophet [pbuh] rename Zaid Al-Khail of the Tai’ delegation to “Zaid Al-Khair”?`,
+        options: [
+          `Because unlike others whose virtues Arabs exaggerated, Zaid’s virtues had been underestimated`,
+          `Because he brought two hundred men in Muharram 11 A.H.`,
+          `Because he rode back to warn Daws at Khaibar`
+        ],
+        correctIndex: 0,
+        explanation: `The Prophet remarked that Arabs overestimated people until he met Zaid Al-Khail—whose real virtues exceeded his reputation—and named him Zaid Al-Khair (Zaid, the bounteous).`
+      }
+    ];
+
+    /* Application state (persisted via notebookAppApi) */
+    let appState = {
+      eraFilter: `all`,
+      selectedDelegationId: `abdul-qais`,
+      selectedRegionId: `taif`,
+      selectedCaseId: `case-thaqif`,
+      caseRevealed: {},
+      studiedIds: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      studyNotes: ``
+    };
+
+    function saveState() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).then(function() {
+          if (statusEl) statusEl.textContent = `Saved to your notebook.`;
+        }).catch(function() {
+          if (statusEl) statusEl.textContent = `Progress active in current session.`;
+        });
+      }
+      updateHeroMetrics();
+    }
+
+    function updateHeroMetrics() {
+      const studiedEl = document.getElementById(`metric-studied`);
+      const quizEl = document.getElementById(`metric-quiz-score`);
+      const badgeEl = document.getElementById(`hero-status-badge`);
+
+      const studiedCount = appState.studiedIds.length;
+      if (studiedEl) studiedEl.textContent = `${studiedCount} / ${DELEGATIONS.length}`;
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(function(qId) {
+        const q = QUIZ_QUESTIONS.find(function(item) { return item.id === qId; });
+        if (q && appState.quizAnswers[qId] === q.correctIndex) correctCount += 1;
+      });
+
+      if (quizEl) {
+        if (answeredKeys.length === 0) {
+          quizEl.textContent = `Quiz: Not yet attempted`;
+        } else {
+          quizEl.textContent = `Quiz: ${correctCount} / ${QUIZ_QUESTIONS.length} correct (${answeredKeys.length} answered)`;
+        }
+      }
+
+      if (badgeEl) {
+        if (studiedCount === DELEGATIONS.length && correctCount === QUIZ_QUESTIONS.length) {
+          badgeEl.textContent = `Chapter Mastered`;
+        } else if (studiedCount > 0 || answeredKeys.length > 0) {
+          badgeEl.textContent = `In Progress · ${studiedCount} Studied`;
+        } else {
+          badgeEl.textContent = `Ready to Explore`;
+        }
+      }
+    }
+
+    /* Act I: Chronology Explorer */
+    function setEraFilter(era, btnEl) {
+      appState.eraFilter = era;
+      const buttons = document.querySelectorAll(`.filter-bar button`);
+      buttons.forEach(function(b) {
+        b.classList.toggle(`is-active`, b === btnEl);
+      });
+      const visible = getFilteredDelegations();
+      if (visible.length > 0 && !visible.some(function(d) { return d.id === appState.selectedDelegationId; })) {
+        appState.selectedDelegationId = visible[0].id;
+      }
+      renderTimeline();
+      renderDossier();
+      saveState();
+    }
+
+    function getFilteredDelegations() {
+      if (appState.eraFilter === `all`) return DELEGATIONS;
+      return DELEGATIONS.filter(function(d) { return d.era === appState.eraFilter; });
+    }
+
+    function selectDelegation(id) {
+      appState.selectedDelegationId = id;
+      renderTimeline();
+      renderDossier();
+      saveState();
+    }
+
+    function toggleStudied(id) {
+      const idx = appState.studiedIds.indexOf(id);
+      if (idx === -1) {
+        appState.studiedIds.push(id);
+      } else {
+        appState.studiedIds.splice(idx, 1);
+      }
+      renderTimeline();
+      renderDossier();
+      saveState();
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById(`timeline-list`);
+      if (!listEl) return;
+      const items = getFilteredDelegations();
+      listEl.innerHTML = items.map(function(d) {
+        const isSel = d.id === appState.selectedDelegationId;
+        const isDone = appState.studiedIds.indexOf(d.id) !== -1;
+        return `
+          <button type="button"
+                  class="timeline-item ${isSel ? `is-selected` : ``}"
+                  role="option"
+                  aria-selected="${isSel ? `true` : `false`}"
+                  onclick="selectDelegation('${d.id}')">
+            <div class="timeline-item-top">
+              <span class="timeline-year">#${d.num} · ${d.year}</span>
+              ${isDone ? `<span class="studied-dot">Studied</span>` : ``}
+            </div>
+            <span class="timeline-title">${d.name}</span>
+            <span class="timeline-sub">${d.regionName}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderDossier() {
+      const panelEl = document.getElementById(`dossier-panel`);
+      if (!panelEl) return;
+      const d = DELEGATIONS.find(function(item) { return item.id === appState.selectedDelegationId; }) || DELEGATIONS[0];
+      const isDone = appState.studiedIds.indexOf(d.id) !== -1;
+      panelEl.innerHTML = `
+        <div class="hero-meta-row">
+          <span class="badge-brass">${d.eraLabel}</span>
+          <button type="button" class="btn-studied ${isDone ? `is-done` : ``}" onclick="toggleStudied('${d.id}')">
+            ${isDone ? `Marked as Studied` : `Mark as Studied`}
+          </button>
+        </div>
+
+        <div>
+          <p class="eyebrow">Delegation #${d.num} · ${d.theme}</p>
+          <h3 class="subhead" style="font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); margin-top: var(--space-xs);">${d.name}</h3>
+        </div>
+
+        <div class="dossier-facts">
+          <div>
+            <div class="fact-cell-label">Arrival Window</div>
+            <div class="fact-cell-val">${d.year}</div>
+          </div>
+          <div>
+            <div class="fact-cell-label">Origin</div>
+            <div class="fact-cell-val">${d.regionName}</div>
+          </div>
+          <div>
+            <div class="fact-cell-label">Size / Token</div>
+            <div class="fact-cell-val">${d.size}</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="fact-cell-label" style="margin-bottom: var(--space-xs);">Key Figures</div>
+          <div style="font-weight: 600;">${d.leaders}</div>
+        </div>
+
+        <p style="margin: 0;">${d.summary}</p>
+
+        <div class="quote-callout">${d.quote}</div>
+
+        <div>
+          <div class="fact-cell-label" style="margin-bottom: var(--space-xs);">Historical Outcome</div>
+          <div style="color: var(--tertiary); font-weight: 600;">${d.outcome}</div>
+        </div>
+      `;
+    }
+
+    /* Act II: Vector Map of Arabia */
+    function selectRegion(regionId) {
+      appState.selectedRegionId = regionId;
+      renderMap();
+      renderRegionPanel();
+      saveState();
+    }
+
+    function renderMap() {
+      const routesG = document.getElementById(`map-routes`);
+      const pinsG = document.getElementById(`map-pins`);
+      const btnBar = document.getElementById(`map-region-buttons`);
+      if (!routesG || !pinsG || !btnBar) return;
+
+      const madinah = [168, 198];
+
+      routesG.innerHTML = REGIONS.map(function(r) {
+        const isSel = r.id === appState.selectedRegionId;
+        const cx = (madinah[0] + r.coords[0]) / 2;
+        const cy = (madinah[1] + r.coords[1]) / 2 - 18;
+        return `
+          <path d="M ${r.coords[0]},${r.coords[1]} Q ${cx},${cy} ${madinah[0]},${madinah[1]}"
+                stroke="${isSel ? `var(--primary)` : `var(--data-context)`}"
+                stroke-width="${isSel ? `2.8` : `1.3`}"
+                stroke-dasharray="${isSel ? `none` : `4 4`}"
+                opacity="${isSel ? `1` : `0.65`}" />
+        `;
+      }).join(``);
+
+      pinsG.innerHTML = REGIONS.map(function(r) {
+        const isSel = r.id === appState.selectedRegionId;
+        const labelX = r.coords[0] > 320 ? r.coords[0] - 8 : r.coords[0] + 11;
+        const anchor = r.coords[0] > 320 ? `end` : `start`;
+        return `
+          <g class="map-pin-btn" onclick="selectRegion('${r.id}')" role="button" tabindex="0" aria-label="Select region ${r.name}">
+            <circle cx="${r.coords[0]}" cy="${r.coords[1]}" r="${isSel ? `12` : `8`}"
+                    fill="${isSel ? `var(--primary-container)` : `var(--background)`}"
+                    stroke="${isSel ? `var(--primary)` : `var(--tertiary)`}"
+                    stroke-width="${isSel ? `2.5` : `1.5`}" />
+            <circle cx="${r.coords[0]}" cy="${r.coords[1]}" r="4"
+                    fill="${isSel ? `var(--primary)` : `var(--tertiary)`}" />
+            <text x="${labelX}" y="${r.coords[1] + 4}" text-anchor="${anchor}"
+                  fill="${isSel ? `var(--primary)` : `var(--on-surface)`}"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="${isSel ? `11.5` : `10.5`}"
+                  font-weight="${isSel ? `700` : `600`}">${r.name}</text>
+          </g>
+        `;
+      }).join(``);
+
+      btnBar.innerHTML = REGIONS.map(function(r) {
+        const isSel = r.id === appState.selectedRegionId;
+        return `
+          <button type="button" class="region-chip ${isSel ? `is-active` : ``}" onclick="selectRegion('${r.id}')">
+            ${r.name}
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderRegionPanel() {
+      const panel = document.getElementById(`region-detail-panel`);
+      if (!panel) return;
+      const r = REGIONS.find(function(item) { return item.id === appState.selectedRegionId; }) || REGIONS[0];
+      panel.innerHTML = `
+        <div class="hero-meta-row">
+          <span class="badge-emerald">${r.era}</span>
+          <span class="fact-cell-label">Route to Madinah</span>
+        </div>
+        <div>
+          <p class="eyebrow">Regional Dispatch</p>
+          <h3 class="subhead" style="font-size: 1.65rem; margin-top: var(--space-xs);">${r.name}</h3>
+        </div>
+        <div>
+          <div class="fact-cell-label" style="margin-bottom: var(--space-xs);">Associated Tribes &amp; Envoys</div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            ${r.tribes.map(function(t) { return `<span class="badge-terracotta">${t}</span>`; }).join(``)}
+          </div>
+        </div>
+        <p style="margin: 0;">${r.highlight}</p>
+      `;
+    }
+
+    /* Act III: Case Studies */
+    function selectCaseStudy(caseId) {
+      appState.selectedCaseId = caseId;
+      renderCaseStudies();
+      saveState();
+    }
+
+    function toggleCaseReveal(caseId) {
+      appState.caseRevealed[caseId] = !appState.caseRevealed[caseId];
+      renderCaseStudies();
+      saveState();
+    }
+
+    function renderCaseStudies() {
+      const tabsEl = document.getElementById(`case-tabs`);
+      const workEl = document.getElementById(`case-workspace`);
+      if (!tabsEl || !workEl) return;
+
+      tabsEl.innerHTML = CASE_STUDIES.map(function(c) {
+        const isAct = c.id === appState.selectedCaseId;
+        return `
+          <button type="button"
+                  role="tab"
+                  aria-selected="${isAct ? `true` : `false`}"
+                  class="case-tab ${isAct ? `is-active` : ``}"
+                  onclick="selectCaseStudy('${c.id}')">
+            <span class="eyebrow" style="color: var(--secondary);">${c.badge}</span>
+            <span style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem;">${c.title}</span>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">${c.subtitle}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const activeCase = CASE_STUDIES.find(function(c) { return c.id === appState.selectedCaseId; }) || CASE_STUDIES[0];
+      const isRevealed = !!appState.caseRevealed[activeCase.id];
+
+      workEl.innerHTML = `
+        <div class="case-steps">
+          ${activeCase.steps.map(function(s) {
+            return `
+              <div class="case-step-card">
+                <div class="fact-cell-label" style="color: var(--primary); margin-bottom: var(--space-xs);">${s.label}</div>
+                <p style="margin: 0;">${s.text}</p>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+
+        <div class="reveal-box">
+          <span class="badge-terracotta">Active Reasoning Prompt</span>
+          <h3 class="subhead">${activeCase.promptTitle}</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">${activeCase.promptQuestion}</p>
+          <button type="button" class="btn-primary" onclick="toggleCaseReveal('${activeCase.id}')">
+            ${isRevealed ? `Hide Historical Outcome` : `Reveal Historical Outcome`}
+          </button>
+          ${isRevealed ? `
+            <div class="reveal-answer">
+              <div class="fact-cell-label" style="color: var(--on-tertiary-container); margin-bottom: var(--space-xs);">Historical Resolution</div>
+              <p style="margin: 0;">${activeCase.revealText}</p>
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    /* Act IV: Searchable Ledger */
+    function renderLedger() {
+      const tbody = document.getElementById(`ledger-tbody`);
+      const searchEl = document.getElementById(`ledger-search`);
+      const themeEl = document.getElementById(`ledger-theme`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const theme = themeEl ? themeEl.value : `all`;
+
+      const rows = DELEGATIONS.filter(function(d) {
+        const matchTheme = theme === `all` || d.theme === theme;
+        if (!matchTheme) return false;
+        if (!query) return true;
+        const blob = `${d.name} ${d.leaders} ${d.regionName} ${d.outcome} ${d.year}`.toLowerCase();
+        return blob.indexOf(query) !== -1;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--on-surface-variant); padding: var(--space-xl);">
+              No delegations match your current search filter. Try clearing the search box or choosing “All themes.”
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(d) {
+        return `
+          <tr>
+            <td class="num-col">${d.num}</td>
+            <td><strong>${d.name}</strong><br><span style="font-size: 0.8125rem; color: var(--on-surface-variant);">${d.regionName}</span></td>
+            <td class="num-col">${d.year}</td>
+            <td>${d.leaders}</td>
+            <td class="num-col">${d.size}</td>
+            <td>${d.outcome}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* Act V: Quiz & Notes */
+    function selectQuizOption(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function jumpToQuiz(idx) {
+      appState.quizIndex = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const card = document.getElementById(`quiz-card`);
+      if (!card) return;
+      const q = QUIZ_QUESTIONS[appState.quizIndex] || QUIZ_QUESTIONS[0];
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosen === `number`;
+      const isCorrect = hasAnswered && chosen === q.correctIndex;
+
+      card.innerHTML = `
+        <div class="hero-meta-row">
+          <span class="eyebrow">Question ${appState.quizIndex + 1} of ${QUIZ_QUESTIONS.length}</span>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+            ${QUIZ_QUESTIONS.map(function(item, idx) {
+              const ans = appState.quizAnswers[item.id];
+              const active = idx === appState.quizIndex;
+              let label = `${idx + 1}`;
+              if (typeof ans === `number`) {
+                label = ans === item.correctIndex ? `${idx + 1} ✓` : `${idx + 1} ×`;
+              }
+              return `
+                <button type="button"
+                        class="region-chip ${active ? `is-active` : ``}"
+                        style="min-width: 44px; padding: var(--space-xs) var(--space-sm);"
+                        onclick="jumpToQuiz(${idx})"
+                        aria-label="Go to question ${idx + 1}">
+                  ${label}
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+
+        <h3 class="subhead" style="font-size: 1.45rem;">${q.question}</h3>
+
+        <div class="quiz-options">
+          ${q.options.map(function(opt, idx) {
+            let cls = `quiz-option`;
+            if (hasAnswered) {
+              if (idx === q.correctIndex) cls += ` is-correct`;
+              else if (idx === chosen) cls += ` is-wrong`;
+            }
+            return `
+              <button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${idx})">
+                <span style="font-family: var(--font-label); font-weight: 700; min-width: 1.5rem;">${String.fromCharCode(65 + idx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join(``)}
+        </div>
+
+        ${hasAnswered ? `
+          <div class="feedback-banner ${isCorrect ? `is-correct` : `is-wrong`}">
+            <strong>${isCorrect ? `Correct:` : `Historical Clarification:`}</strong> ${q.explanation}
+          </div>
+        ` : ``}
+
+        <div style="display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs);">
+          <button type="button" class="btn-secondary" ${appState.quizIndex === 0 ? `disabled` : ``} onclick="moveQuiz(-1)">Previous Question</button>
+          <button type="button" class="btn-primary" ${appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `disabled` : ``} onclick="moveQuiz(1)">Next Question</button>
+        </div>
+      `;
+    }
+
+    function handleNotesInput(val) {
+      appState.studyNotes = val;
+      saveState();
+    }
+
+    function exportStudySummary() {
+      const studiedNames = DELEGATIONS
+        .filter(function(d) { return appState.studiedIds.indexOf(d.id) !== -1; })
+        .map(function(d) { return `${d.num}. ${d.name} (${d.year}) — ${d.outcome}`; });
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correctIndex) correctCount += 1;
+      });
+
+      const lines = [
+        `CHAPTER 39: THE DELEGATIONS — PERSONAL STUDY SUMMARY`,
+        `====================================================`,
+        `Studied Delegations (${studiedNames.length} / ${DELEGATIONS.length}):`,
+        studiedNames.length > 0 ? studiedNames.join(`\n`) : `None marked yet.`,
+        ``,
+        `Quiz Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `Personal Reflections:`,
+        appState.studyNotes ? appState.studyNotes : `(No notes recorded yet.)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-39-delegations-study-summary.txt`
+        });
+      }
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) statusEl.textContent = `Study summary exported.`;
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+
+      appState = {
+        eraFilter: `all`,
+        selectedDelegationId: `abdul-qais`,
+        selectedRegionId: `taif`,
+        selectedCaseId: `case-thaqif`,
+        caseRevealed: {},
+        studiedIds: [],
+        quizIndex: 0,
+        quizAnswers: {},
+        studyNotes: ``
+      };
+
+      const notesEl = document.getElementById(`study-notes`);
+      if (notesEl) notesEl.value = ``;
+
+      const filterBtns = document.querySelectorAll(`.filter-bar button`);
+      filterBtns.forEach(function(b) {
+        b.classList.toggle(`is-active`, b.dataset.era === `all`);
+      });
+
+      renderAll();
+      saveState();
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) statusEl.textContent = `All study progress reset.`;
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderDossier();
+      renderMap();
+      renderRegionPanel();
+      renderCaseStudies();
+      renderLedger();
+      renderQuiz();
+      updateHeroMetrics();
+    }
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      targets.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Proceed with clean default state */
+      }
+
+      const notesEl = document.getElementById(`study-notes`);
+      if (notesEl && typeof appState.studyNotes === `string`) {
+        notesEl.value = appState.studyNotes;
+      }
+
+      const filterBtns = document.querySelectorAll(`.filter-bar button`);
+      filterBtns.forEach(function(b) {
+        b.classList.toggle(`is-active`, b.dataset.era === appState.eraFilter);
+      });
+
+      renderAll();
+      setupScrollReveal();
+
+      /* Keyboard support for SVG map pins */
+      document.addEventListener(`keydown`, function(e) {
+        if ((e.key === `Enter` || e.key === ` `) && e.target && e.target.classList && e.target.classList.contains(`map-pin-btn`)) {
+          e.preventDefault();
+          e.target.dispatchEvent(new MouseEvent(`click`));
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

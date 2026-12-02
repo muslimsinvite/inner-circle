@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Chapter 15: Life in Madinah — Interactive Study Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Semantic & component companion tokens */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --on-positive-container: #1a4734;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --on-warning-container: #5c3d04;
+      --error-container: #fceceb;
+      --on-error-container: #8a1b13;
+      --secondary-container: #e6eff2;
+      --on-secondary-container: #153845;
+      --btn-secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .sub-heading {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .muted-copy {
+      color: var(--on-surface-variant);
+    }
+
+    /* Defining Treatments: Briefing */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .tag-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--warning-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--pill-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--pill-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-positive {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--pill-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--secondary);
+      border: 1px solid transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-reviewed {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Header & Jump Nav */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--primary-container);
+    }
+
+    /* Mastery Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .telemetry-card {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-complete {
+      background-color: var(--positive);
+    }
+    .telemetry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section Shell */
+    .dossier-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header-grid {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-standfirst {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Section 01: Three Phases Interactive Explorer */
+    .phases-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .phase-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .phase-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      width: 100%;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .phase-btn.is-active {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .phase-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .phase-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .phase-btn-dates {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .phase-detail-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .phase-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .phase-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .phase-fact-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 02: Makkah vs Madinah & Muslim Parties */
+    .dimension-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .comparison-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .comparison-pane {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .comparison-pane.is-makkah {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .comparison-pane.is-madinah {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .party-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .quran-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quote-card {
+      display: grid;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Demo-Political Matrix + Interactive SVG Map */
+    .actor-explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .arena-diagram-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .arena-svg-wrap {
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .arena-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-node-group {
+      cursor: pointer;
+    }
+    .svg-node-box {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-group:hover .svg-node-box {
+      fill: var(--surface-container);
+      stroke: var(--secondary);
+    }
+    .svg-node-group.is-selected .svg-node-box {
+      fill: var(--secondary-container);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .svg-node-group.is-external.is-selected .svg-node-box {
+      fill: var(--error-container);
+      stroke: var(--data-4);
+      stroke-width: 2.5;
+    }
+    .svg-node-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+    .svg-node-sub {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+
+    .actor-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .actor-detail-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sub-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sub-box {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container-low);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 04: Primary Testimonies & External Siege */
+    .testimonies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .testimony-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .testimony-quote {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .takeaway-drawer {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .takeaway-drawer[hidden] {
+      display: none;
+    }
+
+    /* Section 05: Mastery Studio (Flashcards + Quiz) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .flashcard-panel, .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flashcard-stage {
+      width: 100%;
+      min-height: 240px;
+      background-color: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      align-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-stage:hover {
+      background-color: var(--surface-container);
+    }
+    .flashcard-stage.is-flipped {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.28;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      font-weight: 600;
+    }
+    .quiz-option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 3px solid var(--error);
+    }
+    .quiz-feedback[hidden] {
+      display: none;
+    }
+
+    .section-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Select filter with label above */
+    .filter-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .filter-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 840px) {
+      .phases-layout,
+      .comparison-split,
+      .actor-explorer-grid,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 15: Life in Madinah (1–11 AH · Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/15.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 15: Life in Madinah | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 15: Life in Madinah (1–11 AH · Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/15.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 15 — Life in Madinah","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 15: Life in Madinah (1–11 AH · Madinah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/15.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-15';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-15.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 15)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="14.html" title="Previous Chapter">&#8592; Ch. 14</a>
+    <a class="mi-sb-btn" href="16.html" title="Next Chapter">Ch. 16 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Chapter 15</span>
+            <span class="dossier-meta">Life in Madinah · 1–11 A.H. · Study Dossier</span>
+          </div>
+          <span class="dossier-meta" id="sync-status-label">Progress ready</span>
+        </div>
+
+        <h1 class="title">Life in Madinah: Erecting a New Society Under Siege</h1>
+        <p class="standfirst">
+          Emigration to Madinah was never merely an escape from Makkan oppression—it was a cooperative mandate to build, govern, and defend an ethical community amid three distinct internal factions and an external blockade.
+        </p>
+      </div>
+
+      <nav class="jump-nav" aria-label="Chapter sections">
+        <a class="jump-link" href="#phase-overview"><span class="index-num">01</span> Three Phases</a>
+        <a class="jump-link" href="#makkah-vs-madinah"><span class="index-num">02</span> Makkah vs. Madinah</a>
+        <a class="jump-link" href="#actors-matrix"><span class="index-num">03</span> Demo-Political Matrix</a>
+        <a class="jump-link" href="#historical-accounts"><span class="index-num">04</span> Primary Accounts &amp; Quraish</a>
+        <a class="jump-link" href="#mastery-studio"><span class="index-num">05</span> Mastery Studio</a>
+      </nav>
+
+      <!-- Mastery Telemetry -->
+      <section aria-label="Study mastery overview" class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div class="telemetry-grid">
+          <div class="telemetry-card" style="padding: 0;">
+            <span class="figure-label">Sections Reviewed</span>
+            <div class="value" id="stat-sections">0 / 4</div>
+            <div class="progress-track"><div class="progress-fill" id="bar-sections" style="width: 0%;"></div></div>
+          </div>
+          <div class="telemetry-card" style="padding: 0;">
+            <span class="figure-label">Flashcards Mastered</span>
+            <div class="value" id="stat-cards">0 / 12</div>
+            <div class="progress-track"><div class="progress-fill" id="bar-cards" style="width: 0%;"></div></div>
+          </div>
+          <div class="telemetry-card" style="padding: 0;">
+            <span class="figure-label">Mastery Check Score</span>
+            <div class="value" id="stat-quiz">0 / 10</div>
+            <div class="progress-track"><div class="progress-fill" id="bar-quiz" style="width: 0%;"></div></div>
+          </div>
+          <div class="telemetry-card" style="padding: 0;">
+            <span class="figure-label">Overall Readiness</span>
+            <div class="value" id="stat-overall">0%</div>
+            <span class="muted-copy" id="stat-hint" style="font-size: 0.8125rem;">Begin with Phase 1 or test recall below</span>
+          </div>
+        </div>
+
+        <div class="telemetry-actions">
+          <span class="muted-copy" style="font-size: 0.875rem;">
+            Your reviewed sections, mastered flashcards, and quiz responses save automatically across sessions.
+          </span>
+          <div class="control-group">
+            <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Export Study Summary
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Reset Progress
+            </button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 01: THREE PHASES -->
+    <section id="phase-overview" class="dossier-section reveal">
+      <div class="section-header-grid">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 01</span>
+            <span class="dossier-meta">Chronological Spine · 1 A.H. to 11 A.H.</span>
+          </div>
+          <span class="index-num">01 / 05</span>
+        </div>
+        <h2 class="section-heading">Eleven Years in Three Acts: From Internal Discord to Mass Homage</h2>
+        <p class="section-standfirst">
+          The Madinese era unfolded across three distinct periods defined by shifting security, treaties, and diplomatic reach. Select a phase to inspect its defining character and closing milestone.
+        </p>
+      </div>
+
+      <div class="phases-layout">
+        <div class="phase-selector-list" role="group" aria-label="Select Madinese phase">
+          <button type="button" class="phase-btn is-active" id="phase-btn-1" onclick="selectPhase(1)">
+            <div class="phase-btn-top">
+              <span class="index-num">PHASE 01</span>
+              <span class="phase-btn-dates">1 A.H. – Dhul Qa‘da 6 A.H.</span>
+            </div>
+            <div class="phase-btn-title">Internal Obstacles &amp; External Siege</div>
+            <span class="muted-copy" style="font-size: 0.875rem;">Ends with Al-Hudaibiyah Peace Treaty</span>
+          </button>
+
+          <button type="button" class="phase-btn" id="phase-btn-2" onclick="selectPhase(2)">
+            <div class="phase-btn-top">
+              <span class="index-num">PHASE 02</span>
+              <span class="phase-btn-dates">6 A.H. – Ramadan 8 A.H.</span>
+            </div>
+            <div class="phase-btn-title">Pagan Truce &amp; Envoys to Kings</div>
+            <span class="muted-copy" style="font-size: 0.875rem;">Ends with the Conquest of Makkah</span>
+          </button>
+
+          <button type="button" class="phase-btn" id="phase-btn-3" onclick="selectPhase(3)">
+            <div class="phase-btn-top">
+              <span class="index-num">PHASE 03</span>
+              <span class="phase-btn-dates">8 A.H. – Rabi‘ Al-Awwal 11 A.H.</span>
+            </div>
+            <div class="phase-btn-title">Embracing Islam in Hosts</div>
+            <span class="muted-copy" style="font-size: 0.875rem;">Ends with the Death of the Prophet (pbuh)</span>
+          </button>
+        </div>
+
+        <article class="figure-card phase-detail-panel" id="phase-detail-panel" aria-live="polite">
+          <!-- Populated by renderPhaseDetail() -->
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <span class="figure-label" style="display: block; margin-bottom: var(--space-xs);">Foundational Premise of Hijrah</span>
+        <p>
+          Emigration to Madinah was not simply an escape from jeers and persecution. It constituted active cooperation to <strong>erect the pillars of a new society in a secure place</strong>. It was incumbent upon every capable Muslim to build, immunize, and uphold this homeland under the exclusive leadership and spiritual guidance of the Noble Messenger (peace be upon him).
+        </p>
+      </aside>
+
+      <div class="section-footer-bar">
+        <span class="muted-copy" style="font-size: 0.875rem;">Key milestone check: Phase 1 spans from arrival until Dhul Qa‘da 6 A.H.</span>
+        <button type="button" class="btn btn-secondary" id="review-btn-sec1" onclick="toggleSectionReviewed('sec1')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Mark Section 01 Reviewed</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 02: MAKKAH VS MADINAH & COMPANIONS -->
+    <section id="makkah-vs-madinah" class="dossier-section reveal">
+      <div class="section-header-grid">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 02</span>
+            <span class="dossier-meta">The Companions · Civic Transition &amp; Economic Strain</span>
+          </div>
+          <span class="index-num">02 / 05</span>
+        </div>
+        <h2 class="section-heading">From Scattered Endurance in Makkah to Self-Governance in Madinah</h2>
+        <p class="section-standfirst">
+          After ten years of torture, the Companions suddenly held all affairs of life in their own hands—yet building a distinct ethical civilization required gradual legislation alongside immediate economic survival.
+        </p>
+      </div>
+
+      <!-- Interactive Comparison Lens -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div class="dimension-controls" role="group" aria-label="Compare Makkah and Madinah across dimensions">
+          <button type="button" class="btn btn-secondary is-active" id="dim-btn-social" onclick="selectDimension('social')">Social &amp; Material Power</button>
+          <button type="button" class="btn btn-secondary" id="dim-btn-quran" onclick="selectDimension('quran')">Scope of Qur’ânic Legislation</button>
+          <button type="button" class="btn btn-secondary" id="dim-btn-civic" onclick="selectDimension('civic')">Domains of Governance</button>
+          <button type="button" class="btn btn-secondary" id="dim-btn-method" onclick="selectDimension('method')">Pace of Transformation</button>
+        </div>
+
+        <div class="comparison-split" id="comparison-split" aria-live="polite">
+          <!-- Populated by renderDimension() -->
+        </div>
+      </div>
+
+      <!-- Two Muslim Parties & Economic Imbalance -->
+      <div style="display: grid; gap: var(--space-md);">
+        <h3 class="sub-heading">The Two Muslim Parties &amp; Madinah’s Economic Equation</h3>
+        <div class="parties-grid">
+          <article class="figure-card party-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="tag-slate">Party 01</span>
+              <span class="figure-label">Resident Hosts</span>
+            </div>
+            <h4 class="sub-heading">Al-Ansar (The Helpers)</h4>
+            <p>
+              Already settled in their homes, land, and wealth—fully at ease materially. Yet deeply seated seeds of discord and chronic tribal enmity (between Al-Aws and Al-Khazraj) were continually evoked beneath the surface.
+            </p>
+          </article>
+
+          <article class="figure-card party-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="tag-amber">Party 02</span>
+              <span class="figure-label">Arriving Daily</span>
+            </div>
+            <h4 class="sub-heading">Al-Muhajirun (The Emigrants)</h4>
+            <p>
+              Arrived homeless, jobless, and penniless after leaving property behind in Makkah. Their numbers were already substantial and increased day by day once the Prophet (pbuh) authorized emigration.
+            </p>
+          </article>
+
+          <article class="figure-card party-card" style="border-color: var(--data-4);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="tag-amber">Structural Pressure</span>
+              <span class="figure-label">Supply Chokehold</span>
+            </div>
+            <h4 class="sub-heading">Economic Imbalance &amp; Boycott</h4>
+            <p>
+              Madinah’s economy was not originally prosperous. Daily arrivals of destitute emigrants created severe imbalance—aggravated by an anti-Islamic economic boycott that shrank imports and worsened living conditions.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Qur'anic Mandate for Gradual Education -->
+      <div class="quran-grid">
+        <blockquote class="quote-card" style="margin: 0;">
+          <span class="figure-label">Al-Qur’an 62:2 · Curriculum of the Mission</span>
+          <p class="quote-text">
+            “He it is Who sent among the unlettered ones a Messenger (Muhammad [pbuh]) from among themselves, reciting to them His Verses, purifying them (from the filth of disbelief and polytheism), and teaching them the Book (this Qur’ân, Islamic laws and Islamic Jurisprudence) and Al-Hikmah (As-Sunna: legal ways, orders, acts of worship, etc. of the Prophet Muhammad [pbuh].).”
+          </p>
+          <span class="muted-copy" style="font-size: 0.875rem;">
+            Allâh undertook legislation; Prophet Muhammad (pbuh) undertook gradual implementation, mind cultivation, training, and orientation.
+          </span>
+        </blockquote>
+
+        <blockquote class="quote-card" style="margin: 0;">
+          <span class="figure-label">Al-Qur’an 8:2 · Reception by the Companions</span>
+          <p class="quote-text">
+            “And when His Verses (this Qur’ân) are recited unto them, they (i.e. the Verses) increase their Faith.”
+          </p>
+          <span class="muted-copy" style="font-size: 0.875rem;">
+            Forming this ethical society was the greatest task at the heart of the Islamic Call—never incidental, even alongside urgent defense and economic crises.
+          </span>
+        </blockquote>
+      </div>
+
+      <div class="section-footer-bar">
+        <span class="muted-copy" style="font-size: 0.875rem;">Core distinction: Al-Ansar held land but tribal friction; Al-Muhajirun held unity but no livelihood.</span>
+        <button type="button" class="btn btn-secondary" id="review-btn-sec2" onclick="toggleSectionReviewed('sec2')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Mark Section 02 Reviewed</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DEMO-POLITICAL MATRIX -->
+    <section id="actors-matrix" class="dossier-section reveal">
+      <div class="section-header-grid">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 03</span>
+            <span class="dossier-meta">Demo-Political Landscape · Internal &amp; External Forces</span>
+          </div>
+          <span class="index-num">03 / 05</span>
+        </div>
+        <h2 class="section-heading">Three Populations Within Madinah, One Hostile Power 500 km South</h2>
+        <p class="section-standfirst">
+          Select any group in the strategic schematic or pill bar to inspect its internal subdivisions, economic leverage, tribal alliances, and posture toward the new Islamic order.
+        </p>
+      </div>
+
+      <div class="actor-explorer-grid">
+        <!-- Interactive Schematic -->
+        <div class="figure-card arena-diagram-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="figure-label">Interactive Arena Map</span>
+            <span class="index-num">Click a group</span>
+          </div>
+
+          <div class="arena-svg-wrap">
+            <svg class="arena-svg" viewBox="0 0 460 350" role="img" aria-label="Schematic of Madinah's three internal groups and external Quraish threat">
+              <!-- Madinah boundary box -->
+              <rect x="14" y="14" width="432" height="232" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="26" y="34" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface-variant)">YATHRIB / MADINAH · INTERNAL DEMOGRAPHY</text>
+
+              <!-- Alliance lines from Jewish tribes to Al-Ansar / Companions -->
+              <line x1="125" y1="124" x2="125" y2="152" stroke="var(--data-context)" stroke-width="1.5" />
+              <line x1="335" y1="124" x2="335" y2="152" stroke="var(--data-context)" stroke-width="1.5" />
+
+              <!-- Node 1: Companions -->
+              <g class="svg-node-group is-selected" id="svg-node-companions" tabindex="0" role="button" aria-label="Inspect His Companions" onclick="selectActor('companions')" onkeydown="handleSvgKey(event, 'companions')">
+                <rect class="svg-node-box" x="28" y="48" width="194" height="76" rx="4" />
+                <text class="svg-node-title" x="42" y="74">1. His Companions</text>
+                <text class="svg-node-sub" x="42" y="94">Al-Ansar (Hosts) &amp;</text>
+                <text class="svg-node-sub" x="42" y="109">Al-Muhajirun (Emigrants)</text>
+              </g>
+
+              <!-- Node 2: Madinese Polytheists -->
+              <g class="svg-node-group" id="svg-node-polytheists" tabindex="0" role="button" aria-label="Inspect Madinese Polytheists and Hypocrites" onclick="selectActor('polytheists')" onkeydown="handleSvgKey(event, 'polytheists')">
+                <rect class="svg-node-box" x="238" y="48" width="194" height="76" rx="4" />
+                <text class="svg-node-title" x="252" y="74">2. Madinese Polytheists</text>
+                <text class="svg-node-sub" x="252" y="94">Skeptics &amp; Hypocrites</text>
+                <text class="svg-node-sub" x="252" y="109">Head: ‘Abdullah bin Ubai</text>
+              </g>
+
+              <!-- Node 3: The Jews -->
+              <g class="svg-node-group" id="svg-node-jews" tabindex="0" role="button" aria-label="Inspect The Jews of Madinah" onclick="selectActor('jews')" onkeydown="handleSvgKey(event, 'jews')">
+                <rect class="svg-node-box" x="28" y="152" width="404" height="78" rx="4" />
+                <text class="svg-node-title" x="42" y="178">3. The Jews (Three Tribes of Yathrib)</text>
+                <text class="svg-node-sub" x="42" y="198">Banu Qainuqua‘ (Al-Khazraj) · Banu An-Nadir &amp; Banu Quraizah (Al-Aws)</text>
+                <text class="svg-node-sub" x="42" y="214">Trade monopoly, usury, and inter-tribal discord</text>
+              </g>
+
+              <!-- Distance arrow -->
+              <line x1="230" y1="248" x2="230" y2="274" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="240" y="265" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">500 KM SOUTH · BOYCOTT &amp; WAR</text>
+
+              <!-- Node 4: Quraish (External) -->
+              <g class="svg-node-group is-external" id="svg-node-quraish" tabindex="0" role="button" aria-label="Inspect Quraish in Makkah" onclick="selectActor('quraish')" onkeydown="handleSvgKey(event, 'quraish')">
+                <rect class="svg-node-box" x="28" y="276" width="404" height="60" rx="4" />
+                <text class="svg-node-title" x="42" y="301">External Threat: Quraish in Makkah</text>
+                <text class="svg-node-sub" x="42" y="320">10 yrs persecution, property seizure, propaganda &amp; economic boycott</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="actor-pill-row" role="group" aria-label="Select demographic sector">
+            <button type="button" class="btn btn-secondary is-active" id="actor-btn-companions" onclick="selectActor('companions')">Companions</button>
+            <button type="button" class="btn btn-secondary" id="actor-btn-polytheists" onclick="selectActor('polytheists')">Polytheists &amp; Hypocrites</button>
+            <button type="button" class="btn btn-secondary" id="actor-btn-jews" onclick="selectActor('jews')">The Jews</button>
+            <button type="button" class="btn btn-secondary" id="actor-btn-quraish" onclick="selectActor('quraish')">Quraish (Makkah)</button>
+          </div>
+        </div>
+
+        <!-- Inspector Panel -->
+        <article class="figure-card actor-detail-card" id="actor-detail-panel" aria-live="polite">
+          <!-- Populated by renderActorDetail() -->
+        </article>
+      </div>
+
+      <!-- Structured Table of the Three Jewish Tribes -->
+      <div style="display: grid; gap: var(--space-sm);">
+        <h3 class="sub-heading">Tribal Map: The Three Jewish Tribes of Yathrib &amp; Their Arab Allies</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jewish Tribe</th>
+                <th>Madinese Arab Ally</th>
+                <th>Geographic Footprint</th>
+                <th>Economic &amp; Political Role in Yathrib</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Banu Qainuqua‘</strong></td>
+                <td>Al-Khazraj</td>
+                <td>Within Yathrib</td>
+                <td>Part of the trade monopoly in dates, cereals, wine, and textiles; allied during inter-tribal rivalry.</td>
+              </tr>
+              <tr>
+                <td><strong>Banu An-Nadir</strong></td>
+                <td>Al-Aws</td>
+                <td>Suburbs of Madinah</td>
+                <td>Practiced usury against Arab notables, seizing fertile agricultural land given as loan surety.</td>
+              </tr>
+              <tr>
+                <td><strong>Banu Quraizah</strong></td>
+                <td>Al-Aws</td>
+                <td>Suburbs of Madinah</td>
+                <td>Shared in maintaining tribal division so Arab debtors remained dependent on war loans.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-footer-bar">
+        <span class="muted-copy" style="font-size: 0.875rem;">Why Jewish leadership feared Arab unity: peace threatened both usurious debt claims and seized Arab land.</span>
+        <button type="button" class="btn btn-secondary" id="review-btn-sec3" onclick="toggleSectionReviewed('sec3')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Mark Section 03 Reviewed</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PRIMARY ACCOUNTS & QURAISH STATE OF WAR -->
+    <section id="historical-accounts" class="dossier-section reveal">
+      <div class="section-header-grid">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 04</span>
+            <span class="dossier-meta">Primary Accounts &amp; Legal Context · Early Days in Madinah</span>
+          </div>
+          <span class="index-num">04 / 05</span>
+        </div>
+        <h2 class="section-heading">Earliest Encounters &amp; the Virtual State of War with Quraish</h2>
+        <p class="section-standfirst">
+          Two foundational narrations reveal immediate opposition despite clear recognition of the Prophet’s signs—while Muhammad Al-Ghazali’s assessment frames Muslim retaliation against Quraish.
+        </p>
+      </div>
+
+      <div class="testimonies-grid">
+        <!-- Account 1: Safiyah -->
+        <article class="figure-card testimony-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-amber">Account 01</span>
+            <span class="figure-label">Ibn Hisham 1/518–519</span>
+          </div>
+          <h3 class="sub-heading">Safiyah’s Narration: Huyayi bin Akhtab &amp; Abu Yasir</h3>
+          <p>
+            Safiyah, daughter of Huyayi bin Akhtab (and later Mother of the Believers), recounted that she was always warmly pampered by her father and uncle Abu Yasir above all other children. Yet when the Messenger of Allâh (pbuh) settled in Quba’ with Bani ‘Amr bin ‘Awf, the two men visited him and did not return until sunset—walking lazily, fully dejected, and ignoring her smile in grief.
+          </p>
+          <div class="testimony-quote">
+            “Is it really he (i.e. Muhammad [pbuh])?” — “It is he, I swear by Allâh!” — “Did you really recognize him?” — “Yes, and my heart is burning with enmity towards him.”
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleTakeaway('takeaway-safiyah', this)">
+            Reveal Historical Significance
+          </button>
+          <div class="takeaway-drawer" id="takeaway-safiyah" hidden>
+            <strong>Why this matters:</strong>
+            <span>Enmity did not stem from ignorance or lack of proof. Even tribal leaders who verified the Prophet’s identity privately reacted with grief and burning hostility because his mission overturned their racial pride and socio-economic primacy.</span>
+          </div>
+        </article>
+
+        <!-- Account 2: Abdullah bin Salam -->
+        <article class="figure-card testimony-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-slate">Account 02</span>
+            <span class="figure-label">Bukhari 1/459</span>
+          </div>
+          <h3 class="sub-heading">Day One in Madinah: Rabbi ‘Abdullah bin Salam</h3>
+          <p>
+            On the very first day the Prophet (pbuh) stepped into Madinah, ‘Abdullah bin Salam—the most learned rabbi among the Jews—tested him with specific questions to ascertain his Prophethood and immediately embraced Islam. Anticipating false accusations from his people, he asked the Prophet (pbuh) to question them about his character first. They praised his scholarship and virtue; the instant his conversion was disclosed, they declared him “the most evil of all evils.”
+          </p>
+          <div class="testimony-quote">
+            “O Jews! Be Allâh fearing. By Allâh, the only One, you know that he is the Messenger of Allâh sent to people with the Truth.” They replied, “You are lying.”
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleTakeaway('takeaway-salam', this)">
+            Reveal Historical Significance
+          </button>
+          <div class="takeaway-drawer" id="takeaway-salam" hidden>
+            <strong>Why this matters:</strong>
+            <span>Recorded as the Prophet’s first direct experience with the Jews of Madinah, it demonstrated how communal solidarity and bias could override acknowledged scholarly integrity the moment someone crossed over to Islam.</span>
+          </div>
+        </article>
+
+        <!-- Account 3: Quraish & Al-Ghazali -->
+        <article class="figure-card testimony-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-amber">Legal Context</span>
+            <span class="figure-label">Fiqh As-Seerah p. 162</span>
+          </div>
+          <h3 class="sub-heading">Quraish’s War &amp; Muslim Eligibility for Deterrence</h3>
+          <p>
+            Five hundred kilometers away in Makkah, Quraish escalated ten years of terrorism, starvation, and propaganda by seizing emigrants’ land and wealth, detaining wives, torturing humble believers, plotting the Prophet’s assassination, and leveraging custody of the Sacred Sanctuary to incite Arabians and boycott Madinah.
+          </p>
+          <div class="testimony-quote">
+            “A state of war virtually existed between the Makkan tyrants and the Muslims in their abode. It is foolish to blame the Muslims for the horrible consequences that were bound to ensue in the light of that long-standing feud.” — Muhammad Al-Ghazali
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleTakeaway('takeaway-ghazali', this)">
+            Reveal Historical Significance
+          </button>
+          <div class="takeaway-drawer" id="takeaway-ghazali" hidden>
+            <strong>Why this matters:</strong>
+            <span>Because Quraish initiated and maintained an active state of war and expropriation, Muslims in Madinah were fully justified in confiscating Makkan tyrants’ wealth and applying twofold deterrence to protect their sanctities.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Leadership Synthesis -->
+      <aside class="aside-box">
+        <span class="figure-label" style="display: block; margin-bottom: var(--space-xs);">Leadership Balance: Temporal &amp; Spiritual</span>
+        <p>
+          In the face of these converging crises, Prophet Muhammad (pbuh) honestly shouldered the responsibilities of Messengership and skillfully discharged both temporal and religious leadership in Madinah—according everyone their due portion of <strong>mercy or punishment, with mercy usually seasoning punishment</strong> as Islam took firm root.
+        </p>
+      </aside>
+
+      <div class="section-footer-bar">
+        <span class="muted-copy" style="font-size: 0.875rem;">Principle of governance: mercy consistently seasoned justice in establishing the Madinese state.</span>
+        <button type="button" class="btn btn-secondary" id="review-btn-sec4" onclick="toggleSectionReviewed('sec4')">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Mark Section 04 Reviewed</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 05: MASTERY STUDIO -->
+    <section id="mastery-studio" class="dossier-section reveal">
+      <div class="section-header-grid">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 05</span>
+            <span class="dossier-meta">Active Recall · Flashcards &amp; Diagnostic Check</span>
+          </div>
+          <span class="index-num">05 / 05</span>
+        </div>
+        <h2 class="section-heading">Mastery Studio: Consolidate Every Fact, Tribe, and Date</h2>
+        <p class="section-standfirst">
+          Drill key terms and historical mechanisms with the 12-card deck, then verify complete comprehension across the 10-question diagnostic check.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Flashcard Deck -->
+        <article class="figure-card flashcard-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-sm);">
+            <div>
+              <span class="figure-label">Active Recall Deck</span>
+              <h3 class="sub-heading">Key Concepts &amp; Figures</h3>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="card-filter-select">Deck Filter</label>
+              <select class="filter-select" id="card-filter-select" onchange="changeCardFilter(this.value)">
+                <option value="all">All 12 Cards</option>
+                <option value="unmastered">Needs Review Only</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="flashcard-stage" id="flashcard-stage" onclick="flipFlashcard()">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: var(--space-sm);">
+              <span class="index-num" id="card-counter">CARD 01 / 12</span>
+              <span class="tag-slate" id="card-side-badge">Prompt · Click to Flip</span>
+            </div>
+            <div id="card-content-area">
+              <!-- Populated by renderFlashcard() -->
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: var(--space-sm);">
+              <span class="figure-label" id="card-topic-tag">Topic</span>
+              <span class="figure-label" id="card-mastery-tag">Status</span>
+            </div>
+          </button>
+
+          <div class="flashcard-controls">
+            <div class="control-group">
+              <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                Previous
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">
+                Next
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-toggle-mastered" onclick="toggleCurrentCardMastered()">
+              <i data-lucide="check" aria-hidden="true"></i>
+              Mark Mastered
+            </button>
+          </div>
+        </article>
+
+        <!-- Diagnostic Quiz -->
+        <article class="figure-card quiz-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <span class="figure-label">Comprehension Check</span>
+              <h3 class="sub-heading" id="quiz-progress-heading">Question 1 of 10</h3>
+            </div>
+            <span class="tag-amber" id="quiz-score-badge">0 / 10 Correct</span>
+          </div>
+
+          <p id="quiz-question-text" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.1875rem; line-height: 1.35;">
+            <!-- Populated by renderQuizQuestion() -->
+          </p>
+
+          <div class="quiz-options" id="quiz-options-container">
+            <!-- Populated by renderQuizQuestion() -->
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback" hidden>
+            <!-- Populated on answer -->
+          </div>
+
+          <div class="flashcard-controls" style="padding-top: var(--space-xs); border-top: 1px solid var(--outline-variant);">
+            <div class="control-group">
+              <button type="button" class="btn btn-secondary" id="btn-quiz-prev" onclick="prevQuizQuestion()">Previous</button>
+              <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="nextQuizQuestion()">Next Question</button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-quiz-retake" onclick="retakeQuiz(this)">Retake Check</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+        <span><strong>Primary Source Grounding:</strong> Chapter 15 — “Life in Madinah” (with internal citations to Al-Qur’an 3:75, 8:2, 62:2; Ibn Hisham 1/518–519; Sahih al-Bukhari 1/459; and Muhammad Al-Ghazali, <em>Fiqh As-Seerah</em>, p. 162).</span>
+        <span class="figure-label">Chapter 15 Study Dossier</span>
+      </div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2015%3A%20Life%20in%20Madinah">Report a Seerah or citation typo</a></div>
+</footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (all strings use backticks for safe apostrophes/quotes)
+    // =========================================================================
+
+    const PHASES_DATA = {
+      1: {
+        badge: `Phase 01 · Internal Consolidation & Siege`,
+        dates: `1 A.H. — Dhul Qa‘da 6 A.H.`,
+        title: `Trouble, Discord, and Hostile Waves from Without`,
+        summary: `The opening phase of Madinese life was characterized by severe trouble, internal discord, and numerous obstacles from within—simultaneously coupled with a hostile external wave aimed at the total extermination of the rising faith.`,
+        endingMilestone: `Al-Hudaibiyah Peace Treaty (Dhul Qa‘da 6 A.H.)`,
+        primaryChallenge: `Managing three distinct Madinese populations (Companions, Polytheists/Hypocrites, and Jewish tribes) while enduring Quraish’s 500 km boycott and war footing.`,
+        keyTakeaway: `Every capable Muslim was obligated to build and immunize the new homeland while gradual Qur’ânic legislation reshaped civic and ethical life.`
+      },
+      2: {
+        badge: `Phase 02 · Diplomatic Horizon`,
+        dates: `Dhul Qa‘da 6 A.H. — Ramadan 8 A.H.`,
+        title: `Truce with Pagan Leadership & Letters to Kings`,
+        summary: `Following Al-Hudaibiyah, this phase featured an active truce with the pagan leadership of Quraish. Freed from immediate Makkan warfare, the Prophet (pbuh) expanded the Call internationally by inviting kings beyond Arabia to enter the fold of Islam.`,
+        endingMilestone: `The Conquest of Makkah (Ramadan 8 A.H.)`,
+        primaryChallenge: `Transitioning from defensive survival to diplomatic outreach beyond the Arabian Peninsula.`,
+        keyTakeaway: `Strategic peace created the breathing room to address sovereign rulers outside Arabia before Makkah itself fell in Ramadan 8 A.H.`
+      },
+      3: {
+        badge: `Phase 03 · Consolidation & Homage`,
+        dates: `Ramadan 8 A.H. — Rabi‘ Al-Awwal 11 A.H.`,
+        title: `Entering Islam in Hosts & Tribal Delegations`,
+        summary: `In the final phase of the Madinese era, people came to embrace Islam in hosts. Tribes and delegations from across the region arrived in Madinah to pay homage to the Prophet (pbuh) and align with the Islamic community.`,
+        endingMilestone: `Death of the Prophet Muhammad (pbuh) (Rabi‘ Al-Awwal 11 A.H.)`,
+        primaryChallenge: `Receiving and integrating waves of tribal delegations into the ethical and legal framework of Islam.`,
+        keyTakeaway: `By Rabi‘ Al-Awwal 11 A.H., the isolated community of 1 A.H. had become the unifying center of Arabia.`
+      }
+    };
+
+    const DIMENSIONS_DATA = {
+      social: {
+        label: `Social & Material Power`,
+        makkahTitle: `Makkah: Scattered, Overpowered & Forsaken`,
+        makkahBody: `In Makkah, the believers strove toward a single corporate target, yet physically they were scattered, overpowered, and forsaken. Their social and material means fell completely short of establishing an autonomous Muslim community.`,
+        madinahTitle: `Madinah: All Affairs in Their Own Hands`,
+        madinahBody: `In Madinah, conditions flipped entirely: all affairs of life rested in Muslim hands. They were at ease and at full liberty to build a distinctive community standing for the Call after ten years of unspeakable tortures.`
+      },
+      quran: {
+        label: `Scope of Qur’ânic Legislation`,
+        makkahTitle: `Makkah: Individual Precepts & Moral Foundations`,
+        makkahBody: `Parallel to their helplessness, the Makkan chapters of the Noble Qur’ân were confined to delineating core Islamic precepts, enacting legislations pertaining to believers individually, enjoining good and piety, and forbidding evils and vices.`,
+        madinahTitle: `Madinah: Comprehensive Communal & Legal Codification`,
+        madinahBody: `In Madinah, revelation expanded to codify the allowed and prohibited across society—paired with Al-Qur’an 62:2’s threefold mission of reciting verses, purifying souls, and teaching the Book and Al-Hikmah (As-Sunna).`
+      },
+      civic: {
+        label: `Domains of Governance`,
+        makkahTitle: `Makkah: Endurance Without Civic Institutions`,
+        makkahBody: `Without territory, economic sovereignty, or political authority, Muslims could not administer justice, manage public commerce, or conduct formal diplomacy and defense.`,
+        madinahTitle: `Madinah: Full Civilization-Building`,
+        madinahBody: `The Companions confidently handled civilization, construction, means of living, economics, politics, government administration, war and peace, worship, ethics, and all relevant civic issues—utterly distinct from pre-Islamic life.`
+      },
+      method: {
+        label: `Pace of Transformation`,
+        makkahTitle: `Makkah: Ten Years of Perseverance`,
+        makkahBody: `Ten long years of harassment, boycott, and psychological warfare tested individual conviction before emigration became possible.`,
+        madinahTitle: `Madinah: Gradual Legislation + Mind Cultivation`,
+        madinahBody: `Building an ethical society could not happen overnight, within a month, or even a year. Allâh undertook gradual legislation while Prophet Muhammad (pbuh) implemented it alongside mind cultivation, training, and education.`
+      }
+    };
+
+    const ACTORS_DATA = {
+      companions: {
+        badge: `Internal Category 01`,
+        title: `His Companions: The Noble & Allâh-Fearing Elite`,
+        posture: `Core Builders of the New Order`,
+        summary: `Assimilating Qur’ânic rules with enthusiasm (Al-Qur’an 8:2), the Companions formed the heart of the Prophet’s mission. Yet uniting two vastly different Muslim groups under economic pressure was an urgent practical challenge.`,
+        points: [
+          {
+            heading: `Al-Ansar (The Helpers)`,
+            detail: `Settled in their homes, land, and wealth—at ease materially, yet carrying deeply seated seeds of discord and chronic inter-tribal enmity that continually resurfaced.`
+          },
+          {
+            heading: `Al-Muhajirun (The Emigrants)`,
+            detail: `Homeless, jobless, and penniless. Their numbers grew daily as the Prophet (pbuh) permitted Muslims to leave Makkah for Madinah.`
+          },
+          {
+            heading: `Economic Strain`,
+            detail: `Madinah’s economy was never prosperous. Daily emigrant arrivals caused imbalance, worsened by an anti-Islamic boycott that cut imports and degraded living conditions.`
+          },
+          {
+            heading: `Mission Priority`,
+            detail: `Spiritual purification and teaching the Book and Sunna (Al-Qur’an 62:2) remained the central objective, never sidelined by urgent politics.`
+          }
+        ]
+      },
+      polytheists: {
+        badge: `Internal Category 02`,
+        title: `Purely Madinese Polytheists & The Hypocrites`,
+        posture: `No Control Over Muslims · Split Posture`,
+        summary: `Still detached from Islam, the purely Madinese polytheists possessed no governing control over the Muslims. Their ranks divided sharply between open-minded skeptics and covert schemers.`,
+        points: [
+          {
+            heading: `Receptive Skeptics`,
+            detail: `Nursed no grudge against Muslims. Already skeptical of ancestral idolatry, they developed a tentative inclination toward Islam and soon embraced it with sincere devotion to Allâh.`
+          },
+          {
+            heading: `Covert Hypocrites`,
+            detail: `Harboured evil intentions against the Prophet (pbuh) and believers, yet were too cowardly to oppose them publicly—faking amicability under Islamically favourable conditions.`
+          },
+          {
+            heading: `‘Abdullah bin Ubai’s Lost Presidency`,
+            detail: `Almost crowned leader over Al-Khazraj and Al-Aws after the Bu‘ath War. The Prophet’s arrival and Islam’s rise threw his prospective presidency into oblivion.`
+          },
+          {
+            heading: `Malevolent Scheming`,
+            detail: `Bitter at losing temporal privileges for himself and his agents, ‘Abdullah bin Ubai pretended Islam while nursing deep disbelief—exploiting crises and weak-hearted converts against believers.`
+          }
+        ]
+      },
+      jews: {
+        badge: `Internal Category 03`,
+        title: `The Jews (The Hebrews of Yathrib)`,
+        posture: `Deep Hostility · Economic & Tribal Leverage`,
+        summary: `Having migrated to Al-Hijaz from Syria after Byzantine and Assyrian persecutions, the Jews adopted Arabian dress, language, and some intermarriage—yet preserved strict ethnic particularism and viewed Arabs with disdain.`,
+        points: [
+          {
+            heading: `Particularism & Al-Qur’an 3:75`,
+            detail: `Prided themselves on Jewish-Israeli origin, spurning local Arabs as “illiterates” (brutal, naïve, backward) and claiming: “There is no blame on us to betray and take the properties of the illiterates (Arabs).”`
+          },
+          {
+            heading: `Trade Monopoly & Usury`,
+            detail: `Monopolized cereals, dates, wine, clothes, and import/export. Practiced usury—lending Arab notables sums squandered on mercenary poets and vanity, then seizing fertile Arab land given as surety.`
+          },
+          {
+            heading: `Religious Practice & Discord`,
+            detail: `Showed no true religious zeal; traded instead in fortunetelling, witchcraft, and blowing on knots. Actively sowed inter-tribal hatred so bloody wars kept them dominant and increased war-loan interest.`
+          },
+          {
+            heading: `Why They Abhorred Islam`,
+            detail: `First, the Messenger was of a different race—too repugnant for them to accept. Second, Islam promoted Arab unity and banned usury, threatening their economic monopoly and inviting Arabs to reclaim seized lands.`
+          }
+        ]
+      },
+      quraish: {
+        badge: `External Threat · 500 km South`,
+        title: `Quraish of Makkah: The Archenemy of Islam`,
+        posture: `Virtual State of War & Boycott`,
+        summary: `Five hundred kilometers away in Makkah, Quraish remained an active external threat determined to crush the nascent Madinese community through economic strangulation, propaganda, and violence.`,
+        points: [
+          {
+            heading: `Ten Years of Makkan Persecution`,
+            detail: `Subjected Muslims to terrorism, boycott, harassment, starvation, psychological warfare, and organized propaganda while they were at Quraish’s mercy.`
+          },
+          {
+            heading: `Post-Hijrah Seizures & Plots`,
+            detail: `After emigration, Quraish seized Muslim land, wealth, and property, detained wives, tortured humble believers, and schemed to assassinate Muhammad (pbuh).`
+          },
+          {
+            heading: `Exploiting Sanctuary Supremacy`,
+            detail: `Using their temporal leadership and religious custody of the Sacred Sanctuary, Quraish incited Arabian tribes against Madinah and imposed a social and economic boycott.`
+          },
+          {
+            heading: `Right of Retaliation & Deterrence`,
+            detail: `As Muhammad Al-Ghazali noted (Fiqh As-Seerah p. 162), a virtual state of war existed—making Muslims eligible to confiscate tyrants’ wealth and apply twofold deterrence.`
+          }
+        ]
+      }
+    };
+
+    const FLASHCARDS_DATA = [
+      {
+        id: `fc1`,
+        topic: `Chronology`,
+        prompt: `What event and date ended Phase 1 of the Madinese era?`,
+        answer: `Al-Hudaibiyah Peace Treaty in Dhul Qa‘da 6 A.H., closing the phase of intense internal discord and external existential hostility.`
+      },
+      {
+        id: `fc2`,
+        topic: `Chronology`,
+        prompt: `What defined Phase 2, and when did it conclude?`,
+        answer: `A truce with pagan leadership and the Prophet (pbuh) inviting kings beyond Arabia to Islam; it ended with the Conquest of Makkah in Ramadan 8 A.H.`
+      },
+      {
+        id: `fc3`,
+        topic: `Chronology`,
+        prompt: `What characterized Phase 3, and when did it end?`,
+        answer: `People embraced Islam in hosts and tribes arrived in Madinah to pay homage; it ended with the death of the Prophet (pbuh) in Rabi‘ Al-Awwal 11 A.H.`
+      },
+      {
+        id: `fc4`,
+        topic: `Purpose of Hijrah`,
+        prompt: `Why was emigration to Madinah more than just escaping oppression?`,
+        answer: `It was a cooperative effort to erect the pillars of a new society in a secure place—obligating every capable Muslim to build, immunize, and uphold the homeland.`
+      },
+      {
+        id: `fc5`,
+        topic: `The Companions`,
+        prompt: `Contrast Al-Ansar and Al-Muhajirun upon arrival in Madinah.`,
+        answer: `Al-Ansar were settled in land and wealth but carried chronic tribal discord; Al-Muhajirun were homeless, jobless, and penniless, increasing daily.`
+      },
+      {
+        id: `fc6`,
+        topic: `Qur’ânic Foundations`,
+        prompt: `How does Al-Qur’an 62:2 summarize the Prophet’s educational role in Madinah?`,
+        answer: `Reciting Allâh’s Verses to them, purifying them from disbelief and polytheism, and teaching them the Book (Qur’ân and laws) and Al-Hikmah (As-Sunna).`
+      },
+      {
+        id: `fc7`,
+        topic: `Hypocrites`,
+        prompt: `Who led the Madinese hypocrites, and what triggered his hostility?`,
+        answer: `‘Abdullah bin Ubai. He had nearly gained presidency over Al-Khazraj and Al-Aws after the Bu‘ath War, which the Prophet’s advent and Islam’s rise foiled.`
+      },
+      {
+        id: `fc8`,
+        topic: `Jewish Tribes`,
+        prompt: `Name the three Jewish tribes of Yathrib and their Arab tribal allies.`,
+        answer: `Banu Qainuqua‘ (allied with Al-Khazraj), plus Banu An-Nadir and Banu Quraizah (both allied with Al-Aws and living in Madinah’s suburbs).`
+      },
+      {
+        id: `fc9`,
+        topic: `Economic Leverage`,
+        prompt: `Which goods did Jewish merchants monopolize, and how did they seize Arab land?`,
+        answer: `They monopolized cereals, dates, wine, clothes, and import/export—and practiced usury, lending to Arab notables and seizing fertile land pledged as surety.`
+      },
+      {
+        id: `fc10`,
+        topic: `Primary Account`,
+        prompt: `What did Huyayi bin Akhtab tell Abu Yasir after visiting the Prophet (pbuh) at Quba’?`,
+        answer: `Swearing by Allâh that it was indeed the awaited Prophet and he recognized him—yet confessing, “my heart is burning with enmity towards him.” (Ibn Hisham 1/518–519)`
+      },
+      {
+        id: `fc11`,
+        topic: `Primary Account`,
+        prompt: `How did Jewish elders react when Rabbi ‘Abdullah bin Salam’s conversion was revealed?`,
+        answer: `Moments after praising his scholarly aptitude and virtue, they reversed completely—calling him “the most evil of all evils” and accusing him of lying. (Bukhari 1/459)`
+      },
+      {
+        id: `fc12`,
+        topic: `External Threat`,
+        prompt: `How far was Makkah from Madinah, and how did Quraish wage economic war?`,
+        answer: `500 km away. Quraish seized emigrants’ property, detained wives, enticed Arab tribes via Sacred Sanctuary prestige, and imposed a social and economic boycott.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        question: `Which milestone marks the end of Phase 2 of the Madinese era?`,
+        options: [
+          `Al-Hudaibiyah Peace Treaty in Dhul Qa‘da 6 A.H.`,
+          `The Conquest of Makkah in Ramadan 8 A.H.`,
+          `The Bu‘ath War between Al-Aws and Al-Khazraj`,
+          `The death of the Prophet (pbuh) in Rabi‘ Al-Awwal 11 A.H.`
+        ],
+        correct: 1,
+        explanation: `Phase 1 ended at Al-Hudaibiyah (Dhul Qa‘da 6 A.H.), Phase 2 featured a truce and letters to kings before ending with the Conquest of Makkah (Ramadan 8 A.H.), and Phase 3 ended in Rabi‘ Al-Awwal 11 A.H.`
+      },
+      {
+        question: `How did the focus of Makkan Qur’ânic chapters differ from life in Madinah?`,
+        options: [
+          `Makkan chapters codified war, peace, and export tariffs`,
+          `Makkan chapters focused on individual precepts, piety, and forbidding vices while believers lacked communal power`,
+          `Makkan chapters were revealed exclusively to Al-Ansar`,
+          `Madinese legislation was completed entirely within the first year`
+        ],
+        correct: 1,
+        explanation: `In Makkah, Muslims were scattered and powerless, so revelation focused on individual legislation and piety; in Madinah, all civic affairs rested in their hands, requiring gradual communal legislation.`
+      },
+      {
+        question: `What aggravated Madinah’s already modest economy after the Companions arrived?`,
+        options: [
+          `An anti-Islamic economic boycott that reduced imports alongside daily arrivals of penniless Al-Muhajirun`,
+          `A sudden refusal by Al-Ansar to cultivate date palms`,
+          `Taxation imposed by Byzantine governors in Syria`,
+          `A complete halt of all trade inside Makkah`
+        ],
+        correct: 0,
+        explanation: `Madinah’s economy was originally not prosperous; daily influxes of homeless, jobless Al-Muhajirun combined with the anti-Islamic boycott to shrink imports and worsen living conditions.`
+      },
+      {
+        question: `Why did ‘Abdullah bin Ubai harbor deep disbelief while pretending to accept Islam?`,
+        options: [
+          `He was an ally of Quraish living 500 km away in Makkah`,
+          `The Prophet’s advent foiled his near-certain presidency over Al-Khazraj and Al-Aws after the Bu‘ath War`,
+          `He sought to monopolize the cereal and wine trade of Yathrib`,
+          `He was banished to the suburbs of Quba’`
+        ],
+        correct: 1,
+        explanation: `‘Abdullah bin Ubai had almost been given presidency over Al-Khazraj and Al-Aws after the Bu‘ath War; losing those temporal privileges to Muhammad (pbuh) drove him into covert hypocrisy.`
+      },
+      {
+        question: `From where had the Jewish tribes migrated to Al-Hijaz, and due to what events?`,
+        options: [
+          `From Yemen following Abyssinian invasions`,
+          `From Syria following Byzantine and Assyrian persecution campaigns`,
+          `From Persia following Sassanian trade bans`,
+          `From Makkah after Quraish seized their sanctuary`
+        ],
+        correct: 1,
+        explanation: `Chapter 15 states that the Jews migrated to Al-Hijaz from Syria following Byzantine and Assyrian persecution campaigns.`
+      },
+      {
+        question: `Which pair of Jewish tribes allied with Al-Aws and lived in Madinah’s suburbs?`,
+        options: [
+          `Banu Qainuqua‘ and Banu An-Nadir`,
+          `Banu An-Nadir and Banu Quraizah`,
+          `Banu Qainuqua‘ and Bani ‘Amr bin ‘Awf`,
+          `Banu Quraizah and Al-Khazraj`
+        ],
+        correct: 1,
+        explanation: `Banu Qainuqua‘ allied with Al-Khazraj, whereas Banu An-Nadir and Banu Quraizah allied with Al-Aws and inhabited Madinah’s suburbs.`
+      },
+      {
+        question: `According to Al-Qur’an 3:75 cited in the chapter, how did Jewish leaders justify taking Arabs’ property?`,
+        options: [
+          `As tribute required for guarding the Sacred Sanctuary`,
+          `By claiming there was no blame on them to betray and take the properties of the “illiterates” (Arabs)`,
+          `As emergency aid during the Makkan boycott`,
+          `Under a decree issued after the Bu‘ath War`
+        ],
+        correct: 1,
+        explanation: `Viewing local Arabs as “illiterate” (brutal, naïve, backward), they cited the notion that there was no blame in betraying and appropriating Arab property.`
+      },
+      {
+        question: `Beyond racial pride over the Messenger’s lineage, why did the Jewish tribes fear Islam’s social order?`,
+        options: [
+          `Islam abolished all trade in dates and cereals`,
+          `Arab unity and prohibition of usury would undermine their socio-economic dominance and allow Arabs to reclaim seized land`,
+          `Islam forbade all intermarriage with local tribes`,
+          `The Prophet (pbuh) ordered immediate expulsion on Day 1`
+        ],
+        correct: 1,
+        explanation: `Ending inter-tribal hatred and forbidding usury paved the way for Arab unity—prejudicing Jewish economic monopolies and threatening their hold over land seized as loan surety.`
+      },
+      {
+        question: `Who narrated the sunset return of Huyayi bin Akhtab and Abu Yasir from Quba’?`,
+        options: [
+          `‘Abdullah bin Salam (in Bukhari 1/459)`,
+          `Safiyah, daughter of Huyayi bin Akhtab (via Ibn Ishaq / Ibn Hisham)`,
+          `Muhammad Al-Ghazali (in Fiqh As-Seerah)`,
+          `‘Abdullah bin Ubai’s sister`
+        ],
+        correct: 1,
+        explanation: `Safiyah (Mother of the Believers) narrated how her father Huyayi and uncle Abu Yasir returned dejected from Quba’, admitting they recognized Muhammad (pbuh) yet burned with enmity.`
+      },
+      {
+        question: `How does Chapter 15 summarize the Prophet’s (pbuh) overall balance of leadership in Madinah?`,
+        options: [
+          `He delegated all temporal governance solely to Al-Ansar chiefs`,
+          `He relied exclusively on severe punishment to deter all opponents`,
+          `He discharged both temporal and religious leadership, giving everyone mercy or punishment—with mercy usually seasoning punishment`,
+          `He avoided confronting Quraish until Rabi‘ Al-Awwal 11 A.H.`
+        ],
+        correct: 2,
+        explanation: `The chapter concludes that the Prophet (pbuh) shouldered both Messengership and temporal/religious leadership, according everyone mercy or punishment, with mercy usually seasoning punishment.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (persisted via notebookAppApi)
+    // =========================================================================
+
+    const DEFAULT_STATE = {
+      activePhase: 1,
+      activeDimension: `social`,
+      activeActor: `companions`,
+      reviewedSections: [],
+      masteredCards: [],
+      cardIndex: 0,
+      cardFilter: `all`,
+      quizAnswers: {},
+      quizIndex: 0
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isCardFlipped = false;
+
+    function cloneState() {
+      return {
+        activePhase: appState.activePhase,
+        activeDimension: appState.activeDimension,
+        activeActor: appState.activeActor,
+        reviewedSections: Array.isArray(appState.reviewedSections) ? appState.reviewedSections.slice() : [],
+        masteredCards: Array.isArray(appState.masteredCards) ? appState.masteredCards.slice() : [],
+        cardIndex: Number.isInteger(appState.cardIndex) ? appState.cardIndex : 0,
+        cardFilter: appState.cardFilter === `unmastered` ? `unmastered` : `all`,
+        quizAnswers: appState.quizAnswers && typeof appState.quizAnswers === `object` ? Object.assign({}, appState.quizAnswers) : {},
+        quizIndex: Number.isInteger(appState.quizIndex) ? appState.quizIndex : 0
+      };
+    }
+
+    async function persistState() {
+      const label = document.getElementById(`sync-status-label`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(cloneState());
+          if (label) label.textContent = `Saved`;
+        }
+      } catch (err) {
+        if (label) label.textContent = `Session active`;
+      }
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+
+    function renderPhaseDetail() {
+      const data = PHASES_DATA[appState.activePhase] || PHASES_DATA[1];
+      const panel = document.getElementById(`phase-detail-panel`);
+      if (!panel) return;
+
+      [1, 2, 3].forEach(function (num) {
+        const btn = document.getElementById(`phase-btn-` + num);
+        if (btn) {
+          btn.classList.toggle(`is-active`, num === appState.activePhase);
+          btn.setAttribute(`aria-pressed`, num === appState.activePhase ? `true` : `false`);
+        }
+      });
+
+      panel.innerHTML = `
+        <div class="phase-meta-row">
+          <span class="tag-amber">${data.badge}</span>
+          <span class="index-num">${data.dates}</span>
+        </div>
+        <h3 class="sub-heading">${data.title}</h3>
+        <p>${data.summary}</p>
+        <div class="phase-facts-grid">
+          <div class="phase-fact-item">
+            <span class="figure-label">Closing Milestone</span>
+            <strong>${data.endingMilestone}</strong>
+          </div>
+          <div class="phase-fact-item">
+            <span class="figure-label">Primary Strategic Focus</span>
+            <span>${data.primaryChallenge}</span>
+          </div>
+        </div>
+        <div class="aside-box" style="margin-top: var(--space-xs);">
+          <span class="figure-label" style="display: block; margin-bottom: var(--space-xs);">Core Synthesis</span>
+          <p>${data.keyTakeaway}</p>
+        </div>
+      `;
+    }
+
+    function renderDimension() {
+      const dim = DIMENSIONS_DATA[appState.activeDimension] || DIMENSIONS_DATA.social;
+      const container = document.getElementById(`comparison-split`);
+      if (!container) return;
+
+      [`social`, `quran`, `civic`, `method`].forEach(function (key) {
+        const btn = document.getElementById(`dim-btn-` + key);
+        if (btn) {
+          btn.classList.toggle(`is-active`, key === appState.activeDimension);
+          btn.setAttribute(`aria-pressed`, key === appState.activeDimension ? `true` : `false`);
+        }
+      });
+
+      container.innerHTML = `
+        <article class="comparison-pane is-makkah">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="figure-label">Before Hijrah · 10 Years</span>
+            <span class="index-num">${dim.label}</span>
+          </div>
+          <h3 class="sub-heading">${dim.makkahTitle}</h3>
+          <p>${dim.makkahBody}</p>
+        </article>
+
+        <article class="comparison-pane is-madinah">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-slate">After Hijrah · Madinah</span>
+            <span class="index-num">${dim.label}</span>
+          </div>
+          <h3 class="sub-heading">${dim.madinahTitle}</h3>
+          <p>${dim.madinahBody}</p>
+        </article>
+      `;
+    }
+
+    function renderActorDetail() {
+      const actor = ACTORS_DATA[appState.activeActor] || ACTORS_DATA.companions;
+      const panel = document.getElementById(`actor-detail-panel`);
+      if (!panel) return;
+
+      [`companions`, `polytheists`, `jews`, `quraish`].forEach(function (key) {
+        const btn = document.getElementById(`actor-btn-` + key);
+        if (btn) {
+          btn.classList.toggle(`is-active`, key === appState.activeActor);
+          btn.setAttribute(`aria-pressed`, key === appState.activeActor ? `true` : `false`);
+        }
+        const svgNode = document.getElementById(`svg-node-` + key);
+        if (svgNode) {
+          svgNode.classList.toggle(`is-selected`, key === appState.activeActor);
+        }
+      });
+
+      const pointsHtml = actor.points.map(function (pt) {
+        return `
+          <div class="sub-box">
+            <strong style="font-size: 0.9375rem;">${pt.heading}</strong>
+            <span style="font-size: 0.9rem; color: var(--on-surface-variant);">${pt.detail}</span>
+          </div>
+        `;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--outline-variant);">
+          <span class="tag-amber">${actor.badge}</span>
+          <span class="figure-label">${actor.posture}</span>
+        </div>
+        <h3 class="sub-heading">${actor.title}</h3>
+        <p>${actor.summary}</p>
+        <div class="sub-card-grid">
+          ${pointsHtml}
+        </div>
+      `;
+    }
+
+    function getFilteredCards() {
+      if (appState.cardFilter === `unmastered`) {
+        return FLASHCARDS_DATA.filter(function (c) {
+          return appState.masteredCards.indexOf(c.id) === -1;
+        });
+      }
+      return FLASHCARDS_DATA;
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById(`flashcard-stage`);
+      const counter = document.getElementById(`card-counter`);
+      const sideBadge = document.getElementById(`card-side-badge`);
+      const contentArea = document.getElementById(`card-content-area`);
+      const topicTag = document.getElementById(`card-topic-tag`);
+      const masteryTag = document.getElementById(`card-mastery-tag`);
+      const masteryBtn = document.getElementById(`btn-toggle-mastered`);
+      const filterSelect = document.getElementById(`card-filter-select`);
+      if (!stage || !contentArea) return;
+
+      if (filterSelect) filterSelect.value = appState.cardFilter;
+
+      const cards = getFilteredCards();
+      if (cards.length === 0) {
+        stage.classList.remove(`is-flipped`);
+        if (counter) counter.textContent = `12 / 12 MASTERED`;
+        if (sideBadge) sideBadge.textContent = `Deck Complete`;
+        if (topicTag) topicTag.textContent = `All Topics`;
+        if (masteryTag) masteryTag.textContent = `Mastered`;
+        contentArea.innerHTML = `
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="flashcard-prompt">All 12 flashcards are marked mastered.</div>
+            <p class="muted-copy">Switch the deck filter back to “All 12 Cards” to review the full set again.</p>
+          </div>
+        `;
+        if (masteryBtn) {
+          masteryBtn.disabled = true;
+          masteryBtn.textContent = `All Mastered`;
+        }
+        return;
+      }
+
+      if (appState.cardIndex >= cards.length) appState.cardIndex = 0;
+      if (appState.cardIndex < 0) appState.cardIndex = cards.length - 1;
+
+      const card = cards[appState.cardIndex];
+      const isMastered = appState.masteredCards.indexOf(card.id) !== -1;
+
+      stage.classList.toggle(`is-flipped`, isCardFlipped);
+      if (counter) {
+        const numStr = String(appState.cardIndex + 1).padStart(2, `0`);
+        const totalStr = String(cards.length).padStart(2, `0`);
+        counter.textContent = `CARD ` + numStr + ` / ` + totalStr;
+      }
+      if (sideBadge) {
+        sideBadge.textContent = isCardFlipped ? `Answer · Click to Flip` : `Prompt · Click to Flip`;
+      }
+      if (topicTag) topicTag.textContent = card.topic;
+      if (masteryTag) masteryTag.textContent = isMastered ? `Mastered` : `Needs Review`;
+
+      if (isCardFlipped) {
+        contentArea.innerHTML = `<div class="flashcard-answer">${card.answer}</div>`;
+      } else {
+        contentArea.innerHTML = `<div class="flashcard-prompt">${card.prompt}</div>`;
+      }
+
+      if (masteryBtn) {
+        masteryBtn.disabled = false;
+        masteryBtn.classList.toggle(`is-reviewed`, isMastered);
+        masteryBtn.innerHTML = isMastered
+          ? `<i data-lucide="check-circle" aria-hidden="true"></i> Mastered (Click to Unmark)`
+          : `<i data-lucide="check" aria-hidden="true"></i> Mark Mastered`;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderQuizQuestion() {
+      const qIdx = Math.max(0, Math.min(QUIZ_DATA.length - 1, appState.quizIndex));
+      appState.quizIndex = qIdx;
+      const item = QUIZ_DATA[qIdx];
+      const chosen = appState.quizAnswers[String(qIdx)];
+      const hasAnswered = typeof chosen === `number`;
+
+      const heading = document.getElementById(`quiz-progress-heading`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsContainer = document.getElementById(`quiz-options-container`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const prevBtn = document.getElementById(`btn-quiz-prev`);
+      const nextBtn = document.getElementById(`btn-quiz-next`);
+
+      if (heading) heading.textContent = `Question ` + (qIdx + 1) + ` of ` + QUIZ_DATA.length;
+      if (qText) qText.textContent = item.question;
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === QUIZ_DATA.length - 1;
+        nextBtn.textContent = qIdx === QUIZ_DATA.length - 1 ? `Final Question` : `Next Question`;
+      }
+
+      // Compute score
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        const ans = appState.quizAnswers[String(idx)];
+        if (typeof ans === `number`) {
+          answeredCount += 1;
+          if (ans === q.correct) correctCount += 1;
+        }
+      });
+      if (scoreBadge) {
+        scoreBadge.textContent = correctCount + ` / ` + QUIZ_DATA.length + ` Correct`;
+      }
+
+      if (optsContainer) {
+        optsContainer.innerHTML = item.options.map(function (opt, optIdx) {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (optIdx === item.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          const letter = String.fromCharCode(65 + optIdx);
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${optIdx})" ${hasAnswered ? `disabled` : ``}>
+              <span class="index-num" style="margin-top: 2px;">${letter}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          feedbackEl.hidden = false;
+          feedbackEl.className = `quiz-feedback ` + (isRight ? `is-correct` : `is-wrong`);
+          feedbackEl.innerHTML = `
+            <strong>${isRight ? `Correct.` : `Review Needed.`}</strong>
+            <span>${item.explanation}</span>
+          `;
+        } else {
+          feedbackEl.hidden = true;
+          feedbackEl.innerHTML = ``;
+        }
+      }
+    }
+
+    function renderTelemetry() {
+      const reviewedCount = appState.reviewedSections.length;
+      const cardsCount = appState.masteredCards.length;
+      let quizCorrect = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        if (appState.quizAnswers[String(idx)] === q.correct) quizCorrect += 1;
+      });
+
+      const secStat = document.getElementById(`stat-sections`);
+      const secBar = document.getElementById(`bar-sections`);
+      const cardStat = document.getElementById(`stat-cards`);
+      const cardBar = document.getElementById(`bar-cards`);
+      const quizStat = document.getElementById(`stat-quiz`);
+      const quizBar = document.getElementById(`bar-quiz`);
+      const overallStat = document.getElementById(`stat-overall`);
+      const hintEl = document.getElementById(`stat-hint`);
+
+      const secPct = Math.round((reviewedCount / 4) * 100);
+      const cardPct = Math.round((cardsCount / FLASHCARDS_DATA.length) * 100);
+      const quizPct = Math.round((quizCorrect / QUIZ_DATA.length) * 100);
+      const overallPct = Math.round(((reviewedCount + cardsCount + quizCorrect) / (4 + FLASHCARDS_DATA.length + QUIZ_DATA.length)) * 100);
+
+      if (secStat) secStat.textContent = reviewedCount + ` / 4`;
+      if (secBar) {
+        secBar.style.width = secPct + `%`;
+        secBar.classList.toggle(`is-complete`, reviewedCount === 4);
+      }
+      if (cardStat) cardStat.textContent = cardsCount + ` / ` + FLASHCARDS_DATA.length;
+      if (cardBar) {
+        cardBar.style.width = cardPct + `%`;
+        cardBar.classList.toggle(`is-complete`, cardsCount === FLASHCARDS_DATA.length);
+      }
+      if (quizStat) quizStat.textContent = quizCorrect + ` / ` + QUIZ_DATA.length;
+      if (quizBar) {
+        quizBar.style.width = quizPct + `%`;
+        quizBar.classList.toggle(`is-complete`, quizCorrect === QUIZ_DATA.length);
+      }
+      if (overallStat) overallStat.textContent = overallPct + `%`;
+      if (hintEl) {
+        if (overallPct === 100) {
+          hintEl.textContent = `Complete mastery achieved across all modules.`;
+        } else if (overallPct >= 50) {
+          hintEl.textContent = `Strong progress—continue active recall below.`;
+        } else {
+          hintEl.textContent = `Review sections and test recall below.`;
+        }
+      }
+
+      // Update section review buttons
+      [`sec1`, `sec2`, `sec3`, `sec4`].forEach(function (secId, idx) {
+        const btn = document.getElementById(`review-btn-` + secId);
+        if (!btn) return;
+        const done = appState.reviewedSections.indexOf(secId) !== -1;
+        btn.classList.toggle(`is-reviewed`, done);
+        btn.innerHTML = done
+          ? `<i data-lucide="check-circle" aria-hidden="true"></i> <span>Section 0` + (idx + 1) + ` Reviewed</span>`
+          : `<i data-lucide="check-circle" aria-hidden="true"></i> <span>Mark Section 0` + (idx + 1) + ` Reviewed</span>`;
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderPhaseDetail();
+      renderDimension();
+      renderActorDetail();
+      renderFlashcard();
+      renderQuizQuestion();
+      renderTelemetry();
+    }
+
+    // =========================================================================
+    // HOISTED INTERACTION HANDLERS
+    // =========================================================================
+
+    function selectPhase(phaseNum) {
+      appState.activePhase = phaseNum;
+      renderPhaseDetail();
+      persistState();
+    }
+
+    function selectDimension(dimKey) {
+      appState.activeDimension = dimKey;
+      renderDimension();
+      persistState();
+    }
+
+    function selectActor(actorKey) {
+      appState.activeActor = actorKey;
+      renderActorDetail();
+      persistState();
+    }
+
+    function handleSvgKey(event, actorKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectActor(actorKey);
+      }
+    }
+
+    function toggleTakeaway(drawerId, btn) {
+      const drawer = document.getElementById(drawerId);
+      if (!drawer) return;
+      const isHidden = drawer.hidden;
+      drawer.hidden = !isHidden;
+      if (btn) {
+        btn.textContent = isHidden ? `Hide Historical Significance` : `Reveal Historical Significance`;
+      }
+    }
+
+    function toggleSectionReviewed(secId) {
+      const idx = appState.reviewedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.reviewedSections.push(secId);
+      } else {
+        appState.reviewedSections.splice(idx, 1);
+      }
+      renderTelemetry();
+      persistState();
+    }
+
+    function flipFlashcard() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      isCardFlipped = !isCardFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      appState.cardIndex = (appState.cardIndex + 1) % cards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      appState.cardIndex = (appState.cardIndex - 1 + cards.length) % cards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function changeCardFilter(filterVal) {
+      appState.cardFilter = filterVal === `unmastered` ? `unmastered` : `all`;
+      appState.cardIndex = 0;
+      isCardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleCurrentCardMastered() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      const card = cards[appState.cardIndex];
+      if (!card) return;
+      const existing = appState.masteredCards.indexOf(card.id);
+      if (existing === -1) {
+        appState.masteredCards.push(card.id);
+      } else {
+        appState.masteredCards.splice(existing, 1);
+      }
+      renderFlashcard();
+      renderTelemetry();
+      persistState();
+    }
+
+    function answerQuiz(optionIndex) {
+      const key = String(appState.quizIndex);
+      if (typeof appState.quizAnswers[key] === `number`) return;
+      appState.quizAnswers[key] = optionIndex;
+      renderQuizQuestion();
+      renderTelemetry();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_DATA.length - 1) {
+        appState.quizIndex += 1;
+        renderQuizQuestion();
+        persistState();
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuizQuestion();
+        persistState();
+      }
+    }
+
+    function retakeQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear answers`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Retake Check`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuizQuestion();
+      renderTelemetry();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset all`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progress`;
+      }
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      isCardFlipped = false;
+      renderAll();
+      persistState();
+    }
+
+    function exportStudySummary() {
+      let quizCorrect = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        if (appState.quizAnswers[String(idx)] === q.correct) quizCorrect += 1;
+      });
+      const lines = [
+        `CHAPTER 15: LIFE IN MADINAH — STUDY SUMMARY`,
+        `=========================================`,
+        `Sections Reviewed: ` + appState.reviewedSections.length + ` / 4`,
+        `Flashcards Mastered: ` + appState.masteredCards.length + ` / ` + FLASHCARDS_DATA.length,
+        `Quiz Score: ` + quizCorrect + ` / ` + QUIZ_DATA.length,
+        ``,
+        `KEY TAKEAWAYS:`,
+        `- Phase 1 (1–6 A.H.): Internal obstacles & external hostility; ended with Al-Hudaibiyah Peace Treaty (Dhul Qa‘da 6 A.H.).`,
+        `- Phase 2 (6–8 A.H.): Truce with pagan leadership & invitations to kings beyond Arabia; ended with Conquest of Makkah (Ramadan 8 A.H.).`,
+        `- Phase 3 (8–11 A.H.): Mass conversions & tribal delegations; ended with the Prophet’s passing (Rabi‘ Al-Awwal 11 A.H.).`,
+        `- Internal Groups: (1) Companions [Al-Ansar & Al-Muhajirun], (2) Madinese Polytheists [receptive skeptics & hypocrites led by ‘Abdullah bin Ubai], (3) Jews [Banu Qainuqua‘ allied with Al-Khazraj; Banu An-Nadir & Banu Quraizah allied with Al-Aws].`,
+        `- External Threat: Quraish in Makkah (500 km away), maintaining boycott, seizures, propaganda, and a virtual state of war.`,
+        `- Leadership Balance: Mercy usually seasoned punishment in establishing Islam firmly.`
+      ];
+      const text = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-15-life-in-madinah-summary.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activePhase && PHASES_DATA[saved.activePhase]) appState.activePhase = saved.activePhase;
+            if (saved.activeDimension && DIMENSIONS_DATA[saved.activeDimension]) appState.activeDimension = saved.activeDimension;
+            if (saved.activeActor && ACTORS_DATA[saved.activeActor]) appState.activeActor = saved.activeActor;
+            if (Array.isArray(saved.reviewedSections)) appState.reviewedSections = saved.reviewedSections;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (Number.isInteger(saved.cardIndex)) appState.cardIndex = saved.cardIndex;
+            if (saved.cardFilter === `unmastered` || saved.cardFilter === `all`) appState.cardFilter = saved.cardFilter;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (Number.isInteger(saved.quizIndex)) appState.quizIndex = saved.quizIndex;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if state retrieval is unavailable
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

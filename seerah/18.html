@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Battle of Badr — Interactive Historical &amp; Tactical Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-input: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e9f1f4;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-4-soft: #f9ebe9;
+      --data-3-soft: #e8f3ee;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid var(--outline-input);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Design Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #b86e00;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --pill-size: 0.6875rem;
+
+      /* Spacing Scale */
+      --space-2xs: 0.1875rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Shadows / Focus */
+      --focus-ring: 0 0 0 3px var(--focus);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main Layout */
+    .dossier-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .dossier-shell * { min-width: 0; }
+
+    /* Dossier Bar & Pill (Treatment 1) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography (Treatment 2) */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    p.prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    p.prose:last-child { margin-bottom: 0; }
+
+    /* Hero Stats & Progress Strip */
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.15rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Mastery Progress & Quick Index Strip */
+    .study-control-bar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .progress-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      border: var(--card-border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Index Navigation Strip */
+    .index-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-2xl);
+    }
+    .index-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container);
+      box-shadow: inset 0 -2px 0 var(--secondary);
+    }
+    .index-link.is-reviewed {
+      background: var(--data-3-soft);
+      border-color: var(--data-3);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .index-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-reviewed {
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      color: var(--on-surface);
+    }
+    .btn-reviewed.is-done {
+      background: var(--data-3);
+      color: var(--on-primary);
+      border-color: var(--data-3);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      color: var(--error);
+    }
+    .btn-danger-outline[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Sections */
+    .dossier-section {
+      margin-bottom: var(--space-3xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-footer-action {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Two-column editorial grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Aside / Methodology Callout (Treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .quote-block {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .quote-block blockquote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .quote-block cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tags & Chips */
+    .tag-amber {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-slate {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-pine {
+      display: inline-block;
+      background: var(--data-3-soft);
+      color: var(--data-3);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-brick {
+      display: inline-block;
+      background: var(--data-4-soft);
+      color: var(--data-4);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Stepper / Filter Rows */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* SVG Schematic & Map Containers */
+    .viz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .viz-svg-wrap {
+      width: 100%;
+      min-height: 310px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .viz-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Comparison Bars */
+    .comp-row {
+      margin-bottom: var(--space-md);
+    }
+    .comp-row:last-child { margin-bottom: 0; }
+    .comp-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .comp-metric-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .comp-numbers {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .dual-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill-muslim {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill-quraish {
+      height: 100%;
+      background: var(--data-4);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .swatch-m { background: var(--data-1); }
+    .swatch-q { background: var(--data-4); }
+    .swatch-g { background: var(--data-2); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Timeline / Stepper List */
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-item:hover {
+      background: var(--surface-container);
+    }
+    .step-item.is-active {
+      box-shadow: inset 4px 0 0 var(--primary-container);
+      background: var(--surface-container);
+    }
+    .step-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: var(--space-2xs);
+    }
+
+    /* Search & Filter Input */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: min(280px, 100%);
+      flex: 1 1 260px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    /* Figure Cards Grid with Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    .person-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      height: 100%;
+    }
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+    }
+    .person-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .person-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .person-summary {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.5;
+    }
+
+    /* Duel Cards */
+    .duel-matchup {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-sm);
+    }
+    .duel-side-m { text-align: left; }
+    .duel-side-q { text-align: right; }
+    .duel-vs {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Module */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--data-3-soft);
+      border-color: var(--data-3);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--data-4-soft);
+      border-color: var(--data-4);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Collapsible Details */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    details.inline-drawer summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    /* Inline status toast */
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .split-grid, .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .dossier-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .duel-matchup {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+      .duel-side-q { text-align: left; }
+      .duel-vs { justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 18: The Battle of Badr (Ramadan 17 · 2 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/18.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 18: The Battle of Badr | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 18: The Battle of Badr (Ramadan 17 · 2 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/18.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 18 — The Battle of Badr","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 18: The Battle of Badr (Ramadan 17 · 2 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/18.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-18';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-18.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 18)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="17.html" title="Previous Chapter">&#8592; Ch. 17</a>
+    <a class="mi-sb-btn" href="19.html" title="Next Chapter">Ch. 19 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="dossier-shell">
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapter 18 Dossier</span>
+          <span class="dossier-meta">Ramadan 17, 2 A.H. // Valley of Badr</span>
+        </div>
+        <span class="dossier-meta">Historical &amp; Tactical Analysis</span>
+      </div>
+
+      <h1 class="title">The Battle of Badr: The First Decisive Encounter</h1>
+      <p class="standfirst">
+        How an outnumbered force of roughly 313 Muslims departed Madinah expecting a merchant caravan, confronted a 1,000-strong Makkan army through strategic consultation, water-well denial, and disciplined steadfastness, and reshaped the balance of Arabia.
+      </p>
+
+      <div class="hero-kpi-grid">
+        <div class="figure-card">
+          <span class="label">Muslim Expedition</span>
+          <span class="value">300–317</span>
+          <p class="caption">82–86 Emigrants, 61 from Aws, 170 from Khazraj; 2 horses and 70 shared camels.</p>
+        </div>
+        <div class="figure-card">
+          <span class="label">Makkan Mobilization</span>
+          <span class="value">1,300 &rarr; 1,000</span>
+          <p class="caption">300 withdrew with Banu Zahrah; 1,000 reached Badr with 100 horsemen and 600 mailed soldiers.</p>
+        </div>
+        <div class="figure-card">
+          <span class="label">Target Caravan</span>
+          <span class="value">50,000 Dinars</span>
+          <p class="caption">Quraish wealth returning from Syria under Abu Sufyan, guarded by 40 men.</p>
+        </div>
+        <div class="figure-card">
+          <span class="label">Decisive Outcome</span>
+          <span class="value">70 / 70 / 14</span>
+          <p class="caption">70 polytheists slain, 70 taken prisoner; 14 Muslims martyred (6 Emigrants, 8 Helpers).</p>
+        </div>
+      </div>
+
+      <!-- STUDY PROGRESS & PERSISTENCE CONTROLS -->
+      <div class="study-control-bar">
+        <div class="progress-cluster">
+          <div class="progress-header">
+            <span class="progress-label" id="mastery-summary-label">Study Mastery: 0 of 8 Sections Reviewed</span>
+            <span class="progress-label" id="quiz-summary-badge">Quiz: Not Attempted</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="mastery-progress-bar">
+            <div class="progress-fill" id="mastery-progress-fill"></div>
+          </div>
+          <div class="status-note" id="persistence-status" aria-live="polite"></div>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">Export Summary (.txt)</button>
+          <button type="button" class="btn btn-danger-outline" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- SECTION INDEX -->
+      <nav aria-label="Dossier Sections" class="index-nav">
+        <a href="#sec-causes" class="index-link" data-sec-link="causes">
+          <span class="index-num">01</span>
+          <span class="index-title">Causes &amp; Escalation</span>
+        </a>
+        <a href="#sec-recon" class="index-link" data-sec-link="recon">
+          <span class="index-num">02</span>
+          <span class="index-title">Reconnaissance &amp; Caravan Intel</span>
+        </a>
+        <a href="#sec-shura" class="index-link" data-sec-link="shura">
+          <span class="index-num">03</span>
+          <span class="index-title">Emergency Consultation (Shura)</span>
+        </a>
+        <a href="#sec-forces" class="index-link" data-sec-link="forces">
+          <span class="index-num">04</span>
+          <span class="index-title">Forces, Logistics &amp; Command</span>
+        </a>
+        <a href="#sec-terrain" class="index-link" data-sec-link="terrain">
+          <span class="index-num">05</span>
+          <span class="index-title">Terrain &amp; Water-Well Tactics</span>
+        </a>
+        <a href="#sec-battle" class="index-link" data-sec-link="battle">
+          <span class="index-num">06</span>
+          <span class="index-title">Duels, Phases &amp; Divine Aid</span>
+        </a>
+        <a href="#sec-figures" class="index-link" data-sec-link="figures">
+          <span class="index-num">07</span>
+          <span class="index-title">Fallen, Captured &amp; Devotion</span>
+        </a>
+        <a href="#sec-aftermath" class="index-link" data-sec-link="aftermath">
+          <span class="index-num">08</span>
+          <span class="index-title">Aftermath, Prisoners &amp; Mastery</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         SECTION 01: CAUSES & ESCALATION
+         ============================================================ -->
+    <section id="sec-causes" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Economic Pressure &amp; Strategic Escalation</span>
+        </div>
+        <span class="dossier-meta">Pre-Battle Origins</span>
+      </div>
+      <h2 class="section-heading">From a Caravan Interception to Full-Scale War</h2>
+      <p class="standfirst">Neither side initially marched to fight a pitched battle—until intelligence alarms, wounded Makkan pride, and Abu Jahl’s obstinacy transformed a commercial intercept into an existential clash.</p>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            Following the earlier Al-‘Ushairah expedition—when a major Quraish caravan had slipped past an encounter—the return of Abu Sufyan’s Syrian trade convoy presented an extraordinary strategic opportunity. Carrying wealth valued at <strong>50,000 gold Dinars</strong> under a guard of only <strong>40 men</strong>, the caravan travelled close to Madinah. Intercepting it would both compensate the Emigrants for homes and property seized in Makkah and deal a decisive economic and political blow to Makkan polytheist leadership.
+          </p>
+          <p class="prose">
+            Because the Prophet [pbuh] anticipated a small-scale operation against the caravan rather than a pitched battle, he did not issue a binding general call to arms, leaving companions free to march or stay behind.
+          </p>
+          <div class="aside-box">
+            <p class="aside-title">Why Makkah Refused to Turn Back</p>
+            <p class="prose">
+              Even after Abu Sufyan diverted his caravan toward the Red Sea coast and sent word for Quraish to return home, <strong>Abu Jahl</strong> insisted on marching to Badr for three nights of festivities—slaying camels, feasting, and drinking—to intimidate Arabia and assert Quraish supremacy. While <strong>Banu Zahrah</strong> heeded Al-Akhnas bin Shuraiq and turned back, and Banu Hashim considered withdrawing, Abu Jahl’s threats kept 1,000 warriors advancing toward Badr.
+            </p>
+          </div>
+        </div>
+
+        <div class="viz-card">
+          <div class="viz-header">
+            <h3 class="card-heading">Escalation Chain: Four Turning Points</h3>
+            <span class="tag-amber">Click to inspect</span>
+          </div>
+          <div class="pill-row" role="tablist" aria-label="Escalation Steps">
+            <button type="button" class="btn btn-secondary btn-tab is-active" onclick="selectCauseStep(0, this)">1. The Caravan Target</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectCauseStep(1, this)">2. Damdam’s Frenzy</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectCauseStep(2, this)">3. Satan’s Guarantee</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectCauseStep(3, this)">4. Abu Jahl’s Pride</button>
+          </div>
+          <div id="cause-detail-panel" class="figure-card">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Core Takeaway: Economic retaliation met Makkan arrogance at Al-‘Udwat Al-Quswa.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="causes" onclick="toggleSectionReviewed('causes')">Mark Section 01 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02: STRATEGIC RECONNAISSANCE & CARAVAN INTELLIGENCE
+         ============================================================ -->
+    <section id="sec-recon" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Scouting, Interrogation &amp; Counter-Intelligence</span>
+        </div>
+        <span class="dossier-meta">Madinah &rarr; Al-Hawra’ &rarr; As-Safrâ’ &rarr; Badr</span>
+      </div>
+      <h2 class="section-heading">How Intelligence Replaced Guesswork Before Contact</h2>
+      <p class="standfirst">Five distinct reconnaissance operations—four Muslim and one Makkan—determined every tactical movement from the Red Sea coast to the wells of Badr.</p>
+
+      <div class="viz-card">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-heading">Interactive Strategic Route &amp; Intelligence Map</h3>
+            <span class="dossier-meta">Select an intelligence stage to trace movements across the Hijaz corridor</span>
+          </div>
+          <div class="pill-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary btn-tab is-active" onclick="selectReconStage(0, this)">01 North Scouts</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectReconStage(1, this)">02 As-Safrâ’ &amp; Red Sea</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectReconStage(2, this)">03 Bedouin &amp; Water Boys</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectReconStage(3, this)">04 Quraish Recon</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="viz-svg-wrap" id="recon-map-wrap">
+            <!-- Vector Schematic Map of the Hijaz Campaign Corridor -->
+            <svg viewBox="0 0 640 420" role="img" aria-label="Schematic map of reconnaissance routes between Syria, Madinah, Badr, and Makkah">
+              <!-- Subtle Red Sea Coastline -->
+              <path d="M 0,0 L 118,0 C 130,90 105,160 128,235 C 145,295 135,360 165,420 L 0,420 Z" fill="var(--secondary-soft)" opacity="0.7" />
+              <path d="M 118,0 C 130,90 105,160 128,235 C 145,295 135,360 165,420" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="20" y="210" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.5" transform="rotate(-90 20 210)">RED SEA COASTLINE</text>
+
+              <!-- Caravan Main Route (Syria to Makkah) -->
+              <path d="M 275,28 L 255,100 L 245,220 L 340,382" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="6 4" />
+              <!-- Abu Sufyan Diversion Route -->
+              <path id="svg-route-diversion" d="M 255,100 C 190,130 155,180 165,245 C 175,305 250,355 340,382" fill="none" stroke="var(--data-2)" stroke-width="2.5" opacity="0.25" />
+              <!-- Muslim March Route -->
+              <path id="svg-route-muslim" d="M 475,165 L 355,192 L 245,220" fill="none" stroke="var(--data-1)" stroke-width="3" opacity="0.9" />
+              <!-- Damdam & Quraish March -->
+              <path id="svg-route-quraish" d="M 340,382 C 320,320 285,270 256,228" fill="none" stroke="var(--data-4)" stroke-width="3" opacity="0.35" />
+
+              <!-- Syria North Arrow -->
+              <text x="275" y="20" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">FROM SYRIA (50,000 DINAR CARAVAN)</text>
+
+              <!-- Location Nodes -->
+              <!-- Al-Hawra' -->
+              <g id="node-hawra">
+                <circle cx="255" cy="100" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2.5" />
+                <text x="272" y="97" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">Al-Hawra’</text>
+                <text x="272" y="112" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Talhah &amp; Sa‘id Scout Post</text>
+              </g>
+
+              <!-- Madinah -->
+              <g id="node-madinah">
+                <circle cx="475" cy="165" r="10" fill="var(--data-1)" />
+                <text x="475" y="146" text-anchor="middle" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-weight="700" font-size="15">Madinah</text>
+                <text x="475" y="188" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">300–317 Muslims Depart</text>
+              </g>
+
+              <!-- As-Safra' -->
+              <g id="node-safra">
+                <circle cx="355" cy="192" r="7" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="362" y="178" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">As-Safrâ’</text>
+                <text x="362" y="210" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Camel Scouts / Later Execution Site</text>
+              </g>
+
+              <!-- Badr -->
+              <g id="node-badr">
+                <circle cx="245" cy="220" r="13" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <text x="225" y="216" text-anchor="end" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-weight="700" font-size="16">BADR</text>
+                <text x="225" y="232" text-anchor="end" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">Battlefield &amp; Wells</text>
+              </g>
+
+              <!-- Makkah -->
+              <g id="node-makkah">
+                <circle cx="340" cy="382" r="10" fill="var(--data-4)" />
+                <text x="358" y="380" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-weight="700" font-size="15">Makkah</text>
+                <text x="358" y="396" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">1,300 Mobilized (1,000 Arrive)</text>
+              </g>
+
+              <!-- Dynamic Focus Indicator Ring -->
+              <circle id="svg-focus-ring" cx="255" cy="100" r="18" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 3" />
+            </svg>
+          </div>
+
+          <div id="recon-detail-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Key Insight: Counting 9–10 camels slaughtered daily revealed Quraish’s exact strength (~1,000 men).</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="recon" onclick="toggleSectionReviewed('recon')">Mark Section 02 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 03: THE EMERGENCY CONSULTATION (SHURA)
+         ============================================================ -->
+    <section id="sec-shura" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Advisory Military Council</span>
+        </div>
+        <span class="dossier-meta">Emigrants &amp; Helpers</span>
+      </div>
+      <h2 class="section-heading">The Shura: Securing Unanimous Resolve Before Battle</h2>
+      <p class="standfirst">When the intelligence corps confirmed a bloody encounter with Makkah’s main army was inescapable, the Prophet [pbuh] convened a council—specifically needing the consent of the Helpers, whose pledge at Al-‘Aqabah only bound them to defend inside Madinah.</p>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            Having marched out lightly equipped for a caravan intercept, some believers naturally feared confronting an army three times their size (Al-Qur’an 8:5–6). Returning to Madinah without engagement risked emboldening the polytheists to march straight into the headquarters of Islam.
+          </p>
+          <p class="prose">
+            Three Emigrant leaders—<strong>Abu Bakr</strong>, <strong>‘Umar bin Al-Khattab</strong>, and <strong>Al-Miqdad bin ‘Amr</strong>—rose first to pledge total loyalty. Yet the Emigrants were a minority in the camp. The Prophet [pbuh] repeated, <em>“Advise me my men!”</em> until <strong>Sa‘d bin Mu‘adh</strong> realized the call was directed to the Helpers (Ansar) and delivered their historic oath of sacrifice.
+          </p>
+          <div class="quote-block">
+            <blockquote>“Forward and be of cheer, for Allâh has promised me one of the two, and by Allâh it is as if I now saw the enemy lying prostrate.”</blockquote>
+            <cite>Prophet Muhammad [pbuh], concluding the emergency council</cite>
+          </div>
+        </div>
+
+        <div class="viz-card">
+          <div class="viz-header">
+            <h3 class="card-heading">Council Sequence Explorer</h3>
+            <span class="tag-slate">4 Speakers + Verdict</span>
+          </div>
+          <div class="pill-row" role="tablist" aria-label="Shura Speakers">
+            <button type="button" class="btn btn-secondary btn-tab is-active" onclick="selectShuraSpeaker(0, this)">1. Abu Bakr &amp; ‘Umar</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectShuraSpeaker(1, this)">2. Al-Miqdad bin ‘Amr</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectShuraSpeaker(2, this)">3. Why the Helpers?</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectShuraSpeaker(3, this)">4. Sa‘d bin Mu‘adh</button>
+          </div>
+          <div id="shura-speaker-panel" class="figure-card">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Strategic Outcome: Emigrants and Helpers entered Badr united beyond territorial treaty limits.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="shura" onclick="toggleSectionReviewed('shura')">Mark Section 03 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04: TROOP COMPARISONS & COMMAND STRUCTURE
+         ============================================================ -->
+    <section id="sec-forces" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Order of Battle &amp; Asymmetry</span>
+        </div>
+        <span class="dossier-meta">Force Breakdown</span>
+      </div>
+      <h2 class="section-heading">Troop Asymmetry, Shared Camels &amp; Battalion Structure</h2>
+      <p class="standfirst">The Muslims marched with two horses for over 300 men, alternating two or three riders per camel—facing a heavily mailed Makkan force with 50 times their cavalry.</p>
+
+      <div class="split-equal">
+        <!-- Quantitative Asymmetry Card -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <h3 class="card-heading">Quantitative Force Comparison</h3>
+            <span class="dossier-meta">Proportional Scale</span>
+          </div>
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-m"></span> Muslim Army</span>
+            <span class="legend-item"><span class="legend-swatch swatch-q"></span> Makkan Army (at Badr)</span>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-label-line">
+              <span class="comp-metric-name">Infantry &amp; Combatants</span>
+              <span class="comp-numbers">313–317 vs. 1,000 (1,300 initial)</span>
+            </div>
+            <div class="dual-bar">
+              <div class="bar-track" title="Muslims: ~315"><div class="bar-fill-muslim" style="width: 31.5%;"></div></div>
+              <div class="bar-track" title="Quraish at Badr: 1,000"><div class="bar-fill-quraish" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-label-line">
+              <span class="comp-metric-name">Cavalry (Horses)</span>
+              <span class="comp-numbers">2 vs. 100 (1 : 50 ratio)</span>
+            </div>
+            <div class="dual-bar">
+              <div class="bar-track" title="Muslims: 2 horses"><div class="bar-fill-muslim" style="width: 2%;"></div></div>
+              <div class="bar-track" title="Quraish: 100 horsemen"><div class="bar-fill-quraish" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-label-line">
+              <span class="comp-metric-name">Armour &amp; Mail Readiness</span>
+              <span class="comp-numbers">Ill-equipped vs. 600 Mailed Soldiers</span>
+            </div>
+            <div class="dual-bar">
+              <div class="bar-track" title="Muslims: minimal armor"><div class="bar-fill-muslim" style="width: 8%;"></div></div>
+              <div class="bar-track" title="Quraish: 600 mailed soldiers"><div class="bar-fill-quraish" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <p class="aside-title">Shared Transport &amp; Egalitarian Command</p>
+            <p class="prose">
+              With only <strong>70 camels</strong> for 300–317 men, riders took turns every stretch. The Prophet [pbuh] himself shared a single camel alternately with <strong>‘Ali bin Abi Talib</strong> and <strong>Murthid bin Abi Murthid Al-Ghanawi</strong>. Only <strong>Az-Zubair bin Al-‘Awwam</strong> and <strong>Al-Miqdad bin Al-Aswad Al-Kindi</strong> had horses.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Command & Clan Breakdown -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <h3 class="card-heading">Command Structure &amp; Mobilization</h3>
+          </div>
+          <div class="pill-row" role="tablist" aria-label="Army Structure Views">
+            <button type="button" class="btn btn-secondary btn-tab is-active" onclick="selectForceTab('muslim-cmd', this)">Muslim Command</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectForceTab('muslim-comp', this)">Tribal Composition</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="selectForceTab('quraish-clans', this)">Quraish Clans &amp; Splits</button>
+          </div>
+          <div id="force-tab-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Structural Contrast: Unified command under shared hardship vs. fractured Makkan tribal pride.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="forces" onclick="toggleSectionReviewed('forces')">Mark Section 04 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05: TERRAIN & WATER-WELL TACTICAL POSITIONING
+         ============================================================ -->
+    <section id="sec-terrain" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Tactical Geography &amp; Water Denial</span>
+        </div>
+        <span class="dossier-meta">Night of Friday, Ramadan 17, 2 A.H.</span>
+      </div>
+      <h2 class="section-heading">Rain, Firm Ground &amp; Al-Hubab’s Water-Well Strategy</h2>
+      <p class="standfirst">On the eve of battle, overnight rain immobilized the Makkan slope while compacting the sand beneath Muslim feet—and a companion’s strategic question reshaped the battlefield’s water supply.</p>
+
+      <div class="viz-card">
+        <div class="viz-header">
+          <div>
+            <h3 class="card-heading">Interactive Badr Valley Tactical Schematic</h3>
+            <span class="dossier-meta">Toggle between initial camp and Al-Hubab’s midnight tactical adjustment</span>
+          </div>
+          <div class="pill-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-secondary btn-tab is-active" onclick="setTerrainMode('initial', this)">Initial Encampment</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="setTerrainMode('hubab', this)">Al-Hubab’s Water Plan</button>
+            <button type="button" class="btn btn-secondary btn-tab" onclick="setTerrainMode('trellis', this)">Trellis HQ &amp; Rain Effect</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="viz-svg-wrap">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Tactical schematic of the Valley of Badr showing Muslim and Quraish positions, water wells, reservoir, and Trellis HQ">
+              <!-- Ground / Valley Zones -->
+              <rect x="0" y="0" width="290" height="360" fill="var(--secondary-soft)" opacity="0.55" />
+              <rect x="290" y="0" width="75" height="360" fill="var(--surface-container)" />
+              <rect x="365" y="0" width="275" height="360" fill="var(--data-4-soft)" opacity="0.55" />
+
+              <!-- Sand Dune Separator at Al-'Udwat Al-Quswa -->
+              <path d="M 365,0 Q 395,90 365,180 Q 335,270 365,360" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3" />
+
+              <!-- Zone Labels -->
+              <text x="18" y="26" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">AL-‘UDWAT AL-DUNYA (MUSLIM BANK)</text>
+              <text x="328" y="26" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">VALLEY BED</text>
+              <text x="622" y="26" text-anchor="end" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">AL-‘UDWAT AL-QUSWA (QURAISH)</text>
+
+              <!-- Water Wells Line -->
+              <g id="svg-wells-other">
+                <circle cx="315" cy="95" r="10" fill="var(--secondary)" opacity="0.85" />
+                <text x="296" y="99" text-anchor="end" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10">Well 1</text>
+
+                <circle cx="322" cy="175" r="10" fill="var(--secondary)" opacity="0.85" />
+                <text x="298" y="179" text-anchor="end" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10">Well 2</text>
+
+                <circle cx="318" cy="255" r="10" fill="var(--secondary)" opacity="0.85" />
+                <text x="296" y="259" text-anchor="end" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10">Well 3</text>
+              </g>
+
+              <!-- Crossed-out marks for destroyed wells (shown in Al-Hubab mode) -->
+              <g id="svg-wells-destroyed" opacity="0">
+                <line x1="305" y1="85" x2="325" y2="105" stroke="var(--error)" stroke-width="3" />
+                <line x1="325" y1="85" x2="305" y2="105" stroke="var(--error)" stroke-width="3" />
+                <line x1="312" y1="165" x2="332" y2="185" stroke="var(--error)" stroke-width="3" />
+                <line x1="332" y1="165" x2="312" y2="185" stroke="var(--error)" stroke-width="3" />
+              </g>
+
+              <!-- Nearest Well to Enemy + Reservoir Basin -->
+              <g id="svg-nearest-well">
+                <circle cx="342" cy="295" r="13" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <rect id="svg-basin" x="268" y="280" width="54" height="30" rx="4" fill="var(--secondary)" opacity="0" stroke="var(--on-surface)" stroke-width="1.5" />
+                <text x="295" y="328" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Nearest Well &amp; Basin</text>
+              </g>
+
+              <!-- Muslim Force Marker -->
+              <g id="svg-muslim-camp" transform="translate(0,0)">
+                <rect x="145" y="75" width="96" height="44" rx="4" fill="var(--data-1)" />
+                <text x="193" y="95" text-anchor="middle" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">Muslim Camp</text>
+                <text x="193" y="110" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="10">313–317 Men</text>
+              </g>
+
+              <!-- Trellis HQ -->
+              <g id="svg-trellis-hq" opacity="0.35">
+                <polygon points="75,155 105,135 135,155 135,195 75,195" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <text x="105" y="177" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">TRELLIS HQ</text>
+                <text x="105" y="212" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="9">Sa‘d’s Guard Squad</text>
+              </g>
+
+              <!-- Quraish Camp -->
+              <g id="svg-quraish-camp">
+                <rect x="460" y="140" width="128" height="75" rx="4" fill="var(--data-4)" />
+                <text x="524" y="168" text-anchor="middle" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13">Quraish Army</text>
+                <text x="524" y="185" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="10">1,000 Men + 100 Horse</text>
+                <text x="524" y="201" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="9">Beyond Sand Dune</text>
+              </g>
+
+              <!-- Rain Overlay (shown in Trellis & Rain mode) -->
+              <g id="svg-rain-overlay" opacity="0">
+                <line x1="70" y1="55" x2="55" y2="85" stroke="var(--secondary)" stroke-width="1.5" />
+                <line x1="160" y1="45" x2="145" y2="75" stroke="var(--secondary)" stroke-width="1.5" />
+                <line x1="250" y1="60" x2="235" y2="90" stroke="var(--secondary)" stroke-width="1.5" />
+                <line x1="430" y1="55" x2="415" y2="85" stroke="var(--secondary)" stroke-width="1.5" />
+                <line x1="530" y1="50" x2="515" y2="80" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="150" y="340" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">FIRM SAND &amp; REFRESHING SLUMBER</text>
+                <text x="510" y="340" text-anchor="middle" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">MUD OBSTRUCTED ADVANCE</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="terrain-detail-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Doctrine Note: Separating divine revelation from tactical consultation empowered companion expertise.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="terrain" onclick="toggleSectionReviewed('terrain')">Mark Section 05 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 06: INDIVIDUAL DUELS, BATTLE PHASES & DIVINE AID
+         ============================================================ -->
+    <section id="sec-battle" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 06</span>
+          <span class="dossier-meta">Combat Chronology &amp; Divine Succour</span>
+        </div>
+        <span class="dossier-meta">Daybreak to Quraish Rout</span>
+      </div>
+      <h2 class="section-heading">The Opening Duels, Phases of Combat &amp; Angelic Aid</h2>
+      <p class="standfirst">From the Prophet’s [pbuh] disciplined dawn formation and Al-Aswad’s fatal boast to the triple champion duel, ceaseless supplication, and the sandstorm unleashed by a handful of gravel.</p>
+
+      <!-- Individual Duels Ledger -->
+      <div class="viz-card" style="margin-bottom: var(--space-lg);">
+        <div class="viz-header">
+          <h3 class="card-heading">Opening Single Combats &amp; The Triple Champion Duel</h3>
+          <span class="tag-brick">Quraish Lost Their Elite Vanguard First</span>
+        </div>
+
+        <div class="duel-matchup">
+          <div class="duel-side-m">
+            <span class="tag-pine">Muslim Champion</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">Hamzah bin ‘Abdul Muttalib</h4>
+            <p class="person-summary">Struck Al-Aswad’s leg and finished him off inside the Muslims’ water basin—the first fatality of Badr.</p>
+          </div>
+          <span class="duel-vs">PRELUDE DUEL</span>
+          <div class="duel-side-q">
+            <span class="tag-brick">Polytheist Aggressor</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">Al-Aswad bin ‘Abdul Asad Al-Makhzumi</h4>
+            <p class="person-summary">Swore he would drink from the Muslim basin, destroy it, or die trying.</p>
+          </div>
+        </div>
+
+        <div class="duel-matchup">
+          <div class="duel-side-m">
+            <span class="tag-pine">Duel 1 Winner</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">Hamzah bin ‘Abdul Muttalib</h4>
+            <p class="person-summary">Dispatched Shaibah swiftly before turning to assist ‘Ubaidah.</p>
+          </div>
+          <span class="duel-vs">CHAMPION 1</span>
+          <div class="duel-side-q">
+            <span class="tag-brick">Slain</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">Shaibah bin Rabi‘a</h4>
+            <p class="person-summary">Brother of ‘Utbah; refused to duel the young Helpers and demanded Quraish cousins.</p>
+          </div>
+        </div>
+
+        <div class="duel-matchup">
+          <div class="duel-side-m">
+            <span class="tag-pine">Duel 2 Winner</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">‘Ali bin Abi Talib</h4>
+            <p class="person-summary">Killed Al-Waleed rapidly and helped carry wounded ‘Ubaidah back to the ranks.</p>
+          </div>
+          <span class="duel-vs">CHAMPION 2</span>
+          <div class="duel-side-q">
+            <span class="tag-brick">Slain</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">Al-Waleed bin ‘Utbah</h4>
+            <p class="person-summary">Son of ‘Utbah; fell early in the triple engagement.</p>
+          </div>
+        </div>
+
+        <div class="duel-matchup" style="margin-bottom: 0;">
+          <div class="duel-side-m">
+            <span class="tag-amber">Wounded Martyr</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">‘Ubaidah bin Al-Harith</h4>
+            <p class="person-summary">Severely wounded (leg severed); Hamzah swept in to behead ‘Utbah. ‘Ubaidah died 4–5 days later.</p>
+          </div>
+          <span class="duel-vs">CHAMPION 3</span>
+          <div class="duel-side-q">
+            <span class="tag-brick">Beheaded</span>
+            <h4 class="person-name" style="margin-top: var(--space-xs);">‘Utbah bin Rabi‘a</h4>
+            <p class="person-summary">Senior Quraish chief who had earlier urged peace after ‘Umair’s report, yet died leading the vanguard.</p>
+          </div>
+        </div>
+        <p class="dossier-meta" style="margin-top: var(--space-md);">Note: Three young Helpers (‘Awf, Mu‘wwadh, and ‘Abdullah bin Rawaha) originally stepped out, but Quraish demanded their own clansmen. Al-Qur’an 22:19 was revealed concerning these opposing ranks.</p>
+      </div>
+
+      <!-- Interactive 6-Phase Battle Stepper -->
+      <div class="split-grid">
+        <div role="list" aria-label="Battle Phases">
+          <button type="button" class="step-item is-active" onclick="selectBattlePhase(0, this)">
+            <span class="step-badge">PHASE 01</span>
+            <div>
+              <strong>Dawn Prayers, Arrow-Aligned Ranks &amp; Fire Discipline</strong>
+              <p class="person-summary">Strict orders: hold arrows, draw swords only at close quarters, await the final command.</p>
+            </div>
+          </button>
+          <button type="button" class="step-item" onclick="selectBattlePhase(1, this)">
+            <span class="step-badge">PHASE 02</span>
+            <div>
+              <strong>Provocation at the Wells &amp; General Defensive Hold</strong>
+              <p class="person-summary">Quraish water-seekers shot down (save Hakeem bin Hizam); massive Makkan charge absorbed.</p>
+            </div>
+          </button>
+          <button type="button" class="step-item" onclick="selectBattlePhase(2, this)">
+            <span class="step-badge">PHASE 03</span>
+            <div>
+              <strong>Ceaseless Supplication &amp; The Cloak on Shoulders</strong>
+              <p class="person-summary">“O Allâh! Should this group be defeated today, You will no longer be worshipped.”</p>
+            </div>
+          </button>
+          <button type="button" class="step-item" onclick="selectBattlePhase(3, this)">
+            <span class="step-badge">PHASE 04</span>
+            <div>
+              <strong>1,000 Angels &amp; Gabriel in the Sandstorm</strong>
+              <p class="person-summary">Immediate Divine succour (Al-Qur’an 8:9, 8:12); Gabriel sighted on his mare.</p>
+            </div>
+          </button>
+          <button type="button" class="step-item" onclick="selectBattlePhase(4, this)">
+            <span class="step-badge">PHASE 05</span>
+            <div>
+              <strong>The Handful of Gravel &amp; Full Counter-Attack</strong>
+              <p class="person-summary">“Confusion seize their faces!” (Al-Qur’an 8:17); ‘Umair’s dates and fearless charge.</p>
+            </div>
+          </button>
+          <button type="button" class="step-item" onclick="selectBattlePhase(5, this)">
+            <span class="step-badge">PHASE 06</span>
+            <div>
+              <strong>Iblis Flees, Angelic Testimonies &amp; Fall of Abu Jahl</strong>
+              <p class="person-summary">Two young Helpers strike down “the Pharaoh of this nation”; Quraish collapses into rout.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="viz-card" id="battle-phase-panel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Sources: Al-Qur’an 3:133, 8:9, 8:12, 8:17, 54:45; Sahih Al-Bukhari; Sahih Muslim; Abu Da’ud.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="battle" onclick="toggleSectionReviewed('battle')">Mark Section 06 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 07: KEY FIGURES — FALLEN, CAPTURED & DEVOTION
+         ============================================================ -->
+    <section id="sec-figures" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 07</span>
+          <span class="dossier-meta">Biographical &amp; Moral Ledger</span>
+        </div>
+        <span class="dossier-meta">20+ Documented Figures &amp; 9 Moral Episodes</span>
+      </div>
+      <h2 class="section-heading">Key Figures: Fallen, Captured &amp; Unmatched Devotion</h2>
+      <p class="standfirst">Badr placed faith above bloodlines: fathers faced sons, brothers guarded captives against brothers, and 24 Quraish notables lay inside an empty well while 14 Muslims attained martyrdom.</p>
+
+      <div class="filter-toolbar">
+        <div class="input-group">
+          <label for="figure-search-input" class="input-label">Search Figures, Roles, or Episodes</label>
+          <input type="text" id="figure-search-input" class="text-input" oninput="filterFigures()" placeholder="Type a name or detail (e.g., Abu Jahl, Bilal, Ukashah, ransom)">
+        </div>
+        <div class="pill-row" style="margin-bottom: 0;" role="tablist" aria-label="Filter Figures">
+          <button type="button" class="btn btn-secondary btn-tab is-active" onclick="setFigureCategory('all', this)">All (20)</button>
+          <button type="button" class="btn btn-secondary btn-tab" onclick="setFigureCategory('muslim', this)">Muslim Leaders &amp; Martyrs</button>
+          <button type="button" class="btn btn-secondary btn-tab" onclick="setFigureCategory('quraish', this)">Quraish Slain</button>
+          <button type="button" class="btn btn-secondary btn-tab" onclick="setFigureCategory('captive', this)">Captured &amp; Exchanged</button>
+          <button type="button" class="btn btn-secondary btn-tab" onclick="setFigureCategory('devotion', this)">Devotion Episodes</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="figures-grid">
+        <!-- Populated by JS -->
+      </div>
+      <p id="figures-empty-state" class="aside-box" style="display: none; margin-top: var(--space-md);">
+        No figures match your current filter. Clear the search box or switch to “All” to view all documented personalities.
+      </p>
+
+      <details class="inline-drawer">
+        <summary>View All 9 Documented Instances of Devotion &amp; Moral Clarity at Badr</summary>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Principals</th>
+                <th>What Happened &amp; Moral Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell">01</td>
+                <td><strong>Banu Hashim &amp; Abu Hudhaifah</strong></td>
+                <td>The Prophet [pbuh] ordered Banu Hashim (including Al-‘Abbas &amp; Abu Al-Bukhtari) captured rather than slain since they marched unwillingly. When Abu Hudhaifah questioned sparing Al-‘Abbas, ‘Umar grew indignant; Abu Hudhaifah later sought martyrdom at Al-Yamamah to expiate his remark.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">02</td>
+                <td><strong>Abu Al-Bukhtari bin Hisham</strong></td>
+                <td>Having defended the Prophet [pbuh] in Makkah and worked to end the boycott, he was ordered spared. Yet he refused to abandon a compatriot not covered by the order and was killed in combat by Al-Mujdhir bin Ziyad Al-Balwi.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">03</td>
+                <td><strong>‘Abdur-Rahman bin ‘Awf, Omaiyah &amp; Bilal</strong></td>
+                <td>‘Abdur-Rahman tried to protect his pre-Islamic friend Omaiyah bin Khalaf and his son among the captives. Bilal recognized his former torturer and rallied Muslims to strike both down.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">04</td>
+                <td><strong>‘Umar bin Al-Khattab</strong></td>
+                <td>Did not spare his maternal uncle Al-‘As bin Hisham bin Al-Mugheerah, demonstrating that belief superseded clan loyalty.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">05</td>
+                <td><strong>Abu Bakr &amp; Son ‘Abdur-Rahman</strong></td>
+                <td>Abu Bakr shouted at his still-polytheist son fighting on the opposing side: “Where is my wealth, you wicked boy?”—receiving the reply that it was gone with the wind.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">06</td>
+                <td><strong>Sa‘d bin Mu‘adh on Captives</strong></td>
+                <td>The Prophet [pbuh] noticed Sa‘d’s dislike of taking prisoners; Sa‘d explained this was Islam’s first decisive victory over polytheism and he preferred slaying them over sparing them.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">07</td>
+                <td><strong>‘Ukashah bin Mihsan Al-Asdi</strong></td>
+                <td>When his sword broke in combat, the Prophet [pbuh] handed him a log of wood which turned into a long, strong white sword—used by ‘Ukashah until the apostasy wars.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">08</td>
+                <td><strong>Mus‘ab bin ‘Umair &amp; Brother Abu ‘Aziz</strong></td>
+                <td>Seeing a Helper binding his captive brother Abu ‘Aziz, Mus‘ab told him to tighten the knot because his mother was wealthy enough to pay ransom, adding that the Helper was more eligible for brotherhood than his brother.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">09</td>
+                <td><strong>Abu Hudhaifah’s Grief for ‘Utbah</strong></td>
+                <td>Looking sadly at his slain father’s corpse before burial in the well, Abu Hudhaifah clarified he never doubted his father deserved his fate—only wishing he had been guided to Islam. The Prophet [pbuh] comforted him.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Well of Badr: On day 3, the Prophet [pbuh] called 24 slain Quraish leaders by name, affirming they heard better than the living.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="figures" onclick="toggleSectionReviewed('figures')">Mark Section 07 Reviewed</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 08: AFTERMATH, PRISONERS, QUR'ANIC CONTEXT & MASTERY QUIZ
+         ============================================================ -->
+    <section id="sec-aftermath" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 08</span>
+          <span class="dossier-meta">Post-Battle Governance, Reactions &amp; Mastery Exam</span>
+        </div>
+        <span class="dossier-meta">Surah Al-Anfal &amp; Shawwal ‘Eid</span>
+      </div>
+      <h2 class="section-heading">Aftermath: Spoils, Makkah’s Shock, Prisoner Policy &amp; Surah Al-Anfal</h2>
+      <p class="standfirst">Victory introduced unprecedented statecraft challenges: dividing war spoils, punishing two notorious persecutors, governing 70 prisoners of war, and codifying Islamic war ethics in Surah Al-Anfal.</p>
+
+      <!-- Dual Reactions + Spoils Split -->
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <span class="tag-brick">Makkah’s Humiliation</span>
+          <h3 class="card-heading" style="margin-top: var(--space-sm);">Silence, Grief &amp; Abu Lahab’s End</h3>
+          <p class="person-summary">
+            <strong>Al-Haisaman bin ‘Abdullah Al-Khuza‘i</strong> brought the shocking tidings; Quraish forbade public wailing so Muslims would not rejoice. When Abu Sufyan bin Al-Harith confirmed angels fought against them, <strong>Abu Lahab</strong> beat the concealed Muslim <strong>Abu Rafi‘</strong>, prompting <strong>Umm Al-Fadl</strong> to strike Abu Lahab’s head with a log. Seven days later he died of a malignant ulcer, left unburied three days, then pushed into a pit under stones thrown from afar.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-pine">Madinah’s Rejoicing</span>
+          <h3 class="card-heading" style="margin-top: var(--space-sm);">Heralds, Countered Rumours &amp; Ruqaiyah</h3>
+          <p class="person-summary">
+            Heralds <strong>‘Abdullah bin Rawahah</strong> and <strong>Zaid bin Harithah</strong> (riding the Prophet’s camel Al-Qaswâ’) dispelled rumours spread by hypocrites and Jews that the Prophet [pbuh] had been slain. Victory news arrived just after the burial of the Prophet’s daughter <strong>Ruqaiyah</strong>, tended by her husband <strong>‘Uthman bin ‘Affan</strong>. At Ar-Rawhâ’, <strong>Usaid bin Hudair</strong> welcomed the army and explained he had expected only a caravan raid. Many in Madinah embraced Islam.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-amber">Spoils &amp; Justice</span>
+          <h3 class="card-heading" style="margin-top: var(--space-sm);">Al-Khums (1/5) &amp; As-Safrâ’ Executions</h3>
+          <p class="person-summary">
+            Collectors, pursuers, and the Prophet’s guards disputed the booty until <strong>Al-Qur’an 8:1</strong> placed all spoils under Allâh and His Messenger. At a large sand hill, <strong>one-fifth (Al-Khums)</strong> was set aside and the rest divided equally. At As-Safrâ’, two war criminals who had brutally persecuted Muslims in Makkah—<strong>An-Nadr bin Al-Harith</strong> and <strong>‘Uqbah bin Abi Muait</strong>—were executed by ‘Ali bin Abi Talib.
+          </p>
+        </div>
+      </div>
+
+      <!-- Prisoner Policy Breakdown -->
+      <div class="split-grid" style="margin-bottom: var(--space-xl);">
+        <div>
+          <h3 class="card-heading">Treatment &amp; Ransom of the 70 Prisoners</h3>
+          <p class="prose">
+            The Prophet [pbuh] exhorted Muslims to treat captives so kindly that guards gave prisoners the bread and kept dates for themselves. Lacking precedent, he consulted <strong>Abu Bakr</strong> (who advised ransom for kinship, strength, and hope of conversion) and <strong>‘Umar</strong> (who advised executing the leaders of disbelief). Choosing Abu Bakr’s counsel led to the revelation of <strong>Al-Qur’an 8:67–68</strong>—rebuking taking ransom prior to subduing disbelief in the land, yet sparing punishment due to prior Divine ordainment (Al-Qur’an 47:4).
+          </p>
+          <div class="aside-box">
+            <p class="aside-title">Surah Al-Anfal &amp; The First ‘Eid al-Fitr</p>
+            <p class="prose">
+              Revealed on this occasion, <strong>Surah Al-Anfal</strong> purified believers of arrogance, codified humane war ethics (e.g., refusing ‘Umar’s proposal to pull out orator Suhail bin ‘Amr’s front teeth), and coincided with the year 2 A.H. obligations of <strong>Ramadan fasting</strong>, <strong>Zakat</strong> to ease the Emigrants’ hardship, and the first <strong>Shawwal ‘Eid</strong> celebration immediately following Badr.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Prisoner Category</th>
+                <th>Resolution / Terms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Wealthy Captives</strong></td>
+                <td>Monetary ransom scaled between <span class="num-cell">1,000–4,000</span> Dirhams according to financial means.</td>
+              </tr>
+              <tr>
+                <td><strong>Literate, Indigent Captives</strong></td>
+                <td>Educational ransom: each instructed <strong>10 Madinese children</strong> in reading and writing until proficient, earning freedom.</td>
+              </tr>
+              <tr>
+                <td><strong>Hard-Up / Impoverished</strong></td>
+                <td>Released unconditionally without ransom on compassionate grounds.</td>
+              </tr>
+              <tr>
+                <td><strong>Abul-‘As (Prophet’s Son-in-Law)</strong></td>
+                <td>Zainab sent her necklace as ransom; Muslims freed him and returned the necklace on condition he permit Zainab to migrate to Madinah.</td>
+              </tr>
+              <tr>
+                <td><strong>Abu Sufyan’s Son</strong></td>
+                <td>Exchanged to secure the release of detained Muslim lesser-pilgrim <strong>Sa‘d bin An-Nu‘man</strong> in Makkah.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMPREHENSIVE MASTERY QUIZ -->
+      <div class="quiz-card" id="mastery-quiz-box">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Mastery Check</span>
+            <span class="dossier-meta" id="quiz-progress-meta">Question 1 of 10</span>
+          </div>
+          <span class="dossier-meta" id="quiz-live-score">Score: 0 / 10</span>
+        </div>
+
+        <div id="quiz-stage">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="section-footer-action">
+        <span class="dossier-meta">Source Credit: Excerpts from Chapter 18, “The Battle of Badr,” with referenced Qur’anic and Hadith citations.</span>
+        <button type="button" class="btn btn-reviewed" data-review-btn="aftermath" onclick="toggleSectionReviewed('aftermath')">Mark Section 08 Reviewed</button>
+      </div>
+    </section>
+  <footer style="border-top:var(--hairline);padding-top:1.25rem;margin-top:2rem;">
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2018%3A%20The%20Battle%20of%20Badr">Report a Seerah or citation typo</a></div>
+</footer>
+</main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       DATA DEFINITIONS (Strictly Backtick Literals, Zero Inline Hex)
+       ================================================================ */
+    const CAUSE_STEPS = [
+      {
+        badge: `Step 01 — Economic Target`,
+        title: `Abu Sufyan’s 50,000-Dinar Caravan`,
+        body: `Scouts Talhah bin ‘Ubaidullâh and Sa‘id bin Zaid confirmed Abu Sufyan was passing near Madinah with 50,000 gold Dinars guarded by only 40 men. Intercepting it would compensate the Emigrants for property seized in Makkah and shake Quraish’s economic structure. Expecting a minor raid, the Prophet [pbuh] gave Muslims full liberty to join or stay behind.`
+      },
+      {
+        badge: `Step 02 — Frenzy at the Ka‘bah`,
+        title: `Damdam bin ‘Amr Al-Ghifari’s Alarm`,
+        body: `Sensing danger, Abu Sufyan hired Damdam bin ‘Amr Al-Ghifari to race to Makkah. Standing before Al-Ka‘bah, Damdam cut off his camel’s nose and ears, turned the saddle upside down, tore his shirt front and back, and cried: “O Quraish! Your merchandise! It is with Abu Sufyan!” Stunned and recalling the Al-Hadrami caravan wound, Quraish mobilized 1,300 men—all clans except Banu ‘Adi, while Abu Lahab sent a debtor as proxy.`
+      },
+      {
+        badge: `Step 03 — Rear-Guard Illusion`,
+        title: `Iblis in the Guise of Suraqa bin Malik`,
+        body: `Fearful that Banu Bakr would attack Makkah’s unprotected rear due to old animosity, Quraish hesitated—until Iblis (Satan) appeared in the guise of Suraqa bin Malik bin Ju‘sham Al-Mudlaji, chief of Bani Kinana, declaring: “I guarantee that no harm will happen from behind.” They marched swiftly northward, slaughtering 9 and 10 camels alternately each day.`
+      },
+      {
+        badge: `Step 04 — Red Sea Escape & Abu Jahl’s Pride`,
+        title: `1,000 Men March to Badr Anyway`,
+        body: `Abu Sufyan diverted his caravan toward the Red Sea coast, slipped past the ambush, and sent word for Quraish to turn back. Most wanted to go home, and Banu Zahrah (led by Al-Akhnas bin Shuraiq) withdrew. Banu Hashim nearly left too, but Abu Jahl’s threats and boastful determination to feast at Badr for three nights kept 1,000 soldiers advancing to Al-‘Udwat Al-Quswa.`
+      }
+    ];
+
+    const RECON_STAGES = [
+      {
+        tag: `Muslim Recon 01`,
+        title: `Talhah & Sa‘id at Al-Hawra’`,
+        focusX: 255,
+        focusY: 100,
+        summary: `Before departing Madinah, the Prophet [pbuh] despatched Talhah bin ‘Ubaidullâh and Sa‘id bin Zaid northward to Al-Hawra’. After waiting several days, they spotted Abu Sufyan’s caravan passing and raced back to Madinah with confirmed timing, guard strength (40 men), and cargo value (50,000 gold Dinars).`,
+        tacticalImpact: `Triggered the rapid departure of 300–317 lightly equipped Muslims along the main Makkah road.`
+      },
+      {
+        tag: `As-Safrâ’ & Coastal Diversion`,
+        title: `Scouts at As-Safrâ’ vs. Abu Sufyan’s Scouts`,
+        focusX: 355,
+        focusY: 192,
+        summary: `Turning left toward Badr, the Prophet [pbuh] reached As-Safrâ’ and sent two men ahead to scout for Quraish camels. Simultaneously, Abu Sufyan’s own scouts detected the Madinese ambush, prompting him both to send Damdam to Makkah and to veer off the main caravan road toward the Red Sea.`,
+        tacticalImpact: `The caravan escaped out of reach, transforming the expedition from an intercept into a looming army clash.`
+      },
+      {
+        tag: `Muslim Recon 02 & 03`,
+        title: `The Old Bedouin & The Two Water Carriers`,
+        focusX: 245,
+        focusY: 220,
+        summary: `Near Badr, the Prophet [pbuh] and Abu Bakr questioned an old bedouin to pinpoint Quraish’s camp. That evening, ‘Ali, Az-Zubair, and Sa‘d bin Abi Waqqas captured two Quraish water boys. Some Muslims beat them hoping to hear about the caravan, causing the boys to lie; the Prophet [pbuh] rebuked that beating and calmly questioned the boys himself—deducing enemy strength from their daily slaughter of 9–10 camels (~900–1,000 men) and learning the names of Quraish notables.`,
+        tacticalImpact: `“Hearken, Quraish has sent you their most precious lives.”`
+      },
+      {
+        tag: `Quraish Recon`,
+        title: `‘Umair bin Wahab Al-Jumahi’s Warning`,
+        focusX: 340,
+        focusY: 382,
+        summary: `Before battle, Quraish sent ‘Umair bin Wahab Al-Jumahi to assess the Muslim camp. He reported roughly 300 resolute men with no reinforcements and no hidden ambushes—and warned they would not surrender or withdraw without slaying huge numbers of Quraish. His warning plus family ties nearly convinced ‘Utbah bin Rabi‘a and others to avoid battle, until Abu Jahl agitated for vengeance over Nakhlah.`,
+        tacticalImpact: `Exposed Quraish’s internal reluctance, overruled only by Abu Jahl’s campaign of hatred.`
+      }
+    ];
+
+    const SHURA_SPEAKERS = [
+      {
+        role: `Emigrant Leaders`,
+        speaker: `Abu Bakr & ‘Umar bin Al-Khattab`,
+        quote: `Unreserved obedience to the Prophet’s [pbuh] command`,
+        detail: `When the Prophet [pbuh] laid bare the gravity of facing 1,000 Makkans instead of a 40-man caravan guard, Abu Bakr was first to speak, assuring total obedience. ‘Umar stood immediately afterward and echoed Abu Bakr’s steadfast resolve.`
+      },
+      {
+        role: `Emigrant Commander (Left Flank)`,
+        speaker: `Al-Miqdad bin ‘Amr`,
+        quote: `“Go you and your Lord and fight and we will fight along with you.”`,
+        detail: `Refusing the precedent of the Children of Israel to Moses, Al-Miqdad vowed that even if led as far as Bark Al-Ghimad, the Emigrants would fight resolutely until victory. The Prophet [pbuh] thanked and blessed him.`
+      },
+      {
+        role: `Constitutional Turning Point`,
+        speaker: `Why the Prophet [pbuh] Repeated: “Advise me my men!”`,
+        quote: `The Al-‘Aqabah Pledge bound the Helpers only inside Madinah`,
+        detail: `The three speakers so far were all Emigrants—a minority of the 300–317 men. The Helpers (231 men: 61 Aws, 170 Khazraj) formed the backbone of the army, yet their treaty obligations at Al-‘Aqabah did not require offensive operations beyond Madinah’s territory. Their voluntary consent was indispensable.`
+      },
+      {
+        role: `Helper Standard-Bearer`,
+        speaker: `Sa‘d bin Mu‘adh (Ansar Leader)`,
+        quote: `“If you were to ask us to plunge into the sea, we will do that most readily.”`,
+        detail: `Sensing the Prophet’s [pbuh] intent, Sa‘d pledged complete faith, obedience, and combat readiness on behalf of all the Helpers, declaring them experienced in war and trustworthy in combat—delighting the Prophet [pbuh] and uniting the entire camp.`
+      }
+    ];
+
+    const FORCE_TABS = {
+      'muslim-cmd': `
+        <table class="dossier-table">
+          <thead>
+            <tr><th>Assignment</th><th>Appointed Leader</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Commander-in-Chief</td><td><strong>Prophet Muhammad [pbuh]</strong></td></tr>
+            <tr><td>Madinah Governance</td><td>Ibn Umm Maktum, later <strong>Abu Lubabah bin ‘Abdul Mundhir</strong></td></tr>
+            <tr><td>General Standard (White)</td><td><strong>Mus‘ab bin ‘Umair Al-Qurashi Al-‘Abdari</strong></td></tr>
+            <tr><td>Emigrants’ Battalion Standard</td><td><strong>‘Ali bin Abi Talib</strong></td></tr>
+            <tr><td>Helpers’ Battalion Standard</td><td><strong>Sa‘d bin Mu‘adh</strong></td></tr>
+            <tr><td>Right Flank / Left Flank</td><td><strong>Az-Zubair bin Al-‘Awwam</strong> / <strong>Al-Miqdad bin ‘Amr</strong></td></tr>
+            <tr><td>Rear Guard</td><td><strong>Qais bin Abi Sa‘sa‘ah</strong></td></tr>
+          </tbody>
+        </table>`,
+      'muslim-comp': `
+        <div class="figure-card" style="border:none; padding: 0;">
+          <p class="prose">The Muslim army totalled <strong>300–317 men</strong>, divided into two battalions across three groups:</p>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-lg);">
+            <li><strong>Emigrants (Muhajirun):</strong> 82–86 men (flag borne by ‘Ali bin Abi Talib).</li>
+            <li><strong>Aws (Helpers):</strong> 61 men.</li>
+            <li><strong>Khazraj (Helpers):</strong> 170 men (Helpers’ flag borne by Sa‘d bin Mu‘adh).</li>
+          </ul>
+          <p class="prose" style="margin-top: var(--space-md);">They possessed only <strong>2 horses</strong> and <strong>70 camels</strong> shared alternately in twos and threes.</p>
+        </div>`,
+      'quraish-clans': `
+        <div class="figure-card" style="border:none; padding: 0;">
+          <p class="prose">Quraish initially mustered <strong>1,300 warriors</strong> (100 horsemen, 600 mailed soldiers, large camel train slaughtering 9–10 daily).</p>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-lg);">
+            <li><strong>Banu ‘Adi:</strong> The sole Makkan clan that refused to participate from the outset.</li>
+            <li><strong>Abu Lahab:</strong> Stayed in Makkah and sent a debtor in his place.</li>
+            <li><strong>Banu Zahrah (~300 men):</strong> Broke away on the march homeward under Al-Akhnas bin Shuraiq after Abu Sufyan reported the caravan safe.</li>
+            <li><strong>Banu Hashim:</strong> Inclined to withdraw, but coerced into staying by Abu Jahl’s threats—leaving <strong>1,000</strong> combatants at Badr.</li>
+          </ul>
+        </div>`
+    };
+
+    const TERRAIN_MODES = {
+      initial: {
+        tag: `Initial Position`,
+        title: `Nearest Spring of Badr`,
+        body: `Upon arriving at the nearer bank of the valley (Al-‘Udwat Al-Dunya), the Prophet [pbuh] halted at the nearest spring of Badr. At that moment, all water wells along the valley bed remained accessible, and Quraish lay encamped beyond a sand dune on the opposite slope (Al-‘Udwat Al-Quswa).`,
+        quote: `Al-Hubab bin Mundhir asked: “Has Allâh inspired you to choose this very spot or is it stratagem of war and the product of consultation?”`
+      },
+      hubab: {
+        tag: `Midnight Tactical Shift`,
+        title: `Al-Hubab bin Mundhir’s Water-Denial Plan`,
+        body: `When the Prophet [pbuh] replied it was “stratagem of war and consultation,” Al-Hubab advised advancing at midnight to the <strong>nearest water well to the enemy</strong>, constructing a basin/reservoir full of water for the Muslims, and <strong>destroying all remaining wells</strong> behind them so Quraish would be deprived of water during desert combat. The Prophet [pbuh] approved and executed the plan immediately.`,
+        quote: `Water denial turned geography into a decisive force multiplier before a single sword was drawn.`
+      },
+      trellis: {
+        tag: `Protection & Weather`,
+        title: `Sa‘d’s Trellis HQ & The Blessing of Rain`,
+        body: `On Friday night (Ramadan 17, 2 A.H.), rain fell on both camps: turning Quraish’s slope into slippery mud that obstructed advance, while compacting the loose sand beneath the Muslims, cleansing them, removing Satan’s whispers (Rijz), and granting restorative slumber (Al-Qur’an 8:11). Sa‘d bin Mu‘adh also proposed a shaded trellis headquarters guarded by Helpers so the Prophet [pbuh] remained protected and able to regroup in Madinah if defeated.`,
+        quote: `The Prophet [pbuh] spent that entire night in prayer and supplication while his men rested peacefully.`
+      }
+    };
+
+    const BATTLE_PHASES = [
+      {
+        label: `Phase 01 — Dawn Alignment`,
+        title: `Prayers, Arrow-Guided Ranks & Weapon Discipline`,
+        body: `At dawn, the Prophet [pbuh] led the men in prayer, urged them to fight in the way of Allâh, and personally straightened the ranks with an arrow in his hand. He issued strict fire discipline: nobody was to open combat without his final order, arrows were to be used sparingly, and swords were to be drawn only when the enemy closed to hand-to-hand range.`,
+        citation: `Sahih Al-Bukhari 2/568; Abu Da’ud 2/13`
+      },
+      {
+        label: `Phase 02 — First Blood & Defensive Stand`,
+        title: `Well Provocations, Duels & Absorbing the Charge`,
+        body: `Quraish provocatively sent men to draw from the Muslim water basin—all were shot dead save Hakeem bin Hizam (later a devoted Muslim). After Al-Aswad and the three Quraish champions (‘Utbah, Shaibah, Al-Waleed) fell in single combat, the enraged Makkan army launched an all-out assault. Holding their ground, the Muslims fought an effective defensive battle that inflicted heavy casualties on the attackers.`,
+        citation: `Al-Qur’an 8:19 & 22:19`
+      },
+      {
+        label: `Phase 03 — The Prophet’s Supplication`,
+        title: `“O Allâh! Should This Group Be Defeated Today…”`,
+        body: `As combat intensified, the Prophet [pbuh] faced Al-Qiblah with outstretched hands, praying so earnestly that his cloak slipped from his shoulders: “O Allâh! Should this group of Muslims be defeated today, You will no longer be worshipped.” Abu Bakr gently replaced the cloak, saying: “O Prophet of Allâh, you have cried out enough to your Lord. He will surely fulfill what He has promised you.”`,
+        citation: `Recorded in Hadith & Chapter 18`
+      },
+      {
+        label: `Phase 04 — Angelic Intervention`,
+        title: `1,000 Angels in Succession & Gabriel Sighted`,
+        body: `Allâh answered immediately, revealing help through 1,000 angels following one another in succession (Al-Qur’an 8:9) and casting terror into disbelievers’ hearts (8:12). Dozing briefly inside the trellis, the Prophet [pbuh] raised his head joyfully: “O Abu Bakr, glad tidings are there for you: Allâh’s victory has approached, by Allâh, I can see Gabriel on his mare in the thick of a sandstorm.”`,
+        citation: `Al-Qur’an 8:9, 8:12 & 54:45`
+      },
+      {
+        label: `Phase 05 — The Gravel Throw & Counter-Attack`,
+        title: `“Confusion Seize Their Faces!” & ‘Umair’s Dates`,
+        body: `Emerging from the trellis reciting “Their multitude will be put to flight” (54:45), the Prophet [pbuh] cast a handful of gravel toward Quraish at Gabriel’s prompting—unleashing a furnace-like sandstorm straight into enemy eyes (8:17). He ordered the full counter-attack, reciting Al-Qur’an 3:133. Sixteen-year-old ‘Umair flung away the dates he was eating—“These are holding me back from Paradise”—and charged to martyrdom.`,
+        citation: `Al-Qur’an 8:17 & 3:133`
+      },
+      {
+        label: `Phase 06 — Rout & Fall of Abu Jahl`,
+        title: `Iblis Flees, Angelic Witnesses & Two Young Helpers`,
+        body: `Seeing angels fighting beside the Muslims—witnessed by a Helper hearing “Go ahead Haizum” over a falling foe and by Al-‘Abbas captured by a handsome rider on a piebald horse—Iblis (as Suraqa) fled into the sea. Two young Helpers, Mu‘adh bin ‘Amr bin Al-Jumuh and Mu‘awwadh bin Al-‘Afrâ’, simultaneously struck down Abu Jahl after asking ‘Abdur-Rahman bin ‘Awf to point him out. ‘Abdullah bin Mas‘ud later severed his head, and the Prophet [pbuh] called him “the Pharaoh of this nation.”`,
+        citation: `Sahih Muslim 2/93; Sahih Al-Bukhari 1/444, 2/568`
+      }
+    ];
+
+    const FIGURES_DATA = [
+      { name: `Prophet Muhammad [pbuh]`, cat: `muslim`, badge: `Commander-in-Chief`, desc: `Aligned ranks with an arrow, shared a single camel with ‘Ali and Murthid, spent the night in prayer, cast the handful of gravel, and established humane prisoner care.` },
+      { name: `Abu Bakr As-Siddiq`, cat: `muslim`, badge: `Senior Companion`, desc: `First to speak at the Shura, accompanied the Prophet [pbuh] on Badr reconnaissance, replaced his fallen cloak during prayer, and advised ransoming captives.` },
+      { name: `‘Umar bin Al-Khattab`, cat: `muslim`, badge: `Senior Companion`, desc: `Backed Abu Bakr at the Shura, slew his maternal uncle Al-‘As bin Hisham, rebuked Abu Hudhaifah’s remark on Al-‘Abbas, and advised executing enemy leaders.` },
+      { name: `Sa‘d bin Mu‘adh`, cat: `muslim`, badge: `Helpers’ Standard & Guard`, desc: `Delivered the Ansar’s pledge at the Shura, proposed and guarded the Trellis HQ, and voiced preference for slaying captives in Islam’s first victory.` },
+      { name: `Al-Hubab bin Mundhir`, cat: `muslim`, badge: `Water Strategist`, desc: `Asked whether the initial camp was revelation or strategy, then proposed seizing the nearest well, building a basin, and destroying other wells.` },
+      { name: `Hamzah bin ‘Abdul Muttalib`, cat: `muslim`, badge: `Champion Duelist`, desc: `Killed Al-Aswad in the water basin, slew Shaibah in the first duel, and swept in to behead ‘Utbah bin Rabi‘a.` },
+      { name: `‘Ali bin Abi Talib`, cat: `muslim`, badge: `Emigrants’ Standard`, desc: `Scouted the water boys, killed Al-Waleed in the triple duel, and later executed war criminals An-Nadr and ‘Uqbah at As-Safrâ’.` },
+      { name: `‘Ubaidah bin Al-Harith`, cat: `muslim`, badge: `Wounded Martyr`, desc: `Dueled ‘Utbah bin Rabi‘a; his leg was severed in combat and he passed away 4–5 days later of a bile duct illness.` },
+      { name: `‘Umair (16-Year-Old Youth)`, cat: `muslim`, badge: `Martyr at Badr`, desc: `Threw away the dates he was eating, declaring they were holding him back from Paradise, and fell fighting bravely.` },
+      { name: `Mu‘adh & Mu‘awwadh`, cat: `muslim`, badge: `Slayers of Abu Jahl`, desc: `Two young Helpers who asked ‘Abdur-Rahman bin ‘Awf to point out Abu Jahl and struck him down simultaneously; Mu‘awwadh was later martyred in the battle.` },
+      { name: `‘Abdullah bin Mas‘ud`, cat: `muslim`, badge: `Witness`, desc: `Found the dying Abu Jahl, stepped on his neck, answered his final bitter words, and brought his head to the Prophet [pbuh].` },
+      { name: `‘Ukashah bin Mihsan`, cat: `devotion`, badge: `Miraculous Sword`, desc: `When his sword broke in battle, the Prophet [pbuh] gave him a wooden log which became a strong white sword he used until the apostasy wars.` },
+      { name: `Mus‘ab bin ‘Umair`, cat: `devotion`, badge: `General Standard-Bearer`, desc: `Carried the white general standard; told a Helper to tighten ropes on his captured brother Abu ‘Aziz since the Helper was his true brother.` },
+      { name: `Bilal & ‘Abdur-Rahman bin ‘Awf`, cat: `devotion`, badge: `End of an Oppressor`, desc: `‘Abdur-Rahman attempted to spare his old friend Omaiyah bin Khalaf among captives, but Bilal recognized his former torturer and Omaiyah and his son were slain.` },
+      { name: `Abu Jahl (‘Amr bin Hisham)`, cat: `quraish`, badge: `Chief Architect & Slain`, desc: `Forced Quraish to march to Badr despite the caravan escaping, orchestrated anti-Muslim agitation, and died calling himself undefeated—termed “the Pharaoh of this nation.”` },
+      { name: `‘Utbah, Shaibah & Al-Waleed`, cat: `quraish`, badge: `Slain Vanguard`, desc: `Quraish’s three opening duelists—all slain by Hamzah and ‘Ali within moments of battle opening.` },
+      { name: `Abu Lahab`, cat: `quraish`, badge: `Died 7 Days After`, desc: `Stayed in Makkah sending a proxy; beat Abu Rafi‘ upon hearing of angels at Badr, was struck on the head by Umm Al-Fadl, and died of an ulcer 7 days later.` },
+      { name: `An-Nadr & ‘Uqbah bin Abi Muait`, cat: `quraish`, badge: `Executed War Criminals`, desc: `Captured at Badr and executed at As-Safrâ’ for fierce persecution in Makkah, including throwing sheep entrails on the Prophet [pbuh] in prayer.` },
+      { name: `Al-‘Abbas & Abul-‘As`, cat: `captive`, badge: `Spared / Ransomed`, desc: `Al-‘Abbas testified an angel captured him; Abul-‘As was ransomed by his wife Zainab’s necklace (returned to her) on condition she migrate to Madinah.` },
+      { name: `Suhail bin ‘Amr`, cat: `captive`, badge: `Ransomed Orator`, desc: `Eloquent Quraish speaker captured at Badr; the Prophet [pbuh] rejected ‘Umar’s suggestion to pull his front teeth out of mercy and fear of retaliation.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `What was the approximate value and guard size of Abu Sufyan’s returning Syrian caravan that initially prompted the Muslim expedition?`,
+        opts: [
+          `10,000 silver Dirhams guarded by 150 horsemen`,
+          `50,000 gold Dinars guarded by 40 men`,
+          `100,000 gold Dinars guarded by 300 mailed soldiers`,
+          `25,000 Dinars guarded by Banu Zahrah`
+        ],
+        answer: 1,
+        explain: `Scouts Talhah bin ‘Ubaidullâh and Sa‘id bin Zaid reported 50,000 gold Dinars guarded by 40 men passing close to Madinah.`
+      },
+      {
+        q: `How did the Prophet [pbuh] determine the approximate size of the approaching Makkan army during evening reconnaissance?`,
+        opts: [
+          `By intercepting Abu Sufyan’s written dispatch to Makkah`,
+          `From ‘Umair bin Wahab’s written census`,
+          `By questioning two captured Quraish water boys about how many camels were slaughtered daily (9 or 10)`,
+          `By counting campfires from the top of the sand dune`
+        ],
+        answer: 2,
+        explain: `After halting the beating of the two water boys, the Prophet [pbuh] asked how many camels Quraish slaughtered daily (alternately 9 and 10), deducing ~900–1,000 soldiers.`
+      },
+      {
+        q: `Why did the Prophet [pbuh] specifically ask “Advise me my men!” after Abu Bakr, ‘Umar, and Al-Miqdad had already spoken at the Shura?`,
+        opts: [
+          `He wanted the Helpers’ (Ansar) consent, because the Pledge of Al-‘Aqabah did not bind them to fight outside Madinah`,
+          `He doubted whether the Emigrants had enough horses`,
+          `He wanted Al-Hubab bin Mundhir to propose the water-well plan during the Shura`,
+          `He wanted to nominate Sa‘d bin Abi Waqqas as standard-bearer`
+        ],
+        answer: 0,
+        explain: `The Helpers formed the majority (231 of ~313), and Al-‘Aqabah only committed them to defend Madinah inside its borders—prompting Sa‘d bin Mu‘adh’s pledge.`
+      },
+      {
+        q: `Which clan broke away and returned to Makkah on Al-Akhnas bin Shuraiq’s advice, reducing Quraish’s force from 1,300 to 1,000?`,
+        opts: [
+          `Banu ‘Adi`,
+          `Banu Hashim`,
+          `Banu Zahrah`,
+          `Banu Kinana`
+        ],
+        answer: 2,
+        explain: `Banu ‘Adi never marched; Banu Zahrah (~300 men) broke away mid-march on Al-Akhnas bin Shuraiq’s advice after hearing the caravan was safe.`
+      },
+      {
+        q: `What was the exact cavalry and camel strength of the Muslim army at Badr?`,
+        opts: [
+          `50 horses and 300 camels`,
+          `2 horses and 70 camels (ridden alternately by 2 or 3 men each)`,
+          `10 horses and 100 camels`,
+          `No horses and 40 camels`
+        ],
+        answer: 1,
+        explain: `Only Az-Zubair bin Al-‘Awwam and Al-Miqdad bin Al-Aswad rode horses, while 70 camels were shared alternately—the Prophet [pbuh] shared one with ‘Ali and Murthid.`
+      },
+      {
+        q: `What tactical change did Al-Hubab bin Mundhir propose after confirming the first camp was strategy rather than revelation?`,
+        opts: [
+          `Retreating behind As-Safrâ’ to ambush Quraish in a narrow pass`,
+          `Building a stone fortress on Al-‘Udwat Al-Quswa`,
+          `Encamping on the nearest water well to the enemy, building a basin, and destroying all other wells`,
+          `Launching an immediate night cavalry raid`
+        ],
+        answer: 2,
+        explain: `Approved and executed at midnight, seizing the nearest well and destroying the rest secured Muslim water and deprived Quraish.`
+      },
+      {
+        q: `Which pair correctly matches the three Muslim champions in the opening triple duel with their Quraish opponents?`,
+        opts: [
+          `Hamzah vs. Shaibah; ‘Ali vs. Al-Waleed; ‘Ubaidah bin Al-Harith vs. ‘Utbah`,
+          `Sa‘d bin Mu‘adh vs. Abu Jahl; ‘Umar vs. Shaibah; ‘Ali vs. Omaiyah`,
+          `Az-Zubair vs. ‘Utbah; Bilal vs. Al-Waleed; Mus‘ab vs. Abu ‘Aziz`,
+          `‘Awf, Mu‘wwadh & ‘Abdullah bin Rawaha defeated all three`
+        ],
+        answer: 0,
+        explain: `Quraish refused the three young Helpers and demanded their cousins; Hamzah killed Shaibah, ‘Ali killed Al-Waleed, and Hamzah finished ‘Utbah after ‘Ubaidah was severely wounded.`
+      },
+      {
+        q: `How did Iblis (who had appeared in the guise of Suraqa bin Malik) react during the Battle of Badr?`,
+        opts: [
+          `He led Quraish’s 100 horsemen against the Muslim left flank`,
+          `Upon seeing angels fighting for the Muslims, he retreated rapidly and plunged into the sea`,
+          `He was captured by Al-Miqdad and ransomed for 4,000 Dirhams`,
+          `He convinced Banu Bakr to attack Madinah`
+        ],
+        answer: 1,
+        explain: `Despite Quraish’s pleas to remain, Iblis saw the angels assisting the Muslims and fled straight into the sea.`
+      },
+      {
+        q: `What were the final casualty and prisoner counts of the Battle of Badr?`,
+        opts: [
+          `40 Muslims martyred; 100 polytheists killed and 40 captured`,
+          `14 Muslims martyred (6 Emigrants, 8 Helpers); 70 polytheists killed and 70 captured`,
+          `24 Muslims martyred; 70 polytheists killed and 14 captured`,
+          `14 Muslims martyred; 300 polytheists killed and 70 captured`
+        ],
+        answer: 1,
+        explain: `Fourteen Muslims attained martyrdom (6 Muhajirun, 8 Ansar), while Quraish suffered 70 slain and 70 taken captive.`
+      },
+      {
+        q: `How could literate Makkan captives who lacked money for the 1,000–4,000 Dirham ransom earn their freedom in Madinah?`,
+        opts: [
+          `By repairing the wells of Badr`,
+          `By teaching ten Madinese children how to read and write`,
+          `By serving three years in the Madinah guard`,
+          `By surrendering their weapons at As-Safrâ’`
+        ],
+        answer: 1,
+        explain: `Each literate prisoner unable to pay monetary ransom was entrusted with ten children to teach reading and writing; once proficient, the captive was freed.`
+      }
+    ];
+
+    /* ================================================================
+       PERSISTENT APP STATE
+       ================================================================ */
+    const ALL_SECTIONS = [`causes`, `recon`, `shura`, `forces`, `terrain`, `battle`, `figures`, `aftermath`];
+    let appState = {
+      reviewedSections: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false
+    };
+    let currentFigureCat = `all`;
+
+    function notifyStatus(msg) {
+      const el = document.getElementById(`persistence-status`);
+      if (el) el.textContent = msg;
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          notifyStatus(`Study progress saved.`);
+        }
+      } catch (err) {
+        notifyStatus(`Unable to sync state in this preview.`);
+      }
+    }
+
+    function updateProgressUI() {
+      const reviewedCount = appState.reviewedSections.length;
+      const pct = Math.round((reviewedCount / ALL_SECTIONS.length) * 100);
+
+      const labelEl = document.getElementById(`mastery-summary-label`);
+      if (labelEl) {
+        labelEl.textContent = `Study Mastery: ${reviewedCount} of ${ALL_SECTIONS.length} Sections Reviewed (${pct}%)`;
+      }
+
+      const barEl = document.getElementById(`mastery-progress-bar`);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const fillEl = document.getElementById(`mastery-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      ALL_SECTIONS.forEach(function(sec) {
+        const isDone = appState.reviewedSections.includes(sec);
+        const link = document.querySelector(`[data-sec-link="${sec}"]`);
+        if (link) {
+          if (isDone) link.classList.add(`is-reviewed`);
+          else link.classList.remove(`is-reviewed`);
+        }
+        const btn = document.querySelector(`[data-review-btn="${sec}"]`);
+        if (btn) {
+          if (isDone) {
+            btn.classList.add(`is-done`);
+            btn.textContent = `Section Reviewed`;
+          } else {
+            btn.classList.remove(`is-done`);
+            const idxNum = String(ALL_SECTIONS.indexOf(sec) + 1).padStart(2, `0`);
+            btn.textContent = `Mark Section ${idxNum} Reviewed`;
+          }
+        }
+      });
+
+      const quizBadge = document.getElementById(`quiz-summary-badge`);
+      if (quizBadge) {
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        const score = computeQuizScore();
+        if (answeredCount === 0) {
+          quizBadge.textContent = `Quiz: Not Attempted`;
+        } else if (appState.quizCompleted) {
+          quizBadge.textContent = `Quiz Complete: ${score} / ${QUIZ_QUESTIONS.length}`;
+        } else {
+          quizBadge.textContent = `Quiz In Progress: ${answeredCount} / ${QUIZ_QUESTIONS.length} Answered`;
+        }
+      }
+    }
+
+    function toggleSectionReviewed(sec) {
+      const idx = appState.reviewedSections.indexOf(sec);
+      if (idx === -1) {
+        appState.reviewedSections.push(sec);
+      } else {
+        appState.reviewedSections.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        notifyStatus(`Click “Confirm Reset?” again to clear reviewed modules and quiz answers.`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = {
+        reviewedSections: [],
+        quizIndex: 0,
+        quizAnswers: {},
+        quizCompleted: false
+      };
+      updateProgressUI();
+      renderQuiz();
+      saveAppState();
+      notifyStatus(`All study progress and quiz responses cleared.`);
+    }
+
+    function exportStudyNotes() {
+      const score = computeQuizScore();
+      const reviewed = appState.reviewedSections.length;
+      const lines = [
+        `CHAPTER 18: THE BATTLE OF BADR — STUDY SUMMARY`,
+        `Date: Friday, Ramadan 17, 2 A.H.`,
+        `Sections Reviewed: ${reviewed} / ${ALL_SECTIONS.length}`,
+        `Mastery Quiz Score: ${score} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `KEY NUMBERS`,
+        `- Target Caravan: 50,000 gold Dinars, 40 guards (Abu Sufyan)`,
+        `- Muslim Army: 300-317 men (82-86 Emigrants, 61 Aws, 170 Khazraj), 2 horses, 70 camels`,
+        `- Makkan Army: 1,300 mobilized -> 1,000 at Badr (100 horsemen, 600 mailed soldiers)`,
+        `- Casualties: 14 Muslims martyred (6 Emigrants, 8 Helpers); 70 polytheists killed, 70 captured`,
+        ``,
+        `KEY TACTICAL & MORAL TAKEAWAYS`,
+        `- Strategic Shura: Emigrants & Helpers (Sa'd bin Mu'adh) united beyond Al-'Aqabah limits`,
+        `- Water Denial: Al-Hubab bin Mundhir secured nearest well & reservoir, destroying others`,
+        `- Duels: Hamzah slew Al-Aswad & Shaibah; 'Ali slew Al-Waleed; Hamzah slew 'Utbah after 'Ubaidah was wounded`,
+        `- Divine Aid: Rain, slumber, 1,000 angels, and gravel sandstorm (Al-Qur'an 8:9, 8:11, 8:12, 8:17)`,
+        `- Aftermath: Al-Khums (1/5) spoils rule (8:1), humane prisoner food, 1,000-4,000 Dirham ransom or teaching 10 children literacy`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `battle-of-badr-study-summary.txt`
+        });
+        notifyStatus(`Study summary exported.`);
+      } else {
+        notifyStatus(`Export triggered (host download shim active in NotebookLM).`);
+      }
+    }
+
+    /* ================================================================
+       SECTION 01: CAUSE STEPPER
+       ================================================================ */
+    function selectCauseStep(idx, btn) {
+      const panel = document.getElementById(`cause-detail-panel`);
+      const step = CAUSE_STEPS[idx];
+      if (!panel || !step) return;
+
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      panel.innerHTML = `
+        <span class="tag-amber">${step.badge}</span>
+        <h4 class="card-heading" style="margin-top: var(--space-sm);">${step.title}</h4>
+        <p class="prose">${step.body}</p>
+      `;
+    }
+
+    /* ================================================================
+       SECTION 02: RECONNAISSANCE MAP & STAGE STEPPER
+       ================================================================ */
+    function selectReconStage(idx, btn) {
+      const box = document.getElementById(`recon-detail-box`);
+      const stage = RECON_STAGES[idx];
+      if (!box || !stage) return;
+
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      const ring = document.getElementById(`svg-focus-ring`);
+      if (ring) {
+        ring.setAttribute(`cx`, String(stage.focusX));
+        ring.setAttribute(`cy`, String(stage.focusY));
+      }
+
+      const routeDiversion = document.getElementById(`svg-route-diversion`);
+      const routeMuslim = document.getElementById(`svg-route-muslim`);
+      const routeQuraish = document.getElementById(`svg-route-quraish`);
+      if (routeDiversion) routeDiversion.setAttribute(`opacity`, idx === 1 ? `1` : `0.25`);
+      if (routeMuslim) routeMuslim.setAttribute(`opacity`, idx <= 2 ? `1` : `0.35`);
+      if (routeQuraish) routeQuraish.setAttribute(`opacity`, idx >= 1 ? `0.95` : `0.25`);
+
+      box.innerHTML = `
+        <div class="figure-card" style="height: 100%;">
+          <span class="tag-slate">${stage.tag}</span>
+          <h4 class="card-heading" style="margin-top: var(--space-sm);">${stage.title}</h4>
+          <p class="prose">${stage.summary}</p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <p class="aside-title">Intelligence Impact</p>
+            <p class="prose">${stage.tacticalImpact}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================================================================
+       SECTION 03: SHURA COUNCIL EXPLORER
+       ================================================================ */
+    function selectShuraSpeaker(idx, btn) {
+      const panel = document.getElementById(`shura-speaker-panel`);
+      const item = SHURA_SPEAKERS[idx];
+      if (!panel || !item) return;
+
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      panel.innerHTML = `
+        <span class="tag-slate">${item.role}</span>
+        <h4 class="card-heading" style="margin-top: var(--space-sm);">${item.speaker}</h4>
+        <div class="quote-block" style="margin: var(--space-sm) 0;">
+          <blockquote>${item.quote}</blockquote>
+        </div>
+        <p class="prose">${item.detail}</p>
+      `;
+    }
+
+    /* ================================================================
+       SECTION 04: FORCES & COMMAND TABS
+       ================================================================ */
+    function selectForceTab(tabKey, btn) {
+      const panel = document.getElementById(`force-tab-panel`);
+      if (!panel || !FORCE_TABS[tabKey]) return;
+
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      panel.innerHTML = FORCE_TABS[tabKey];
+    }
+
+    /* ================================================================
+       SECTION 05: TERRAIN & WATER-WELL SIMULATOR
+       ================================================================ */
+    function setTerrainMode(mode, btn) {
+      const box = document.getElementById(`terrain-detail-box`);
+      const data = TERRAIN_MODES[mode];
+      if (!box || !data) return;
+
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      const destroyedEl = document.getElementById(`svg-wells-destroyed`);
+      const basinEl = document.getElementById(`svg-basin`);
+      const campEl = document.getElementById(`svg-muslim-camp`);
+      const trellisEl = document.getElementById(`svg-trellis-hq`);
+      const rainEl = document.getElementById(`svg-rain-overlay`);
+
+      if (destroyedEl) destroyedEl.setAttribute(`opacity`, mode === `hubab` || mode === `trellis` ? `1` : `0`);
+      if (basinEl) basinEl.setAttribute(`opacity`, mode === `hubab` || mode === `trellis` ? `0.9` : `0`);
+      if (campEl) campEl.setAttribute(`transform`, mode === `initial` ? `translate(0,0)` : `translate(32,168)`);
+      if (trellisEl) trellisEl.setAttribute(`opacity`, mode === `trellis` ? `1` : `0.35`);
+      if (rainEl) rainEl.setAttribute(`opacity`, mode === `trellis` ? `1` : `0`);
+
+      box.innerHTML = `
+        <div class="figure-card" style="height: 100%;">
+          <span class="tag-pine">${data.tag}</span>
+          <h4 class="card-heading" style="margin-top: var(--space-sm);">${data.title}</h4>
+          <p class="prose">${data.body}</p>
+          <div class="quote-block" style="margin-top: var(--space-md);">
+            <blockquote>${data.quote}</blockquote>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================================================================
+       SECTION 06: BATTLE PHASES STEPPER
+       ================================================================ */
+    function selectBattlePhase(idx, btn) {
+      const panel = document.getElementById(`battle-phase-panel`);
+      const phase = BATTLE_PHASES[idx];
+      if (!panel || !phase) return;
+
+      const items = document.querySelectorAll(`#sec-battle .step-item`);
+      items.forEach(function(it) { it.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      panel.innerHTML = `
+        <span class="tag-amber">${phase.label}</span>
+        <h3 class="card-heading" style="margin-top: var(--space-sm);">${phase.title}</h3>
+        <p class="prose">${phase.body}</p>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <p class="aside-title">Source Reference</p>
+          <p class="dossier-meta">${phase.citation}</p>
+        </div>
+      `;
+    }
+
+    /* ================================================================
+       SECTION 07: SEARCHABLE & FILTERABLE FIGURES LEDGER
+       ================================================================ */
+    function setFigureCategory(cat, btn) {
+      currentFigureCat = cat;
+      const tabs = btn ? btn.parentElement.querySelectorAll(`.btn-tab`) : [];
+      tabs.forEach(function(t) { t.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      filterFigures();
+    }
+
+    function filterFigures() {
+      const grid = document.getElementById(`figures-grid`);
+      const empty = document.getElementById(`figures-empty-state`);
+      const searchInput = document.getElementById(`figure-search-input`);
+      if (!grid) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const filtered = FIGURES_DATA.filter(function(item) {
+        const matchesCat = currentFigureCat === `all` || item.cat === currentFigureCat;
+        const matchesQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.badge.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = ``;
+        if (empty) empty.style.display = `block`;
+        return;
+      }
+
+      if (empty) empty.style.display = `none`;
+      grid.innerHTML = filtered.map(function(item) {
+        let tagClass = `tag-slate`;
+        if (item.cat === `muslim`) tagClass = `tag-pine`;
+        else if (item.cat === `quraish`) tagClass = `tag-brick`;
+        else if (item.cat === `captive`) tagClass = `tag-amber`;
+
+        return `
+          <article class="person-card">
+            <div class="person-header">
+              <h3 class="person-name">${item.name}</h3>
+              <span class="${tagClass}">${item.badge}</span>
+            </div>
+            <p class="person-summary">${item.desc}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ================================================================
+       SECTION 08: MASTERY QUIZ
+       ================================================================ */
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quizAnswers[String(i)] === q.answer) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const meta = document.getElementById(`quiz-progress-meta`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      if (!stage) return;
+
+      const total = QUIZ_QUESTIONS.length;
+      const score = computeQuizScore();
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${total}`;
+
+      if (appState.quizCompleted) {
+        if (meta) meta.textContent = `Assessment Complete`;
+        const pct = Math.round((score / total) * 100);
+        stage.innerHTML = `
+          <div class="figure-card" style="border: none; padding: 0;">
+            <span class="tag-pine">Mastery Result: ${pct}%</span>
+            <h3 class="card-heading" style="margin-top: var(--space-sm);">You answered ${score} of ${total} questions accurately</h3>
+            <p class="prose">Review any section above or retake the assessment to test retention of reconnaissance, Shura, water-well tactics, duels, and prisoner policies.</p>
+            <div class="control-actions" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="restartQuiz()">Retake Mastery Quiz</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const idx = Math.max(0, Math.min(appState.quizIndex, total - 1));
+      const item = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[String(idx)];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (meta) meta.textContent = `Question ${idx + 1} of ${total}`;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHtml = item.opts.map(function(opt, oIdx) {
+        let cls = `quiz-option`;
+        if (hasAnswered) {
+          if (oIdx === item.answer) cls += ` is-correct`;
+          else if (oIdx === chosen) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuizQuestion(${idx}, ${oIdx})">
+            <span class="index-num">${letters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackHtml = hasAnswered ? `
+        <div class="quiz-feedback" aria-live="polite">
+          <strong>${chosen === item.answer ? `Correct.` : `Review Note:`}</strong> ${item.explain}
+        </div>
+      ` : ``;
+
+      const nextLabel = idx === total - 1 ? `Finish Mastery Check` : `Next Question`;
+
+      stage.innerHTML = `
+        <h3 class="card-heading">${item.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="control-actions" style="justify-content: space-between;">
+          <button type="button" class="btn btn-secondary" ${idx === 0 ? `disabled` : ``} onclick="navigateQuiz(-1)">Previous</button>
+          <button type="button" class="btn btn-primary" ${!hasAnswered ? `disabled` : ``} onclick="navigateQuiz(1)">${nextLabel}</button>
+        </div>
+      `;
+    }
+
+    function answerQuizQuestion(qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      updateProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function navigateQuiz(delta) {
+      const total = QUIZ_QUESTIONS.length;
+      const nextIdx = appState.quizIndex + delta;
+      if (nextIdx >= total) {
+        appState.quizCompleted = true;
+      } else if (nextIdx >= 0) {
+        appState.quizIndex = nextIdx;
+      }
+      updateProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      updateProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ================================================================
+       INITIALIZATION & SHIM LIFECYCLE
+       ================================================================ */
+    async function initializeDossier() {
+      // Populate initial interactive views immediately
+      selectCauseStep(0, document.querySelector(`#sec-causes .btn-tab`));
+      selectReconStage(0, document.querySelector(`#sec-recon .btn-tab`));
+      selectShuraSpeaker(0, document.querySelector(`#sec-shura .btn-tab`));
+      selectForceTab(`muslim-cmd`, document.querySelector(`#sec-forces .btn-tab`));
+      setTerrainMode(`initial`, document.querySelector(`#sec-terrain .btn-tab`));
+      selectBattlePhase(0, document.querySelector(`#sec-battle .step-item`));
+      filterFigures();
+
+      // Restore persisted state from NotebookLM shim
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.reviewedSections)) {
+              appState.reviewedSections = saved.reviewedSections;
+            }
+            if (typeof saved.quizIndex === `number`) {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.quizCompleted === `boolean`) {
+              appState.quizCompleted = saved.quizCompleted;
+            }
+            notifyStatus(`Previous study progress restored.`);
+          }
+        }
+      } catch (err) {
+        // Proceed gracefully with default empty state
+      }
+
+      updateProgressUI();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initializeDossier);
+  </script>
+</body>
+</html>

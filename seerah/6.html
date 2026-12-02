@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Muhammad’s Birth and Forty Years Prior to Prophethood — Interactive Seerah Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --secondary-border: #c4b29e;
+      --tertiary-border: #b5d6c9;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae5e5;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared tokens */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f5ebd9;
+      --focus: #b84a24;
+
+      /* Narrative type scale (stepped slightly for Cormorant Garamond) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Containers (overflow-x: clip preserves sticky scroller!) */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    .tonal-band {
+      background: var(--surface-container);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      padding-block: var(--space-2xl);
+      overflow-x: clip;
+    }
+
+    .section-block {
+      padding-block: var(--space-2xl);
+      overflow-x: clip;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md); max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-meta {
+      color: var(--secondary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      max-width: 18ch;
+    }
+    .title em, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.65;
+      margin-top: var(--space-md);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.08;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      line-height: 1.35;
+    }
+
+    /* Study Progress & Navigation Bar */
+    .study-bar {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .study-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--secondary-border);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+    }
+    .btn-ghost-sm:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-ghost-sm[data-armed="true"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling ════════════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding-block: var(--space-md);
+    }
+    .steps {
+      padding: 18vh 0 28vh;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+      padding-block: var(--space-md);
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 52vh;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--background);
+        padding-block: var(--space-sm);
+        border-bottom: var(--warm-hairline);
+      }
+      .steps { padding: 4vh 0 12vh; }
+      .step { min-height: 56vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ════════════════════════════════════════════════════════ */
+
+    /* Scrollytelling Graphic Panel */
+    .chrono-panel {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chrono-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .chrono-age {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .chrono-svg-wrap {
+      width: 100%;
+      min-height: 270px;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .chrono-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chrono-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+    }
+    .tele-item-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .tele-item-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.35;
+    }
+    .chrono-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+    }
+    .beat-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .beat-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .beat-dot.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .beat-dot.is-read:not(.is-active) {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      opacity: 0.55;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .step-title {
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-md);
+    }
+    .step-quote {
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--primary);
+      background: var(--primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .step-facts {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .step-facts li {
+      margin-bottom: var(--space-xs);
+    }
+    .step-facts strong {
+      color: var(--on-surface);
+    }
+    .scholarly-note {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .scholarly-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      padding-block: var(--space-xs);
+    }
+
+    /* Ka'bah Blueprint Interactive Section */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .blueprint-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .blueprint-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .blueprint-svg-wrap {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .hotspot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .blueprint-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .inspector-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.92rem;
+    }
+    .spec-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--surface-container);
+      border-bottom: var(--warm-hairline);
+    }
+    .spec-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--warm-hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    .arbitration-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-block: var(--space-md);
+    }
+    .arb-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .arb-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* People & Lineage Directory */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .person-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .person-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+    }
+    .person-name {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .person-era {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .person-detail {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin-top: var(--space-xs);
+    }
+
+    .confederacy-strip {
+      margin-top: var(--space-xl);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .clan-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      list-style: none;
+      padding: 0;
+    }
+    .clan-item {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Character & Divine Protection Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .character-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .pillar-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .pillar-num {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .pillar-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .incident-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .shunned-list {
+      margin-top: var(--space-md);
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+    .shunned-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Mastery Lab (Flashcards + Quiz) */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .flashcard-stage {
+      min-height: 240px;
+      background: var(--background);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      margin-block: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-stage.is-flipped {
+      background: var(--primary-container);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .flashcard-answer {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 44ch;
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      color: var(--on-surface-variant);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--warm-hairline);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile breakpoints */
+    @media (max-width: 900px) {
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .blueprint-grid, .split-grid, .lab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .arch-grid { grid-template-columns: 1fr; }
+      .chrono-telemetry { grid-template-columns: 1fr; }
+      .arbitration-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillar-list { grid-template-columns: 1fr; }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 6: Birth and Forty Years Prior to Prophethood (571–610 CE) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/6.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 6: Birth and Forty Years Prior to Prophethood | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 6: Birth and Forty Years Prior to Prophethood (571–610 CE) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/6.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 6 — Birth and Forty Years Prior to Prophethood","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 6: Birth and Forty Years Prior to Prophethood (571–610 CE) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/6.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-6';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-6.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 6)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="5.html" title="Previous Chapter">&#8592; Ch. 5</a>
+    <a class="mi-sb-btn" href="7.html" title="Next Chapter">Ch. 7 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+
+  <!-- HERO & KEY MILESTONES -->
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker-row">
+        <span>Chapter 06 · Interactive Seerah Study</span>
+        <span class="kicker-meta">Makkah &amp; The Hijaz · 571–610 CE</span>
+      </div>
+      <h1 class="title">Muhammad’s Birth and <em>Forty Years</em> Prior to Prophethood</h1>
+      <p class="lede">
+        Four decades of orphanhood, desert fosterage, caravan journeys, civic justice, and solitary reflection prepared the moral authority of <em>Al-Ameen</em> long before the first revelation. Scroll through the eight chronological milestones, inspect the rebuilt Ka’bah blueprint, and test your mastery of every person, date, and event.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true"><span>◆</span><span>Eight Formative Milestones</span><span>◆</span></div>
+
+      <div class="arch-grid" aria-label="Chapter Key Figures">
+        <article class="arch-card">
+          <div class="arch-label">Birth in Makkah</div>
+          <div class="arch-figure">571 CE</div>
+          <div class="arch-caption">9 Rabi’ Al-Awwal · Year of the Elephant</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Yathrib &amp; Abwa</div>
+          <div class="arch-figure">500 km</div>
+          <div class="arch-caption">Aminah’s final journey · Age 6</div>
+        </article>
+        <article class="arch-card is-featured">
+          <div class="arch-label">Marriage &amp; Trade</div>
+          <div class="arch-figure">Age 25</div>
+          <div class="arch-caption">Khadijah (40) · 20 camels dowry</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Ka’bah Verdict</div>
+          <div class="arch-figure">Age 35</div>
+          <div class="arch-caption">Black Stone placed at 1.50 m</div>
+        </article>
+      </div>
+
+      <div class="study-bar" aria-label="Study progress and navigation">
+        <div class="study-metrics">
+          <span class="badge-emerald" id="progressBeats">0 / 8 Beats Read</span>
+          <span class="badge-brass" id="progressCards">0 / 12 Cards Mastered</span>
+          <span class="badge-emerald" id="progressQuiz">Quiz: 0 / 10</span>
+        </div>
+        <nav class="nav-pills" aria-label="Jump to section">
+          <a class="nav-pill" href="#chronicle">Chronicle</a>
+          <a class="nav-pill" href="#kabah-blueprint">Ka’bah Blueprint</a>
+          <a class="nav-pill" href="#directory">People &amp; Clans</a>
+          <a class="nav-pill" href="#character">Character</a>
+          <a class="nav-pill" href="#mastery-lab">Mastery Lab</a>
+          <button type="button" class="btn-ghost-sm" id="resetProgressBtn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- PART I: SCROLLYTELLING CHRONICLE -->
+  <div class="wrap" id="chronicle">
+    <div class="kicker-row">
+      <span>Part I · Chronological Arc</span>
+      <span class="kicker-meta">Age 0 to 40 · Scroll or Step Through</span>
+    </div>
+    <h2 class="section-heading">From Bani Hashim Lane to <em>Al-Ameen</em></h2>
+    <p class="lede">
+      As each stage of life unfolds on the left, the map and forty-year guardianship track on the right trace every shift in geography, caregiver, and historical milestone.
+    </p>
+
+    <section class="scrolly" aria-label="Forty-year chronological scrollytelling">
+      <div class="steps" id="steps"></div>
+
+      <figure class="scrolly-graphic" aria-label="Interactive Hijaz route map and 40-year timeline">
+        <div class="chrono-panel">
+          <div class="chrono-top">
+            <span class="badge-emerald" id="graphicBeatBadge">Milestone 01 / 08</span>
+            <span class="chrono-age" id="graphicAge">Age 0 · 571 CE</span>
+          </div>
+
+          <div class="chrono-svg-wrap">
+            <svg class="chrono-svg" id="chronoSvg" viewBox="0 0 520 310" role="img" aria-labelledby="chronoSvgTitle">
+              <title id="chronoSvgTitle">Hijaz to Syria route map and 40-year age timeline</title>
+
+              <!-- Subtle desert contour bands -->
+              <path d="M20,40 Q140,20 260,55 T500,45" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 5" opacity="0.7" />
+              <path d="M10,120 Q160,95 310,130 T510,115" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 5" opacity="0.7" />
+              <path d="M15,205 Q170,180 340,210 T505,195" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 5" opacity="0.7" />
+
+              <!-- Compass / Region Labels -->
+              <text x="24" y="26" font-family="var(--font-label)" font-size="9" font-weight="700" letter-spacing="1.8" fill="var(--secondary)">SYRIA · ROMAN DOMAIN</text>
+              <text x="360" y="248" font-family="var(--font-label)" font-size="9" font-weight="700" letter-spacing="1.8" fill="var(--secondary)">HIJAZ · ARABIA</text>
+
+              <!-- Context route paths (always visible muted) -->
+              <path id="routeSyria" d="M210,200 C190,155 160,105 110,48" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+              <path id="routeYathrib" d="M210,200 C185,175 165,150 175,112" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+              <path id="routeBaniSad" d="M210,200 C255,195 290,182 330,170" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+              <path id="routeFijar" d="M210,200 C248,214 275,222 308,225" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- Highlighted active route overlay -->
+              <path id="activeRoutePath" d="M210,200 L210,200" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" opacity="0" />
+
+              <!-- Location Nodes -->
+              <!-- Busra -->
+              <g class="map-node" id="node-busra" data-beat="3" style="cursor:pointer">
+                <circle cx="110" cy="48" r="11" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="110" cy="48" r="4" fill="var(--secondary)" />
+                <text x="128" y="45" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Busra (Syria)</text>
+                <text x="128" y="57" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">Bahira the Monk · Age 12 &amp; 25</text>
+              </g>
+
+              <!-- Yathrib -->
+              <g class="map-node" id="node-yathrib" data-beat="2" style="cursor:pointer">
+                <circle cx="175" cy="112" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="175" cy="112" r="4" fill="var(--secondary)" />
+                <text x="192" y="109" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Yathrib (Madinah)</text>
+                <text x="192" y="121" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">500 km north · Father’s grave</text>
+              </g>
+
+              <!-- Abwa -->
+              <g class="map-node" id="node-abwa" data-beat="2" style="cursor:pointer">
+                <circle cx="170" cy="154" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="170" cy="154" r="3.5" fill="var(--data-4)" />
+                <text x="72" y="157" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Abwa</text>
+                <text x="72" y="169" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">Aminah’s passing · Age 6</text>
+              </g>
+
+              <!-- Bani Sa'd -->
+              <g class="map-node" id="node-banisad" data-beat="1" style="cursor:pointer">
+                <circle cx="330" cy="170" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="330" cy="170" r="4" fill="var(--tertiary)" />
+                <text x="346" y="167" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Bani Sa’d Desert</text>
+                <text x="346" y="179" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">Halimah · Opening of Chest</text>
+              </g>
+
+              <!-- Fijar Valley -->
+              <g class="map-node" id="node-fijar" data-beat="4" style="cursor:pointer">
+                <circle cx="308" cy="225" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle cx="308" cy="225" r="3.5" fill="var(--secondary)" />
+                <text x="324" y="224" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Fijar Battleground</text>
+                <text x="324" y="236" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">Harb Al-Fijar · Age 15</text>
+              </g>
+
+              <!-- Makkah (anchor hub) -->
+              <g class="map-node" id="node-makkah" data-beat="0" style="cursor:pointer">
+                <circle cx="210" cy="200" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <rect x="205" y="195" width="10" height="10" fill="var(--on-surface)" rx="1" />
+                <text x="92" y="203" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">Makkah &amp; Al-Ka’bah</text>
+                <text x="92" y="216" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">Birth, Hilf Al-Fudul, Al-Ameen</text>
+              </g>
+
+              <!-- Active Focus Ring -->
+              <circle id="mapPulseRing" cx="210" cy="200" r="20" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Divider between Map & 40-Year Bar -->
+              <line x1="20" y1="258" x2="500" y2="258" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- 40-Year Timeline Axis -->
+              <text x="24" y="274" font-family="var(--font-label)" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="var(--on-surface-variant)">40-YEAR TIMELINE (AGE 0 TO 40)</text>
+              <line x1="30" y1="290" x2="490" y2="290" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round" />
+              <line id="timelineProgress" x1="30" y1="290" x2="30" y2="290" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Age ticks -->
+              <g font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">
+                <circle cx="30" cy="290" r="3.5" fill="var(--on-surface)" /><text x="30" y="305">0</text>
+                <circle cx="88" cy="290" r="3" fill="var(--outline)" /><text x="88" y="305">5</text>
+                <circle cx="122" cy="290" r="3" fill="var(--outline)" /><text x="122" y="305">8</text>
+                <circle cx="168" cy="290" r="3" fill="var(--outline)" /><text x="168" y="305">12</text>
+                <circle cx="202" cy="290" r="3" fill="var(--outline)" /><text x="202" y="305">15</text>
+                <circle cx="318" cy="290" r="3" fill="var(--outline)" /><text x="318" y="305">25</text>
+                <circle cx="432" cy="290" r="3" fill="var(--outline)" /><text x="432" y="305">35</text>
+                <circle cx="490" cy="290" r="3.5" fill="var(--on-surface)" /><text x="490" y="305">40</text>
+              </g>
+              <circle id="timelinePlayhead" cx="30" cy="290" r="7" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="chrono-telemetry">
+            <div>
+              <div class="tele-item-label">Location</div>
+              <div class="tele-item-val" id="teleLocation">Bani Hashim Lane, Makkah</div>
+            </div>
+            <div>
+              <div class="tele-item-label">Care &amp; Key Figures</div>
+              <div class="tele-item-val" id="teleFigures">Aminah · ’Abdul-Muttalib · Thuwaybah</div>
+            </div>
+            <div>
+              <div class="tele-item-label">Classical Authorities</div>
+              <div class="tele-item-val" id="teleSources">Ibn Sa’d · Ibn Hisham · Al-Mansourpuri</div>
+            </div>
+          </div>
+
+          <div class="chrono-controls">
+            <button type="button" class="btn-ghost-sm" id="prevBeatBtn" onclick="stepBeat(-1)">← Prev</button>
+            <div class="beat-dots" id="beatDots" aria-label="Jump to milestone"></div>
+            <button type="button" class="btn-ghost-sm" id="nextBeatBtn" onclick="stepBeat(1)">Next →</button>
+          </div>
+        </div>
+      </figure>
+    </section>
+  </div>
+
+  <!-- PART II: KA'BAH ARCHITECTURAL BLUEPRINT & BLACK STONE ARBITRATION -->
+  <section class="tonal-band" id="kabah-blueprint">
+    <div class="wrap">
+      <div class="kicker-row">
+        <span>Part II · Age 35 Architectural &amp; Civic Case Study</span>
+        <span class="kicker-meta">Five Years Before Prophethood · Al-Ka’bah</span>
+      </div>
+      <h2 class="section-heading">Rebuilding Al-Ka’bah and the <em>Black Stone</em> Verdict</h2>
+      <p class="lede">
+        When a great flood nearly demolished the ancient roofless sanctuary of Ishmael, Quraish pooled strictly licit wealth to rebuild it. Explore the exact measurements, the excluded northern crescent, and the mantle arbitration that prevented bloodshed.
+      </p>
+
+      <div class="blueprint-grid">
+        <div class="blueprint-stage">
+          <div class="blueprint-toolbar">
+            <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary is-active" id="eraRebuiltBtn" onclick="setKabahEra('rebuilt')">Quraish Rebuild (15 m)</button>
+              <button type="button" class="btn btn-secondary" id="eraBeforeBtn" onclick="setKabahEra('before')">Before Flood (6.30 m)</button>
+            </div>
+            <span class="badge-brass" id="kabahEraTag">Roman Mason: Baqum · 6 Columns</span>
+          </div>
+
+          <div class="blueprint-svg-wrap">
+            <svg id="kabahSvg" viewBox="0 0 460 320" width="100%" role="img" aria-labelledby="kabahSvgTitle">
+              <title id="kabahSvgTitle">Architectural diagram of Al-Ka'bah showing dimensions and key zones</title>
+
+              <!-- Ground line -->
+              <line x1="25" y1="275" x2="435" y2="275" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="35" y="292" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--on-surface-variant)">CIRCUMAMBULATION GROUND LEVEL (0.00 m)</text>
+
+              <!-- Al-Hijr / Al-Hateem (Northern side excluded 6 yards) -->
+              <g id="part-hateem" style="cursor:pointer" onclick="inspectKabahPart('hateem')">
+                <path id="hateemArc" d="M 85,275 L 85,245 C 85,228 118,228 130,245 L 130,275" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="72" y="218" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--tertiary)">AL-HIJR / AL-HATEEM</text>
+                <text x="78" y="229" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">6 yards excluded</text>
+              </g>
+
+              <!-- Ash-Shadherwan (0.25m high x 0.30m wide plinth) -->
+              <g id="part-shadherwan" style="cursor:pointer" onclick="inspectKabahPart('shadherwan')">
+                <rect x="148" y="264" width="214" height="11" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="255" y="292" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--secondary)">ASH-SHADHERWAN (0.25 m × 0.30 m)</text>
+              </g>
+
+              <!-- Main Ka'bah Structure (Height toggles between 15m and 6.30m) -->
+              <g id="part-structure" style="cursor:pointer" onclick="inspectKabahPart('dimensions')">
+                <rect id="kabahWall" x="160" y="75" width="190" height="189" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+                <!-- Roof + 6 Columns indicator -->
+                <g id="kabahRoofGroup">
+                  <rect x="157" y="69" width="196" height="8" fill="var(--on-surface)" />
+                  <line x1="188" y1="77" x2="188" y2="264" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line x1="222" y1="77" x2="222" y2="264" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line x1="255" y1="77" x2="255" y2="264" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line x1="288" y1="77" x2="288" y2="264" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line x1="322" y1="77" x2="322" y2="264" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <text x="255" y="57" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--on-surface)">ROOF ON 6 COLUMNS (15 YARDS / 15 m)</text>
+                </g>
+                <text id="kabahNoRoofLabel" x="255" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--error)" opacity="0">ROOFLESS WHITE STONE · FLOOD DAMAGED</text>
+              </g>
+
+              <!-- Height dimension line -->
+              <g>
+                <line x1="376" y1="75" x2="376" y2="275" stroke="var(--primary)" stroke-width="1.5" id="heightDimLine" />
+                <text id="heightDimLabel" x="384" y="175" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--primary)">15.0 m</text>
+                <text x="384" y="188" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">10 m × 12 m plan</text>
+              </g>
+
+              <!-- Elevated Door (2m above ground) -->
+              <g id="part-door" style="cursor:pointer" onclick="inspectKabahPart('door')">
+                <rect id="kabahDoor" x="242" y="180" width="28" height="54" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="275" y1="234" x2="275" y2="275" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="2 2" />
+                <text x="279" y="254" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--secondary)">Door: +2.0 m</text>
+              </g>
+
+              <!-- Black Stone (1.50m above ground) -->
+              <g id="part-blackstone" style="cursor:pointer" onclick="inspectKabahPart('blackstone')">
+                <circle cx="348" cy="242" r="10" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                <circle cx="348" cy="242" r="15" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="366" y="239" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--primary)">Black Stone</text>
+                <text x="366" y="250" font-family="var(--font-label)" font-size="8.5" fill="var(--on-surface-variant)">1.50 m high</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hotspot-bar" role="group" aria-label="Inspect Ka'bah features">
+            <button type="button" class="btn-ghost-sm" onclick="inspectKabahPart('blackstone')">Black Stone (1.50 m)</button>
+            <button type="button" class="btn-ghost-sm" onclick="inspectKabahPart('hateem')">Al-Hijr / Al-Hateem</button>
+            <button type="button" class="btn-ghost-sm" onclick="inspectKabahPart('door')">Raised Door (2 m)</button>
+            <button type="button" class="btn-ghost-sm" onclick="inspectKabahPart('shadherwan')">Ash-Shadherwan</button>
+            <button type="button" class="btn-ghost-sm" onclick="inspectKabahPart('dimensions')">Dimensions &amp; Licit Funds</button>
+          </div>
+        </div>
+
+        <div class="blueprint-inspector">
+          <div class="inspector-card" id="kabahFeatureCard">
+            <span class="badge-emerald" id="kabahPartBadge">Selected Feature</span>
+            <h3 class="subhead" style="margin-top:var(--space-sm)" id="kabahPartTitle">The Black Stone &amp; Licit Funding</h3>
+            <p style="margin-top:var(--space-sm);color:var(--on-surface-variant)" id="kabahPartDesc">
+              Placed 1.50 metres above the circumambulation ground level. Quraish chiefs resolved to exclude all money derived from harlotry, usury, or unjust practices; Al-Waleed bin Al-Mugheerah Al-Makhzumi struck the first stone in demolition down to Abraham’s foundation.
+            </p>
+            <table class="spec-table" aria-label="Ka'bah architectural measurements">
+              <thead>
+                <tr><th>Element</th><th>Before Rebuild</th><th>After Quraish Rebuild</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Height &amp; Roof</td><td>6.30 m · Roofless</td><td>15 m · Roof on 6 columns</td></tr>
+                <tr><td>Footprint Sides</td><td>Ishmael’s full base</td><td>10 m × 12 m (6 yds excluded)</td></tr>
+                <tr><td>Door &amp; Black Stone</td><td>Ground accessible</td><td>Door +2.0 m · Stone +1.50 m</td></tr>
+                <tr><td>Ash-Shadherwan</td><td>Inside Sanctuary</td><td>0.25 m H × 0.30 m W ledge</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inspector-card">
+            <div class="kicker-row" style="margin-bottom:var(--space-xs)">
+              <span>Conflict Resolution Protocol</span>
+              <span class="kicker-meta" id="arbStepTag">Stage 1 of 4</span>
+            </div>
+            <h3 class="subhead">How Muhammad [pbuh] Averted Bloodshed</h3>
+            <div class="arbitration-steps" role="group" aria-label="Arbitration stages">
+              <button type="button" class="arb-btn is-active" onclick="setArbitrationStep(0)">1. Impasse</button>
+              <button type="button" class="arb-btn" onclick="setArbitrationStep(1)">2. Proposal</button>
+              <button type="button" class="arb-btn" onclick="setArbitrationStep(2)">3. Mantle</button>
+              <button type="button" class="arb-btn" onclick="setArbitrationStep(3)">4. Placement</button>
+            </div>
+            <p id="arbStepBody" style="color:var(--on-surface-variant);font-size:0.95rem">
+              When the walls reached the Black Stone’s height, strife erupted among the chiefs for four or five days over who held the honor of placing it. Daggers were nearly drawn and grave bloodshed seemed imminent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART III: PEOPLE, LINEAGE & CLAN DIRECTORY -->
+  <section class="section-block" id="directory">
+    <div class="wrap">
+      <div class="kicker-row">
+        <span>Part III · Key Figures &amp; Lineage</span>
+        <span class="kicker-meta">20 Essential Names in Chapter 06</span>
+      </div>
+      <h2 class="section-heading">Who’s Who in the <em>First Forty Years</em></h2>
+      <p class="lede">
+        Filter by household, fosterage, civic treaties, or Ka’bah figures—or search by name or event—to master every relationship and role described in this chapter.
+      </p>
+
+      <div class="filter-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filter people by role">
+          <button type="button" class="btn btn-secondary is-active" data-cat="all" onclick="filterPeople('all', this)">All (20)</button>
+          <button type="button" class="btn btn-secondary" data-cat="family" onclick="filterPeople('family', this)">Guardians &amp; Family</button>
+          <button type="button" class="btn btn-secondary" data-cat="foster" onclick="filterPeople('foster', this)">Foster Household</button>
+          <button type="button" class="btn btn-secondary" data-cat="children" onclick="filterPeople('children', this)">Children</button>
+          <button type="button" class="btn btn-secondary" data-cat="civic" onclick="filterPeople('civic', this)">Civic, Trade &amp; Signs</button>
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="peopleSearch">Search name or detail</label>
+          <input class="text-input" id="peopleSearch" type="search" oninput="searchPeople(this.value)" placeholder="e.g., Bahira, Abwa, Shayma, Baqum">
+        </div>
+      </div>
+
+      <div class="card-grid" id="peopleGrid"></div>
+
+      <div class="confederacy-strip">
+        <div class="kicker-row" style="margin-bottom:var(--space-xs)">
+          <span>Al-Fudoul Confederacy (Hilf Al-Fudul)</span>
+          <span class="kicker-meta">Host: ’Abdullah bin Jada’an At-Taimy</span>
+        </div>
+        <h3 class="subhead">Five Clans United Against Injustice</h3>
+        <p style="margin-top:var(--space-xs);color:var(--on-surface-variant);font-size:0.95rem">
+          Convened after a merchant from the Zubaid clan was defrauded by Al-’As bin Wa’il As-Sahmy and recited protest verses from a mountain top; Az-Zubair bin ’Abdul-Muttalib rallied these five clans to compel repayment.
+        </p>
+        <ul class="clan-list">
+          <li class="clan-item">Banu Hashim</li>
+          <li class="clan-item">Banu Al-Muttalib</li>
+          <li class="clan-item">Asad bin ’Abd Al-’Uzza</li>
+          <li class="clan-item">Zahrah bin Kilab</li>
+          <li class="clan-item">Taim bin Murra</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART IV: CHARACTER, DIVINE PROTECTION & KHADIJAH'S TESTIMONY -->
+  <section class="tonal-band" id="character">
+    <div class="wrap">
+      <div class="kicker-row">
+        <span>Part IV · Moral Profile Prior to Revelation</span>
+        <span class="kicker-meta">Al-’Ameen · Spotless Youth</span>
+      </div>
+      <h2 class="section-heading">Solitude, Divine Preservation, and <em>Khadijah’s Testimony</em></h2>
+      <p class="lede">
+        Before Prophethood, Muhammad [pbuh] stood apart from Makkah’s vices through long silence, truth-seeking meditation, and two reported moments where Allah’s providence shielded him from any lapse.
+      </p>
+
+      <div class="split-grid">
+        <div class="character-panel">
+          <span class="badge-emerald">Divine Providence (Ibn Al-Atheer &amp; Al-Bukhari)</span>
+          <h3 class="subhead" style="margin-top:var(--space-sm)">Two Moments Allah Curbed Any Lapse</h3>
+          <div class="incident-tabs" role="group" aria-label="Divine protection accounts">
+            <button type="button" class="btn btn-secondary is-active" id="incTab0" onclick="selectIncident(0)">1. The Makkah Wedding</button>
+            <button type="button" class="btn btn-secondary" id="incTab1" onclick="selectIncident(1)">2. Rebuilding Al-Ka’bah</button>
+          </div>
+          <p id="incidentBody" style="color:var(--on-surface-variant);font-size:0.95rem">
+            While shepherding in upper Makkah, Muhammad [pbuh] asked his fellow-shepherd to watch his sheep so he could attend entertainment in town like young men. Hearing music at the first house, he learned it was a wedding party, sat down to listen—and immediately fell into deep sleep until awakened by the heat of the sun. He returned to his companion and never tried it again.
+          </p>
+
+          <h4 class="subhead" style="margin-top:var(--space-lg);font-size:1.2rem">Practices He Consistently Shunned</h4>
+          <ul class="shunned-list">
+            <li><strong>Drinking wine</strong> or indulging in frivolous entertainment.</li>
+            <li><strong>Eating meat</strong> slaughtered upon stone altars.</li>
+            <li><strong>Idolatrous festivals</strong> and superstitious customs.</li>
+            <li><strong>Idols &amp; pagan oaths:</strong> could never tolerate swearing by <em>Al-Lat</em> and <em>Al-’Uzza</em>.</li>
+          </ul>
+        </div>
+
+        <div class="character-panel">
+          <span class="badge-brass">Sahih Al-Bukhari 1/3</span>
+          <h3 class="subhead" style="margin-top:var(--space-sm)">Khadijah’s Fourfold Testimony</h3>
+          <p style="margin-top:var(--space-xs);color:var(--on-surface-variant);font-size:0.95rem">
+            Weighty mind, faultless insight, mildest temper, and chaste dignity earned him universal consensus as <strong>Al-’Ameen (the Trustworthy)</strong>. The Mother of the Believers summarized his character in four enduring virtues:
+          </p>
+          <div class="pillar-list">
+            <div class="pillar-card">
+              <div class="pillar-num">01</div>
+              <div class="pillar-text">Unites uterine relations (kinship)</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">02</div>
+              <div class="pillar-text">Helps the poor and the needy</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">03</div>
+              <div class="pillar-text">Entertains and honors guests</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">04</div>
+              <div class="pillar-text">Endures hardships in the path of truth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART V: MASTERY LAB (FLASHCARDS + QUIZ) -->
+  <section class="section-block" id="mastery-lab">
+    <div class="wrap">
+      <div class="kicker-row">
+        <span>Part V · Active Recall &amp; Verification</span>
+        <span class="kicker-meta">Progress Saved Automatically</span>
+      </div>
+      <h2 class="section-heading">Mastery <em>Flashcards</em> &amp; Chapter Quiz</h2>
+      <p class="lede">
+        Lock in exact dates, measurements, names, and historical sequences. Your mastered cards and quiz score persist across sessions.
+      </p>
+
+      <div class="lab-grid">
+        <!-- Flashcard Deck -->
+        <div class="lab-card">
+          <div class="kicker-row" style="margin-bottom:var(--space-xs)">
+            <span>Active Recall Deck</span>
+            <span class="kicker-meta" id="cardCounter">Card 1 of 12</span>
+          </div>
+          <div class="flashcard-stage" id="flashcardStage" role="button" tabindex="0" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)" aria-label="Flip flashcard">
+            <span class="badge-emerald" id="cardSideBadge">Prompt · Click to Reveal</span>
+            <div class="flashcard-prompt" id="cardPrompt"></div>
+            <div class="flashcard-answer" id="cardAnswer" hidden></div>
+          </div>
+          <div class="flashcard-actions">
+            <div style="display:flex;gap:var(--space-xs)">
+              <button type="button" class="btn btn-secondary" onclick="moveFlashcard(-1)">← Prev</button>
+              <button type="button" class="btn btn-secondary" onclick="moveFlashcard(1)">Next →</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="masterCardBtn" onclick="toggleCardMastered()">Mark Mastered</button>
+          </div>
+        </div>
+
+        <!-- 10-Question Quiz -->
+        <div class="lab-card">
+          <div class="kicker-row" style="margin-bottom:var(--space-xs)">
+            <span>Chapter Verification Quiz</span>
+            <span class="kicker-meta" id="quizCounter">Question 1 of 10</span>
+          </div>
+          <h3 class="subhead" id="quizQuestion" style="margin-top:var(--space-sm)"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback">Select an option to check your understanding against Chapter 06.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap">
+            <span class="badge-brass" id="quizScoreBadge">Score: 0 / 10</span>
+            <div style="display:flex;gap:var(--space-xs)">
+              <button type="button" class="btn btn-secondary" id="quizPrevBtn" onclick="moveQuiz(-1)">← Prev</button>
+              <button type="button" class="btn btn-primary" id="quizNextBtn" onclick="moveQuiz(1)">Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOPHON / SOURCES -->
+  <footer class="wrap colophon">
+    <div class="kicker-row" style="margin-bottom:var(--space-xs)">
+      <span>Chapter Sources &amp; Classical Authorities Cited</span>
+      <span class="kicker-meta">Chapter 06 Study Guide</span>
+    </div>
+    <p style="max-width:78ch">
+      All historical dates, genealogies, dimensions, and accounts in this guide derive from the Chapter 06 source text citing Ibn Hisham (Al-Seerah Al-Nabawiyyah), Ibn Ishaq, Tabaqat Ibn Sa’d, Sahih Al-Bukhari, Sahih Muslim, Zad Al-Ma’ad, Mukhtasar Seerat-ur-Rasool, Fiqh As-Seerah (Al-Ghazali), Al-Baihaqi, Ibn ’Asakir, Ibn Al-Atheer, Muhadarat Tareekh Al-Umam Al-Islamiyah, Talqeeh Furoom Ahl-al-Athar, Rahmat-ul-lil’alameen (Muhammad Sulaiman Al-Mansourpuri), and astronomer Mahmud Pasha.
+    </p>
+  
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%206%3A%20Birth%20and%20Forty%20Years%20Prior%20to%20Prophethood">Report a Seerah or citation typo</a></div>
+</footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ══ DATA: 8 SCROLLYTELLING CHRONICLE BEATS ════════════════════════════════
+    const BEATS = [
+      {
+        ageLabel: `Age 0 · 571 CE`,
+        title: `Birth in Bani Hashim & Early Nursing`,
+        location: `Bani Hashim Lane, Makkah`,
+        figures: `Aminah · ’Abdul-Muttalib · Thuwaybah`,
+        sources: `Ibn Sa’d · Ibn Hisham · Al-Mansourpuri`,
+        nodeId: `node-makkah`,
+        routeD: `M210,200 L210,200`,
+        cx: 210, cy: 200,
+        timelineX: 30,
+        quote: `“When he was born, there was a light that issued out of my pudendum and lit the palaces of Syria.” — Reported of Aminah (Ibn Sa’d)`,
+        body: `Muhammad [pbuh] was born in Bani Hashim lane in Makkah on Monday morning, the 9th of Rabi’ Al-Awwal, in the Year of the Elephant and the 40th year of Kisra (Khosru Nushirwan)—corresponding to April 20 or 22, 571 CE according to Muhammad Sulaiman Al-Mansourpuri and astronomer Mahmud Pasha.`,
+        facts: [
+          `<strong>Naming &amp; Circumcision:</strong> Grandfather ’Abdul-Muttalib carried him to Al-Ka’bah, prayed and thanked Allah, named him <em>Muhammad</em> (then rare among Arabs), and circumcised him on the 7th day.`,
+          `<strong>First Wet Nurse:</strong> After Aminah, he was first suckled by <em>Thuwaybah</em> (concubine of Abu Lahab) along with her son Masrouh; she had earlier suckled Hamzah bin ’Abdul-Muttalib and later Abu Salamah.`
+        ],
+        noteTitle: `Scholarly Note on Reported Precursors`,
+        noteText: `It was controversially reported by Al-Baihaqi that fourteen galleries of Kisra’s palace cracked and collapsed, the Magians’ sacred fire died out, and churches on Lake Sawa sank; however, Al-Ghazali did not approve this report (Fiqh-us-Seerah).`
+      },
+      {
+        ageLabel: `Ages 0–5 · Desert Fosterage`,
+        title: `Halimah As-Sa’diyah & Opening of the Chest`,
+        location: `Bani Sa’d bin Bakr Highlands`,
+        figures: `Haleemah · Al-Harith · Ash-Shayma’ · Gabriel`,
+        sources: `Ibn Ishaq · Sahih Muslim · Zad Al-Ma’ad`,
+        nodeId: `node-banisad`,
+        routeD: `M210,200 C255,195 290,182 330,170`,
+        cx: 330, cy: 170,
+        timelineX: 88,
+        quote: `“That was the part of Satan in thee.” — Angel Gabriel, washing the heart with Zamzam water in a gold basin (Sahih Muslim)`,
+        body: `Following the Arab town custom of raising infants in healthy desert air for robust frames and pure speech, he was entrusted to Haleemah bint Abi Dhuaib of Bani Sa’d bin Bakr and her husband Al-Harith bin ’Abdul ’Uzza (Abi Kabshah).`,
+        facts: [
+          `<strong>Orphan Accepted in Famine:</strong> In a year of drought, other women refused him because he had no father to reward them. Haleemah took him rather than return empty-handed; immediately her breasts and old she-camel overflowed, her lean donkey outpaced the caravan, and Bani Sa’d’s barren pastures turned lush.`,
+          `<strong>Foster Kin:</strong> Siblings ’Abdullah, Aneesah, and Hudhafah/Judhamah (<em>Ash-Shayma’</em>, who nursed him), plus cousin Abu Sufyan bin Al-Harith; uncle Hamzah shared both Thuwaybah and Haleemah.`,
+          `<strong>Opening of the Chest (Age 4–5):</strong> After weaning at age 2, Haleemah begged Aminah to keep him longer citing fear of Makkah’s infection. At 4 or 5, Gabriel split his chest, extracted a blood-clot, washed his heart with Zamzam water, and restored it; playmates thought him murdered, though Haleemah found him safe with a pale face.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Ages 6–8 · Orphanhood`,
+        title: `Loss of Aminah & ’Abdul-Muttalib; Abu Talib’s Care`,
+        location: `Yathrib · Abwa · Makkah`,
+        figures: `Aminah · Umm Ayman · ’Abdul-Muttalib · Abu Talib`,
+        sources: `Ibn Hisham · Ibn ’Asakir · Mukhtasar Seerat-ur-Rasool`,
+        nodeId: `node-abwa`,
+        routeD: `M210,200 C185,175 165,150 175,112`,
+        cx: 170, cy: 154,
+        timelineX: 122,
+        quote: `“Leave my grandson. I swear by Allah that this boy will hold a significant position.” — ’Abdul-Muttalib at Al-Ka’bah`,
+        body: `Alarmed by the chest incident, Haleemah returned him to Aminah until age six. Aminah then journeyed 500 km to Yathrib (Madinah) to visit her late husband’s grave with her son, servant Umm Ayman, and ’Abdul-Muttalib—only to fall fatally ill at Abwa on the return road.`,
+        facts: [
+          `<strong>’Abdul-Muttalib’s Affection:</strong> Back in Makkah, his grandfather preferred him to his own sons, seating him on his private mattress in the shade of Al-Ka’bah. ’Abdul-Muttalib passed away when Muhammad [pbuh] was <strong>8 years, 2 months, and 10 days old</strong>.`,
+          `<strong>Forty Years with Abu Talib:</strong> Paternal uncle Abu Talib took charge, preferring him over his own children and protecting him for 40 years—judging his relations with others by their treatment of his nephew.`,
+          `<strong>Rain Prayer at Al-Ka’bah:</strong> In a rainless famine year, Abu Talib stood beside Al-Ka’bah with the young boy (“as beautiful as the sun, with a black cloud overhead”); heavy rain poured and revived springs and crops.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Age 12 · Northern Caravan`,
+        title: `Journey to Syria & Bahira the Monk`,
+        location: `Busra (Howran, Syria under Roman rule)`,
+        figures: `Abu Talib · Monk Bahira (Georges)`,
+        sources: `Ibn Hisham · Zad Al-Ma’ad`,
+        nodeId: `node-busra`,
+        routeD: `M210,200 C190,155 160,105 110,48`,
+        cx: 110, cy: 48,
+        timelineX: 168,
+        quote: `“This is the master of all humans. Allah will send him with a Message which will be a mercy to all beings.” — Bahira`,
+        body: `At twelve, Muhammad [pbuh] accompanied Abu Talib’s trade caravan north to Busra in Syria. There the Christian monk Bahira (whose real name was Georges) broke his habit of seclusion to host the entire caravan lavishly.`,
+        facts: [
+          `<strong>Two Scriptural Signs:</strong> Bahira told Abu Talib that as they approached from ’Aqabah, every stone and tree prostrated itself—and he identified the <em>Seal of Prophethood</em> below Muhammad’s shoulder, resembling an apple, foretold in their books.`,
+          `<strong>Urgent Return:</strong> Fearing danger to the boy from Jews in Syria, Bahira urged Abu Talib to send him straight back to Makkah; Abu Talib obeyed and dispatched him home with his servants.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Age ~15 · Youth & Civic Duty`,
+        title: `Harb Al-Fijar & Hilf Al-Fudul Confederacy`,
+        location: `Fijar Battleground & Makkah`,
+        figures: `Harb bin Omaiyah · Az-Zubair · ’Abdullah bin Jada’an`,
+        sources: `Ibn Hisham · Qalb Jazeerat Al-Arab`,
+        nodeId: `node-fijar`,
+        routeD: `M210,200 C248,214 275,222 308,225`,
+        cx: 308, cy: 225,
+        timelineX: 202,
+        quote: `“It was more appealing to me than herds of cattle. Even now in the period of Islam I would respond positively… if I were invited.”`,
+        body: `At hardly fifteen, the “Sacrilegious” Wars (<em>Harb Al-Fijar</em>) erupted between Quraish and Banu Kinana against Qais ’Ailan—so named because fighting violated the sacred prohibited months. Peace afterward gave birth to Makkah’s finest pact for justice.`,
+        facts: [
+          `<strong>Non-Combatant Role:</strong> Under Quraish leader Harb bin Omaiyah, Muhammad [pbuh] attended his uncles without raising weapons—only gathering fallen enemy arrows and handing them to his uncles.`,
+          `<strong>Al-Fudoul Confederacy:</strong> Sparked when Al-’As bin Wa’il As-Sahmy cheated a Zubaid merchant who cried out in poetry from a mountain top. Az-Zubair bin ’Abdul-Muttalib rallied five clans at ’Abdullah bin Jada’an At-Taimy’s house to protect the weak and compel repayment.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Youth – Age 25 · Trade & Family`,
+        title: `Shepherd, Merchant & Marriage to Khadijah`,
+        location: `Makkah & Syria Caravan Route`,
+        figures: `Khadijah bint Khuwailid · Maisarah · Nafisa`,
+        sources: `Ibn Hisham · Fiqh As-Seerah · Fath Al-Bari`,
+        nodeId: `node-makkah`,
+        routeD: `M210,200 C190,155 160,105 110,48`,
+        cx: 210, cy: 200,
+        timelineX: 318,
+        quote: `He worked as a shepherd for Bani Sa’d and in Makkah before leading Khadijah’s Syria caravan at 25.`,
+        body: `Informed of his honesty and gentle character, the noble and wealthy merchant Khadijah bint Khuwailid entrusted Muhammad [pbuh] with her goods for Syria at a higher profit share, sending her servant Maisarah alongside him.`,
+        facts: [
+          `<strong>Marriage Proposal & Dowry:</strong> Returning with unprecedented profits and Maisarah’s praise of his sincerity, Khadijah (then 40) sent her friend Nafisa bint Maniya to propose. Uncles witnessed the marriage with Bani Hashim and Mudar chiefs; his dowry was <strong>20 camels</strong>. He married no other until her death.`,
+          `<strong>Children (all except Ibrahim):</strong> Sons <em>Al-Qasim</em> and <em>’Abdullah</em> (Taiyib / Tahir) died in childhood. Daughters <em>Zainab, Ruqaiyah, Umm Kulthum, and Fatimah</em> all embraced Islam and emigrated to Madinah; Fatimah alone outlived him by six months.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Age 35 · Five Years Before Prophethood`,
+        title: `Rebuilding Al-Ka’bah & Placing the Black Stone`,
+        location: `Al-Ka’bah Sanctuary, Makkah`,
+        figures: `Al-Waleed · Baqum · Abu Omaiyah · All Clans`,
+        sources: `Sahih Al-Bukhari · Ibn Hisham · Fiqh As-Seerah`,
+        nodeId: `node-makkah`,
+        routeD: `M210,200 L210,200`,
+        cx: 210, cy: 200,
+        timelineX: 432,
+        quote: `“Al-Ameen (the trustworthy) has come. We are content to abide by his decision.” — Chiefs of Quraish`,
+        body: `When a flood nearly toppled the ancient 6.30 m roofless sanctuary, Quraish rebuilt it using strictly licit funds (excluding usury, harlotry, and injustice). A 4–5 day standoff over placing the Black Stone nearly ended in bloodshed until Muhammad [pbuh] walked in first.`,
+        facts: [
+          `<strong>The Mantle Solution:</strong> He spread his cloak, centered the Black Stone on it, invited every clan chief to lift an edge together, and placed the stone into position (1.50 m high) with his own hands.`,
+          `<strong>New Dimensions (short of licit funds):</strong> 15 m high (roof on 6 columns), 10 m on Black Stone &amp; opposite sides, 12 m on the other sides, door raised 2 m, 6 yards excluded on the north (<em>Al-Hijr / Al-Hateem</em>), and <em>Ash-Shadherwan</em> (0.25 m × 0.30 m) left outside.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      },
+      {
+        ageLabel: `Up to Age 40 · On the Eve of Revelation`,
+        title: `Spotless Character & Consecrated Solitude`,
+        location: `Makkah & Retreats of Contemplation`,
+        figures: `Muhammad [pbuh] · ’Abbas · Khadijah [R]`,
+        sources: `Al-Bukhari · Ibn Al-Atheer`,
+        nodeId: `node-makkah`,
+        routeD: `M210,200 L210,200`,
+        cx: 210, cy: 200,
+        timelineX: 490,
+        quote: `“He unites uterine relations, he helps the poor and the needy, he entertains the guests and endures hardships in the path of truthfulness.” — Khadijah`,
+        body: `In the years approaching forty, his weighty mind, faultless insight, and long silence drew him into deep meditation and self-consecrated solitude, completely detached from Makkan idolatry and excess.`,
+        facts: [
+          `<strong>Strict Moral Abstention:</strong> Kept aloof from wine, meat sacrificed on stone altars, idolatrous festivals, and any oath sworn by Al-Lat and Al-’Uzza.`,
+          `<strong>Divine Shielding:</strong> Two reported episodes—falling asleep before a wedding party could tempt his youth, and fainting while carrying stones uncovered with ’Abbas—kept his modesty and conduct spotless, sealing his renown as <em>Al-’Ameen</em>.`
+        ],
+        noteTitle: ``,
+        noteText: ``
+      }
+    ];
+
+    // ══ DATA: KA'BAH FEATURES & ARBITRATION ══════════════════════════════════
+    const KABAH_PARTS = {
+      blackstone: {
+        badge: `Black Stone · 1.50 m Above Ground`,
+        title: `The Black Stone & Licit Funding`,
+        desc: `Set 1.50 metres above the circumambulation ground level. Quraish excluded all wealth from harlotry, usury, or injustice; Al-Waleed bin Al-Mugheerah Al-Makhzumi began demolition down to Abraham’s foundation before Roman mason Baqum laid the new stones.`
+      },
+      hateem: {
+        badge: `Northern Extension · 6 Yards Excluded`,
+        title: `Al-Hijr / Al-Hateem`,
+        desc: `Because Quraish ran short of strictly licit money during construction, they omitted a six-yard area on the northern side of Al-Ka’bah—marking it off as Al-Hijr (Al-Hateem), still an integral part of the Sacred Sanctuary.`
+      },
+      door: {
+        badge: `Controlled Entry · +2.0 m Elevation`,
+        title: `Raised Doorway (2 Metres High)`,
+        desc: `Before the rebuild, Al-Ka’bah was low and roofless, leaving treasures inside vulnerable to thieves. Quraish raised the door two metres above ground level so they could permit entry only to whom they desired.`
+      },
+      shadherwan: {
+        badge: `Exterior Plinth · 0.25 m × 0.30 m`,
+        title: `Ash-Shadherwan`,
+        desc: `A stepped base structure averaging 0.25 metre high and 0.30 metre wide surrounding Al-Ka’bah—originally an integral part of Abraham’s Sacred Sanctuary foundation that Quraish left outside the raised walls.`
+      },
+      dimensions: {
+        badge: `15 m High · 10 m × 12 m Plan`,
+        title: `Final Proportions & Six Roof Columns`,
+        desc: `Built to fifteen yards (15 m) high with a roof resting on six columns—more than doubling Ishmael’s 6.30 m white-stone walls. The Black Stone face and its opposite measured 10 m each; the remaining two sides measured 12 m each.`
+      }
+    };
+
+    const ARBITRATION_STAGES = [
+      `Stage 1 — Deadlock: When walls reached the height of the Black Stone, fierce rivalry erupted among Quraish chiefs for four or five days. Daggers were on the point of being drawn and bloodshed seemed imminent.`,
+      `Stage 2 — Wise Proposal: The oldest chief, Abu Omaiyah bin Mugheerah Al-Makhzumi, proposed a decisive rule accepted by all: “Let him who enters the Sanctuary first of all decide on the point.”`,
+      `Stage 3 — Collective Lift: By Allah’s will, Muhammad [pbuh] entered first. All cried “Al-Ameen has come!” He spread his mantle, centered the stone upon it, and instructed every clan representative to lift an edge together.`,
+      `Stage 4 — Personal Placement: Once the clans lifted the mantle in unison to the proper height (1.50 m above ground), Muhammad [pbuh] took the Black Stone and laid it firmly into position with his own hands.`
+    ];
+
+    // ══ DATA: 20 KEY PEOPLE DIRECTORY ════════════════════════════════════════
+    const PEOPLE = [
+      { name: `Aminah bint Wahb`, cat: `family`, era: `Birth – Age 6`, role: `Mother`, detail: `Reported a light at his birth illuminating Syria’s palaces; traveled 500 km to Yathrib to visit her late husband’s grave and died at Abwa on the return.` },
+      { name: `’Abdul-Muttalib`, cat: `family`, era: `Birth – Age 8`, role: `Grandfather`, detail: `Named him Muhammad, prayed at Al-Ka’bah, circumcised him on day 7, seated him on his Ka’bah mattress, and died when the boy was 8 years, 2 months, and 10 days old.` },
+      { name: `Abu Talib`, cat: `family`, era: `Age 8 – 48`, role: `Paternal Uncle & Guardian`, detail: `Preferred Muhammad [pbuh] over his own sons and protected him for 40 years; took him on the rain-prayer at Al-Ka’bah and the Syria caravan at age 12.` },
+      { name: `Umm Ayman`, cat: `family`, era: `Age 6`, role: `Servant & Companion`, detail: `Accompanied Aminah, the young Muhammad [pbuh], and ’Abdul-Muttalib on the 500 km journey to Yathrib and back through Abwa.` },
+      { name: `Hamzah bin ’Abdul-Muttalib`, cat: `family`, era: `Foster Brother / Uncle`, role: `Uncle`, detail: `Suckled by both wet nurses—Thuwaybah and Haleemah As-Sa’diyah—making him a foster brother as well as uncle.` },
+      { name: `’Abbas bin ’Abdul-Muttalib`, cat: `family`, era: `Age 35`, role: `Paternal Uncle`, detail: `Carried Ka’bah rebuilding stones alongside Muhammad [pbuh] when divine protection shielded the Prophet’s modesty.` },
+      { name: `Thuwaybah`, cat: `foster`, era: `Infancy`, role: `First Wet Nurse`, detail: `Concubine of Abu Lahab; first woman to suckle Muhammad [pbuh] after his mother, alongside her son Masrouh, Hamzah, and later Abu Salamah.` },
+      { name: `Haleemah bint Abi Dhuaib`, cat: `foster`, era: `Ages 0–5`, role: `Bedouin Wet Nurse`, detail: `Of Bani Sa’d bin Bakr; accepted the orphan in a drought year when others refused, bringing immediate milk, lush pastures, and prosperity to her household.` },
+      { name: `Al-Harith bin ’Abdul ’Uzza`, cat: `foster`, era: `Ages 0–5`, role: `Foster Father (Abi Kabshah)`, detail: `Haleemah’s husband who welcomed taking the orphan (“perhaps Allah might bless us through him”) and witnessed their she-camel instantly yield abundant milk.` },
+      { name: `Ash-Shayma’ (Hudhafah)`, cat: `foster`, era: `Ages 0–5`, role: `Foster Sister`, detail: `Daughter of Haleemah and Al-Harith who nursed the infant Prophet [pbuh] alongside her siblings ’Abdullah and Aneesah and cousin Abu Sufyan bin Al-Harith.` },
+      { name: `Khadijah bint Khuwailid`, cat: `family`, era: `Age 25 (She was 40)`, role: `Employer & First Wife`, detail: `Honorable, wealthy businesswoman who hired him for Syria trade, proposed via Nafisa, received a 20-camel dowry, bore six of his children, and attested to his four virtues.` },
+      { name: `Al-Qasim & ’Abdullah`, cat: `children`, era: `Pre-Prophethood`, role: `Sons (Taiyib & Tahir)`, detail: `The two sons born to Khadijah [R] (Abu’l-Qasim); both passed away in early childhood.` },
+      { name: `Zainab, Ruqaiyah & Umm Kulthum`, cat: `children`, era: `Daughters`, role: `Daughters of Khadijah`, detail: `All three daughters witnessed Islam, embraced it, emigrated to Madinah, and passed away during the Prophet’s lifetime.` },
+      { name: `Fatimah`, cat: `children`, era: `Youngest Daughter`, role: `Daughter of Khadijah`, detail: `Witnessed Islam, embraced it, emigrated to Madinah, and died six months after the Prophet’s passing (unlike Ibrahim, all six came from Khadijah).` },
+      { name: `Bahira (Georges)`, cat: `civic`, era: `Age 12`, role: `Monk of Busra`, detail: `Recognized prostrating trees/stones and the apple-like Seal of Prophethood below his shoulder; urged Abu Talib to return him safely to Makkah.` },
+      { name: `Harb bin Omaiyah`, cat: `civic`, era: `Age ~15`, role: `Quraish Commander`, detail: `Led Quraish and Banu Kinana during Harb Al-Fijar (Sacrilegious Wars) against Qais ’Ailan, where Muhammad [pbuh] only gathered arrows for his uncles.` },
+      { name: `Az-Zubair & Ibn Jada’an`, cat: `civic`, era: `Post-Fijar`, role: `Hilf Al-Fudul Founders`, detail: `Az-Zubair bin ’Abdul-Muttalib responded to the cheated Zubaid merchant’s mountain verses; ’Abdullah bin Jada’an hosted the five-clan confederacy against Al-’As bin Wa’il.` },
+      { name: `Maisarah & Nafisa`, cat: `civic`, era: `Age 25`, role: `Trade Aide & Intermediary`, detail: `Maisarah reported Muhammad’s honesty and deep thought from the Syria trip; Nafisa bint Maniya conveyed Khadijah’s marriage wish to him.` },
+      { name: `Al-Waleed & Abu Omaiyah`, cat: `civic`, era: `Age 35`, role: `Makhzumi Chiefs`, detail: `Al-Waleed initiated Ka’bah demolition to Abraham’s base; eldest chief Abu Omaiyah proposed letting the next entrant into the Sanctuary arbitrate the Black Stone.` },
+      { name: `Baqum`, cat: `civic`, era: `Age 35`, role: `Roman Mason`, detail: `Skilled Roman builder who laid the stones for Quraish’s 15-metre, six-column reconstruction of Al-Ka’bah.` }
+    ];
+
+    // ══ DATA: TWO DIVINE PROTECTION INCIDENTS ════════════════════════════════
+    const INCIDENTS = [
+      `While shepherding in upper Makkah, Muhammad [pbuh] asked his fellow-shepherd to watch his sheep so he could attend entertainment in town like young men. Hearing music at the first house, he learned it was a wedding party, sat down to listen—and immediately fell into deep sleep until awakened by the heat of the sun. He returned to his companion and never tried it again. (Reported by Ibn Al-Atheer)`,
+      `While rebuilding Al-Ka’bah at age 35, Muhammad [pbuh] carried stones alongside his uncle ’Abbas, who suggested placing his loincloth around his neck to cushion his shoulders. As he did so, the Prophet [pbuh] fell to the ground with his eyes turned skyward, then woke crying “My loincloth… my loincloth” and wrapped himself tightly; his loins were never seen afterwards. (Sahih Al-Bukhari 1/540)`
+    ];
+
+    // ══ DATA: 12 ACTIVE RECALL FLASHCARDS ════════════════════════════════════
+    const FLASHCARDS = [
+      { q: `Exact birth date & historical year of Muhammad [pbuh]?`, a: `Monday morning, 9th of Rabi’ Al-Awwal, Year of the Elephant, 40th year of Kisra (20 or 22 April 571 CE per Al-Mansourpuri & Mahmud Pasha).` },
+      { q: `Who was the first wet nurse after his mother, and who else did she suckle?`, a: `Thuwaybah, concubine of Abu Lahab (with her son Masrouh). She also suckled uncle Hamzah before him and Abu Salamah afterwards.` },
+      { q: `Why did other bedouin women refuse baby Muhammad [pbuh], and why did Haleemah accept him?`, a: `They refused him because he was an orphan with no father to reward them. Haleemah refused to return empty-handed; her husband said perhaps Allah would bless them through him.` },
+      { q: `What happened during the Opening of the Chest (age 4–5)?`, a: `Gabriel opened his chest, extracted a blood-clot (“the part of Satan in thee”), washed his heart with Zamzam water in a gold basin, and restored it (Sahih Muslim).` },
+      { q: `How far was Aminah’s journey to Yathrib, and where did she pass away?`, a: `A 500 km journey with Muhammad [pbuh], Umm Ayman, and ’Abdul-Muttalib; after staying one month in Yathrib, she fell ill and died at Abwa on the return road (Age 6).` },
+      { q: `Exact age of Muhammad [pbuh] when ’Abdul-Muttalib passed away?`, a: `8 years, 2 months, and 10 days old—after which Abu Talib cared for him for 40 years.` },
+      { q: `What two signs did monk Bahira (Georges) identify in Busra at age 12?`, a: `1) Stones and trees prostrating as they approached from ’Aqabah; 2) The apple-like Seal of Prophethood below his shoulder.` },
+      { q: `What was Muhammad’s [pbuh] role in Harb Al-Fijar at age 15?`, a: `He attended his uncles without raising arms—only picking up falling enemy arrows and handing them to his uncles.` },
+      { q: `What incident sparked Hilf Al-Fudul, and which 5 clans met at Ibn Jada’an’s house?`, a: `Al-’As bin Wa’il defrauded a Zubaid merchant, who recited protest verses on a mountain. Banu Hashim, Banu Al-Muttalib, Asad bin ’Abd Al-’Uzza, Zahrah bin Kilab, and Taim bin Murra formed the pact.` },
+      { q: `What were the terms of his marriage to Khadijah [R]?`, a: `Age 25 (she was 40), arranged after the Syria trade trip with Maisarah via Nafisa; 20 camels dowry; he married no other until her death.` },
+      { q: `Name all six children borne by Khadijah [R] and their outcomes.`, a: `Sons Al-Qasim & ’Abdullah (Taiyib/Tahir) died in childhood. Daughters Zainab, Ruqaiyah, Umm Kulthum & Fatimah embraced Islam & emigrated; Fatimah died 6 months after him.` },
+      { q: `Why did Quraish exclude 6 yards (Al-Hijr/Al-Hateem) when rebuilding Al-Ka’bah?`, a: `They committed to using only strictly licit funds (no usury, harlotry, or injustice) and ran short, raising the roof to 15 m on 6 columns and the door +2 m.` }
+    ];
+
+    // ══ DATA: 10-QUESTION MASTERY QUIZ ═══════════════════════════════════════
+    const QUIZ = [
+      {
+        q: `According to Al-Mansourpuri and astronomer Mahmud Pasha, which date corresponds to the Prophet’s birth?`,
+        opts: [
+          `12th of Muharram, 570 CE`,
+          `9th of Rabi’ Al-Awwal (20 or 22 April 571 CE)`,
+          `27th of Rajab, 575 CE`,
+          `1st of Ramadan, 571 CE`
+        ],
+        ans: 1,
+        exp: `Chapter 06 states he was born Monday morning, the 9th of Rabi’ Al-Awwal in the Year of the Elephant (20 or 22 April 571 CE).`
+      },
+      {
+        q: `Why did Al-Ghazali reject the reports of Kisra’s palace cracking and the Magian fire dying at birth?`,
+        opts: [
+          `He held them to be controversially reported and unapproved chains`,
+          `He placed them during the Syria journey instead`,
+          `He attributed them to Ibn Ishaq alone`,
+          `He argued they occurred after the Hijrah`
+        ],
+        ans: 0,
+        exp: `The text notes Al-Baihaqi reported those precursors, while Al-Ghazali did not approve them in Fiqh-us-Seerah.`
+      },
+      {
+        q: `Which foster sister in Bani Sa’d bin Bakr used to nurse the infant Prophet [pbuh]?`,
+        opts: [
+          `Nafisa bint Maniya`,
+          `Umm Ayman`,
+          `Ash-Shayma’ (Hudhafah / Judhamah bint Al-Harith)`,
+          `Thuwaybah`
+        ],
+        ans: 2,
+        exp: `Ash-Shayma’ (Hudhafah or Judhamah bint Al-Harith), Haleemah’s daughter, used to nurse him alongside siblings ’Abdullah and Aneesah.`
+      },
+      {
+        q: `At what exact age did Muhammad [pbuh] lose his grandfather ’Abdul-Muttalib?`,
+        opts: [
+          `6 years old at Abwa`,
+          `8 years, 2 months, and 10 days old`,
+          `12 years old before Syria`,
+          `10 years and 6 months old`
+        ],
+        ans: 1,
+        exp: `Aminah passed away when he was 6 at Abwa; ’Abdul-Muttalib passed away in Makkah when he was 8 years, 2 months, and 10 days old.`
+      },
+      {
+        q: `Why did monk Bahira (Georges) advise Abu Talib to send Muhammad [pbuh] back from Busra?`,
+        opts: [
+          `Because of a drought along the caravan road`,
+          `Because the Harb Al-Fijar conflict had begun`,
+          `For fear of harm from the Jews if he entered deeper into Syria`,
+          `Because Quraish forbade minors from Roman territory`
+        ],
+        ans: 2,
+        exp: `After recognizing the prostrating stones/trees and Seal of Prophethood, Bahira urged Abu Talib to return him to Makkah for fear of the Jews.`
+      },
+      {
+        q: `Who was the Quraish chief whose refusal to pay a Zubaid merchant triggered Hilf Al-Fudul?`,
+        opts: [
+          `Harb bin Omaiyah`,
+          `Al-’As bin Wa’il As-Sahmy`,
+          `Al-Waleed bin Al-Mugheerah`,
+          `Abu Omaiyah bin Mugheerah`
+        ],
+        ans: 1,
+        exp: `Al-’As bin Wa’il As-Sahmy tried to evade paying the merchant from the Zubaid clan, prompting Az-Zubair to convene the five-clan confederacy.`
+      },
+      {
+        q: `Who served as Khadijah’s [R] hireling on the Syria trade expedition and later relayed her proposal via Nafisa?`,
+        opts: [
+          `Maisarah accompanied him; Nafisa bint Maniya conveyed the marriage wish`,
+          `Umm Ayman accompanied him; Thuwaybah conveyed the wish`,
+          `Baqum accompanied him; Ash-Shayma’ conveyed the wish`,
+          `Abu Sufyan bin Al-Harith accompanied him; Haleemah conveyed the wish`
+        ],
+        ans: 0,
+        exp: `Maisarah observed Muhammad’s [pbuh] honesty and deep thought on the trip; Khadijah disclosed her marriage wish to her friend Nafisa bint Maniya.`
+      },
+      {
+        q: `Which chief proposed the decisive rule that resolved the 4–5 day Black Stone impasse?`,
+        opts: [
+          `Al-Waleed bin Al-Mugheerah`,
+          `Abu Omaiyah bin Mugheerah Al-Makhzumi`,
+          `’Abdullah bin Jada’an At-Taimy`,
+          `Abu Talib`
+        ],
+        ans: 1,
+        exp: `Oldest chief Abu Omaiyah bin Mugheerah Al-Makhzumi proposed letting the first person to enter the Sanctuary decide—and Allah willed Muhammad [pbuh] to enter first.`
+      },
+      {
+        q: `What was the height of Al-Ka’bah after Quraish’s rebuild, and how high was the Black Stone placed?`,
+        opts: [
+          `6.30 m high; Black Stone at 2.00 m`,
+          `12.0 m high; Black Stone at 0.25 m`,
+          `15.0 m high (6 columns); Black Stone at 1.50 m`,
+          `10.0 m high; Black Stone at 1.00 m`
+        ],
+        ans: 2,
+        exp: `Quraish raised Al-Ka’bah from 6.30 m to 15 m on 6 columns, raised the door 2 m, and placed the Black Stone 1.50 m above ground.`
+      },
+      {
+        q: `Which four virtues did Khadijah [R] highlight in her testimony recorded in Sahih Al-Bukhari (1/3)?`,
+        opts: [
+          `Uniting kinship, helping the poor and needy, entertaining guests, and enduring hardships in truth`,
+          `Building sanctuaries, trading in Syria, judging tribal wars, and fasting continuously`,
+          `Reciting poetry, commanding caravans, arbitrating debts, and guarding pilgrims`,
+          `Shepherding flocks, forging treaties, memorizing lineages, and abstaining from travel`
+        ],
+        ans: 0,
+        exp: `Khadijah [R] attested: “He unites uterine relations, he helps the poor and the needy, he entertains the guests and endures hardships in the path of truthfulness.”`
+      }
+    ];
+
+    // ══ STATE ════════════════════════════════════════════════════════════════
+    const APP_STATE = {
+      currentBeat: 0,
+      readBeats: [0],
+      kabahEra: 'rebuilt',
+      kabahPart: 'blackstone',
+      arbStep: 0,
+      peopleFilter: 'all',
+      peopleSearch: '',
+      incidentIdx: 0,
+      cardIdx: 0,
+      cardFlipped: false,
+      masteredCards: [],
+      quizIdx: 0,
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(APP_STATE);
+        } catch (e) { /* Ignore host errors silently */ }
+      }
+    }
+
+    function updateProgressBadges() {
+      const bEl = document.getElementById('progressBeats');
+      const cEl = document.getElementById('progressCards');
+      const qEl = document.getElementById('progressQuiz');
+      if (bEl) bEl.textContent = `${APP_STATE.readBeats.length} / ${BEATS.length} Beats Read`;
+      if (cEl) cEl.textContent = `${APP_STATE.masteredCards.length} / ${FLASHCARDS.length} Cards Mastered`;
+      let correctCount = 0;
+      Object.keys(APP_STATE.quizAnswers).forEach((k) => {
+        const idx = Number(k);
+        if (QUIZ[idx] && APP_STATE.quizAnswers[k] === QUIZ[idx].ans) correctCount++;
+      });
+      if (qEl) qEl.textContent = `Quiz: ${correctCount} / ${QUIZ.length}`;
+    }
+
+    // ══ BUILD SCROLLYTELLING STEPS & DOTS ════════════════════════════════════
+    function buildScrollyContent() {
+      const stepsEl = document.getElementById('steps');
+      const dotsEl = document.getElementById('beatDots');
+      if (!stepsEl || !dotsEl) return;
+
+      stepsEl.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      BEATS.forEach((b, i) => {
+        const factsHtml = b.facts.map((f) => `<li>${f}</li>`).join('');
+        const noteHtml = b.noteTitle
+          ? `<details class="scholarly-note"><summary>${b.noteTitle}</summary><p style="margin-top:var(--space-xs)">${b.noteText}</p></details>`
+          : '';
+
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<article class="step" data-step="${i}" id="beat-${i}">` +
+            `<div class="step-card">` +
+              `<div class="step-meta"><span>Beat 0${i + 1} / 0${BEATS.length}</span><span>${b.ageLabel}</span></div>` +
+              `<h3 class="step-title">${b.title}</h3>` +
+              `<p>${b.body}</p>` +
+              `<blockquote class="step-quote">${b.quote}</blockquote>` +
+              `<ul class="step-facts">${factsHtml}</ul>` +
+              noteHtml +
+            `</div>` +
+          `</article>`
+        );
+
+        dotsEl.insertAdjacentHTML('beforeend',
+          `<button type="button" class="beat-dot" data-dot="${i}" onclick="jumpToBeat(${i})" aria-label="Jump to beat ${i + 1}">${i + 1}</button>`
+        );
+      });
+
+      // Clickable SVG map nodes
+      document.querySelectorAll('#chronoSvg .map-node').forEach((node) => {
+        node.addEventListener('click', () => {
+          const targetBeat = Number(node.getAttribute('data-beat'));
+          if (!Number.isNaN(targetBeat)) jumpToBeat(targetBeat);
+        });
+      });
+    }
+
+    function renderGraphic(i) {
+      const b = BEATS[i];
+      if (!b) return;
+      APP_STATE.currentBeat = i;
+      if (!APP_STATE.readBeats.includes(i)) {
+        APP_STATE.readBeats.push(i);
+        saveState();
+      }
+
+      const badge = document.getElementById('graphicBeatBadge');
+      const age = document.getElementById('graphicAge');
+      const loc = document.getElementById('teleLocation');
+      const fig = document.getElementById('teleFigures');
+      const src = document.getElementById('teleSources');
+      if (badge) badge.textContent = `Milestone 0${i + 1} / 0${BEATS.length}`;
+      if (age) age.textContent = b.ageLabel;
+      if (loc) loc.textContent = b.location;
+      if (fig) fig.textContent = b.figures;
+      if (src) src.textContent = b.sources;
+
+      const routePath = document.getElementById('activeRoutePath');
+      const ring = document.getElementById('mapPulseRing');
+      const prog = document.getElementById('timelineProgress');
+      const head = document.getElementById('timelinePlayhead');
+      if (routePath) {
+        routePath.setAttribute('d', b.routeD);
+        routePath.setAttribute('opacity', b.routeD === 'M210,200 L210,200' ? '0' : '1');
+      }
+      if (ring) {
+        ring.setAttribute('cx', String(b.cx));
+        ring.setAttribute('cy', String(b.cy));
+      }
+      if (prog) prog.setAttribute('x2', String(b.timelineX));
+      if (head) head.setAttribute('cx', String(b.timelineX));
+
+      document.querySelectorAll('#beatDots .beat-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === i);
+        dot.classList.toggle('is-read', APP_STATE.readBeats.includes(idx));
+      });
+
+      const prevBtn = document.getElementById('prevBeatBtn');
+      const nextBtn = document.getElementById('nextBeatBtn');
+      if (prevBtn) prevBtn.disabled = (i === 0);
+      if (nextBtn) nextBtn.disabled = (i === BEATS.length - 1);
+
+      updateProgressBadges();
+    }
+
+    function activateBeat(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach((n, idx) => n.classList.toggle('is-active', idx === i));
+      renderGraphic(i);
+    }
+
+    function jumpToBeat(i) {
+      const target = document.getElementById(`beat-${i}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      activateBeat(i);
+    }
+
+    function stepBeat(delta) {
+      const next = Math.max(0, Math.min(BEATS.length - 1, APP_STATE.currentBeat + delta));
+      jumpToBeat(next);
+    }
+
+    // ══ KA'BAH BLUEPRINT INTERACTIONS ════════════════════════════════════════
+    function setKabahEra(era) {
+      APP_STATE.kabahEra = era;
+      const wall = document.getElementById('kabahWall');
+      const roof = document.getElementById('kabahRoofGroup');
+      const noRoof = document.getElementById('kabahNoRoofLabel');
+      const dimLine = document.getElementById('heightDimLine');
+      const dimLabel = document.getElementById('heightDimLabel');
+      const eraTag = document.getElementById('kabahEraTag');
+      const btnRebuilt = document.getElementById('eraRebuiltBtn');
+      const btnBefore = document.getElementById('eraBeforeBtn');
+
+      if (btnRebuilt) btnRebuilt.classList.toggle('is-active', era === 'rebuilt');
+      if (btnBefore) btnBefore.classList.toggle('is-active', era === 'before');
+
+      if (era === 'before') {
+        if (wall) { wall.setAttribute('y', '165'); wall.setAttribute('height', '99'); }
+        if (roof) roof.setAttribute('opacity', '0');
+        if (noRoof) noRoof.setAttribute('opacity', '1');
+        if (dimLine) dimLine.setAttribute('y1', '165');
+        if (dimLabel) { dimLabel.textContent = `6.30 m`; dimLabel.setAttribute('y', '215'); }
+        if (eraTag) eraTag.textContent = `Ishmael’s Era · Roofless White Stone`;
+      } else {
+        if (wall) { wall.setAttribute('y', '75'); wall.setAttribute('height', '189'); }
+        if (roof) roof.setAttribute('opacity', '1');
+        if (noRoof) noRoof.setAttribute('opacity', '0');
+        if (dimLine) dimLine.setAttribute('y1', '75');
+        if (dimLabel) { dimLabel.textContent = `15.0 m`; dimLabel.setAttribute('y', '175'); }
+        if (eraTag) eraTag.textContent = `Roman Mason: Baqum · 6 Columns`;
+      }
+      saveState();
+    }
+
+    function inspectKabahPart(partKey) {
+      const info = KABAH_PARTS[partKey];
+      if (!info) return;
+      APP_STATE.kabahPart = partKey;
+      const badge = document.getElementById('kabahPartBadge');
+      const title = document.getElementById('kabahPartTitle');
+      const desc = document.getElementById('kabahPartDesc');
+      if (badge) badge.textContent = info.badge;
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      saveState();
+    }
+
+    function setArbitrationStep(idx) {
+      if (idx < 0 || idx >= ARBITRATION_STAGES.length) return;
+      APP_STATE.arbStep = idx;
+      const tag = document.getElementById('arbStepTag');
+      const body = document.getElementById('arbStepBody');
+      if (tag) tag.textContent = `Stage ${idx + 1} of 4`;
+      if (body) body.textContent = ARBITRATION_STAGES[idx];
+      document.querySelectorAll('.arbitration-steps .arb-btn').forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === idx);
+      });
+      saveState();
+    }
+
+    // ══ PEOPLE & LINEAGE DIRECTORY ═══════════════════════════════════════════
+    function renderPeople() {
+      const grid = document.getElementById('peopleGrid');
+      if (!grid) return;
+      const q = APP_STATE.peopleSearch.trim().toLowerCase();
+      const cat = APP_STATE.peopleFilter;
+
+      const filtered = PEOPLE.filter((p) => {
+        const matchCat = (cat === 'all' || p.cat === cat);
+        const matchText = !q || p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q) || p.detail.toLowerCase().includes(q) || p.era.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="person-card" style="grid-column:1/-1;text-align:center">` +
+          `<div class="person-name">No matching figures found</div>` +
+          `<p class="person-detail">Try clearing the search box or switching back to “All (20)”.</p>` +
+          `<div style="margin-top:var(--space-sm)"><button type="button" class="btn btn-secondary" onclick="clearPeopleFilters()">Show All Figures</button></div>` +
+        `</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) =>
+        `<article class="person-card">` +
+          `<div class="person-top">` +
+            `<div>` +
+              `<div class="person-era">${p.era}</div>` +
+              `<h3 class="person-name">${p.name}</h3>` +
+            `</div>` +
+            `<span class="badge-emerald">${p.role}</span>` +
+          `</div>` +
+          `<p class="person-detail">${p.detail}</p>` +
+        `</article>`
+      ).join('');
+    }
+
+    function filterPeople(cat, btn) {
+      APP_STATE.peopleFilter = cat;
+      document.querySelectorAll('.filter-pills .btn').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-cat') === cat);
+      });
+      if (btn) btn.classList.add('is-active');
+      renderPeople();
+    }
+
+    function searchPeople(val) {
+      APP_STATE.peopleSearch = val;
+      renderPeople();
+    }
+
+    function clearPeopleFilters() {
+      APP_STATE.peopleFilter = 'all';
+      APP_STATE.peopleSearch = '';
+      const input = document.getElementById('peopleSearch');
+      if (input) input.value = '';
+      filterPeople('all');
+    }
+
+    // ══ CHARACTER & DIVINE PROTECTION ════════════════════════════════════════
+    function selectIncident(idx) {
+      APP_STATE.incidentIdx = idx;
+      const body = document.getElementById('incidentBody');
+      const t0 = document.getElementById('incTab0');
+      const t1 = document.getElementById('incTab1');
+      if (body && INCIDENTS[idx]) body.textContent = INCIDENTS[idx];
+      if (t0) t0.classList.toggle('is-active', idx === 0);
+      if (t1) t1.classList.toggle('is-active', idx === 1);
+      saveState();
+    }
+
+    // ══ MASTERY LAB: FLASHCARDS ══════════════════════════════════════════════
+    function renderFlashcard() {
+      const idx = APP_STATE.cardIdx;
+      const card = FLASHCARDS[idx];
+      if (!card) return;
+      const counter = document.getElementById('cardCounter');
+      const stage = document.getElementById('flashcardStage');
+      const sideBadge = document.getElementById('cardSideBadge');
+      const promptEl = document.getElementById('cardPrompt');
+      const answerEl = document.getElementById('cardAnswer');
+      const masterBtn = document.getElementById('masterCardBtn');
+
+      if (counter) counter.textContent = `Card ${idx + 1} of ${FLASHCARDS.length}`;
+      if (promptEl) promptEl.textContent = card.q;
+      if (answerEl) {
+        answerEl.textContent = card.a;
+        answerEl.hidden = !APP_STATE.cardFlipped;
+      }
+      if (stage) stage.classList.toggle('is-flipped', APP_STATE.cardFlipped);
+      if (sideBadge) sideBadge.textContent = APP_STATE.cardFlipped ? `Answer · Click to Hide` : `Prompt · Click to Reveal`;
+
+      const isMastered = APP_STATE.masteredCards.includes(idx);
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `Mastered ✓` : `Mark Mastered`;
+      }
+      updateProgressBadges();
+    }
+
+    function flipFlashcard() {
+      APP_STATE.cardFlipped = !APP_STATE.cardFlipped;
+      renderFlashcard();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function moveFlashcard(delta) {
+      APP_STATE.cardIdx = (APP_STATE.cardIdx + delta + FLASHCARDS.length) % FLASHCARDS.length;
+      APP_STATE.cardFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleCardMastered() {
+      const idx = APP_STATE.cardIdx;
+      const pos = APP_STATE.masteredCards.indexOf(idx);
+      if (pos >= 0) {
+        APP_STATE.masteredCards.splice(pos, 1);
+      } else {
+        APP_STATE.masteredCards.push(idx);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    // ══ MASTERY LAB: QUIZ ════════════════════════════════════════════════════
+    function renderQuiz() {
+      const idx = APP_STATE.quizIdx;
+      const item = QUIZ[idx];
+      if (!item) return;
+
+      const counter = document.getElementById('quizCounter');
+      const qEl = document.getElementById('quizQuestion');
+      const optsEl = document.getElementById('quizOptions');
+      const fbEl = document.getElementById('quizFeedback');
+      const scoreEl = document.getElementById('quizScoreBadge');
+      const prevBtn = document.getElementById('quizPrevBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      if (counter) counter.textContent = `Question ${idx + 1} of ${QUIZ.length}`;
+      if (qEl) qEl.textContent = item.q;
+
+      const chosen = APP_STATE.quizAnswers[idx];
+      const answered = (typeof chosen === 'number');
+
+      if (optsEl) {
+        optsEl.innerHTML = item.opts.map((opt, oIdx) => {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (oIdx === item.ans) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${oIdx})">${opt}</button>`;
+        }).join('');
+      }
+
+      if (fbEl) {
+        fbEl.className = 'quiz-feedback';
+        if (!answered) {
+          fbEl.textContent = `Select an option to check your understanding against Chapter 06.`;
+        } else if (chosen === item.ans) {
+          fbEl.classList.add('is-correct');
+          fbEl.textContent = `Correct — ${item.exp}`;
+        } else {
+          fbEl.classList.add('is-wrong');
+          fbEl.textContent = `Not quite — ${item.exp}`;
+        }
+      }
+
+      let score = 0;
+      Object.keys(APP_STATE.quizAnswers).forEach((k) => {
+        const qi = Number(k);
+        if (QUIZ[qi] && APP_STATE.quizAnswers[k] === QUIZ[qi].ans) score++;
+      });
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${QUIZ.length}`;
+
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) {
+        nextBtn.textContent = (idx === QUIZ.length - 1) ? `Restart Question 1` : `Next Question →`;
+      }
+      updateProgressBadges();
+    }
+
+    function answerQuiz(optIdx) {
+      APP_STATE.quizAnswers[APP_STATE.quizIdx] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function moveQuiz(delta) {
+      if (APP_STATE.quizIdx === QUIZ.length - 1 && delta > 0) {
+        APP_STATE.quizIdx = 0;
+      } else {
+        APP_STATE.quizIdx = Math.max(0, Math.min(QUIZ.length - 1, APP_STATE.quizIdx + delta));
+      }
+      renderQuiz();
+    }
+
+    // ══ RESET PROGRESS (INLINE TWO-STEP CONFIRMATION) ════════════════════════
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+      APP_STATE.readBeats = [0];
+      APP_STATE.masteredCards = [];
+      APP_STATE.quizAnswers = {};
+      APP_STATE.quizIdx = 0;
+      APP_STATE.cardIdx = 0;
+      APP_STATE.cardFlipped = false;
+      renderGraphic(0);
+      renderFlashcard();
+      renderQuiz();
+      saveState();
+    }
+
+    // ══ INITIALIZATION ═══════════════════════════════════════════════════════
+    async function initApp() {
+      buildScrollyContent();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.readBeats)) APP_STATE.readBeats = saved.readBeats;
+            if (Array.isArray(saved.masteredCards)) APP_STATE.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') APP_STATE.quizAnswers = saved.quizAnswers;
+            if (typeof saved.kabahEra === 'string') APP_STATE.kabahEra = saved.kabahEra;
+            if (typeof saved.kabahPart === 'string') APP_STATE.kabahPart = saved.kabahPart;
+            if (typeof saved.arbStep === 'number') APP_STATE.arbStep = saved.arbStep;
+            if (typeof saved.incidentIdx === 'number') APP_STATE.incidentIdx = saved.incidentIdx;
+          }
+        } catch (e) { /* Fallback to defaults */ }
+      }
+
+      activateBeat(0);
+      setKabahEra(APP_STATE.kabahEra);
+      inspectKabahPart(APP_STATE.kabahPart);
+      setArbitrationStep(APP_STATE.arbStep);
+      renderPeople();
+      selectIncident(APP_STATE.incidentIdx);
+      renderFlashcard();
+      renderQuiz();
+
+      // ══ PIN ENGINE ════════════════════════════════════════════════════════
+      const nodes = document.querySelectorAll('.scrolly .step');
+      if (window.scrollama) {
+        const sc = window.scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.55 })
+          .onStepEnter(({ index }) => activateBeat(index));
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) activateBeat(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        nodes.forEach((n) => io.observe(n));
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

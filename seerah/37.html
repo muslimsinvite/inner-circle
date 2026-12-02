@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>The Invasion of Tabuk — Rajab 9 A.H. | Interactive Study Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & accents */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border: #c98a6b;
+      --secondary: #8f6524;
+      --secondary-btn-border: #c4b29e;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #f9e4e2;
+      --error-border: #dfaba6;
+
+      /* Brass & map tones */
+      --brass-edge: #d8c3b0;
+      --brass-mid: #b5893e;
+      --map-sea: #dce6e3;
+      --map-land-border: #b8a692;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--brass-mid), var(--brass-edge));
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Narrative, Cormorant stepped up slightly) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.55rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero & Masthead */
+    .hero-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em, h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick Jump Navigation + Study Progress Strip */
+    .study-nav-bar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .study-progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 180px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .chapter-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Riad Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+      margin-block: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Narrative Sections */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+
+    .section-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-col {
+      max-width: 66ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Callouts & Quotes */
+    .quote-panel {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .verse-panel {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .verse-panel .quote-text {
+      color: var(--on-tertiary-container);
+    }
+    .verse-panel .quote-source {
+      color: var(--tertiary);
+    }
+
+    /* Interactive Panels & Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .panel-raised {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .toggle-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-chip:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .toggle-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Strategic Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .matrix-cell {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .matrix-cell-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    /* Chart & Companion Ledger */
+    .chart-box {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .donor-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      box-shadow: var(--soft-shadow);
+    }
+    .donor-card.is-highlight {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .donor-name {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .donor-amount {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Comparison Cards: Hypocrites vs Believers */
+    .contrast-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .contrast-card.is-hypocrites {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+    .contrast-card.is-believers {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Route Map & Waypoint Stepper */
+    .map-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    #campaign-map {
+      min-height: 460px;
+      height: 100%;
+      width: 100%;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--map-sea);
+      z-index: 1;
+    }
+    .leaflet-container {
+      background: var(--map-sea);
+      font-family: var(--font-body);
+    }
+
+    .waypoint-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .waypoint-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .waypoint-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .waypoint-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .waypoint-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .waypoint-btn.is-active .waypoint-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .waypoint-detail-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Treaty Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Boycott 50-Day Phase Stepper */
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .phase-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .phase-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Interactive Assessment Suite */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-good {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-bad {
+      background: var(--error-container);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+
+    /* Timeline Sorter */
+    .timeline-sort-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timeline-sort-item {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .timeline-sort-item.is-right-pos {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .timeline-sort-item.is-wrong-pos {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .sort-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    /* Details / Collapsible Secondary Info */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 36px;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    /* Section Read Checkbox */
+    .read-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .read-toggle.is-done {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Responsive Breakpoints */
+    @container (max-width: 520px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .map-shell,
+      .two-col-equal,
+      .phase-strip {
+        grid-template-columns: 1fr;
+      }
+      #campaign-map { min-height: 360px; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .section-band, .panel, .panel-raised, .quiz-card {
+        padding: var(--space-md);
+      }
+      .timeline-sort-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sort-controls {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 37: The Invasion of Tabuk (Rajab–Ramadan · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/37.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 37: The Invasion of Tabuk | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 37: The Invasion of Tabuk (Rajab–Ramadan · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/37.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 37 — The Invasion of Tabuk","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 37: The Invasion of Tabuk (Rajab–Ramadan · 9 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/37.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-37';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-37.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 37)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="36.html" title="Previous Chapter">&#8592; Ch. 36</a>
+    <a class="mi-sb-btn" href="38.html" title="Next Chapter">Ch. 38 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- HERO & ORIENTATION -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <p class="kicker">The Sealed Nectar &middot; Chapter 37 &middot; Rajab–Ramadan 9 A.H.</p>
+        <span class="badge-emerald">
+          <i data-lucide="compass" style="width:14px;height:14px;"></i>
+          <span>Final Prophetic Expedition</span>
+        </span>
+      </div>
+
+      <h1 class="title">The Invasion of <em>Tabuk</em></h1>
+
+      <p class="lede">
+        Known as <em>Jaish Al-‘Usrah</em> — the Army of Distress — thirty thousand Muslims marched north through scorching heat, drought, and scarcity in Rajab 9 A.H. to confront the Byzantine Empire on its own frontier, securing Arabian sovereignty without a pitched battle.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">&#9670; Historical &amp; Strategic Narrative &#9670;</div>
+
+      <!-- KEY FIGURES: RIAD ARCH CARDS -->
+      <div class="arch-grid" aria-label="Campaign key figures">
+        <article class="arch-card">
+          <span class="arch-kicker">Duration</span>
+          <div class="arch-value">50 Days</div>
+          <span class="arch-caption">Rajab to Ramadan 9 A.H. (20 days at Tabuk)</span>
+        </article>
+        <article class="arch-card is-featured">
+          <span class="arch-kicker">Muslim Expedition</span>
+          <div class="arch-value">30,000</div>
+          <span class="arch-caption">Largest army assembled; 18 men per camel</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">Reported Enemy Force</span>
+          <div class="arch-value">40,000+</div>
+          <span class="arch-caption">Byzantines &amp; allied Ghassanides at Al-Balqa’</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">Trial of Sincerity</span>
+          <div class="arch-value">3 Believers</div>
+          <span class="arch-caption">50-day boycott ended by Qur’an 9:118</span>
+        </article>
+      </div>
+
+      <!-- STUDY PROGRESS & SECTION ANCHOR BAR -->
+      <nav class="study-nav-bar" aria-label="Chapter sections and study progress">
+        <div class="study-progress-top">
+          <div class="progress-meta">
+            <span class="progress-label">Study Mastery</span>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+              <div class="progress-fill" id="mastery-progress-fill"></div>
+            </div>
+            <span id="mastery-summary-text" style="font-size:0.875rem; font-weight:600; color:var(--tertiary);">0 of 18 milestones completed</span>
+          </div>
+          <span id="saved-indicator" style="font-size:0.8125rem; color:var(--on-surface-variant);">Progress saves automatically</span>
+        </div>
+
+        <div class="chapter-jump-row">
+          <a class="jump-pill" href="#act-1">1. Strategic Context</a>
+          <a class="jump-pill" href="#act-2">2. Mobilization &amp; Charity</a>
+          <a class="jump-pill" href="#act-3">3. Hypocrisy &amp; Dirar</a>
+          <a class="jump-pill" href="#act-4">4. March &amp; Route Map</a>
+          <a class="jump-pill" href="#act-5">5. Standoff &amp; Treaties</a>
+          <a class="jump-pill" href="#act-6">6. Return &amp; The Three</a>
+          <a class="jump-pill" href="#act-7">7. Quizzes &amp; Scenarios</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ACT 1: STRATEGIC BRIEFING & CONTEXT -->
+    <section id="act-1" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act I &middot; Strategic Briefing</p>
+          <button type="button" class="read-toggle" id="read-btn-1" onclick="toggleSectionRead('act-1', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2>Why Rome Mobilized — and Why Madinah Could Not Wait</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Following the Conquest of Makkah and the decisive blow against pre-Islamic paganism (<em>Al-Jahiliyah</em>) at Hunain, domestic unrest inside Arabia subsided. People entered Islam in great numbers, laying the groundwork for the massive crowds that would later attend the Farewell Pilgrimage.
+          </p>
+          <p>
+            Yet on the northern frontier, the Byzantine Empire — then the greatest military power on earth — escalated hostilities. Their antagonism began when Sharhabeel ibn ‘Amr Al-Ghassani murdered the Prophet’s ambassador <strong>Al-Harith ibn ‘Umair Al-Azdi</strong>, who was carrying a letter to the ruler of Busra. In response, the Prophet [pbuh] dispatched a brigade under Zaid ibn Haritha, resulting in the fierce <strong>Battle of Mu’tah</strong>.
+          </p>
+          <p>
+            Although the Muslim force could not exact full retribution at Mu’tah, that confrontation stunned Arabia. Caesar (Heraclius) recognized the rising danger to his Ash-Sham borders: Arab tribes under his sway began aspiring for independence and alliance with Madinah. Concluded that Muslim power had to be crushed before it grew unconquerable, Heraclius mustered over <strong>forty thousand fighters</strong> alongside Lakhm, Judham, and pro-Roman Ghassanide tribes, whose vanguard soon reached <strong>Al-Balqa’</strong>.
+          </p>
+
+          <div class="quote-panel">
+            <p class="quote-text">
+              “I heard my friend knock at the door violently… ‘Something serious has taken place.’ I asked, terrified: ‘Has the Ghassanide arrived?’ ‘No,’ he said, ‘it is greater and more serious: the Messenger of Allâh has deserted his wives.’”
+            </p>
+            <span class="quote-source">‘Umar ibn Al-Khattab — Recorded in Sahih Al-Bukhari</span>
+          </div>
+
+          <p>
+            Nabatean merchants hauling oil from Ash-Sham brought detailed intelligence of Heraclius’s buildup to Madinah. Fear was so acute that the community mistook every sudden sound for an invading force. Compounding the threat were brutal summer heat, severe drought, rugged terrain across vast distances, and a fifth column of hypocrites waiting inside Madinah.
+          </p>
+        </div>
+
+        <!-- Interactive Strategic Decision Matrix -->
+        <aside class="panel" aria-label="Interactive Strategic Decision Comparison">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="kicker">Strategic Calculus</span>
+            <h3>Comparing Madinah’s Two Options</h3>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              Select a posture to inspect the Prophet’s [pbuh] assessment of the Byzantine threat and internal stability.
+            </p>
+          </div>
+
+          <div class="toggle-group" role="group" aria-label="Select strategic posture">
+            <button type="button" class="toggle-chip is-active" id="posture-btn-preempt" onclick="selectStrategicPosture('preempt')">
+              Preemptive March to Tabuk
+            </button>
+            <button type="button" class="toggle-chip" id="posture-btn-passive" onclick="selectStrategicPosture('passive')">
+              Wait Defensively in Madinah
+            </button>
+          </div>
+
+          <div id="strategic-matrix-output" class="matrix-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT 2: THE MOBILIZATION OF JAISH AL-'USRAH -->
+    <section id="act-2" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act II &middot; Mobilization of Jaish Al-‘Usrah</p>
+          <button type="button" class="read-toggle" id="read-btn-2" onclick="toggleSectionRead('act-2', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2>An Open Call to Arms and Extraordinary Generosity</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Contrary to his usual military practice of concealing his intended target, the Prophet [pbuh] <strong>openly announced</strong> his plan to march against the Byzantines so that Makkans, Madinese, and outlying Arab tribes could prepare realistically for the heat, distance, and scarcity ahead. Verses of <em>Surah Bara’ah</em> (Chapter 9, <em>At-Tawbah</em>) were revealed calling believers to steadfastness and sacrifice.
+          </p>
+          <p>
+            Nearly the entire Muslim community responded immediately; only three sincere believers and the hypocrites stayed behind. Companions raced one another in charitable outfitting of mounts, rations, weapons, and coin. Even women parted with personal jewelry—musk, armlets, anklets, earrings, and rings—while poor laborers brought their sole half-bushel of dates.
+          </p>
+          <p>
+            Before departing on Thursday, the Prophet [pbuh] appointed <strong>Muhammad ibn Maslamah Al-Ansari</strong> (or Siba‘ ibn ‘Arfatah in another report) over Madinah, and entrusted <strong>‘Ali ibn Abi Talib</strong> with the care and safety of his family. When hypocrites slandered ‘Ali for remaining behind, he hurried after the army and caught up, only for the Prophet [pbuh] to reassure him: <em>“Would it not suffice you to be my successor in the way that Aaron (Harun) was to Moses’ — though no Prophet succeeds me.”</em>
+          </p>
+
+          <div class="verse-panel">
+            <p class="quote-text">
+              “‘I can find no mounts for you’ — they turned back while their eyes were overflowing with tears of grief that they could not find anything to spend.”
+            </p>
+            <span class="quote-source">Qur’an 9:92 — The Bakka’un (Weeping Poor)</span>
+          </div>
+        </div>
+
+        <!-- Chart.js Visualization of Force & Mount Scale -->
+        <div class="panel">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="kicker">Mobilization Scale</span>
+            <h3>Troop Numbers &amp; Mount Outfitting</h3>
+            <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+              Comparing reported enemy vanguard strength, the 30,000-man Muslim army, and ‘Uthman ibn ‘Affan’s documented provision of 1,000 riding animals.
+            </p>
+          </div>
+          <div class="chart-box" id="mobilization-chart-wrap" style="min-height:290px;">
+            <canvas id="mobilization-chart" aria-label="Bar chart comparing troop sizes and mount contributions"></canvas>
+          </div>
+          <p style="margin:0; font-size:0.8125rem; color:var(--on-surface-variant);">
+            Source: <em>The Sealed Nectar</em>, Ch. 37. Despite extraordinary donations, mount scarcity forced 18 soldiers to share one camel in turns.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filterable Companion Contributions Ledger -->
+      <div class="panel-raised">
+        <div class="section-header-top">
+          <div>
+            <span class="kicker">Documented Contributions</span>
+            <h3>The Ledger of Sacrifice</h3>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Filter contributions by category">
+            <button type="button" class="toggle-chip is-active" id="filter-donor-all" onclick="filterDonors('all')">All Contributors</button>
+            <button type="button" class="toggle-chip" id="filter-donor-wealth" onclick="filterDonors('wealth')">Major Wealth &amp; Mounts</button>
+            <button type="button" class="toggle-chip" id="filter-donor-humble" onclick="filterDonors('humble')">Humble Gifts &amp; Bakka’un</button>
+          </div>
+        </div>
+        <div id="donor-ledger-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACT 3: INTERNAL STRIFE & MASJID AD-DIRAR -->
+    <section id="act-3" class="narrative-section section-band reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act III &middot; Internal Subversion</p>
+          <button type="button" class="read-toggle" id="read-btn-3" onclick="toggleSectionRead('act-3', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2><em>Masjid Ad-Dirar</em> and the Divide Between Hypocrisy and Faith</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          While Madinah mobilized for survival, the hypocrites expected catastrophe to strike the Muslims from the north. Hoping to undermine Islam from within, they constructed a rival structure — <strong>Masjid Ad-Dirar</strong> (the Mosque of Harm) — intended not for devotion, but as a covert base for conspiracy and anti-Islamic plotting.
+        </p>
+        <p>
+          They approached the Prophet [pbuh] just before departure, requesting that he consecrate the building by praying inside it. Occupied with organizing the march to Tabuk, he deferred their request until his return. During the campaign, Divine Revelation exposed the plot, and upon returning to Madinah the Prophet [pbuh] dispatched a party to demolish the structure.
+        </p>
+      </div>
+
+      <div class="two-col-equal">
+        <article class="contrast-card is-hypocrites">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>The Hypocrites’ Pattern</h3>
+            <span class="badge-brass">Exposed by Revelation</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Masjid Ad-Dirar:</strong> Built a disguised command center for intrigue while seeking prophetic legitimacy.</li>
+            <li><strong>Mockery of Charity:</strong> Defamed wealthy believers for showing off and ridiculed poor believers offering mere handfuls of dates (Qur’an 9:79).</li>
+            <li><strong>False Oaths &amp; Defection:</strong> Over 80 men stayed behind using fabricated excuses or without seeking leave, then swore deceptive oaths upon the army’s return.</li>
+            <li><strong>Assassination Plot:</strong> Twelve veiled conspirators attempted to ambush the Prophet [pbuh] at a narrow mountain pass during the return march.</li>
+          </ul>
+        </article>
+
+        <article class="contrast-card is-believers">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>The Sincere Believers’ Response</h3>
+            <span class="badge-emerald">Rewarded &amp; Commended</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Immediate Compliance:</strong> Tribes poured into Madinah despite harvest heat, drought, and rugged terrain.</li>
+            <li><strong>Total Self-Sacrifice:</strong> Gave entire fortunes, half-fortunes, mounts, rations, and personal ornaments without hesitation.</li>
+            <li><strong>Sincere Grief of the Excused:</strong> The disabled, ill, and destitute (<em>Bakka’un</em>) wept when left behind; the Prophet [pbuh] affirmed they shared every step in spirit (Qur’an 9:91).</li>
+            <li><strong>Honesty Under Trial:</strong> When three sincere believers stayed back without excuse, they refused to invent lies and endured a 50-day boycott rather than deceive.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT 4: THE GRUELING MARCH & INTERACTIVE ROUTE MAP -->
+    <section id="act-4" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act IV &middot; The Northern March</p>
+          <button type="button" class="read-toggle" id="read-btn-4" onclick="toggleSectionRead('act-4', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2>Thirty Thousand Across the Desert: From Madinah to <em>Tabuk</em></h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Marching northward from Madinah on Thursday, the 30,000-strong force endured extreme deprivation. Eighteen soldiers shared a single camel in rotation, troops chewed tree leaves until their lips swelled, and some slaughtered precious camels just to drink the water stored in their stomachs — cementing the campaign’s title, <strong>The Army of Distress</strong>. Throughout the journey, the Prophet [pbuh] combined the noon (<em>Zuhr</em>) and afternoon (<em>‘Asr</em>) prayers, and the sunset (<em>Maghrib</em>) and evening (<em>‘Isha</em>) prayers.
+        </p>
+      </div>
+
+      <!-- Interactive Leaflet Vector Route Map + Waypoint Explorer -->
+      <div class="map-shell">
+        <div id="campaign-map" aria-label="Interactive vector route map from Madinah to Tabuk and northern treaty towns"></div>
+
+        <div class="panel" style="align-content:start;">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="kicker">Campaign Stations</span>
+            <h3>Explore the Route &amp; Miracles</h3>
+          </div>
+
+          <div class="waypoint-list" id="waypoint-buttons"></div>
+
+          <div class="waypoint-detail-box" id="waypoint-detail-panel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>
+          <span>Prophetic Instructions at Al-Hijr (Valley of Thamud) — Primary Account</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </summary>
+        <div class="prose-col">
+          <p>
+            Passing through <strong>Al-Hijr</strong> (Al-Qura Valley), where the ancient people of Thamud carved dwellings into rock, the army initially drew water from its well. The Prophet [pbuh] instructed them not to drink from that well or perform ablution with its water, ordered the dough already kneaded with it to be fed to the camels, and directed the troops to draw instead from the well used by Prophet Salih’s she-camel.
+          </p>
+          <p>
+            On the authority of Ibn ‘Umar (recorded in Sahih Al-Bukhari), the Prophet [pbuh] raised his head, quickened his pace until clearing the valley, and warned: <em>“Do not enter the houses of those who erred themselves lest what had happened to them would afflict you, but if you had to do such a thing let it be associated with weeping.”</em>
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT 5: THE STANDOFF & REGIONAL TREATIES -->
+    <section id="act-5" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act V &middot; Diplomacy &amp; Frontier Treaties</p>
+          <button type="button" class="read-toggle" id="read-btn-5" onclick="toggleSectionRead('act-5', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2>Byzantine Withdrawal and the Northern Peace Accords</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Camping at Tabuk for twenty days, the Muslim army stood ready for battle. The Prophet [pbuh] delivered an eloquent, comprehensive address urging believers to pursue the good of both this world and the hereafter, lifting broken spirits and bridging the morale gap left by scarce provisions.
+          </p>
+          <p>
+            Upon learning of the 30,000-strong advance, the Byzantines and their allies were struck with terror: none dared set out to fight, and their forces scattered back inside imperial territory. Without shedding blood, the Muslim state secured political and military dominance across central and remote Arabia — gains far exceeding what a pitched battle might have yielded. Former Byzantine client tribes realized Roman protection was finished and aligned with Madinah, extending Islamic borders right up to the Byzantine frontier.
+          </p>
+
+          <div class="quote-panel">
+            <p class="quote-text">
+              “This is a guarantee of protection from Allâh and Muhammad the Prophet, the Messenger of Allâh, to Yahna ibn Rawbah and the people of Ailah; their ships, their caravans on land and sea shall have the custody of Allâh and the Prophet Muhammad… Now it shall not be lawful to hinder the men from any springs which they have been in the habit of frequenting, nor from any journeys they desire to make, whether by sea or by land.”
+            </p>
+            <span class="quote-source">Charter of Ailah — Issued at Tabuk, 9 A.H.</span>
+          </div>
+        </div>
+
+        <div class="panel" style="align-content:start;">
+          <span class="kicker">Regional Accords &amp; Expedition</span>
+          <h3>Frontier Settlements Concluded</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Polity / Leader</th>
+                  <th>Agreement &amp; Terms</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ailah</strong><br><span style="color:var(--on-surface-variant); font-size:0.85rem;">Yahna ibn Rawbah</span></td>
+                  <td>Visited Tabuk in person, paid <em>Al-Jizya</em>, and received a written guarantee protecting Ailah’s ships, sea and land caravans, and access to springs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Jarba’ &amp; Adhruh</strong></td>
+                  <td>Agreed to tribute payments and received written covenants of protection modeled on the Ailah charter.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dumat Al-Jandal</strong><br><span style="color:var(--on-surface-variant); font-size:0.85rem;">‘Ukaidir</span></td>
+                  <td>Captured during a moonlit hunt by <strong>Khalid ibn Al-Walid</strong> and 450 horsemen (just as foretold by the Prophet [pbuh], who predicted oryxes rubbing horns against the castle gate). Spared in peace for <span class="tabular">2,000</span> camels, <span class="tabular">800</span> cattle, <span class="tabular">400</span> suits of armor, <span class="tabular">400</span> lances, and tribute collection across Dumat, Tabuk, Ailah, and Taima’.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: RETURN, AMBUSH & THE TRIAL OF THE THREE -->
+    <section id="act-6" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act VI &middot; Homecoming &amp; Reckoning</p>
+          <button type="button" class="read-toggle" id="read-btn-6" onclick="toggleSectionRead('act-6', this)">
+            <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+            <span>Mark Section Studied</span>
+          </button>
+        </div>
+        <h2>The Mountain Pass Ambush and the Fifty-Day Boycott</h2>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="panel">
+          <span class="kicker">Return Journey</span>
+          <h3>Foiled Assassination &amp; Joyful Welcome</h3>
+          <p style="margin:0;">
+            As the army descended into a valley on the return road, twelve veiled hypocrites crept up a mountain pass behind the Prophet’s [pbuh] mount — attended only by <strong>‘Ammar</strong> holding the rein and <strong>Hudhaifah ibn Al-Yaman</strong> driving the she-camel — intending to assassinate him. Sent back to investigate, Hudhaifah struck their mounts’ faces with his crook; panic seized the plotters and they fled back into the crowd. Hudhaifah identified them to the Prophet [pbuh] and guarded their secret, earning the title <strong>“Confidant of the Messenger of Allâh”</strong> (Qur’an 9:74).
+          </p>
+          <p style="margin:0;">
+            Approaching Madinah in Ramadan (completing 50 days), the Prophet [pbuh] smiled at Mount Uhud: <em>“This is a cheerful sight. This is Uhud, which is a mountain, we like it and it likes us.”</em> Women, youths, and children poured outside the city singing: <em>“The full moon shone down upon us, through the traits of Al-Wada‘ Mountain…”</em>
+          </p>
+        </div>
+
+        <div class="panel">
+          <span class="kicker">Community Reckoning</span>
+          <h3>Over Eighty Excuses vs. Three Truths</h3>
+          <p style="margin:0;">
+            After praying two <em>rak‘at</em> in the mosque, the Prophet [pbuh] received over eighty hypocrites who swore false excuses. He accepted their outward oaths and entrusted their hearts to God — though subsequent revelations in <em>Surah At-Tawbah</em> publicly exposed them, forbade accepting their charity, praying over their dead, or visiting their graves, and commanded the demolition of <em>Masjid Ad-Dirar</em>.
+          </p>
+          <p style="margin:0;">
+            In stark contrast stood three sincere believers — <strong>Ka‘b ibn Malik, Murarah ibn Ar-Rabi‘, and Hilal ibn Umayyah</strong> — who had lagged behind without a legitimate excuse and chose absolute honesty over fabrication. Their truthfulness launched a profound fifty-day spiritual trial.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 50-Day Boycott Stepper -->
+      <div class="panel-raised">
+        <div style="display:grid; gap:var(--space-xs);">
+          <span class="kicker">Interactive Spiritual Drama</span>
+          <h3>The Fifty-Day Trial of Ka‘b, Murarah, and Hilal</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            Step through the three phases of the boycott culminating in the revelation of Qur’an 9:118.
+          </p>
+        </div>
+
+        <div class="phase-strip" role="group" aria-label="Phases of the 50-day boycott">
+          <button type="button" class="phase-btn is-active" id="boycott-btn-1" onclick="selectBoycottPhase(1)">
+            <span class="kicker">Phase 1 &middot; Days 1–40</span>
+            <strong style="font-family:var(--font-headline); font-size:1.3rem;">Total Social Boycott</strong>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Community silence &amp; isolation</span>
+          </button>
+          <button type="button" class="phase-btn" id="boycott-btn-2" onclick="selectBoycottPhase(2)">
+            <span class="kicker">Phase 2 &middot; Days 41–50</span>
+            <strong style="font-family:var(--font-headline); font-size:1.3rem;">Marital Separation</strong>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Peak spiritual reckoning</span>
+          </button>
+          <button type="button" class="phase-btn" id="boycott-btn-3" onclick="selectBoycottPhase(3)">
+            <span class="kicker">Phase 3 &middot; Day 50</span>
+            <strong style="font-family:var(--font-headline); font-size:1.3rem;">Divine Forgiveness</strong>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Revelation of Qur’an 9:118</span>
+          </button>
+        </div>
+
+        <div id="boycott-detail-output" class="verse-panel"></div>
+      </div>
+
+      <!-- Other Significant Events of 9 A.H. -->
+      <details class="inline-drawer">
+        <summary>
+          <span>Five Additional Landmark Events of Year 9 A.H. (Post-Tabuk)</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </summary>
+        <div class="card-grid">
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">1. Sworn Allegation (Li‘an)</span>
+            <p style="margin:0; font-size:0.9rem;">The mutual sworn oaths of innocence and divine accountability between ‘Uwaimir Al-‘Ajlani and his wife took place after the return from Tabuk.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">2. The Ghamidiyah Woman</span>
+            <p style="margin:0; font-size:0.9rem;">Having confessed adultery, her sentence was postponed until she gave birth and completed weaning her child off breast milk.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">3. Negus Ashama of Abyssinia</span>
+            <p style="margin:0; font-size:0.9rem;">Upon the death of the righteous King of Abyssinia, the Prophet [pbuh] led the funeral prayer in absentia for him in Madinah.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">4. Passing of Umm Kulthum</span>
+            <p style="margin:0; font-size:0.9rem;">The Prophet’s [pbuh] daughter passed away; deeply grieved, he told ‘Uthman: “Had I got a third daughter, I would let you marry her.”</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">5. Death of ‘Abdullah ibn Ubayy</span>
+            <p style="margin:0; font-size:0.9rem;">The head of the hypocrites died; the Prophet [pbuh] prayed over him despite ‘Umar’s objection, after which Qur’anic revelation affirmed ‘Umar’s position.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="panel-raised" style="border-left:4px solid var(--tertiary);">
+        <span class="kicker">Strategic Aftermath</span>
+        <h3>The Year of Delegations &amp; Complete Peninsula Dominance</h3>
+        <p style="margin:0;">
+          Tabuk proved across Arabia that no authority other than Islam would endure. The remnants of <em>Al-Jahiliyah</em> and Madinah’s hypocrites lost all hope of Byzantine backing and abandoned resistance. In the wake of Tabuk, tribal delegations poured into Madinah in unprecedented waves — surpassing even the aftermath of Makkah’s conquest — marking the decisive consolidation of the Islamic state.
+        </p>
+      </div>
+    </section>
+
+    <!-- ACT 7: INTERACTIVE MASTERY & ASSESSMENT SUITE -->
+    <section id="act-7" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-header-top">
+          <p class="kicker">Act VII &middot; Knowledge Checks &amp; Applied Scenarios</p>
+          <span class="badge-emerald" id="quiz-score-badge">Quiz: 0 / 8 &middot; Scenarios: 0 / 3</span>
+        </div>
+        <h2>Test Your Strategic, Historical, and Spiritual Mastery</h2>
+      </div>
+
+      <!-- 7A: SCENARIO DECISION CHALLENGES -->
+      <div class="quiz-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="kicker">Part A &middot; Decision Challenges</span>
+            <h3>What Would Sound Leadership Demand?</h3>
+          </div>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Select a decision in each historical dilemma to compare against the Prophetic response.</span>
+        </div>
+        <div id="scenario-container" style="display:grid; gap:var(--space-lg);"></div>
+      </div>
+
+      <!-- 7B: CHRONOLOGICAL TIMELINE ORDERING -->
+      <div class="quiz-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="kicker">Part B &middot; Chronological Sequence</span>
+            <h3>Order the Six Milestones of the Tabuk Campaign</h3>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkTimelineOrder()">Check Sequence</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleTimelineOrder()">Shuffle</button>
+          </div>
+        </div>
+        <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+          Use the Up and Down controls to arrange these six events from earliest (top) to latest (bottom).
+        </p>
+        <div id="timeline-sort-container" class="timeline-sort-list"></div>
+        <div id="timeline-feedback" class="feedback-box" aria-live="polite"></div>
+      </div>
+
+      <!-- 7C: 8-QUESTION KNOWLEDGE QUIZ -->
+      <div class="quiz-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="kicker">Part C &middot; Comprehensive Review</span>
+            <h3>Eight-Question Chapter Assessment</h3>
+          </div>
+          <span id="quiz-progress-pill" class="badge-brass">0 / 8 Answered</span>
+        </div>
+        <div id="quiz-container" style="display:grid; gap:var(--space-lg);"></div>
+      </div>
+
+      <!-- KEY TAKEAWAYS SUMMARY -->
+      <div class="panel" style="background:var(--primary-container); border-color:var(--primary-border);">
+        <span class="kicker">Core Takeaways</span>
+        <h3>Four Enduring Lessons of Tabuk</h3>
+        <div class="card-grid">
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">1. Proactive Deterrence</span>
+            <p style="margin:0; font-size:0.9rem;">Marching 30,000 strong to the Byzantine border prevented an invasion of the Hijaz and shattered Roman prestige without bloodshed.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">2. Sacrifice Over Comfort</span>
+            <p style="margin:0; font-size:0.9rem;">From ‘Uthman’s 1,000 mounts to the tears of the <em>Bakka’un</em>, Tabuk filtered genuine devotion from superficial allegiance.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">3. Confronting Internal Harm</span>
+            <p style="margin:0; font-size:0.9rem;">After Tabuk, hypocrisy was no longer tolerated passively: <em>Masjid Ad-Dirar</em> was demolished and community boundaries clarified.</p>
+          </div>
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">4. Truthfulness Saves</span>
+            <p style="margin:0; font-size:0.9rem;">While false oaths spared eighty hypocrites temporary discomfort, Ka‘b, Murarah, and Hilal chose bitter truth and earned eternal pardon in Qur’an 9:118.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & DATA CONTROLS -->
+    <footer class="site-footer">
+      <div class="footer-actions">
+        <div>
+          <strong>Source Attribution:</strong> Based strictly on Safiur-Rahman Al-Mubarakpuri, <em>The Sealed Nectar (Ar-Raheeq Al-Makhtum)</em>, Chapter 37 (“The Invasion of Tabuk”), drawing on Ibn Hisham, Sahih Al-Bukhari, Sahih Muslim, Jami‘ At-Tirmidhi, Fath Al-Bari, and Zad Al-Ma‘ad. Map boundaries: Natural Earth (public domain).
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudySummary()">
+            <i data-lucide="download" style="width:15px;height:15px;"></i>
+            <span>Export Study Notes</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+      <div id="footer-status-msg" style="font-size:0.875rem; color:var(--tertiary); min-height:1.25rem;" aria-live="polite"></div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2037%3A%20The%20Invasion%20of%20Tabuk">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </div>
+
+  <!-- External Libraries (exact allowlisted URLs) -->
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/leaflet.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/chart.umd.min.js"></script>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       READ DESIGN TOKENS FROM :root (zero inline hex literals in JS)
+    ================================================================ */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ================================================================
+       PERSISTED APPLICATION STATE
+    ================================================================ */
+    const DEFAULT_STATE = {
+      sectionsRead: [],
+      posture: `preempt`,
+      donorFilter: `all`,
+      activeWaypoint: 0,
+      boycottPhase: 1,
+      scenarioChoices: {},
+      timelineOrder: [2, 0, 4, 1, 5, 3],
+      timelineSolved: false,
+      quizAnswers: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function persistState() {
+      const indicator = document.getElementById(`saved-indicator`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `Progress saved to notebook`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `Unable to sync progress`;
+        }
+      }
+      updateMasteryBar();
+    }
+
+    /* ================================================================
+       DATA: STRATEGIC POSTURE MATRIX (ACT 1)
+    ================================================================ */
+    const STRATEGIC_POSTURES = {
+      preempt: [
+        {
+          title: `Military Credibility`,
+          body: `Marching northward to meet Rome on its own frontier proves Muslim vitality and protects the prestige won after Makkah and Hunain.`
+        },
+        {
+          title: `Containing Al-Jahiliyah`,
+          body: `Prevents dying pre-Islamic pagan beliefs from reviving across Arabia on rumors of Muslim hesitation or weakness.`
+        },
+        {
+          title: `Thwarting Hypocrite Plotters`,
+          body: `Keeps Byzantine armies far from Madinah so internal hypocrites cannot stab the community in the back during a siege.`
+        },
+        {
+          title: `Strategic Outcome`,
+          body: `Byzantine forces scatter without battle; border tribes shift allegiance to Madinah, extending Islamic frontiers to Ash-Sham.`
+        }
+      ],
+      passive: [
+        {
+          title: `Military Credibility`,
+          body: `Allowing Rome to march across Islamic provinces toward Madinah would inflict a devastating blow on Muslim deterrence.`
+        },
+        {
+          title: `Resurgence of Al-Jahiliyah`,
+          body: `Wavering tribes defeated at Hunain might exploit perceived weakness to revive pre-Islamic rebellions.`
+        },
+        {
+          title: `Two-Front Danger`,
+          body: `Hypocrites conspiring inside Madinah could coordinate an internal uprising precisely as Byzantine forces attacked from the front.`
+        },
+        {
+          title: `Strategic Risk`,
+          body: `Years of struggle and recent consolidation after Makkah would risk unraveling under a defensive siege.`
+        }
+      ]
+    };
+
+    function selectStrategicPosture(mode) {
+      appState.posture = mode;
+      const btnPre = document.getElementById(`posture-btn-preempt`);
+      const btnPas = document.getElementById(`posture-btn-passive`);
+      if (btnPre) btnPre.classList.toggle(`is-active`, mode === `preempt`);
+      if (btnPas) btnPas.classList.toggle(`is-active`, mode === `passive`);
+
+      const out = document.getElementById(`strategic-matrix-output`);
+      if (out) {
+        const items = STRATEGIC_POSTURES[mode] || STRATEGIC_POSTURES.preempt;
+        out.innerHTML = items.map(item => `
+          <div class="matrix-cell">
+            <span class="matrix-cell-title">${item.title}</span>
+            <p style="margin:0; font-size:0.9rem;">${item.body}</p>
+          </div>
+        `).join(``);
+      }
+      persistState();
+    }
+
+    /* ================================================================
+       DATA: COMPANION DONATION LEDGER (ACT 2)
+    ================================================================ */
+    const DONOR_RECORDS = [
+      {
+        name: `‘Uthman ibn ‘Affan`,
+        category: `wealth`,
+        highlight: true,
+        amount: `900 Camels + 100 Horses + Gold & Coin`,
+        detail: `Initially gifted 200 rigged camels with 200 oz of gold plus 1,000 dinars cast into the Prophet’s lap (“Nothing will harm ‘Uthman after today”), then added repeatedly until reaching 900 camels and 100 horses.`
+      },
+      {
+        name: `Abu Bakr As-Siddiq`,
+        category: `wealth`,
+        highlight: false,
+        amount: `100% of Entire Fortune`,
+        detail: `Donated every coin he possessed, leaving Allâh and His Messenger as the sole inheritance and provision for his family.`
+      },
+      {
+        name: `‘Umar ibn Al-Khattab`,
+        category: `wealth`,
+        highlight: false,
+        amount: `50% of Entire Wealth`,
+        detail: `Brought half of all his property to equip the army during the acute drought and summer heat.`
+      },
+      {
+        name: `‘Abdur-Rahman ibn ‘Awf`,
+        category: `wealth`,
+        highlight: false,
+        amount: `200 Ounces of Silver`,
+        detail: `Contributed a substantial silver sum alongside leading Madinah donors.`
+      },
+      {
+        name: `‘Asim ibn ‘Adi`,
+        category: `wealth`,
+        highlight: false,
+        amount: `90 Camel-Burdens of Dates`,
+        detail: `Supplied vital dry rations to sustain the 30,000-man expedition across the arid desert road.`
+      },
+      {
+        name: `Talhah, Sa‘d, Maslamah & Al-‘Abbas`,
+        category: `wealth`,
+        highlight: false,
+        amount: `Substantial Equipment & Funds`,
+        detail: `Al-‘Abbas, Talhah, Sa‘d ibn ‘Ubadah, and Muhammad ibn Maslamah each gave generously for the welfare of the expedition.`
+      },
+      {
+        name: `Believing Women of Madinah`,
+        category: `humble`,
+        highlight: false,
+        amount: `Jewelry & Musk`,
+        detail: `Contributed whatever valuables they owned — musk, armlets, anklets, earrings, and rings — into the campaign treasury.`
+      },
+      {
+        name: `Poor Laborers`,
+        category: `humble`,
+        highlight: false,
+        amount: `Half a Bushel of Dates`,
+        detail: `One poor believer brought the sole half-bushel (or bushel) he owned, despite facing ridicule from the hypocrites (Qur’an 9:79).`
+      },
+      {
+        name: `The Bakka’un (Weeping Poor)`,
+        category: `humble`,
+        highlight: false,
+        amount: `No Mounts Available`,
+        detail: `Came begging for rides to join the march; turned away with eyes overflowing with tears of grief when told no mounts remained (Qur’an 9:92).`
+      }
+    ];
+
+    function filterDonors(category) {
+      appState.donorFilter = category;
+      const mapIds = {
+        all: `filter-donor-all`,
+        wealth: `filter-donor-wealth`,
+        humble: `filter-donor-humble`
+      };
+      Object.keys(mapIds).forEach(key => {
+        const btn = document.getElementById(mapIds[key]);
+        if (btn) btn.classList.toggle(`is-active`, key === category);
+      });
+
+      const grid = document.getElementById(`donor-ledger-grid`);
+      if (!grid) return;
+      const filtered = category === `all`
+        ? DONOR_RECORDS
+        : DONOR_RECORDS.filter(d => d.category === category);
+
+      grid.innerHTML = filtered.map(d => `
+        <article class="donor-card ${d.highlight ? `is-highlight` : ``}">
+          <span class="donor-name">${d.name}</span>
+          <span class="donor-amount">${d.amount}</span>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">${d.detail}</p>
+        </article>
+      `).join(``);
+      persistState();
+    }
+
+    /* ================================================================
+       CHART.JS: FORCE & MOUNT SCALE (ACT 2)
+    ================================================================ */
+    let mobilizationChartInstance = null;
+    function initMobilizationChart() {
+      const canvas = document.getElementById(`mobilization-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getCssToken(`--data-1`);
+      const cTertiary = getCssToken(`--data-2`);
+      const cBrass = getCssToken(`--data-3`);
+      const cText = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      if (mobilizationChartInstance) mobilizationChartInstance.destroy();
+
+      mobilizationChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `Byzantine & Allied Vanguard (reported)`,
+            `Muslim Army (Jaish Al-‘Usrah)`,
+            `‘Uthman’s Mounts (900 camels + 100 horses)`,
+            `Khalid’s Dumat Al-Jandal Cavalry`
+          ],
+          datasets: [{
+            label: `Documented Figures`,
+            data: [40000, 30000, 1000, 450],
+            backgroundColor: [cBrass, cPrimary, cTertiary, cMuted],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const val = ctx.parsed.x.toLocaleString();
+                  if (ctx.dataIndex === 0) return ` Over 40,000 fighters (Nabatean report)`;
+                  if (ctx.dataIndex === 1) return ` 30,000 fighters (18 men per camel)`;
+                  if (ctx.dataIndex === 2) return ` 1,000 mounts (900 camels, 100 horses)`;
+                  return ` 450 horsemen dispatched under Khalid`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: function(v) { return v.toLocaleString(); }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cText, font: { weight: `600`, size: 12 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* ================================================================
+       INTERACTIVE LEAFLET VECTOR ROUTE MAP & WAYPOINTS (ACT 4)
+    ================================================================ */
+    const WAYPOINTS = [
+      {
+        name: `Madinah (Departure)`,
+        coords: [24.47, 39.61],
+        tag: `Station 1 &middot; Thursday, Rajab 9 A.H.`,
+        summary: `30,000 fighters march north after open mobilization. Due to acute mount shortages, 18 men ride one camel in turns, eat tree leaves until their lips swell, and slaughter camels to drink stomach water. Combined Zuhr/‘Asr and Maghrib/‘Isha prayers are observed throughout.`
+      },
+      {
+        name: `Al-Hijr (Valley of Thamud)`,
+        coords: [26.79, 37.95],
+        tag: `Station 2 &middot; Al-Qura Valley`,
+        summary: `Passing Thamud’s rock-hewn ruins, the Prophet forbids drinking or ablution from its well, feeds the tainted dough to camels, and directs troops to Prophet Salih’s she-camel well — warning them to pass quickly and not enter the homes of those who wronged themselves except weeping.`
+      },
+      {
+        name: `Desert Rain Supplication`,
+        coords: [27.55, 37.25],
+        tag: `Station 3 &middot; Relief from Thirst`,
+        summary: `Severe water scarcity grips the marching column. When the companions complain to the Prophet [pbuh] of thirst, he supplicates to Allâh; a rain cloud gathers and pours down water so the entire army drinks and fills its waterskins.`
+      },
+      {
+        name: `Tabuk Spring & Encampment`,
+        coords: [28.38, 36.57],
+        tag: `Station 4 &middot; 20-Day Camp`,
+        summary: `The Prophet [pbuh] scoops water from a thin trickle at Tabuk spring, washes his face and hands, and pours it back — causing abundant water to gush out, foretelling fertile gardens to Mu‘adh ibn Jabal. He also warns of a violent night windstorm, cautioning everyone to stay down and tie camels (one standing man is blown to Tai’ Mountain).`
+      },
+      {
+        name: `Ailah, Jarba’ & Adhruh`,
+        coords: [29.53, 35.01],
+        tag: `Station 5 &middot; Northern Treaties`,
+        summary: `With Byzantine forces retreating inside Ash-Sham, Yahna ibn Rawbah (ruler of Ailah) arrives at Tabuk to conclude a written Guarantee of Protection and pay Al-Jizya, followed swiftly by Jarba’ and Adhruh.`
+      },
+      {
+        name: `Dumat Al-Jandal`,
+        coords: [29.81, 39.87],
+        tag: `Station 6 &middot; Khalid’s 450-Horseman Raid`,
+        summary: `Khalid ibn Al-Walid rides out with 450 horsemen and finds ‘Ukaidir hunting oryxes on a moonlit night just as foretold. Captured and brought to Tabuk, ‘Ukaidir makes peace for 2,000 camels, 800 cattle, 400 armors, 400 lances, and regional tribute collection.`
+      }
+    ];
+
+    let campaignMap = null;
+    let waypointMarkers = [];
+
+    function initCampaignMap() {
+      const container = document.getElementById(`campaign-map`);
+      if (!container || typeof L === `undefined`) return;
+
+      const cPrimary = getCssToken(`--primary`);
+      const cTertiary = getCssToken(`--tertiary`);
+      const cLand = getCssToken(`--surface-container-low`);
+      const cLandBorder = getCssToken(`--map-land-border`);
+      const cHighlight = getCssToken(`--on-primary-container`);
+
+      campaignMap = L.map(`campaign-map`, {
+        center: [27.3, 37.6],
+        zoom: 5,
+        minZoom: 4,
+        maxZoom: 8,
+        scrollWheelZoom: false
+      });
+
+      campaignMap.attributionControl.addAttribution(`Boundaries: Natural Earth (public domain)`);
+
+      // Load 50m Natural Earth vector boundaries (suitable for zoom 5-6 regional view)
+      fetch(`/vendor/countries-50m.json`)
+        .then(res => res.json())
+        .then(topo => {
+          if (typeof topojson === `undefined`) return;
+          const geo = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(geo, {
+            style: {
+              fillColor: cLand,
+              fillOpacity: 1,
+              color: cLandBorder,
+              weight: 1
+            }
+          }).addTo(campaignMap);
+
+          // Main march polyline (Stations 0-3)
+          const mainRouteCoords = WAYPOINTS.slice(0, 4).map(w => w.coords);
+          L.polyline(mainRouteCoords, {
+            color: cPrimary,
+            weight: 3.5,
+            dashArray: `7 5`
+          }).addTo(campaignMap);
+
+          // Diplomatic & Raid spokes from Tabuk (Station 3 -> 4, and 3 -> 5)
+          L.polyline([WAYPOINTS[3].coords, WAYPOINTS[4].coords], {
+            color: cTertiary,
+            weight: 2.5,
+            dashArray: `4 4`
+          }).addTo(campaignMap);
+          L.polyline([WAYPOINTS[3].coords, WAYPOINTS[5].coords], {
+            color: cTertiary,
+            weight: 2.5,
+            dashArray: `4 4`
+          }).addTo(campaignMap);
+
+          // Plot interactive markers
+          waypointMarkers = WAYPOINTS.map((wp, idx) => {
+            const isActive = idx === appState.activeWaypoint;
+            const marker = L.circleMarker(wp.coords, {
+              radius: isActive ? 9 : 6.5,
+              color: cHighlight,
+              fillColor: idx >= 4 ? cTertiary : cPrimary,
+              fillOpacity: 1,
+              weight: isActive ? 3 : 2
+            }).addTo(campaignMap);
+            marker.bindTooltip(`${idx + 1}. ${wp.name}`);
+            marker.on(`click`, function() {
+              selectWaypoint(idx, true);
+            });
+            return marker;
+          });
+
+          const bounds = L.latLngBounds(WAYPOINTS.map(w => w.coords));
+          campaignMap.fitBounds(bounds, { padding: [35, 35] });
+          campaignMap.invalidateSize();
+        })
+        .catch(() => {
+          // Graceful fallback if offline
+          const bounds = L.latLngBounds(WAYPOINTS.map(w => w.coords));
+          campaignMap.fitBounds(bounds, { padding: [35, 35] });
+        });
+    }
+
+    function renderWaypointButtons() {
+      const list = document.getElementById(`waypoint-buttons`);
+      if (!list) return;
+      list.innerHTML = WAYPOINTS.map((wp, idx) => `
+        <button type="button" class="waypoint-btn ${idx === appState.activeWaypoint ? `is-active` : ``}" onclick="selectWaypoint(${idx}, true)">
+          <span class="waypoint-num">${idx + 1}</span>
+          <div>
+            <div style="font-weight:600; font-size:0.9375rem; color:var(--on-surface);">${wp.name}</div>
+            <div style="font-size:0.78rem; color:var(--on-surface-variant);">${wp.tag}</div>
+          </div>
+        </button>
+      `).join(``);
+    }
+
+    function selectWaypoint(idx, panMap) {
+      appState.activeWaypoint = idx;
+      renderWaypointButtons();
+
+      const wp = WAYPOINTS[idx];
+      const box = document.getElementById(`waypoint-detail-panel`);
+      if (box && wp) {
+        box.innerHTML = `
+          <span class="kicker">${wp.tag}</span>
+          <h4 style="margin:0; font-family:var(--font-headline); font-size:1.35rem; color:var(--on-surface);">${wp.name}</h4>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">${wp.summary}</p>
+        `;
+      }
+
+      if (waypointMarkers.length === WAYPOINTS.length) {
+        waypointMarkers.forEach((m, i) => {
+          m.setStyle({
+            radius: i === idx ? 9.5 : 6.5,
+            weight: i === idx ? 3 : 2
+          });
+        });
+      }
+      if (panMap && campaignMap && wp) {
+        campaignMap.panTo(wp.coords, { animate: true });
+      }
+      persistState();
+    }
+
+    /* ================================================================
+       BOYCOTT 50-DAY PHASE STEPPER (ACT 6)
+    ================================================================ */
+    const BOYCOTT_PHASES = {
+      1: {
+        title: `Days 1–40: “The Earth, Vast as It Was, Became Straitened”`,
+        body: `Ka‘b ibn Malik, Murarah ibn Ar-Rabi‘, and Hilal ibn Umayyah spoke the plain truth instead of fabricating excuses. The Prophet [pbuh] commanded the entire Madinah community not to speak a single word to them. Friends, neighbors, and relatives turned their backs; the three men felt utterly alienated even inside their own city.`,
+        verse: `“And He suspended judgment on the three whom the Prophet left — until for them the earth, vast as it is, was straitened and their own souls were straitened to them…” (Qur’an 9:118)`
+      },
+      2: {
+        title: `Days 41–50: Order of Marital Separation`,
+        body: `After forty nights of total social silence, the trial intensified: an order arrived instructing the three men to separate from their wives as well. Stripped of every human refuge, they realized there was no fleeing from Allâh and no shelter except with Him alone.`,
+        verse: `“…and they perceived that there is no fleeing from Allâh, and no refuge except with Him.” (Qur’an 9:118)`
+      },
+      3: {
+        title: `Day 50: Revelation of Repentance & Public Rejoicing`,
+        body: `At dawn after fifty nights of anguish, verses of Surah At-Tawbah descended announcing Allâh’s complete forgiveness. Companions raced to congratulate them; Ka‘b described it as the happiest day of his life, and the joy of the entire Muslim community matched that of the three forgiven believers.`,
+        verse: `“Then He accepted their repentance, that they might repent unto Him. Verily, Allâh is the One Who accepts repentance, Most Merciful.” (Qur’an 9:118)`
+      }
+    };
+
+    function selectBoycottPhase(phase) {
+      appState.boycottPhase = phase;
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`boycott-btn-${n}`);
+        if (b) b.classList.toggle(`is-active`, n === phase);
+      });
+      const out = document.getElementById(`boycott-detail-output`);
+      const p = BOYCOTT_PHASES[phase] || BOYCOTT_PHASES[1];
+      if (out) {
+        out.innerHTML = `
+          <h4 style="margin:0; font-family:var(--font-headline); font-size:1.4rem; color:var(--on-tertiary-container);">${p.title}</h4>
+          <p style="margin:0; color:var(--on-tertiary-container);">${p.body}</p>
+          <span class="quote-source">${p.verse}</span>
+        `;
+      }
+      persistState();
+    }
+
+    /* ================================================================
+       INTERACTIVE SCENARIO CHALLENGES (ACT 7A)
+    ================================================================ */
+    const SCENARIOS = [
+      {
+        id: `sc1`,
+        title: `Scenario 1: Strategic Response to the Al-Balqa’ Buildup`,
+        prompt: `Nabatean traders report over 40,000 Byzantine and Ghassanide troops massing at Al-Balqa’. Summer heat is blistering, Madinah faces drought, and hypocrites are whispering behind doors. What posture should you adopt?`,
+        options: [
+          {
+            label: `Keep preparations secret and dig trenches around Madinah to wait defensively.`,
+            isBest: false,
+            feedback: `Waiting passively inside Madinah would invite the Byzantines into Muslim territory, severely damage military credibility after Makkah and Hunain, and give hypocrites a chance to strike from behind.`
+          },
+          {
+            label: `Openly declare the Byzantine objective so tribes prepare adequately, and march north immediately.`,
+            isBest: true,
+            feedback: `Optimal choice. Breaking his custom of secrecy enabled distant tribes and Makkans to outfit themselves for the grueling desert distance, while marching directly to Tabuk deterred Rome without a battle.`
+          }
+        ]
+      },
+      {
+        id: `sc2`,
+        title: `Scenario 2: Disciplining the March at Al-Hijr`,
+        prompt: `Exhausted and parched, troops arrive at Al-Hijr (Thamud’s ruins), draw water from its well, and begin kneading bread dough. What directive preserves spiritual mindfulness without wasting scarce food?`,
+        options: [
+          {
+            label: `Allow troops to drink and eat the dough since survival overrides everything on a march.`,
+            isBest: false,
+            feedback: `While sustenance mattered urgently, the Prophet [pbuh] prohibited consuming water from the valley of those who perished in rebellion, directing the army to an alternate pure source.`
+          },
+          {
+            label: `Forbid drinking or ablution from Thamud’s well, feed the already-kneaded dough to the camels, and draw from Salih’s she-camel well.`,
+            isBest: true,
+            feedback: `Exact Prophetic directive. Nothing was wasted—the camels received the dough—while the troops preserved spiritual reverence and passed rapidly through the valley.`
+          }
+        ]
+      },
+      {
+        id: `sc3`,
+        title: `Scenario 3: Accountability After Staying Behind`,
+        prompt: `You are healthy and possessed two camels during mobilization, yet kept delaying until the army departed. Back in Madinah, over eighty hypocrites line up swearing clever excuses to the Prophet [pbuh]. What do you do?`,
+        options: [
+          {
+            label: `Offer a polite, plausible excuse so you avoid embarrassment and keep normal social standing.`,
+            isBest: false,
+            feedback: `That was the path of the eighty-plus hypocrites: accepted outwardly, yet permanently exposed and condemned by subsequent Qur’anic revelation.`
+          },
+          {
+            label: `Confess plainly that you had no valid excuse whatsoever, accepting whatever judgment follows.`,
+            isBest: true,
+            feedback: `The path of Ka‘b ibn Malik, Murarah, and Hilal. Though it triggered a severe 50-day community boycott, truthfulness preserved their faith and brought eternal divine forgiveness in Qur’an 9:118.`
+          }
+        ]
+      }
+    ];
+
+    function renderScenarios() {
+      const container = document.getElementById(`scenario-container`);
+      if (!container) return;
+      container.innerHTML = SCENARIOS.map(sc => {
+        const chosenIdx = appState.scenarioChoices[sc.id];
+        const hasChosen = typeof chosenIdx === `number`;
+        return `
+          <div class="panel-raised" style="gap:var(--space-sm);">
+            <h4 style="margin:0; font-family:var(--font-headline); font-size:1.3rem;">${sc.title}</h4>
+            <p style="margin:0; font-size:0.95rem;">${sc.prompt}</p>
+            <div class="option-list">
+              ${sc.options.map((opt, idx) => {
+                let cls = `option-btn`;
+                if (hasChosen && idx === chosenIdx) {
+                  cls += opt.isBest ? ` is-correct` : ` is-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="chooseScenario('${sc.id}', ${idx})">
+                    <span style="font-weight:700; flex-shrink:0;">${idx === 0 ? `A.` : `B.`}</span>
+                    <span>${opt.label}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${hasChosen ? `
+              <div class="feedback-box is-visible ${sc.options[chosenIdx].isBest ? `is-good` : `is-bad`}">
+                ${sc.options[chosenIdx].feedback}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function chooseScenario(scId, idx) {
+      appState.scenarioChoices[scId] = idx;
+      renderScenarios();
+      persistState();
+    }
+
+    /* ================================================================
+       TIMELINE ORDERING CHALLENGE (ACT 7B)
+    ================================================================ */
+    const TIMELINE_EVENTS = [
+      { id: 0, text: `Nabateans report 40,000+ Byzantine & allied troops; the Prophet [pbuh] openly calls for mobilization.` },
+      { id: 1, text: `30,000-man “Army of Distress” marches northward in Rajab, passing Al-Hijr and praying for rain.` },
+      { id: 2, text: `Tabuk spring gushes abundantly after the Prophet [pbuh] washes his face and hands in its trickle.` },
+      { id: 3, text: `Treaties concluded with Ailah, Jarba’, and Adhruh; Khalid captures ‘Ukaidir at Dumat Al-Jandal.` },
+      { id: 4, text: `Hudhaifah foils twelve veiled conspirators at a mountain pass during the return march.` },
+      { id: 5, text: `After 50 days of boycott in Madinah, Qur’an 9:118 forgives Ka‘b, Murarah, and Hilal.` }
+    ];
+
+    let timelineCheckedState = null;
+
+    function renderTimelineSorter() {
+      const container = document.getElementById(`timeline-sort-container`);
+      if (!container) return;
+      container.innerHTML = appState.timelineOrder.map((eventId, pos) => {
+        const ev = TIMELINE_EVENTS.find(e => e.id === eventId);
+        let statusCls = ``;
+        if (timelineCheckedState) {
+          statusCls = eventId === pos ? `is-right-pos` : `is-wrong-pos`;
+        }
+        return `
+          <div class="timeline-sort-item ${statusCls}">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="waypoint-num">${pos + 1}</span>
+              <span style="font-size:0.9375rem;">${ev ? ev.text : ``}</span>
+            </div>
+            <div class="sort-controls">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="moveTimelineItem(${pos}, -1)" ${pos === 0 ? `disabled` : ``} aria-label="Move item up">Up</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="moveTimelineItem(${pos}, 1)" ${pos === appState.timelineOrder.length - 1 ? `disabled` : ``} aria-label="Move item down">Down</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function moveTimelineItem(pos, delta) {
+      const target = pos + delta;
+      if (target < 0 || target >= appState.timelineOrder.length) return;
+      const copy = appState.timelineOrder.slice();
+      const temp = copy[pos];
+      copy[pos] = copy[target];
+      copy[target] = temp;
+      appState.timelineOrder = copy;
+      timelineCheckedState = null;
+      const fb = document.getElementById(`timeline-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+      renderTimelineSorter();
+      persistState();
+    }
+
+    function shuffleTimelineOrder() {
+      appState.timelineOrder = [3, 0, 5, 1, 4, 2];
+      appState.timelineSolved = false;
+      timelineCheckedState = null;
+      const fb = document.getElementById(`timeline-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+      renderTimelineSorter();
+      persistState();
+    }
+
+    function checkTimelineOrder() {
+      let correctCount = 0;
+      appState.timelineOrder.forEach((evId, pos) => {
+        if (evId === pos) correctCount++;
+      });
+      timelineCheckedState = true;
+      const allCorrect = correctCount === TIMELINE_EVENTS.length;
+      appState.timelineSolved = allCorrect;
+      renderTimelineSorter();
+
+      const fb = document.getElementById(`timeline-feedback`);
+      if (fb) {
+        fb.className = `feedback-box is-visible ${allCorrect ? `is-good` : `is-bad`}`;
+        fb.textContent = allCorrect
+          ? `All six campaign milestones are in exact chronological sequence — from the Nabatean warning in Madinah to the Day 50 revelation of Qur’an 9:118.`
+          : `${correctCount} of 6 milestones are currently in the right slot (highlighted in green). Adjust the remaining items and check again.`;
+      }
+      persistState();
+    }
+
+    /* ================================================================
+       8-QUESTION MULTIPLE-CHOICE QUIZ (ACT 7C)
+    ================================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `What initial Byzantine provocation triggered the confrontation that culminated in the Tabuk campaign?`,
+        options: [
+          `The Byzantine blockade of Madinah’s sea ports`,
+          `The killing of the Prophet’s ambassador Al-Harith ibn ‘Umair Al-Azdi by Sharhabeel ibn ‘Amr Al-Ghassani`,
+          `A raid by Heraclius directly against Makkah after its conquest`,
+          `The seizure of Ailah’s caravan ships in the Red Sea`
+        ],
+        correct: 1,
+        explanation: `Al-Harith ibn ‘Umair Al-Azdi was killed while carrying the Prophet’s letter to the ruler of Busra, sparking the Battle of Mu’tah and raising Heraclius’s fear of Muslim influence near Ash-Sham.`
+      },
+      {
+        id: `q2`,
+        question: `How did the Prophet’s [pbuh] announcement of the Tabuk expedition differ from his customary military practice?`,
+        options: [
+          `He left without appointing anyone in charge of Madinah`,
+          `He secretly marched at night without informing the Makkans`,
+          `He openly declared the Byzantine target so the community could equip themselves for the harsh distance and heat`,
+          `He forbade poor believers from requesting mounts`
+        ],
+        correct: 2,
+        explanation: `Normally he concealed his destination through misdirection, but for Tabuk he made his objective explicit so tribes could prepare adequately for extreme summer heat and drought.`
+      },
+      {
+        id: `q3`,
+        question: `What total mount contribution did ‘Uthman ibn ‘Affan ultimately reach during the outfitting of Jaish Al-‘Usrah?`,
+        options: [
+          `200 camels and 200 ounces of silver`,
+          `900 camels and 100 horses, in addition to gold and dinars`,
+          `450 warhorses for Khalid ibn Al-Walid’s brigade`,
+          `90 camel-burdens of dates`
+        ],
+        correct: 1,
+        explanation: `After initially giving 200 saddled camels, 200 oz of gold, and 1,000 dinars, ‘Uthman continued donating until his mounts totaled 900 camels and 100 horses.`
+      },
+      {
+        id: `q4`,
+        question: `What was the true purpose behind Masjid Ad-Dirar constructed by the hypocrites?`,
+        options: [
+          `To host arriving delegations from Ailah and Adhruh`,
+          `To serve as a concealed base for conspiracy and anti-Islamic intrigue while seeking prophetic consecration`,
+          `To shelter the three believers during their boycott`,
+          `To store date rations donated by ‘Asim ibn ‘Adi`
+        ],
+        correct: 1,
+        explanation: `Divine Revelation exposed Masjid Ad-Dirar as a hotbed of anti-Islamic plotting, leading the Prophet [pbuh] to send a party to demolish it after returning from Tabuk.`
+      },
+      {
+        id: `q5`,
+        question: `When the army passed through Al-Hijr (Thamud’s valley), what did the Prophet [pbuh] instruct regarding the dough already kneaded with its well water?`,
+        options: [
+          `Bake it for the soldiers’ evening meal`,
+          `Bury it in the valley sand`,
+          `Feed it to the camels and take water from Prophet Salih’s she-camel well instead`,
+          `Use the remaining well water for ritual ablution only`
+        ],
+        correct: 2,
+        explanation: `He forbade eating the dough or drinking/making ablution from Thamud’s well, instructing them to feed the dough to camels and draw from the well of Prophet Salih’s she-camel.`
+      },
+      {
+        id: `q6`,
+        question: `Which commander led 450 horsemen to capture ‘Ukaidir of Dumat Al-Jandal while he was hunting oryxes on a moonlit night?`,
+        options: [
+          `Zaid ibn Haritha`,
+          `‘Ammar ibn Yasir`,
+          `Khalid ibn Al-Walid`,
+          `Muhammad ibn Maslamah`
+        ],
+        correct: 2,
+        explanation: `Dispatched with 450 horsemen, Khalid ibn Al-Walid witnessed the exact sign foretold by the Prophet [pbuh]—oryxes rubbing their horns against the castle gate—and captured ‘Ukaidir.`
+      },
+      {
+        id: `q7`,
+        question: `Why did Hudhaifah ibn Al-Yaman earn the title “Confidant of the Messenger of Allâh”?`,
+        options: [
+          `He drafted the peace treaty with Yahna ibn Rawbah of Ailah`,
+          `He foiled twelve veiled hypocrites attempting an ambush at a mountain pass and kept their names confidential`,
+          `He carried the announcement of Qur’an 9:118 to Ka‘b ibn Malik`,
+          `He served as governor of Madinah during the 50-day campaign`
+        ],
+        correct: 1,
+        explanation: `Hudhaifah struck the mounts of the twelve veiled plotters with his crook so they fled, then identified them privately to the Prophet [pbuh].`
+      },
+      {
+        id: `q8`,
+        question: `How long did the entire Tabuk campaign last, and how long was the boycott of the three truthful stayers-behind?`,
+        options: [
+          `20 days total campaign; 40-day boycott`,
+          `50 days total campaign (20 at Tabuk); 50-day boycott ending with Qur’an 9:118`,
+          `30 days total campaign; 30-day boycott`,
+          `70 days total campaign; 10-day boycott`
+        ],
+        correct: 1,
+        explanation: `Marching in Rajab and returning in Ramadan, the campaign spanned 50 days (20 spent at Tabuk); back in Madinah, Ka‘b, Murarah, and Hilal endured a 50-day boycott before Qur’an 9:118 revealed their pardon.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === q.correct;
+        return `
+          <div class="panel-raised" style="gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="kicker">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+              ${answered ? `<span class="${isCorrect ? `badge-emerald` : `badge-brass`}">${isCorrect ? `Correct` : `Review`}</span>` : ``}
+            </div>
+            <p style="margin:0; font-weight:600;">${q.question}</p>
+            <div class="option-list">
+              ${q.options.map((opt, oIdx) => {
+                let cls = `option-btn`;
+                if (answered) {
+                  if (oIdx === q.correct) cls += ` is-correct`;
+                  else if (oIdx === chosen) cls += ` is-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">
+                    <span style="font-weight:700; flex-shrink:0;">${String.fromCharCode(65 + oIdx)}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${answered ? `
+              <div class="feedback-box is-visible ${isCorrect ? `is-good` : `is-bad`}">
+                <strong>${isCorrect ? `Correct.` : `Not quite.`}</strong> ${q.explanation}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    /* ================================================================
+       SECTION READ TOGGLES & MASTERY TRACKING
+    ================================================================ */
+    function toggleSectionRead(secId, btn) {
+      const idx = appState.sectionsRead.indexOf(secId);
+      if (idx === -1) appState.sectionsRead.push(secId);
+      else appState.sectionsRead.splice(idx, 1);
+      syncReadButtons();
+      persistState();
+    }
+
+    function syncReadButtons() {
+      for (let i = 1; i <= 6; i++) {
+        const secId = `act-${i}`;
+        const btn = document.getElementById(`read-btn-${i}`);
+        if (!btn) continue;
+        const done = appState.sectionsRead.includes(secId);
+        btn.classList.toggle(`is-done`, done);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = done ? `Section Studied` : `Mark Section Studied`;
+      }
+    }
+
+    function updateMasteryBar() {
+      const sectionsDone = appState.sectionsRead.length;
+      const scenariosDone = Object.keys(appState.scenarioChoices).length;
+      const timelineDone = appState.timelineSolved ? 1 : 0;
+      const quizAnswered = Object.keys(appState.quizAnswers).length;
+      let quizCorrect = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.correct) quizCorrect++;
+      });
+      let scenariosBest = 0;
+      SCENARIOS.forEach(sc => {
+        const c = appState.scenarioChoices[sc.id];
+        if (typeof c === `number` && sc.options[c] && sc.options[c].isBest) scenariosBest++;
+      });
+
+      const totalMilestones = 18; // 6 sections + 3 scenarios + 1 timeline + 8 quiz questions
+      const completed = sectionsDone + scenariosDone + timelineDone + quizAnswered;
+      const pct = Math.min(100, Math.round((completed / totalMilestones) * 100));
+
+      const fill = document.getElementById(`mastery-progress-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const roleEl = document.getElementById(`progress-bar-role`);
+      if (roleEl) roleEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const txt = document.getElementById(`mastery-summary-text`);
+      if (txt) txt.textContent = `${completed} of ${totalMilestones} milestones completed (${pct}%)`;
+
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `Quiz: ${quizCorrect} / 8 \u00B7 Scenarios: ${scenariosBest} / 3`;
+
+      const qPill = document.getElementById(`quiz-progress-pill`);
+      if (qPill) qPill.textContent = `${quizAnswered} / 8 Answered`;
+    }
+
+    /* ================================================================
+       EXPORT & INLINE TWO-STEP RESET (no confirm() or alert())
+    ================================================================ */
+    function exportStudySummary() {
+      let quizCorrect = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.correct) quizCorrect++;
+      });
+      const summary = [
+        `THE INVASION OF TABUK (RAJAB-RAMADAN 9 A.H.) — STUDY SUMMARY`,
+        `=============================================================`,
+        `Sections Marked Studied: ${appState.sectionsRead.length} / 6`,
+        `Timeline Sequence Solved: ${appState.timelineSolved ? `Yes` : `Not yet`}`,
+        `Quiz Score: ${quizCorrect} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `KEY FACTS FROM THE SEALED NECTAR (CH. 37):`,
+        `- Campaign Duration: 50 days (20 days encamped at Tabuk).`,
+        `- Force Size: 30,000 Muslims ("Jaish Al-'Usrah") vs 40,000+ reported Byzantines & Ghassanides.`,
+        `- Major Charities: 'Uthman (900 camels, 100 horses, gold/dinars), Abu Bakr (all wealth), 'Umar (half wealth).`,
+        `- Northern Treaties: Ailah (Yahna ibn Rawbah), Jarba', Adhruh, and Dumat Al-Jandal ('Ukaidir captured by Khalid ibn Al-Walid).`,
+        `- Internal Trials: Masjid Ad-Dirar demolished; 12 conspirators foiled by Hudhaifah; 3 truthful believers forgiven after 50-day boycott (Qur'an 9:118).`
+      ].join(`\n`);
+
+      const msgEl = document.getElementById(`footer-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: summary,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `tabuk-expedition-study-notes.txt`
+        });
+        if (msgEl) msgEl.textContent = `Study notes exported as tabuk-expedition-study-notes.txt.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Export is available inside the Gemini Notebook environment.`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      const msgEl = document.getElementById(`footer-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Click again to confirm reset`;
+        if (msgEl) msgEl.textContent = `Click “Reset Progress” once more to clear your saved quiz and reading progress.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Progress`;
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      timelineCheckedState = null;
+      const fb = document.getElementById(`timeline-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+
+      applyAllStateToUI();
+      persistState();
+      if (msgEl) msgEl.textContent = `All study progress has been reset.`;
+    }
+
+    function applyAllStateToUI() {
+      syncReadButtons();
+      selectStrategicPosture(appState.posture || `preempt`);
+      filterDonors(appState.donorFilter || `all`);
+      selectWaypoint(typeof appState.activeWaypoint === `number` ? appState.activeWaypoint : 0, false);
+      selectBoycottPhase(appState.boycottPhase || 1);
+      renderScenarios();
+      renderTimelineSorter();
+      renderQuiz();
+      updateMasteryBar();
+    }
+
+    /* ================================================================
+       SCROLL REVEAL (IntersectionObserver, once per section)
+    ================================================================ */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    /* ================================================================
+       INITIALIZATION
+    ================================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      initScrollReveal();
+      initMobilizationChart();
+      initCampaignMap();
+      applyAllStateToUI();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

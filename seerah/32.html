@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 32: The Compensatory ‘Umrah — Study Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border-soft: #c98a6b;
+      --tertiary-border-soft: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --brass-edge: #d8c3b0;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Type scale (Dashboard / Explorer with Cormorant display step-up) */
+      --display-size: clamp(2.15rem, 1.5rem + 2.3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+      --figure-size: clamp(1.85rem, 1.5rem + 1vw, 2.5rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+      --bar-cap: 4px 4px 0 0;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--data-3), var(--brass-edge));
+      --ring-focus: 0 0 0 3px var(--primary-container), 0 0 0 5px var(--focus);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .lede {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Badges and pills */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Header & Study Control Strip */
+    .hero-header {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--warm-hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .study-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .mastery-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 160px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .mastery-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-pill-tab {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn-pill-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-pill-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover {
+      background: var(--on-tertiary-container);
+    }
+    .btn-emerald[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border-soft);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Riad Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--figure-size);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Ornamental Brass Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Content Panels */
+    .study-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .study-section.is-hidden {
+      display: none;
+    }
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-warm {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Module 1: Timeline + Route Schematic */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+      box-shadow: var(--soft-shadow);
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn.is-active .step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-btn.is-done .step-num {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: block;
+    }
+    .step-meta {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .stage-inspector {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .route-canvas-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 230px;
+    }
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stage-detail-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .detail-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .fact-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .fact-pill-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+    .fact-pill-val {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Module 2: Sacred Rites & Designations */
+    .rites-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .subtab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tawaf-ring-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .round-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .round-chip {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .round-chip.is-ramal {
+      border-color: var(--primary-border-soft);
+    }
+    .round-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .round-chip.is-walking.is-selected {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .rotation-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .contingent-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quote-block {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+
+    .designation-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .designation-item {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .designation-item:hover { background: var(--surface-container-high); }
+    .designation-item.is-selected {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border-soft);
+    }
+    .designation-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .designation-detail {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Module 3: Psychological Impact & Quraysh Conversions */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+    }
+    .contrast-table {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .contrast-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .contrast-side-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .rumor-label { color: var(--data-4); }
+    .reality-label { color: var(--tertiary); }
+
+    .card-wrapper { container-type: inline-size; }
+    .figures-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-profile-btn {
+      text-align: left;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .figure-profile-btn:hover { box-shadow: var(--soft-shadow-raised); }
+    .figure-profile-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+    .profile-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+    .profile-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Module 4: Post-Umrah Expeditions Table & Scale Chart */
+    .expeditions-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bar-chart-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 280px;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--bar-cap);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--bar-cap);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.is-alt { background: var(--data-2); }
+    .bar-fill.is-brass { background: var(--data-3); }
+    .bar-fill.is-rose { background: var(--data-4); }
+
+    /* Module 5: Quiz & Study Reflection */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--primary-border-soft);
+    }
+
+    .notes-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .status-note {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries */
+    @container (max-width: 480px) {
+      .contrast-row { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile / narrow layout */
+    @media (max-width: 900px) {
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey-grid,
+      .rites-split,
+      .impact-grid,
+      .expeditions-layout,
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .arch-grid { grid-template-columns: 1fr; }
+      .tawaf-ring-wrap,
+      .rotation-compare { grid-template-columns: 1fr; }
+      .study-bar { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 32: The Compensatory ‘Umrah (Dhul-Qa‘dah · 7 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/32.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 32: The Compensatory ‘Umrah | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 32: The Compensatory ‘Umrah (Dhul-Qa‘dah · 7 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/32.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 32 — The Compensatory ‘Umrah","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 32: The Compensatory ‘Umrah (Dhul-Qa‘dah · 7 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/32.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-32';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-32.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 32)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="31.html" title="Previous Chapter">&#8592; Ch. 31</a>
+    <a class="mi-sb-btn" href="33.html" title="Next Chapter">Ch. 33 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- Opening Header -->
+    <header class="hero-header">
+      <div>
+        <div class="kicker-row">
+          <p class="kicker">The Sealed Nectar &bull; Chapter 32 Study Dashboard</p>
+          <span class="badge-emerald">Dhul-Qa‘dah 7 A.H.</span>
+        </div>
+        <h1 class="title">The Compensatory <em>‘Umrah</em></h1>
+        <p class="lede">
+          One year after the Treaty of Al-Hudaibiyah, the Prophet Muhammad (peace be upon him) led 2,000 Companions back to Makkah in peaceful fulfillment of the covenant—pairing strict military prudence with unmistakable spiritual strength before the eyes of Quraysh.
+        </p>
+      </div>
+
+      <!-- Persistent Study Control & Filter Bar -->
+      <div class="study-bar" role="region" aria-label="Study progress and section filter">
+        <div class="mastery-status">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-fill"></div>
+          </div>
+          <span class="mastery-text" id="mastery-label">0% Study Mastery (0/6 stages, 0/8 quiz)</span>
+        </div>
+
+        <nav class="filter-nav" aria-label="Filter dashboard modules">
+          <button type="button" class="btn btn-pill-tab is-active" data-filter="all" onclick="setSectionFilter('all')">All Modules</button>
+          <button type="button" class="btn btn-pill-tab" data-filter="journey" onclick="setSectionFilter('journey')">Journey &amp; Rites</button>
+          <button type="button" class="btn btn-pill-tab" data-filter="impact" onclick="setSectionFilter('impact')">Impact &amp; Conversions</button>
+          <button type="button" class="btn btn-pill-tab" data-filter="expeditions" onclick="setSectionFilter('expeditions')">Expeditions</button>
+          <button type="button" class="btn btn-pill-tab" data-filter="quiz" onclick="setSectionFilter('quiz')">Quiz &amp; Notes</button>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </nav>
+      </div>
+
+      <!-- 4 Key Figures in Riad Arch Cards -->
+      <div class="arch-grid" aria-label="Key historical figures of Chapter 32">
+        <article class="arch-card is-featured">
+          <span class="arch-label">Pilgrim Contingent</span>
+          <span class="arch-value">2,000+</span>
+          <p class="arch-note">Men from Al-Hudaibiyah, plus women and children</p>
+          <span class="badge-terracotta">Covenant Fulfilled</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Sacrificial Offering</span>
+          <span class="arch-value">60</span>
+          <p class="arch-note">Camels brought for slaughter at Al-Marwah</p>
+          <span class="badge-emerald">Hady Animals</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Arms Guard at Ya’jaj</span>
+          <span class="arch-value">200</span>
+          <p class="arch-note">Stationed with weapons 8 miles outside Makkah</p>
+          <span class="badge-emerald">Sheathed Entry</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">Sanctuary Stay</span>
+          <span class="arch-value">3 Days</span>
+          <p class="arch-note">Departed on the 4th morning to Sarif</p>
+          <span class="badge-emerald">Treaty Honored</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- Module 1: Chronological Journey & Tactical Route -->
+    <section class="study-section" id="sec-journey" data-group="journey" aria-labelledby="heading-journey">
+      <div>
+        <p class="kicker">Module 01 &bull; Timeline &amp; Spatial Logistics</p>
+        <h2 class="section-heading" id="heading-journey">From Madinah to the <em>Sacred Mosque</em> and Sarif</h2>
+        <p class="section-sub">Step through the six stages of the pilgrimage to trace how diplomatic adherence to Al-Hudaibiyah operated alongside defensive vigilance.</p>
+      </div>
+
+      <div class="panel journey-grid">
+        <div>
+          <div class="panel-header">
+            <h3 class="subhead">Six Chronological Stages</h3>
+            <span class="badge-brass" id="stages-reviewed-badge">0 of 6 reviewed</span>
+          </div>
+          <div class="timeline-list" id="timeline-steps" role="listbox" aria-label="Pilgrimage timeline stages"></div>
+        </div>
+
+        <div class="stage-inspector">
+          <div class="route-canvas-wrap">
+            <svg class="route-svg" viewBox="0 0 560 220" role="img" aria-label="Interactive route schematic from Madinah to Ya'jaj, Makkah, Qu'aiqa'an Mount, and Sarif">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+              </defs>
+              <!-- Route baseline path -->
+              <path d="M 48 148 Q 120 112 186 132 T 326 116 T 488 64" fill="none" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 5"></path>
+              <path id="route-active-path" d="M 48 148 Q 120 112 186 132" fill="none" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow-head)"></path>
+
+              <!-- Qu'aiqa'an Mount (Quraysh vantage above Makkah) -->
+              <polygon points="292,62 326,20 360,62" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></polygon>
+              <text x="326" y="13" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--secondary)">QU‘AIQA‘AN MOUNT (QURAYSH WATCHING)</text>
+              <line x1="326" y1="62" x2="326" y2="96" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+
+              <!-- Stage Nodes -->
+              <g id="node-0" style="cursor:pointer" onclick="selectStage(0)">
+                <circle cx="48" cy="148" r="14" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></circle>
+                <text x="48" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">1</text>
+                <text x="48" y="178" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">Madinah</text>
+                <text x="48" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">2,000+ depart</text>
+              </g>
+
+              <g id="node-1" style="cursor:pointer" onclick="selectStage(1)">
+                <circle cx="186" cy="132" r="14" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"></circle>
+                <text x="186" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2</text>
+                <text x="186" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">Ya’jaj (8 mi)</text>
+                <text x="186" y="175" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">200 guard arms</text>
+              </g>
+
+              <g id="node-2" style="cursor:pointer" onclick="selectStage(2)">
+                <circle cx="326" cy="116" r="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                <text x="326" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">3–4</text>
+                <text x="326" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">Sacred Mosque</text>
+                <text x="326" y="161" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tawaf, Sa‘i, Marwah</text>
+              </g>
+
+              <g id="node-3" style="cursor:pointer" onclick="selectStage(4)">
+                <circle cx="488" cy="64" r="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></circle>
+                <text x="488" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">5–6</text>
+                <text x="488" y="94" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">Sarif</text>
+                <text x="488" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Day 4 exit &amp; wedding</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-detail-card" id="stage-detail-card" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: Sacred Rites, Strategy & Classical Designations -->
+    <section class="study-section" id="sec-rites" data-group="journey" aria-labelledby="heading-rites">
+      <div>
+        <p class="kicker">Module 02 &bull; Ritual Discipline &amp; Juristic Meaning</p>
+        <h2 class="section-heading" id="heading-rites">Tawaf, Guard Rotation, and the <em>Four Names</em></h2>
+        <p class="section-sub">Explore how worship inside Makkah answered polytheist rumors of weakness while maintaining unbroken security for the weapon-guard detachment.</p>
+      </div>
+
+      <div class="rites-split">
+        <!-- Left: Interactive Rites Simulator -->
+        <div class="panel">
+          <div class="subtab-row" role="tablist" aria-label="Ritual and tactical breakdowns">
+            <button type="button" class="btn btn-pill-tab is-active" id="rite-tab-tawaf" onclick="setRiteTab('tawaf')">7 Rounds of Tawaf (Ramal)</button>
+            <button type="button" class="btn btn-pill-tab" id="rite-tab-entry" onclick="setRiteTab('entry')">Talbiyah &amp; Ibn Rawahah</button>
+            <button type="button" class="btn btn-pill-tab" id="rite-tab-rotation" onclick="setRiteTab('rotation')">Guard Rotation</button>
+          </div>
+
+          <!-- View A: Tawaf 7 Rounds -->
+          <div id="rite-panel-tawaf">
+            <div class="tawaf-ring-wrap">
+              <svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Seven circumambulation rounds around the Ka'bah">
+                <circle cx="90" cy="90" r="74" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4"></circle>
+                <circle id="tawaf-progress-ring" cx="90" cy="90" r="58" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="364" stroke-dashoffset="312" transform="rotate(-90 90 90)"></circle>
+                <rect x="74" y="74" width="32" height="32" rx="3" fill="var(--on-surface)" stroke="var(--secondary)" stroke-width="2"></rect>
+                <text x="90" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)" id="tawaf-svg-label">Round 1 of 7</text>
+              </svg>
+              <div>
+                <span class="badge-terracotta" id="tawaf-pace-badge">Rounds 1–3: Brisk Running (Ramal)</span>
+                <h3 class="subhead" style="margin-top: var(--space-sm);" id="tawaf-round-title">Round 1: Projecting Strength Before Qu‘aiqa‘an</h3>
+                <p id="tawaf-round-desc" style="margin: 0;">
+                  Polytheist rumors claimed the fever of Yathrib (Madinah) had sapped the Muslims’ strength. The Prophet (peace be upon him) ordered brisk running in the first three rounds so the watching Makkans would see vitality and resolve.
+                </p>
+                <div class="round-buttons" aria-label="Select Tawaf round 1 through 7">
+                  <button type="button" class="round-chip is-ramal is-selected" data-round="1" onclick="selectTawafRound(1)">1</button>
+                  <button type="button" class="round-chip is-ramal" data-round="2" onclick="selectTawafRound(2)">2</button>
+                  <button type="button" class="round-chip is-ramal" data-round="3" onclick="selectTawafRound(3)">3</button>
+                  <button type="button" class="round-chip is-walking" data-round="4" onclick="selectTawafRound(4)">4</button>
+                  <button type="button" class="round-chip is-walking" data-round="5" onclick="selectTawafRound(5)">5</button>
+                  <button type="button" class="round-chip is-walking" data-round="6" onclick="selectTawafRound(6)">6</button>
+                  <button type="button" class="round-chip is-walking" data-round="7" onclick="selectTawafRound(7)">7</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- View B: Talbiyah & Ibn Rawahah -->
+          <div id="rite-panel-entry" hidden>
+            <div style="display: grid; gap: var(--space-md);">
+              <blockquote class="quote-block">
+                “Here I am! at Your service O Allah!”
+                <span class="quote-cite">The Prophet (peace be upon him) aboard Al-Qaswa’ and the surrounding Companions entering Makkah with sheathed swords</span>
+              </blockquote>
+              <blockquote class="quote-block">
+                “Get out of his way, you disbelievers, make way, we will fight you about its revelation with strokes that will remove heads from shoulders and make friend unmindful of friend.”
+                <span class="quote-cite">‘Abdullah bin Rawahah walking before the Prophet (peace be upon him) upon entering the Holy Sanctuary</span>
+              </blockquote>
+              <p style="margin: 0; color: var(--on-surface-variant);">
+                This pairing combined pure monotheistic devotion with unmistakable deterrence: the Muslims entered peacefully under treaty terms, yet made clear they would never yield to intimidation.
+              </p>
+            </div>
+          </div>
+
+          <!-- View C: Guard Rotation -->
+          <div id="rite-panel-rotation" hidden>
+            <div class="rotation-compare">
+              <div class="contingent-card">
+                <span class="badge-terracotta">Shift 1: Main Body</span>
+                <h3 class="subhead">Pilgrims Entering Makkah</h3>
+                <p style="margin: 0; font-size: 0.92rem;">Entered with swords in scabbards; performed the seven rounds of Tawaf, Sa‘i between Safa and Marwah, and halted at Al-Marwah to slaughter the 60 sacrificial animals and shave their heads.</p>
+              </div>
+              <div class="contingent-card">
+                <span class="badge-emerald">Shift 2: 200 Guards</span>
+                <h3 class="subhead">Weapon Depot Relief</h3>
+                <p style="margin: 0; font-size: 0.92rem;">Remained eight miles outside Makkah guarding the arms against potential Quraysh treachery. Once the main body completed its rites, the Prophet (peace be upon him) had the 200 relieved so they could perform the exact same devotions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Four Classical Designations -->
+        <div class="panel-warm">
+          <div class="panel-header">
+            <h3 class="subhead">Why Scholars Gave It Four Names</h3>
+            <span class="badge-emerald">Juristic Nuance</span>
+          </div>
+          <div class="designation-grid" id="designation-list"></div>
+          <div class="designation-detail" id="designation-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">&#9670; Diplomatic &amp; Psychological Turning Point &#9670;</div>
+
+    <!-- Module 3: Psychological Impact & Quraysh Figures -->
+    <section class="study-section" id="sec-impact" data-group="impact" aria-labelledby="heading-impact">
+      <div>
+        <p class="kicker">Module 03 &bull; Hearts Won Without Battle</p>
+        <h2 class="section-heading" id="heading-impact">How Makkah’s Watchers Witnessed <em>Moral Ascendancy</em></h2>
+        <p class="section-sub">Quraysh withdrew to tents on Qu‘aiqa‘an Mount expecting a weakened band—and instead witnessed strength, integrity, and kinship diplomacy that reshaped Makkan leadership.</p>
+      </div>
+
+      <div class="impact-grid">
+        <!-- Rumor vs Observed Reality -->
+        <div class="panel card-wrapper">
+          <h3 class="subhead">Expectation vs. Observed Reality</h3>
+          <div class="contrast-table">
+            <div class="contrast-row">
+              <div>
+                <span class="contrast-side-label rumor-label">Quraysh Rumor</span>
+                <p style="margin: 0; font-size: 0.9rem;">Polytheists spread word that Yathrib (Madinah) fever had left the Muslims frail and exhausted.</p>
+              </div>
+              <div>
+                <span class="contrast-side-label reality-label">Witnessed on Qu‘aiqa‘an</span>
+                <p style="margin: 0; font-size: 0.9rem;">2,000+ believers marched vigorously, running the first three rounds of Tawaf, leaving Quraysh tongue-tied.</p>
+              </div>
+            </div>
+            <div class="contrast-row">
+              <div>
+                <span class="contrast-side-label rumor-label">Fear of Clashes</span>
+                <p style="margin: 0; font-size: 0.9rem;">Quraysh notables vacated the city to adjoining hills and monitored the three-day limit closely.</p>
+              </div>
+              <div>
+                <span class="contrast-side-label reality-label">Strict Covenant Fidelity</span>
+                <p style="margin: 0; font-size: 0.9rem;">When told via ‘Ali ibn Abi Talib on the fourth morning to leave, the Prophet departed immediately for Sarif.</p>
+              </div>
+            </div>
+            <div class="contrast-row">
+              <div>
+                <span class="contrast-side-label rumor-label">Hostile Estrangement</span>
+                <p style="margin: 0; font-size: 0.9rem;">Years of boycott and warfare had fractured ties with influential Makkan households.</p>
+              </div>
+              <div>
+                <span class="contrast-side-label reality-label">Kinship &amp; Reconciliation</span>
+                <p style="margin: 0; font-size: 0.9rem;">Accepting Maimunah bint Al-Harith’s hand (offered via ‘Abbas) built enduring family ties in Makkah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Personalities Explorer -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="subhead">Key Figures &amp; Subsequent Conversions</h3>
+            <span class="badge-brass">Select a profile</span>
+          </div>
+          <div class="figures-cards" id="figures-grid"></div>
+          <div class="designation-detail" id="figure-detail" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 4: Post-Umrah Deterrence Expeditions -->
+    <section class="study-section" id="sec-expeditions" data-group="expeditions" aria-labelledby="heading-expeditions">
+      <div>
+        <p class="kicker">Module 04 &bull; Securing the Frontier After Sarif</p>
+        <h2 class="section-heading" id="heading-expeditions">Four Post-‘Umrah <em>Operations</em> Against Hostile Tribes</h2>
+        <p class="section-sub">Following the pilgrimage, small detachments addressed desert tribes still preparing raids or rejecting peaceful invitations.</p>
+      </div>
+
+      <div class="panel expeditions-layout">
+        <div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="exp-search">Search commander or tribe</label>
+              <input class="field-input" id="exp-search" type="text" placeholder="e.g. Fadak, Ghalib, Quda‘a" oninput="renderExpeditions()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="exp-filter">Filter by outcome</label>
+              <select class="field-select" id="exp-filter" onchange="renderExpeditions()">
+                <option value="all">All four operations</option>
+                <option value="resistance">Fierce resistance / losses</option>
+                <option value="secured">Secured booty / subdued rebels</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Commander</th>
+                  <th>Troops</th>
+                  <th>Target Tribe / Place</th>
+                  <th>Outcome &amp; Context</th>
+                </tr>
+              </thead>
+              <tbody id="expeditions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bar-chart-card">
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-xs);">Detachment Scale Comparison</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">Men dispatched per post-‘Umrah mission (out of 200 max).</p>
+          </div>
+          <div class="bar-list" id="expeditions-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 5: Knowledge Check Quiz & Study Reflection -->
+    <section class="study-section" id="sec-quiz" data-group="quiz" aria-labelledby="heading-quiz">
+      <div>
+        <p class="kicker">Module 05 &bull; Active Recall &amp; Study Notebook</p>
+        <h2 class="section-heading" id="heading-quiz">Chapter 32 <em>Knowledge Check</em></h2>
+        <p class="section-sub">Test your mastery of dates, logistics, rituals, treaty diplomacy, and historical impact. Your answers and notes are saved automatically.</p>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-card" id="quiz-container">
+          <div class="panel-header" style="margin-bottom: 0;">
+            <span class="badge-terracotta" id="quiz-progress-pill">Question 1 of 8</span>
+            <span class="badge-emerald" id="quiz-score-pill">Score: 0 / 8</span>
+          </div>
+          <h3 class="subhead" id="quiz-question-text">Loading question…</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback" hidden aria-live="polite"></div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous</button>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" id="quiz-retry-btn" onclick="handleResetQuiz(this)">Retake Quiz</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes-card" aria-label="Study reflection notebook">
+          <h3 class="subhead" style="margin-bottom: 0;">Personal Study Takeaways</h3>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            Record reflections on how treaty fidelity and disciplined strength paved the way for the Opening of Makkah.
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="study-notes-input">Your Chapter 32 notes</label>
+            <textarea class="field-textarea" id="study-notes-input" placeholder="Write key takeaways, Arabic terms, or connections to Al-Hudaibiyah…" oninput="handleNotesInput(this.value)"></textarea>
+          </div>
+          <span class="status-note" id="notes-save-status" aria-live="polite"></span>
+          <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Export Study Summary (.txt)</button>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Primary Source: <em>The Sealed Nectar (Ar-Raheeq Al-Makhtum)</em>, Chapter 32: The Compensatory ‘Umrah.</span>
+      <span>Classical works cited within the chapter: <em>Fath Al-Bari</em>, <em>Za‘d Al-Ma‘ad</em>, <em>Rahmat-ul-lil‘alameen</em>, and <em>Talqeeh Fuhoom Ahl Al-Athar</em>.</span>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2032%3A%20The%20Compensatory%20%E2%80%98Umrah">Report a Seerah or citation typo</a></div>
+</footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STAGES = [
+      {
+        id: 0,
+        title: `Call to Prepare in Madinah`,
+        timing: `Dhul-Qa‘dah 7 A.H.`,
+        nodeIndex: 0,
+        pathD: `M 48 148 L 48 148`,
+        summary: `As Dhul-Qa‘dah approached near the close of 7 A.H., the Prophet (peace be upon him) ordered the Muslims—and especially those who had witnessed the Al-Hudaibiyah Treaty—to prepare for ‘Umrah. Over 2,000 men set out alongside women, children, and 60 sacrificial camels.`,
+        facts: [
+          { label: `Participants`, val: `2,000 men + women & children` },
+          { label: `Offerings`, val: `60 sacrificial camels` },
+          { label: `Mandate`, val: `Fulfill Al-Hudaibiyah truce` }
+        ]
+      },
+      {
+        id: 1,
+        title: `Precautionary Arms Depot at Ya’jaj`,
+        timing: `8 Miles from Makkah`,
+        nodeIndex: 1,
+        pathD: `M 48 148 Q 120 112 186 132`,
+        summary: `Fearing treachery from Quraysh, the Muslims carried their weapons on the march but left them under the guard of 200 armed men roughly eight miles outside Makkah (at Ya’jaj). The main body entered Makkah wearing only swords sheathed in scabbards, honoring treaty limits.`,
+        facts: [
+          { label: `Guard Force`, val: `200 men at 8 miles out` },
+          { label: `Permitted Arms`, val: `Swords in scabbards only` },
+          { label: `Principle`, val: `Trust treaty, keep vigilance` }
+        ]
+      },
+      {
+        id: 2,
+        title: `Peaceful Entry & Quraysh Withdrawal`,
+        timing: `Day 1 in Makkah`,
+        nodeIndex: 2,
+        pathD: `M 48 148 Q 120 112 186 132 T 310 118`,
+        summary: `The Prophet (peace be upon him) rode his she-camel Al-Qaswa’ at the head of the column while Companions focused attentively on him, echoing the Talbiyah. ‘Abdullah bin Rawahah walked ahead reciting resolute poetry. Quraysh vacated Makkah and withdrew to tents on the adjoining hills and Mount Qu‘aiqa‘an.`,
+        facts: [
+          { label: `Mount`, val: `Al-Qaswa’ (she-camel)` },
+          { label: `Herald Poet`, val: `‘Abdullah bin Rawahah` },
+          { label: `Quraysh Vantage`, val: `Qu‘aiqa‘an Mount` }
+        ]
+      },
+      {
+        id: 3,
+        title: `Tawaf, Sa‘i, Slaughter & Guard Relief`,
+        timing: `Days 1–3 in Makkah`,
+        nodeIndex: 2,
+        pathD: `M 48 148 Q 120 112 186 132 T 310 118`,
+        summary: `To disprove polytheist rumors that Madinah’s fever had weakened them, the Muslims ran briskly in the first three rounds of Tawaf and walked the last four, leaving Quraysh tongue-tied. After Sa‘i between Safa and Marwah, they slaughtered the camels and shaved their heads at Marwah—then relieved the 200 guards to perform the same rites.`,
+        facts: [
+          { label: `Tawaf Pace`, val: `3 rounds brisk, 4 walking` },
+          { label: `Termination`, val: `Sacrifice & shaving at Marwah` },
+          { label: `Rotation`, val: `All 200 guards relieved` }
+        ]
+      },
+      {
+        id: 4,
+        title: `Honoring the Three-Day Limit`,
+        timing: `Morning of Day 4`,
+        nodeIndex: 3,
+        pathD: `M 48 148 Q 120 112 186 132 T 326 116 T 474 68`,
+        summary: `On the morning of the fourth day, Quraysh notables approached ‘Ali bin Abi Talib to ask the Prophet (peace be upon him) to depart Makkah. Unwilling to violate even a single clause of Al-Hudaibiyah, the Prophet ordered immediate departure to a village called Sarif.`,
+        facts: [
+          { label: `Envoy`, val: `‘Ali bin Abi Talib` },
+          { label: `Destination`, val: `Sarif (outside Makkah)` },
+          { label: `Message`, val: `Unshakeable treaty integrity` }
+        ]
+      },
+      {
+        id: 5,
+        title: `Marriage to Maimunah at Sarif`,
+        timing: `Stay at Sarif`,
+        nodeIndex: 3,
+        pathD: `M 48 148 Q 120 112 186 132 T 326 116 T 474 68`,
+        summary: `During the Makkan visit, the Prophet’s uncle ‘Abbas offered the hand of his sister-in-law Maimunah bint Al-Harith. The Prophet (peace be upon him) accepted to cement kinship ties with influential Makkan households, and the wedding took place at Sarif.`,
+        facts: [
+          { label: `Bride`, val: `Maimunah bint Al-Harith` },
+          { label: `Mediator`, val: `Al-‘Abbas (uncle)` },
+          { label: `Strategic Effect`, val: `Strengthened Makkan ties` }
+        ]
+      }
+    ];
+
+    const DESIGNATIONS = [
+      {
+        id: `qada`,
+        arabic: `‘Umrat-ul-Qada`,
+        english: `Compensatory ‘Umrah`,
+        tag: `Popular`,
+        desc: `Many narrators called it the Compensatory Lesser Pilgrimage because it made up for the obstructed pilgrimage of 6 A.H. at Al-Hudaibiyah.`
+      },
+      {
+        id: `qadiyyah`,
+        arabic: `‘Umrat-ul-Qadiyyah`,
+        english: `Treaty-Mandated ‘Umrah`,
+        tag: `Jurists’ Preference`,
+        desc: `Given preponderance by jurists because the Muslims had already exited Ihram validly at Al-Hudaibiyah; this visit occurred strictly consequent upon the agreed legal terms of the treaty.`
+      },
+      {
+        id: `qisas`,
+        arabic: `‘Umrat-ul-Qisas`,
+        english: `‘Umrah of Retribution`,
+        tag: `Moral Vindication`,
+        desc: `Reflects honorable redress in the very same sacred month (Dhul-Qa‘dah) in which Quraysh had turned the Muslims back a year earlier.`
+      },
+      {
+        id: `sulh`,
+        arabic: `‘Umrat-us-Sulh`,
+        english: `‘Umrah of Reconciliation`,
+        tag: `Diplomatic`,
+        desc: `Highlights the peaceful, non-aggressive entry and strict covenant fidelity that disarmed Makkan hostility and opened hearts to Islam.`
+      }
+    ];
+
+    const KEY_FIGURES = [
+      {
+        id: `maimunah`,
+        name: `Maimunah bint Al-Harith`,
+        role: `Mother of the Believers • Marriage at Sarif`,
+        badge: `Kinship Alliance`,
+        detail: `Offered in marriage by her brother-in-law Al-‘Abbas during the visit. Accepting this proposal was an intentional diplomatic step that cemented family ties between the Prophet (peace be upon him) and influential Makkan leaders. When Quraysh insisted on departure on the fourth morning, the wedding was celebrated at Sarif.`
+      },
+      {
+        id: `khalid`,
+        name: `Khalid ibn Al-Walid`,
+        role: `Veteran Makkan Cavalry Commander`,
+        badge: `Subsequent Islam`,
+        detail: `The disciplined strength, unity, and spiritual serenity of the 2,000 pilgrims—combined with the Prophet’s honorable departure on day four—deeply shook Makkan assumptions. Soon after this turning point, Khalid realized Islam’s triumph was inevitable and set out for Madinah to embrace Islam.`
+      },
+      {
+        id: `amr`,
+        name: `‘Amr ibn Al-‘As`,
+        role: `Astute Quraysh Diplomat & Strategist`,
+        badge: `Subsequent Islam`,
+        detail: `Watching the balance of prestige shift unmistakably toward Madinah after Al-Hudaibiyah and the Compensatory ‘Umrah, ‘Amr recognized the moral and political reality of the Prophet’s mission and traveled to Madinah alongside Khalid to accept Islam.`
+      },
+      {
+        id: `uthman`,
+        name: `‘Uthman ibn Talhah`,
+        role: `Hereditary Key-Bearer of the Ka‘bah`,
+        badge: `Subsequent Islam`,
+        detail: `Struck by the Prophet’s dignity inside the Sacred Mosque and unwavering fidelity to the treaty, ‘Uthman ibn Talhah joined Khalid ibn Al-Walid and ‘Amr ibn Al-‘As in embracing Islam before the Opening of Makkah.`
+      }
+    ];
+
+    const EXPEDITIONS = [
+      {
+        commander: `Ibn Abi Al-‘Awja’`,
+        troops: 50,
+        tribe: `Bani Saleem`,
+        category: `resistance`,
+        outcome: `Invited them to Islam, but words fell on deaf ears. Fierce fighting erupted; the Muslim commander was wounded and two enemies were captured.`,
+        barClass: `is-rose`
+      },
+      {
+        commander: `Ghalib bin ‘Abdullah`,
+        troops: 200,
+        tribe: `Rebels at Fadak`,
+        category: `secured`,
+        outcome: `Dispatched at the head of 200 men to Fadak, where they killed several rebels and secured substantial booty.`,
+        barClass: ``
+      },
+      {
+        commander: `Ka‘b bin ‘Umair Al-Ansari`,
+        troops: 15,
+        tribe: `Banu Quda‘a`,
+        category: `resistance`,
+        outcome: `Sent to counter a large force planning to raid Muslim positions. When called to Islam, the rebels showered the detachment with arrows, killing 14 while 1 survivor returned seriously wounded.`,
+        barClass: `is-brass`
+      },
+      {
+        commander: `Shuja‘ bin Wahab Al-Asadi`,
+        troops: 25,
+        tribe: `Bani Hawazin (Rabi‘ Al-Awwal 8 A.H.)`,
+        category: `secured`,
+        outcome: `Marched with 25 men toward Bani Hawazin; encountered no resistance and returned with booty.`,
+        barClass: `is-alt`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: `In which month and year did the Compensatory ‘Umrah take place?`,
+        options: [
+          `Dhul-Qa‘dah, 6 A.H.`,
+          `Dhul-Qa‘dah, 7 A.H.`,
+          `Ramadan, 8 A.H.`,
+          `Shawwal, 7 A.H.`
+        ],
+        correct: 1,
+        explanation: `When Dhul-Qa‘dah approached toward the close of 7 A.H., one year after Al-Hudaibiyah, the Prophet (peace be upon him) led the Muslims to Makkah.`
+      },
+      {
+        prompt: `How many men accompanied the Prophet (peace be upon him) on this pilgrimage (besides women and children), and how many sacrificial camels did they bring?`,
+        options: [
+          `1,400 men and 70 camels`,
+          `10,000 men and 100 camels`,
+          `2,000 men and 60 camels`,
+          `700 men and 30 camels`
+        ],
+        correct: 2,
+        explanation: `According to Fath Al-Bari as cited in The Sealed Nectar, he proceeded with 2,000 men besides women and children, and 60 camels for sacrifice.`
+      },
+      {
+        prompt: `Why did the Muslims station 200 men roughly eight miles outside Makkah (at Ya’jaj)?`,
+        options: [
+          `To guard the weapons against possible Quraysh treachery while entering Makkah with sheathed swords`,
+          `Because those 200 men had already completed their ‘Umrah earlier`,
+          `To block trade caravans arriving from Syria`,
+          `Because Quraysh forbade more than 1,800 pilgrims from approaching Makkah`
+        ],
+        correct: 0,
+        explanation: `Fearing Quraysh treachery, they took weapons on the journey and left them with 200 guards eight miles out, entering Makkah with swords in scabbards—then rotated the guards so they could perform the rites too.`
+      },
+      {
+        prompt: `Why did the Prophet (peace be upon him) instruct the Companions to run briskly (ramal) in the first three rounds of Tawaf?`,
+        options: [
+          `To finish the pilgrimage in a single afternoon`,
+          `To disprove polytheist rumors that Madinah’s fever had sapped their strength`,
+          `To chase Quraysh scouts away from the Ka‘bah`,
+          `Because rain made the courtyard slippery`
+        ],
+        correct: 1,
+        explanation: `Polytheists had spread rumors that Yathrib’s fever had weakened the Muslims. Running briskly for three rounds and walking four left Quraysh tongue-tied on Qu‘aiqa‘an Mount.`
+      },
+      {
+        prompt: `Which Companion walked ahead of the Prophet (peace be upon him) upon entering the Holy Sanctuary reciting bold verses?`,
+        options: [
+          `Hassan bin Thabit`,
+          `‘Abdullah bin Rawahah`,
+          `Ka‘b bin Malik`,
+          `Bilal bin Rabah`
+        ],
+        correct: 1,
+        explanation: `‘Abdullah bin Rawahah walked before the Prophet (peace be upon him) reciting resolute poetry declaring readiness to defend the revelation.`
+      },
+      {
+        prompt: `Whom did Quraysh notables ask on the fourth morning to tell the Prophet (peace be upon him) to leave Makkah, and where did he relocate?`,
+        options: [
+          `‘Umar ibn Al-Khattab; relocated to Mina`,
+          `‘Ali bin Abi Talib; relocated to Sarif`,
+          `Abu Bakr As-Siddiq; relocated to Hudaibiyah`,
+          `Sa‘d bin ‘Ubadah; relocated to Ta’if`
+        ],
+        correct: 1,
+        explanation: `On the fourth morning, Quraysh asked ‘Ali bin Abi Talib to tell the Prophet (peace be upon him) to depart. Honoring Al-Hudaibiyah, he marched immediately to Sarif.`
+      },
+      {
+        prompt: `Which marriage took place at Sarif following the proposal arranged through the Prophet’s uncle Al-‘Abbas?`,
+        options: [
+          `Umm Habibah bint Abi Sufyan`,
+          `Safiyyah bint Huyayy`,
+          `Maimunah bint Al-Harith`,
+          `Juwairiyyah bint Al-Harith`
+        ],
+        correct: 2,
+        explanation: `Al-‘Abbas offered the hand of his sister-in-law Maimunah bint Al-Harith, cementing ties with influential Makkans; the wedding took place at Sarif.`
+      },
+      {
+        prompt: `Which three prominent Makkan figures were notably moved toward embracing Islam by the shifting moral and psychological tide following this period?`,
+        options: [
+          `Abu Jahl, Safwan ibn Umayyah, and Suhail ibn ‘Amr`,
+          `Khalid ibn Al-Walid, ‘Amr ibn Al-‘As, and ‘Uthman ibn Talhah`,
+          `‘Ikrimah ibn Abi Jahl, Wahshi, and Al-Walid ibn Al-Mughirah`,
+          `Utbah ibn Rabi‘ah, Shaybah, and Hakam ibn Abi Al-‘As`
+        ],
+        correct: 1,
+        explanation: `Witnessing the Muslims’ strength, discipline, and strict adherence to covenants catalyzed the turn that led Khalid ibn Al-Walid, ‘Amr ibn Al-‘As, and ‘Uthman ibn Talhah to embrace Islam.`
+      }
+    ];
+
+    /* Persistent Application State */
+    let appState = {
+      sectionFilter: `all`,
+      activeStage: 0,
+      reviewedStages: [0],
+      activeRiteTab: `tawaf`,
+      tawafRound: 1,
+      activeDesignation: `qada`,
+      activeFigure: `maimunah`,
+      quizIndex: 0,
+      quizAnswers: {},
+      studyNotes: ``
+    };
+
+    function getStateSnapshot() {
+      return {
+        sectionFilter: appState.sectionFilter,
+        activeStage: appState.activeStage,
+        reviewedStages: appState.reviewedStages.slice(),
+        activeRiteTab: appState.activeRiteTab,
+        tawafRound: appState.tawafRound,
+        activeDesignation: appState.activeDesignation,
+        activeFigure: appState.activeFigure,
+        quizIndex: appState.quizIndex,
+        quizAnswers: Object.assign({}, appState.quizAnswers),
+        studyNotes: appState.studyNotes
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(getStateSnapshot());
+        } catch (err) {
+          /* Ignore persistence errors in standalone preview */
+        }
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.sectionFilter === `string`) appState.sectionFilter = saved.sectionFilter;
+      if (typeof saved.activeStage === `number`) appState.activeStage = saved.activeStage;
+      if (Array.isArray(saved.reviewedStages)) appState.reviewedStages = saved.reviewedStages;
+      if (typeof saved.activeRiteTab === `string`) appState.activeRiteTab = saved.activeRiteTab;
+      if (typeof saved.tawafRound === `number`) appState.tawafRound = saved.tawafRound;
+      if (typeof saved.activeDesignation === `string`) appState.activeDesignation = saved.activeDesignation;
+      if (typeof saved.activeFigure === `string`) appState.activeFigure = saved.activeFigure;
+      if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      if (typeof saved.studyNotes === `string`) appState.studyNotes = saved.studyNotes;
+    }
+
+    /* Section Filter */
+    function setSectionFilter(filterKey) {
+      appState.sectionFilter = filterKey;
+      const buttons = document.querySelectorAll(`.filter-nav .btn-pill-tab`);
+      buttons.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.filter === filterKey);
+      });
+      const sections = document.querySelectorAll(`.study-section`);
+      sections.forEach(function (sec) {
+        const show = filterKey === `all` || sec.dataset.group === filterKey;
+        sec.classList.toggle(`is-hidden`, !show);
+      });
+      persistState();
+    }
+
+    /* Mastery Progress Calculation */
+    function updateMasteryUI() {
+      const reviewedCount = appState.reviewedStages.length;
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+      const totalPoints = STAGES.length + QUIZ_QUESTIONS.length;
+      const earnedPoints = reviewedCount + correctCount;
+      const pct = Math.round((earnedPoints / totalPoints) * 100);
+
+      const fillEl = document.getElementById(`mastery-fill`);
+      const labelEl = document.getElementById(`mastery-label`);
+      const badgeEl = document.getElementById(`stages-reviewed-badge`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (labelEl) labelEl.textContent = `${pct}% Study Mastery (${reviewedCount}/${STAGES.length} stages, ${correctCount}/${QUIZ_QUESTIONS.length} quiz)`;
+      if (badgeEl) badgeEl.textContent = `${reviewedCount} of ${STAGES.length} reviewed`;
+    }
+
+    /* Module 1: Timeline & Route */
+    function renderTimeline() {
+      const listEl = document.getElementById(`timeline-steps`);
+      if (!listEl) return;
+      listEl.innerHTML = STAGES.map(function (st, idx) {
+        const isActive = idx === appState.activeStage;
+        const isDone = appState.reviewedStages.indexOf(idx) !== -1;
+        return `
+          <button type="button" class="step-btn ${isActive ? `is-active` : ``} ${isDone ? `is-done` : ``}" onclick="selectStage(${idx})" aria-selected="${isActive ? `true` : `false`}">
+            <span class="step-num">${isDone ? `&#10003;` : idx + 1}</span>
+            <span>
+              <span class="step-title">${st.title}</span>
+              <span class="step-meta">${st.timing}</span>
+            </span>
+            <span class="badge-brass">${isDone ? `Reviewed` : `Stage ${idx + 1}`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = STAGES[appState.activeStage] || STAGES[0];
+      const activePath = document.getElementById(`route-active-path`);
+      if (activePath) activePath.setAttribute(`d`, current.pathD);
+
+      const detailEl = document.getElementById(`stage-detail-card`);
+      if (detailEl) {
+        const isReviewed = appState.reviewedStages.indexOf(current.id) !== -1;
+        detailEl.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <span class="badge-terracotta">Stage ${current.id + 1} &bull; ${current.timing}</span>
+            <button type="button" class="btn btn-emerald" aria-pressed="${isReviewed ? `true` : `false`}" onclick="toggleStageReviewed(${current.id})">
+              ${isReviewed ? `Marked as Reviewed` : `Mark Stage Reviewed`}
+            </button>
+          </div>
+          <div>
+            <h3 class="subhead" style="margin-bottom:var(--space-xs);">${current.title}</h3>
+            <p style="margin:0;">${current.summary}</p>
+          </div>
+          <div class="detail-facts">
+            ${current.facts.map(function (f) {
+              return `<div class="fact-pill"><span class="fact-pill-label">${f.label}</span><span class="fact-pill-val">${f.val}</span></div>`;
+            }).join(``)}
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-secondary" onclick="selectStage(${current.id - 1})" ${current.id === 0 ? `disabled` : ``}>Previous Stage</button>
+            <button type="button" class="btn btn-primary" onclick="selectStage(${current.id + 1})" ${current.id === STAGES.length - 1 ? `disabled` : ``}>Next Stage</button>
+          </div>
+        `;
+      }
+      updateMasteryUI();
+    }
+
+    function selectStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      appState.activeStage = idx;
+      if (appState.reviewedStages.indexOf(idx) === -1) {
+        appState.reviewedStages.push(idx);
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function toggleStageReviewed(idx) {
+      const pos = appState.reviewedStages.indexOf(idx);
+      if (pos === -1) {
+        appState.reviewedStages.push(idx);
+      } else {
+        appState.reviewedStages.splice(pos, 1);
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    /* Module 2: Rites & Designations */
+    function setRiteTab(tabKey) {
+      appState.activeRiteTab = tabKey;
+      const tabs = [`tawaf`, `entry`, `rotation`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`rite-tab-${t}`);
+        const panel = document.getElementById(`rite-panel-${t}`);
+        if (btn) btn.classList.toggle(`is-active`, t === tabKey);
+        if (panel) panel.hidden = t !== tabKey;
+      });
+      persistState();
+    }
+
+    function selectTawafRound(roundNum) {
+      appState.tawafRound = roundNum;
+      const isRamal = roundNum <= 3;
+      const ring = document.getElementById(`tawaf-progress-ring`);
+      const svgLabel = document.getElementById(`tawaf-svg-label`);
+      const badge = document.getElementById(`tawaf-pace-badge`);
+      const title = document.getElementById(`tawaf-round-title`);
+      const desc = document.getElementById(`tawaf-round-desc`);
+
+      if (ring) {
+        const circumference = 364;
+        const offset = circumference - Math.round((roundNum / 7) * circumference);
+        ring.setAttribute(`stroke-dashoffset`, String(offset));
+        ring.setAttribute(`stroke`, isRamal ? `var(--primary)` : `var(--tertiary)`);
+      }
+      if (svgLabel) svgLabel.textContent = `Round ${roundNum} of 7`;
+      if (badge) {
+        badge.className = isRamal ? `badge-terracotta` : `badge-emerald`;
+        badge.textContent = isRamal ? `Rounds 1–3: Brisk Running (Ramal)` : `Rounds 4–7: Steady Walking`;
+      }
+      if (title) {
+        title.textContent = isRamal
+          ? `Round ${roundNum}: Projecting Strength Before Qu‘aiqa‘an`
+          : `Round ${roundNum}: Composed Devotion After Demonstrating Vigor`;
+      }
+      if (desc) {
+        desc.textContent = isRamal
+          ? `Polytheist rumors claimed Yathrib’s fever had weakened the Muslims. By running briskly during rounds 1–3, the Companions demonstrated vigor before the tongue-tied watchers on Qu‘aiqa‘an Mount.`
+          : `After proving their stamina in the opening three circuits, the pilgrims walked the remaining rounds in measured devotion before proceeding to Sa‘i between Safa and Marwah.`;
+      }
+
+      document.querySelectorAll(`.round-chip`).forEach(function (chip) {
+        chip.classList.toggle(`is-selected`, Number(chip.dataset.round) === roundNum);
+      });
+      persistState();
+    }
+
+    function renderDesignations() {
+      const listEl = document.getElementById(`designation-list`);
+      const detailEl = document.getElementById(`designation-detail`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = DESIGNATIONS.map(function (d) {
+        const selected = d.id === appState.activeDesignation;
+        return `
+          <button type="button" class="designation-item ${selected ? `is-selected` : ``}" onclick="selectDesignation('${d.id}')">
+            <span class="designation-title">
+              <span>${d.arabic} &mdash; ${d.english}</span>
+              <span class="badge-brass">${d.tag}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = DESIGNATIONS.find(function (d) { return d.id === appState.activeDesignation; }) || DESIGNATIONS[0];
+      detailEl.innerHTML = `
+        <span class="badge-emerald">${current.tag}</span>
+        <h4 class="subhead" style="margin-top:var(--space-sm);">${current.arabic} (${current.english})</h4>
+        <p style="margin:0;">${current.desc}</p>
+      `;
+    }
+
+    function selectDesignation(id) {
+      appState.activeDesignation = id;
+      renderDesignations();
+      persistState();
+    }
+
+    /* Module 3: Key Figures & Conversions */
+    function renderKeyFigures() {
+      const gridEl = document.getElementById(`figures-grid`);
+      const detailEl = document.getElementById(`figure-detail`);
+      if (!gridEl || !detailEl) return;
+
+      gridEl.innerHTML = KEY_FIGURES.map(function (fig) {
+        const selected = fig.id === appState.activeFigure;
+        return `
+          <button type="button" class="figure-profile-btn ${selected ? `is-selected` : ``}" onclick="selectKeyFigure('${fig.id}')">
+            <span class="badge-brass">${fig.badge}</span>
+            <span class="profile-name">${fig.name}</span>
+            <span class="profile-role">${fig.role}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = KEY_FIGURES.find(function (f) { return f.id === appState.activeFigure; }) || KEY_FIGURES[0];
+      detailEl.innerHTML = `
+        <span class="badge-terracotta">${current.badge}</span>
+        <h4 class="subhead" style="margin-top:var(--space-sm);">${current.name}</h4>
+        <p style="margin:0;">${current.detail}</p>
+      `;
+    }
+
+    function selectKeyFigure(id) {
+      appState.activeFigure = id;
+      renderKeyFigures();
+      persistState();
+    }
+
+    /* Module 4: Post-Umrah Expeditions */
+    function renderExpeditions() {
+      const searchInput = document.getElementById(`exp-search`);
+      const filterSelect = document.getElementById(`exp-filter`);
+      const tbody = document.getElementById(`expeditions-tbody`);
+      const barsEl = document.getElementById(`expeditions-bars`);
+      if (!tbody || !barsEl) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const cat = filterSelect ? filterSelect.value : `all`;
+
+      const filtered = EXPEDITIONS.filter(function (ex) {
+        const matchCat = cat === `all` || ex.category === cat;
+        const text = `${ex.commander} ${ex.tribe} ${ex.outcome}`.toLowerCase();
+        const matchQuery = !query || text.indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">No operations match that filter. Clear the search box or switch to “All four operations.”</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(function (ex) {
+          return `
+            <tr>
+              <td><strong>${ex.commander}</strong></td>
+              <td class="num-cell">${ex.troops} men</td>
+              <td>${ex.tribe}</td>
+              <td>${ex.outcome}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      barsEl.innerHTML = EXPEDITIONS.map(function (ex) {
+        const pct = Math.round((ex.troops / 200) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-row-head">
+              <span>${ex.commander} (${ex.tribe})</span>
+              <span class="num-cell">${ex.troops} men</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${ex.barClass}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* Module 5: Interactive Quiz */
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[appState.quizIndex] || QUIZ_QUESTIONS[0];
+      const chosen = appState.quizAnswers[appState.quizIndex];
+      const hasAnswered = typeof chosen === `number`;
+
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) score++;
+      }
+
+      const progressPill = document.getElementById(`quiz-progress-pill`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (progressPill) progressPill.textContent = `Question ${appState.quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (scorePill) scorePill.textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+      if (qText) qText.textContent = q.prompt;
+
+      if (optsEl) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optsEl.innerHTML = q.options.map(function (opt, idx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${idx})" ${hasAnswered ? `disabled` : ``}>
+              <strong>${letters[idx]}.</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isRight = chosen === q.correct;
+          fbEl.hidden = false;
+          fbEl.className = `quiz-feedback ${isRight ? `is-correct` : `is-wrong`}`;
+          fbEl.innerHTML = `<strong>${isRight ? `Correct.` : `Not quite.`}</strong> ${q.explanation}`;
+        } else {
+          fbEl.hidden = true;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.quizIndex === QUIZ_QUESTIONS.length - 1;
+      updateMasteryUI();
+    }
+
+    function answerQuiz(optionIndex) {
+      appState.quizAnswers[appState.quizIndex] = optionIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to retake`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Retake Quiz`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm reset?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.sectionFilter = `all`;
+      appState.activeStage = 0;
+      appState.reviewedStages = [0];
+      appState.activeRiteTab = `tawaf`;
+      appState.tawafRound = 1;
+      appState.activeDesignation = `qada`;
+      appState.activeFigure = `maimunah`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.studyNotes = ``;
+
+      const notesEl = document.getElementById(`study-notes-input`);
+      const statusEl = document.getElementById(`notes-save-status`);
+      if (notesEl) notesEl.value = ``;
+      if (statusEl) statusEl.textContent = `Study progress cleared.`;
+
+      applyFullUI();
+      persistState();
+    }
+
+    function handleNotesInput(val) {
+      appState.studyNotes = val;
+      const statusEl = document.getElementById(`notes-save-status`);
+      if (statusEl) statusEl.textContent = `Saved to study notebook.`;
+      persistState();
+    }
+
+    function exportStudySummary() {
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) score++;
+      }
+      const lines = [
+        `The Sealed Nectar - Chapter 32: The Compensatory 'Umrah (Dhul-Qa'dah 7 A.H.)`,
+        `=========================================================================`,
+        `Stages Reviewed: ${appState.reviewedStages.length} / ${STAGES.length}`,
+        `Quiz Score: ${score} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `Key Figures:`,
+        `- 2,000 men + women and children; 60 sacrificial camels`,
+        `- 200 guards stationed with weapons 8 miles out (Ya'jaj)`,
+        `- 3 brisk rounds (ramal) + 4 walking rounds of Tawaf`,
+        `- Stayed 3 days in Makkah; departed Day 4 morning to Sarif`,
+        `- Married Maimunah bint Al-Harith at Sarif`,
+        ``,
+        `Personal Study Notes:`,
+        appState.studyNotes || `(No notes recorded yet)`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-32-compensatory-umrah-notes.txt`
+        });
+      }
+      const statusEl = document.getElementById(`notes-save-status`);
+      if (statusEl) statusEl.textContent = `Study summary exported.`;
+    }
+
+    function applyFullUI() {
+      setSectionFilter(appState.sectionFilter);
+      renderTimeline();
+      setRiteTab(appState.activeRiteTab);
+      selectTawafRound(appState.tawafRound);
+      renderDesignations();
+      renderKeyFigures();
+      renderExpeditions();
+      renderQuiz();
+      const notesEl = document.getElementById(`study-notes-input`);
+      if (notesEl) notesEl.value = appState.studyNotes || ``;
+      updateMasteryUI();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (err) {
+          /* Start fresh if state is unavailable */
+        }
+      }
+      applyFullUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
