@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Location and Nature of Arab Tribes — Interactive Historical Monograph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet.min.css">
+  <script src="/vendor/leaflet.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+      --map-ocean: #e2e9ec;
+      --map-land-outside: #ebe4d6;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0b30;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b45;
+      --positive-container: #dfece5;
+      --warning: #9a6312;
+      --warning-container: #f4ebd8;
+      --error-container: #f6e1df;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead-nav a.is-active {
+      color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.325rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Key Figures Hairline Row */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Bar Strip */
+    .study-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .study-strip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 180px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .study-strip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Section Architecture */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+      max-width: 64ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Bare Teal Tag */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .tag-claret {
+      color: var(--primary);
+    }
+    .tag-ink {
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-active {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-active:hover {
+      background: var(--outline);
+    }
+
+    /* Layout Split Grids */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+    .two-col-equal > * {
+      padding: var(--space-lg) var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .two-col-equal > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Map Section */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .map-layer-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .map-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-frame {
+      border: 1px solid var(--outline);
+      background: var(--map-ocean);
+      position: relative;
+      min-height: 460px;
+      height: 460px;
+    }
+    #peninsula-map {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      background: var(--map-ocean);
+    }
+    .leaflet-container {
+      background: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+    .map-inspector {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .map-legend {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      border: 1px solid var(--outline);
+    }
+    .swatch-claret { background: var(--primary); }
+    .swatch-teal { background: var(--secondary); }
+    .swatch-blue { background: var(--tertiary); }
+    .swatch-ochre { background: var(--data-4); }
+
+    .map-quick-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .map-point-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .map-point-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .map-point-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Three Divisions Interactive Explorer */
+    .division-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .division-card {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .division-card:first-child { border-left: 0; padding-left: 0; }
+    .division-card:hover { background: var(--surface-container-low); }
+    .division-card.is-selected {
+      background: var(--primary-container);
+    }
+    .division-detail-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .tribe-token {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Kahlan Migrations Stepper */
+    .migration-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .migration-tabs {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .migration-tab {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .migration-tab:hover { background: var(--surface-container-low); }
+    .migration-tab.is-selected {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .migration-detail {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .subbranch-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .subbranch-item {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Abraham's Four Journeys Timeline */
+    .journey-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .journey-step-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .journey-step-btn:first-child { border-left: 0; }
+    .journey-step-btn:hover { background: var(--surface-container-low); }
+    .journey-step-btn.is-selected {
+      background: var(--primary-container);
+    }
+    .journey-stage-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+      align-items: start;
+    }
+    .journey-context-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Lineage SVG Explorer */
+    .lineage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lineage-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lineage-svg-wrap {
+      border: 1px solid var(--outline);
+      background: var(--background);
+      overflow-x: auto;
+      padding: var(--space-sm);
+    }
+    .lineage-node-btn {
+      cursor: pointer;
+    }
+    .lineage-detail {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Twelve Sons Grid */
+    .sons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-left: var(--rule-column);
+    }
+    .son-cell {
+      border-right: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .son-cell.is-recorded {
+      background: var(--primary-container);
+    }
+
+    /* Searchable Settlement Directory Table */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    table.broadsheet-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Mastery Self-Testing Module */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-panel {
+      border: 1px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      font-size: 0.96rem;
+    }
+    .quiz-feedback.is-positive { border-left-color: var(--positive); }
+    .quiz-feedback.is-error { border-left-color: var(--error); }
+
+    /* Flashcard Recall Deck */
+    .flashcard-panel {
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flashcard-face {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > :nth-child(3) { border-left: 0; padding-left: 0; }
+      .two-col-split,
+      .map-stage,
+      .migration-layout,
+      .journey-stage-box,
+      .lineage-workspace,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-inspector,
+      .migration-detail {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+      .division-grid { grid-template-columns: 1fr; }
+      .division-card { border-left: 0; border-top: var(--rule-column); padding-left: 0; }
+      .division-card:first-child { border-top: 0; }
+      .journey-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey-step-btn:nth-child(3) { border-left: 0; }
+      .journey-step-btn:nth-child(3),
+      .journey-step-btn:nth-child(4) { border-top: var(--rule-column); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns > :first-child { border-top: 0; }
+      .two-col-equal { grid-template-columns: 1fr; }
+      .two-col-equal > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-md) 0; }
+      .two-col-equal > :first-child { border-top: 0; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .journey-stepper { grid-template-columns: 1fr; }
+      .journey-step-btn { border-left: 0; border-top: var(--rule-column); }
+      .journey-step-btn:first-child { border-top: 0; }
+      .map-frame, #peninsula-map { min-height: 360px; height: 360px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 1: Location and Nature of Arab Tribes (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/1.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 1: Location and Nature of Arab Tribes | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 1: Location and Nature of Arab Tribes (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/1.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 1 — Location and Nature of Arab Tribes","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 1: Location and Nature of Arab Tribes (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/1.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-1';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-1.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 1)</span>
+  </div>
+  <div class="mi-sb-right">
+    
+    <a class="mi-sb-btn" href="2.html" title="Next Chapter">Ch. 2 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Historical Study Edition · Pre-Islamic Arabia</span>
+        <nav class="masthead-nav" aria-label="Chapter sections">
+          <a href="#geography" class="is-active">I. Geography</a>
+          <a href="#divisions">II. Three Divisions</a>
+          <a href="#migrations">III. Kahlan Exodus</a>
+          <a href="#abraham-ishmael">IV. Abraham &amp; Lineage</a>
+          <a href="#directory">V. Tribal Atlas</a>
+          <a href="#mastery">VI. Self-Test</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-kicker">Prophetic Biography Context · Chapter I</div>
+        <h1>Location and Nature of Arab Tribes</h1>
+        <p class="standfirst">
+          Understanding the Prophet’s mission begins with the peninsula that sheltered it: an arid fortress untouched by imperial conquest yet stationed at the crossroads of the ancient world, home to three distinct Arab lineages shaped by migration, trade, and covenant.
+        </p>
+      </div>
+
+      <!-- KEY FIGURES STRIP -->
+      <div class="columns" aria-label="Chapter overview metrics">
+        <div>
+          <div class="metric-label">Peninsula Area</div>
+          <div class="metric-value">1.0–1.25M sq mi</div>
+          <div class="metric-note">Deserts, coasts, &amp; trade links</div>
+        </div>
+        <div>
+          <div class="metric-label">Lineage Divisions</div>
+          <div class="metric-value">3 Groups</div>
+          <div class="metric-note">Perishing · Pure · Arabized</div>
+        </div>
+        <div>
+          <div class="metric-label">Kahlan Exodus</div>
+          <div class="metric-value">4 Septs</div>
+          <div class="metric-note">Pre-Ma’rib flood dispersion</div>
+        </div>
+        <div>
+          <div class="metric-label">Prophetic Chain</div>
+          <div class="metric-value">21 Generations</div>
+          <div class="metric-note">From Muhammad to ‘Adnan</div>
+        </div>
+      </div>
+
+      <!-- STUDY TRACKER -->
+      <div class="study-strip" aria-label="Study progress tracker">
+        <div class="study-strip-meta">
+          <span id="progress-label">Mastery Progress: 0 of 6 Modules Explored</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="quiz-score-badge" class="tag">Quiz: 0 / 12</span>
+        </div>
+        <div class="study-strip-actions">
+          <button type="button" class="btn" onclick="exportStudyNotes()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Export Notes
+          </button>
+          <button type="button" class="btn" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: 100%; gap: var(--space-2xl);">
+
+      <!-- SECTION I: GEOGRAPHY & SOCIAL NATURE -->
+      <section id="geography" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section I · Geography &amp; Social Nature</span>
+          <h2>Barren Fortress Inside, Old-World Crossroads Outside</h2>
+          <p class="section-lede">
+            Linguistically, the word <em>“Arab”</em> denotes deserts and waste barren land, nearly waterless and treeless. That harsh interior forged political independence, while surrounding seas connected Arabia to empires.
+          </p>
+        </div>
+
+        <div class="two-col-equal" aria-label="Internal versus external geographical setting">
+          <div>
+            <span class="tag tag-claret">Internal Setting · Desert Shield</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Complete Liberty &amp; Independence</h3>
+            <p>
+              Composed mostly of vast deserts and sandy plains, the interior of the Arabian Peninsula proved inaccessible to foreign armies and invaders. Despite sitting beside two neighbouring great empires, its tribes preserved unbroken liberty and autonomy across the ages.
+            </p>
+          </div>
+          <div>
+            <span class="tag">External Setting · Strategic Center</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Hub of Trade, Culture, Religion &amp; Art</h3>
+            <p>
+              Positioned at the center of the ancient world, the peninsula was linked by land and sea routes to most nations of the era. This outward reach turned Arabia into a vital conduit for commerce, cultural exchange, religious traditions, and artistic expression.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PENINSULA MAP -->
+        <div>
+          <div class="map-toolbar">
+            <div>
+              <h3 style="margin-bottom: 2px;">Interactive Peninsula Atlas</h3>
+              <span class="tag" id="map-layer-subtitle">Showing: Borders &amp; Geographic Setting</span>
+            </div>
+            <div class="map-layer-group" role="group" aria-label="Map layer selector">
+              <button type="button" class="btn btn-active" id="btn-layer-bounds" onclick="setMapLayer('bounds')">1. Boundaries</button>
+              <button type="button" class="btn" id="btn-layer-kahlan" onclick="setMapLayer('kahlan')">2. Kahlan Exodus</button>
+              <button type="button" class="btn" id="btn-layer-adnan" onclick="setMapLayer('adnan')">3. ‘Adnanian Dispersion</button>
+            </div>
+          </div>
+
+          <div class="map-stage" style="margin-top: var(--space-md);">
+            <div class="map-frame">
+              <div id="peninsula-map" role="region" aria-label="Interactive vector map of the Arabian Peninsula"></div>
+            </div>
+
+            <aside class="map-inspector" aria-live="polite">
+              <div>
+                <span class="tag tag-claret" id="inspector-kicker">Geographic Landmark</span>
+                <h3 id="inspector-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Arabian Peninsula (1.0–1.25M sq mi)</h3>
+                <p id="inspector-desc" style="font-size: 0.97rem;">
+                  Enclosed on the west by the Red Sea and Sinai, on the east by the Arabian Gulf, on the south by the Arabian Sea (an extension of the Indian Ocean), and on the north by Old Syria and part of Iraq. Select any marker on the map or list below to inspect its historical significance.
+                </p>
+
+                <div class="map-quick-list" id="map-quick-list"></div>
+              </div>
+
+              <div class="map-legend">
+                <div class="legend-item"><span class="swatch swatch-claret"></span><span>Sacred / Central Sites &amp; Prophetic Line (Makkah, Madinah)</span></div>
+                <div class="legend-item"><span class="swatch swatch-teal"></span><span>Qahtanian / Kahlan Migration Destinations</span></div>
+                <div class="legend-item"><span class="swatch swatch-blue"></span><span>‘Adnanian &amp; Nabataean Settlements</span></div>
+                <div class="legend-item"><span class="swatch swatch-ochre"></span><span>Ancestral Origin &amp; Surrounding Seas / Borders</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION II: THREE TRIBAL DIVISIONS -->
+      <section id="divisions" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section II · Lineage Taxonomy</span>
+          <h2>Three Kinfolk Divisions: Perishing, Pure, and Arabized</h2>
+          <p class="section-lede">
+            Arab genealogists divide all Arab kinfolk into three overarching groups according to ancestry. Select any division below to examine its founding lineage, key tribes, and historical trajectory.
+          </p>
+        </div>
+
+        <div class="division-grid" role="tablist" aria-label="Three divisions of Arab tribes">
+          <button type="button" class="division-card is-selected" id="div-tab-perishing" onclick="selectDivision('perishing')">
+            <div>
+              <span class="tag tag-ink">Division 01 · Extinct</span>
+              <h3 style="margin-top: var(--space-xs);">Perishing Arabs</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Ancient communities whose detailed history passed into obscurity.
+              </p>
+            </div>
+            <span class="tag tag-claret">5 Named Peoples &rarr;</span>
+          </button>
+
+          <button type="button" class="division-card" id="div-tab-pure" onclick="selectDivision('pure')">
+            <div>
+              <span class="tag">Division 02 · Qahtanian</span>
+              <h3 style="margin-top: var(--space-xs);">Pure Arabs</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Descendants of Ya‘rub bin Yashjub bin Qahtan, rooted in Yemen.
+              </p>
+            </div>
+            <span class="tag tag-claret">Himyar &amp; Kahlan &rarr;</span>
+          </button>
+
+          <button type="button" class="division-card" id="div-tab-arabized" onclick="selectDivision('arabized')">
+            <div>
+              <span class="tag tag-claret">Division 03 · ‘Adnanian</span>
+              <h3 style="margin-top: var(--space-xs);">Arabized Arabs</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Progeny of Prophet Ishmael, tracing through Qidar and ‘Adnan.
+              </p>
+            </div>
+            <span class="tag tag-claret">Makkah &amp; Northern Arabia &rarr;</span>
+          </button>
+        </div>
+
+        <div class="division-detail-panel" id="division-detail-panel" aria-live="polite"></div>
+      </section>
+
+      <!-- SECTION III: PURE ARABS & KAHLAN MIGRATIONS -->
+      <section id="migrations" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section III · Qahtanian Exodus</span>
+          <h2>Why Kahlan Left Yemen Before the Ma’rib Flood</h2>
+          <p class="section-lede">
+            Long before the Great Flood (<em>Sail Al-‘Arim</em>) breached the Ma’rib Dam, internal rivalry between Kahlan and Himyar—compounded by collapsing trade after Roman occupation of Egypt and Syria—drove four Kahlan branches across the peninsula.
+          </p>
+        </div>
+
+        <div class="migration-layout">
+          <div>
+            <p style="font-size: 0.98rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+              While <strong>Himyar</strong> remained settled in Yemen (save its sept <strong>Quda‘a</strong>, which moved to the Samawa semi-desert bordering Iraq), <strong>Kahlan</strong> dispersed northward and eastward in four major waves. Select a group to trace its leaders and settlements:
+            </p>
+            <div class="migration-tabs" role="tablist" aria-label="Kahlan emigrating groups">
+              <button type="button" class="migration-tab is-selected" id="mig-tab-azd" onclick="selectMigration('azd')">
+                <span class="tag tag-claret">Wave 01 · Four Sub-Branches</span>
+                <strong>Al-Azd (Led by ‘Imran bin ‘Amr)</strong>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Madinah, Makkah, ‘Oman/Tihama, &amp; Syria (Ghassan)</span>
+              </button>
+              <button type="button" class="migration-tab" id="mig-tab-lakhm" onclick="selectMigration('lakhm')">
+                <span class="tag">Wave 02 · Iraq Borderland</span>
+                <strong>Lakhm and Judham</strong>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Line of Nasr bin Rabi‘a &amp; Kings of Heerah</span>
+              </button>
+              <button type="button" class="migration-tab" id="mig-tab-tai" onclick="selectMigration('tai')">
+                <span class="tag">Wave 03 · Northern Mountains</span>
+                <strong>Banu Tai’</strong>
+                <span class="font-size: 0.9rem; color: var(--on-surface-variant);" style="font-size: 0.9rem;">Aja and Salma Mountains (Tai’ Mountains)</span>
+              </button>
+              <button type="button" class="migration-tab" id="mig-tab-kinda" onclick="selectMigration('kinda')">
+                <span class="tag">Wave 04 · Eastern &amp; Central Arabia</span>
+                <strong>Kinda (plus Himyar’s Quda‘a)</strong>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Bahrain &rarr; Hadramout &amp; Najd; Quda‘a &rarr; Samawa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="migration-detail" id="migration-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SECTION IV: ABRAHAM, ISHMAEL & THE ARABIZED LINEAGE -->
+      <section id="abraham-ishmael" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section IV · Origins of the Arabized Arabs</span>
+          <h2>From Ur and Zamzam to the Building of Al-Ka‘bah</h2>
+          <p class="section-lede">
+            The ‘Adnanian Arabs trace their lineage to Prophet Abraham (from “Ar” near Kufa on the west bank of the Euphrates), through Harran, Palestine, and Egypt, to the barren valley of Makkah where Hagar and Ishmael settled beside Zamzam and the Yemeni tribe of Jurhum the Second.
+          </p>
+        </div>
+
+        <!-- FOUR JOURNEYS STEPPER -->
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3>Abraham’s Four Documented Journeys to Makkah</h3>
+            <span class="tag">Authentic Historical &amp; Sahih Al-Bukhari Sequence</span>
+          </div>
+
+          <div class="journey-stepper" role="tablist" aria-label="Abraham's four journeys to Makkah">
+            <button type="button" class="journey-step-btn is-selected" id="j-btn-0" onclick="selectJourney(0)">
+              <span class="tag tag-claret">Journey 01</span>
+              <strong>The Great Trial of Sacrifice</strong>
+              <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Before Ishmael’s youth</span>
+            </button>
+            <button type="button" class="journey-step-btn" id="j-btn-1" onclick="selectJourney(1)">
+              <span class="tag">Journey 02</span>
+              <strong>“Change Your Doorstep”</strong>
+              <span style="font-size: 0.88rem; color: var(--on-surface-variant);">First marriage visit</span>
+            </button>
+            <button type="button" class="journey-step-btn" id="j-btn-2" onclick="selectJourney(2)">
+              <span class="tag">Journey 03</span>
+              <strong>“Keep Your Doorstep”</strong>
+              <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Second marriage visit</span>
+            </button>
+            <button type="button" class="journey-step-btn" id="j-btn-3" onclick="selectJourney(3)">
+              <span class="tag">Journey 04</span>
+              <strong>Raising Al-Ka‘bah’s Pillars</strong>
+              <span style="font-size: 0.88rem; color: var(--on-surface-variant);">Pilgrimage proclamation</span>
+            </button>
+          </div>
+
+          <div class="journey-stage-box" id="journey-stage-box" aria-live="polite"></div>
+        </div>
+
+        <!-- TWELVE SONS OF ISHMAEL -->
+        <div>
+          <h3 style="margin-bottom: var(--space-xs);">The Twelve Sons of Ishmael &amp; the Two Surviving Tidings</h3>
+          <p style="font-size: 0.96rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            From his marriage to the daughter of Mudad bin ‘Amr (chief of Jurhum), Ishmael fathered twelve sons who formed twelve trading tribes between Yemen, geographical Syria, and Egypt. All tidings passed into oblivion except two lines: <strong>Nabet</strong> (Nabataeans of Petra) and <strong>Qidar</strong> (ancestors of ‘Adnan).
+          </p>
+          <div class="sons-grid" id="twelve-sons-grid"></div>
+        </div>
+
+        <!-- INTERACTIVE ANCESTRAL LINEAGE TREE -->
+        <div style="margin-top: var(--space-md);">
+          <div class="lineage-controls">
+            <div>
+              <span class="tag tag-claret">Interactive Genealogy</span>
+              <h3>The ‘Adnanian &amp; Quraish Lineage Tree</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="highlightPropheticChain()">Highlight Prophetic Line</button>
+              <button type="button" class="btn" onclick="selectLineageNode('nabataeans')">Inspect Nabataean Debate</button>
+            </div>
+          </div>
+
+          <div class="lineage-workspace" style="margin-top: var(--space-md);">
+            <div class="lineage-svg-wrap">
+              <svg id="lineage-svg" viewBox="0 0 740 560" width="100%" style="min-width: 620px; display: block;" role="img" aria-label="Interactive genealogy diagram from Abraham and Ishmael to Prophet Muhammad"></svg>
+            </div>
+
+            <aside class="lineage-detail" id="lineage-detail" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <blockquote class="pull-quote">
+          “Allah selected Ishmael from the sons of Abraham, Kinana from the sons of Ishmael, Quraish from the sons of Kinana, Hashim from the sons of Quraish and He selected me from the sons of Hashim.”
+          <cite>Prophetic Tradition · Recorded in Sahih Muslim &amp; Sunan At-Tirmidhi</cite>
+        </blockquote>
+      </section>
+
+      <!-- SECTION V: SEARCHABLE SETTLEMENT ATLAS & DIRECTORY -->
+      <section id="directory" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section V · Tribal Dispersion &amp; Reference Table</span>
+          <h2>Where the Tribes Settled Across Arabia</h2>
+          <p class="section-lede">
+            As the children of ‘Adnan multiplied in pursuit of pastures and water, they dispersed from Makkah across Bahrain, Yamama, the Euphrates, Madinah, Ta’if, and Taima’. Filter or search every tribe and sept documented in the chapter.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="tribe-search" class="field-label">Search Tribe, Ancestor, or Settlement</label>
+            <input type="search" id="tribe-search" class="text-input" placeholder="e.g. Quraish, Bahrain, Tamim, Petra, Ghassan…" oninput="filterDirectory()">
+          </div>
+          <div class="field-group">
+            <label for="lineage-filter" class="field-label">Filter by Lineage Group</label>
+            <select id="lineage-filter" class="select-input" onchange="filterDirectory()">
+              <option value="all">All Lineages</option>
+              <option value="Perishing">Perishing (Extinct) Arabs</option>
+              <option value="Pure — Kahlan">Pure Arabs — Kahlan</option>
+              <option value="Pure — Himyar">Pure Arabs — Himyar</option>
+              <option value="Arabized — Nabet">Arabized — Nabet</option>
+              <option value="Arabized — Rabi‘a">Arabized — Rabi‘a (‘Adnan)</option>
+              <option value="Arabized — Mudar (Qais ‘Ailan)">Arabized — Mudar / Qais ‘Ailan</option>
+              <option value="Arabized — Mudar (Elias)">Arabized — Mudar / Elias &amp; Quraish</option>
+            </select>
+          </div>
+          <button type="button" class="btn" onclick="clearDirectoryFilters()">Clear Filters</button>
+        </div>
+
+        <div id="directory-count" class="tag" aria-live="polite">Showing all recorded tribes</div>
+
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Tribe / Sept</th>
+                <th>Lineage Branch</th>
+                <th>Key Leader / Ancestor</th>
+                <th>Geographic Settlement</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION VI: MASTERY SELF-TESTING -->
+      <section id="mastery" class="section-open">
+        <div class="section-header">
+          <span class="section-label">Section VI · Knowledge Verification</span>
+          <h2>Mastery Self-Test &amp; Active Recall Drill</h2>
+          <p class="section-lede">
+            Test your command of Arabia’s boundaries, tribal lineages, Kahlan’s migration waves, Abraham’s four journeys, and the exact settlements of the ‘Adnanian clans. Your progress persists automatically.
+          </p>
+        </div>
+
+        <div class="quiz-grid">
+          <!-- DIAGNOSTIC QUIZ -->
+          <div class="quiz-panel">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--rule-column); padding-bottom: var(--space-sm);">
+              <div>
+                <span class="tag tag-claret" id="quiz-topic-tag">Question 1 of 12</span>
+                <h3 style="margin-top: 2px;">Comprehensive Chapter Assessment</h3>
+              </div>
+              <span class="tag" id="quiz-tally-text">Score: 0 / 0 answered</span>
+            </div>
+
+            <div id="quiz-question-text" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.15rem; line-height: 1.35;"></div>
+
+            <div class="quiz-options" id="quiz-options"></div>
+
+            <div class="quiz-feedback" id="quiz-feedback" style="display: none;" aria-live="polite"></div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); border-top: var(--rule-column); padding-top: var(--space-md);">
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous</button>
+                <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+              </div>
+              <button type="button" class="btn" id="quiz-reset-btn" onclick="handleQuizReset(this)">Reset Quiz</button>
+            </div>
+          </div>
+
+          <!-- ACTIVE RECALL FLASHCARDS -->
+          <div class="flashcard-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: var(--rule-column); padding-bottom: var(--space-sm);">
+              <div>
+                <span class="tag">Active Recall Deck</span>
+                <h3 style="margin-top: 2px;">Tribe &rarr; Lineage &amp; Place</h3>
+              </div>
+              <span class="tag tag-claret" id="flashcard-counter">Card 1 / 10</span>
+            </div>
+
+            <div class="flashcard-face" id="flashcard-face">
+              <div>
+                <span class="tag" id="fc-category">Prompt</span>
+                <div id="fc-prompt" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.25rem; margin-top: var(--space-xs); line-height: 1.25;"></div>
+              </div>
+              <div id="fc-answer-box" style="display: none; border-top: var(--rule-column); padding-top: var(--space-sm);">
+                <span class="tag tag-claret">Verified Answer</span>
+                <p id="fc-answer" style="margin-top: var(--space-xs); font-size: 0.98rem;"></p>
+              </div>
+              <div id="fc-status-row" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--on-surface-variant);"></div>
+            </div>
+
+            <div class="flashcard-actions">
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="fc-flip-btn" onclick="toggleFlashcard()">Reveal Answer</button>
+                <button type="button" class="btn" onclick="markFlashcard(true)">Mark Mastered</button>
+              </div>
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn" onclick="stepFlashcard(-1)" aria-label="Previous flashcard">&larr;</button>
+                <button type="button" class="btn" onclick="stepFlashcard(1)" aria-label="Next flashcard">&rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="colophon">
+      <span>Source Basis: Chapter I, “Location and Nature of Arab Tribes” (historical biography study text, citing Sahih Al-Bukhari, Sahih Muslim, At-Tirmidhi, Tafheem-ul-Qur’an, Tareekh Ard Al-Qur’an, Rahmat-ul-lil‘alameen, Qalb Jazeerat Al-Arab, and Muhadrat Tareekh Al-Umam Al-Islamiyah).</span>
+      <span>Map Geometry: Natural Earth 50m Vector Basemap (Public Domain).</span>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%201%3A%20Location%20and%20Nature%20of%20Arab%20Tribes">Report a Seerah or citation typo</a></div>
+</footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (Backtick literals throughout to avoid apostrophe/quote errors)
+    // =========================================================================
+    const DIVISIONS_DATA = {
+      perishing: {
+        kicker: `Division 01 · Ancient & Extinct`,
+        title: `Perishing Arabs (Al-‘Arab Al-Ba’idah)`,
+        ancestor: `Ancient pre-historic Arab peoples`,
+        summary: `The oldest stratum of Arabian peoples, of whose detailed history very little has survived in historical records.`,
+        tribes: [`‘Ad`, `Thamud`, `Tasam`, `Jadis`, `Emlaq`],
+        notes: `Referred to in the chapter as the ancient Arabs whose civilizations perished long before the rise of the Qahtanian and ‘Adnanian confederations.`
+      },
+      pure: {
+        kicker: `Division 02 · Qahtanian Arabs`,
+        title: `Pure Arabs (Al-‘Arab Al-‘Aribah)`,
+        ancestor: `Ya‘rub bin Yashjub bin Qahtan`,
+        summary: `Originally centered in Yemen, the Qahtanians branched into two towering confederations—Himyar and Kahlan—whose competition and trade collapse triggered widespread northward migrations.`,
+        tribes: [
+          `Himyar: Zaid Al-Jamhur`, `Himyar: Quda‘a`, `Himyar: Sakasic`,
+          `Kahlan: Hamdan`, `Kahlan: Anmar`, `Kahlan: Tai’`, `Kahlan: Mudhhij`,
+          `Kahlan: Kinda`, `Kahlan: Lakhm`, `Kahlan: Judham`, `Kahlan: Azd`,
+          `Kahlan: Aws`, `Kahlan: Khazraj`, `Kahlan: Jafna (Kings of Syria)`
+        ],
+        notes: `While Himyar consolidated power inside Yemen (except Quda‘a, which settled in Samawa on the borders of Iraq), Kahlan’s four great waves reshaped Hijaz, ‘Oman, Syria, Najd, and Iraq.`
+      },
+      arabized: {
+        kicker: `Division 03 · ‘Adnanian Arabs`,
+        title: `Arabized Arabs (Al-‘Arab Al-Musta‘ribah)`,
+        ancestor: `Prophet Abraham -> Prophet Ishmael -> Qidar -> ‘Adnan`,
+        summary: `Originating from Ishmael after he settled in Makkah and learned Arabic at the hands of the Yemeni tribe of Jurhum the Second, becoming the lineage from which Quraish and Prophet Muhammad (pbuh) emerged.`,
+        tribes: [
+          `Nabet (Nabataeans)`, `Qidar`, `‘Adnan -> Ma‘ad -> Nizar`,
+          `Eyad`, `Anmar`, `Rabi‘a (Bakr, Taghlib, Hanifa, ‘Abdul Qais)`,
+          `Mudar: Qais ‘Ailan (Saleem, Hawazin, Ghatafan)`,
+          `Mudar: Elias (Tamim, Hudhail, Asad, Kinana)`,
+          `Quraish (Fahr bin Malik)`, `Hashim (Prophetic House)`
+        ],
+        notes: `Of Ishmael’s twelve sons, only the tidings of Nabet (founders of Petra) and Qidar (ancestors of ‘Adnan) survived oblivion.`
+      }
+    };
+
+    const MIGRATIONS_DATA = {
+      azd: {
+        kicker: `Kahlan Wave 01 · Led by ‘Imran bin ‘Amr`,
+        title: `Al-Azd’s Fourfold Northern & Eastern Dispersion`,
+        cause: `Following scouts sent northward out of Yemen prior to the Great Flood of Ma’rib Dam, ‘Imran bin ‘Amr’s tribe split into four distinct settlements across Arabia and Syria.`,
+        branches: [
+          {
+            name: `Tha‘labah bin ‘Amr -> Hijaz & Madinah`,
+            detail: `Left Al-Azd for Hijaz, dwelling first between Tha‘labiyah and Dhi Qar. Upon gaining strength, he moved to Madinah. From his seed came Aws and Khazraj, sons of Haritha bin Tha‘labah.`
+          },
+          {
+            name: `Haritha bin ‘Amr (Khuza‘a) -> Makkah`,
+            detail: `Wandered through Hijaz until reaching Mar Az-Zahran. Later conquered the Haram and settled in Makkah after driving out its earlier inhabitants, the tribe of Jurhum.`
+          },
+          {
+            name: `‘Imran bin ‘Amr -> ‘Oman & Tihama`,
+            detail: `Travelled east to ‘Oman and established the tribe of Azd there; their descendants later inhabited Tihama and became known as Azd-of-Shanu’a.`
+          },
+          {
+            name: `Jafna bin ‘Amr -> Syria (Kingdom of Ghassan)`,
+            detail: `Headed northward to Syria where he settled and founded the kingdom of Ghassan—named after a water spring in Hijaz where they had paused along the journey.`
+          }
+        ]
+      },
+      lakhm: {
+        kicker: `Kahlan Wave 02 · Iraqi Frontier`,
+        title: `Lakhm and Judham: Founders of the Manadhira Dynasty`,
+        cause: `Moving northeast out of Yemen amid trade disruptions and Qahtanian competition, Lakhm and Judham established a lasting political presence on the borders of Iraq.`,
+        branches: [
+          {
+            name: `Nasr bin Rabi‘a & Kings of Heerah`,
+            detail: `From Lakhm and Judham came Nasr bin Rabi‘a, father of the Manadhira—the renowned Arab kings of Heerah in Iraq.`
+          }
+        ]
+      },
+      tai: {
+        kicker: `Kahlan Wave 03 · Northern Highlands`,
+        title: `Banu Tai’ and the Twin Mountains`,
+        cause: `Seeking new grazing lands and security to the north, Banu Tai’ migrated out of Yemen into north-central Arabia.`,
+        branches: [
+          {
+            name: `Aja and Salma (Tai’ Mountains)`,
+            detail: `Settled beside the twin Aja and Salma Mountains, which consequently came to bear the tribe’s name as the Tai’ Mountains.`
+          }
+        ]
+      },
+      kinda: {
+        kicker: `Kahlan Wave 04 & Himyar’s Quda‘a`,
+        title: `Kinda’s Rise & Fade, Plus Quda‘a’s Emigration`,
+        cause: `Kinda tested settlements across eastern and central Arabia, while Quda‘a was the notable Himyarite sept that joined the northward movement.`,
+        branches: [
+          {
+            name: `Kinda: Bahrain -> Hadramout & Najd`,
+            detail: `Dwelt first in Bahrain, were expelled to Hadramout and Najd, and instituted a powerful government there—though only briefly, as the whole tribe soon faded away.`
+          },
+          {
+            name: `Quda‘a (of Himyar) -> Samawa`,
+            detail: `Although Himyar generally stayed behind in Yemen after Kahlan’s departure, its famous sept Quda‘a emigrated to the Samawa semi-desert on the borders of Iraq.`
+          }
+        ]
+      }
+    };
+
+    const JOURNEYS_DATA = [
+      {
+        step: `Journey 01 · Before Ishmael’s Youth`,
+        title: `The Manifest Trial of Sacrifice`,
+        narrative: `In the Noble Qur’an, Allah commanded Abraham in a vision to sacrifice his son Ishmael. Both father and son submitted to the Divine Will, and Ishmael lay prostrate on his forehead before Allah intervened: “O Abraham! You have fulfilled the dream!” and ransomed him with a great sacrifice (a ram).`,
+        contextTitle: `Chronological Proof`,
+        contextText: `Genesis records that Ishmael was thirteen years older than Isaac. Because Allah’s promise of another son, Isaac, follows this sacrifice narrative, the trial occurred before Isaac’s birth—marking at least one documented visit prior to Ishmael’s young manhood.`
+      },
+      {
+        step: `Journey 02 · First Visit After Marriage`,
+        title: `“Tell Him to Change His Doorstep”`,
+        narrative: `After Hagar passed away and Ishmael had learned Arabic from Jurhum and married one of their women, Abraham travelled from Palestine to Makkah. Finding Ishmael away from home, he asked the wife about their livelihood. She complained of hardship and poverty. Before departing, Abraham left a message: “Tell him to change his doorstep.”`,
+        contextTitle: `Ishmael’s Response`,
+        contextText: `Upon returning, Ishmael understood his father’s counsel, divorced that wife, and married the daughter of Mudad bin ‘Amr, the chief of Jurhum the Second.`
+      },
+      {
+        step: `Journey 03 · Second Visit After Marriage`,
+        title: `“Tell Him to Keep His Doorstep”`,
+        narrative: `Abraham journeyed to Makkah once more to visit his son and again found him away. He asked Ishmael’s new wife the same question about their condition. She praised and thanked Allah for their blessings. Abraham instructed her to greet Ishmael and tell him to “keep his doorstep,” then returned to Palestine.`,
+        contextTitle: `Character & Hospitality`,
+        contextText: `As reported in Sahih Al-Bukhari on the authority of Ibn ‘Abbas, gratitude in hardship signaled moral compatibility with the prophetic household growing beside the Sacred Sanctuary.`
+      },
+      {
+        step: `Journey 04 · Raising the Sanctuary`,
+        title: `Building Al-Ka‘bah & Calling to Pilgrimage`,
+        narrative: `On his fourth recorded journey, Abraham found Ishmael sharpening an arrow beneath a lofty tree near Zamzam—a moving reunion between an affectionate father and a dutiful son. Together, father and son constructed Al-Ka‘bah, raised its pillars, and Abraham, by Allah’s command, proclaimed the call to pilgrimage.`,
+        contextTitle: `From Zamzam to Global Pilgrimage`,
+        contextText: `What began when Hagar and infant Ishmael were left with a leather case of dates and a pot of water beside Zamzam culminated in the permanent House of Monotheism.`
+      }
+    ];
+
+    const TWELVE_SONS = [
+      { name: `Nabet`, recorded: true, note: `Nabataeans of Petra` },
+      { name: `Qidar`, recorded: true, note: `Ancestors of ‘Adnan` },
+      { name: `Edbael`, recorded: false, note: `Tidings lost` },
+      { name: `Mebsham`, recorded: false, note: `Tidings lost` },
+      { name: `Mishma’`, recorded: false, note: `Tidings lost` },
+      { name: `Duma`, recorded: false, note: `Tidings lost` },
+      { name: `Micha`, recorded: false, note: `Tidings lost` },
+      { name: `Hudud`, recorded: false, note: `Tidings lost` },
+      { name: `Yetma`, recorded: false, note: `Tidings lost` },
+      { name: `Yetour`, recorded: false, note: `Tidings lost` },
+      { name: `Nafis`, recorded: false, note: `Tidings lost` },
+      { name: `Qidman`, recorded: false, note: `Tidings lost` }
+    ];
+
+    const LINEAGE_NODES = {
+      abraham: {
+        title: `Abraham [AWS] & Hagar`,
+        tag: `Prophetic Origin · Iraq to Palestine to Hijaz`,
+        body: `Born in “Ar” near Kufa on the west bank of the Euphrates, Abraham migrated to Harran, made Palestine his base, and later brought Hagar (gifted by the Egyptian Pharaoh to Sarah, who gave her to Abraham as a wife) and infant Ishmael to Makkah’s plantless valley above Zamzam.`,
+        children: `Father of Ishmael (13 years older than Isaac).`
+      },
+      ishmael: {
+        title: `Ishmael & Daughter of Mudad (Jurhum)`,
+        tag: `Patriarch of Arabized Arabs`,
+        body: `Raised in Makkah beside Zamzam, Ishmael mastered Arabic from the Yemeni tribe of Jurhum the Second, helped Abraham build Al-Ka‘bah, and fathered twelve sons who traded across Yemen, Syria, and Egypt.`,
+        children: `12 sons; only Nabet and Qidar survived historical oblivion.`
+      },
+      nabataeans: {
+        title: `Nabet -> The Nabataeans (Petra)`,
+        tag: `Scholarly Note · Northern Hijaz`,
+        body: `Sons of Nabet built a flourishing civilization in northern Hijaz with Petra as their capital, dominating neighbouring tribes until eliminated by the Romans. Scholar Sulaiman An-Nadwi argued after extensive research that the Ghassanid kings, Aws, and Khazraj were likely Nabataeans rather than Qahtanians.`,
+        children: `Capital: Petra · Overthrown by Rome.`
+      },
+      qidar: {
+        title: `Qidar -> ‘Adnan -> Ma‘ad -> Nizar`,
+        tag: `Makkah Lineage · 21st Grandfather`,
+        body: `Descendants of Qidar multiplied in Makkah, producing ‘Adnan—the 21st grandfather of Prophet Muhammad (pbuh). Whenever the Prophet spoke of his lineage, he stopped at ‘Adnan saying “Genealogists tell lies,” though some scholars counted 40 fathers between ‘Adnan and Abraham. Ma‘ad’s only son was Nizar.`,
+        children: `Nizar’s 4 sons: Eyad, Anmar, Rabi‘a, Mudar.`
+      },
+      rabia: {
+        title: `Rabi‘a bin Nizar`,
+        tag: `Northern & Eastern Arabian Tribes`,
+        body: `Alongside Eyad and Anmar, Rabi‘a formed one of the great ‘Adnanian branches, dispersing widely toward Bahrain, Yamama, the Euphrates, and Iraq’s outer borders.`,
+        children: `Sub-tribes: Asad, ‘Anazah, ‘Abdul Qais, Wa’il’s two sons (Bakr & Taghlib), and Hanifa.`
+      },
+      mudar: {
+        title: `Mudar bin Nizar`,
+        tag: `Two Great Divisions`,
+        body: `Mudar split into two colossal confederations: Qais ‘Ailan bin Mudar and Elias bin Mudar, encompassing most of the tribes of Hijaz, Najd, and Basra.`,
+        children: `Qais ‘Ailan (Saleem, Hawazin, Ghatafan) & Elias (Tamim, Hudhail, Asad, Kinana).`
+      },
+      qais_ailan: {
+        title: `Qais ‘Ailan bin Mudar`,
+        tag: `Hijaz & Najd Septs`,
+        body: `Comprised Banu Saleem (Wadi Al-Qura to Khaibar and Harrah near Madinah), Banu Hawazin (east of Makkah near Autas), and Banu Ghatafan, from whom descended ‘Abs, Zubyan (between Taima’ and Hawran), Ashja‘, and Ghani bin A‘sur.`,
+        children: `Saleem · Hawazin · Ghatafan (‘Abs, Zubyan, Ashja‘, Ghani).`
+      },
+      elias: {
+        title: `Elias bin Mudar -> Kinana`,
+        tag: `Direct Prophetic Branch`,
+        body: `Encompassed Tamim bin Murra (Basra semi-desert), Hudhail bin Mudrika, Banu Asad bin Khuzaimah (east of Taima’, west of Kufa), and the septs of Kinana bin Khuzaimah (parts in Tihama).`,
+        children: `From Kinana came Fahr bin Malik bin An-Nadr (Quraish).`
+      },
+      quraish: {
+        title: `Quraish (Descendants of Fahr bin Malik)`,
+        tag: `Custodians of Makkah`,
+        body: `Dwelt in Makkah and its suburbs, branching into Jumah, Sahm, ‘Adi, Makhzum, Tayim, Zahra, and the three septs of Qusai bin Kilab (‘Abdud-Dar, Asad bin ‘Abdul ‘Uzza, ‘Abd Manaf). Quraish remained completely disunited until Qusai bin Kilab rallied their ranks on honourable terms.`,
+        children: `‘Abd Manaf branched into ‘Abd Shams, Nawfal, Muttalib, and Hashim.`
+      },
+      hashim: {
+        title: `Hashim -> Prophet Muhammad (pbuh)`,
+        tag: `Chosen Prophetic Family`,
+        body: `From ‘Abd Manaf came Hashim, and from Hashim came ‘Abdul-Muttalib -> ‘Abdullah -> Prophet Muhammad (pbuh). As narrated in Muslim and Tirmidhi, Allah chose Ishmael, then Kinana, then Quraish, then Hashim, and selected the Prophet as “the very best in person and family.”`,
+        children: `Muhammad bin ‘Abdullah bin ‘Abdul-Muttalib bin Hashim.`
+      }
+    };
+
+    const DIRECTORY_ENTRIES = [
+      { tribe: `‘Ad, Thamud, Tasam, Jadis, Emlaq`, group: `Perishing`, leader: `Ancient pre-historic kinfolk`, region: `Ancient Arabia (history largely unknown)` },
+      { tribe: `Himyar (Zaid Al-Jamhur, Sakasic)`, group: `Pure — Himyar`, leader: `Qahtan -> Ya‘rub -> Yashjub`, region: `Yemen (settled after Kahlan left)` },
+      { tribe: `Quda‘a`, group: `Pure — Himyar`, leader: `Himyarite sept`, region: `Samawa semi-desert on borders of Iraq` },
+      { tribe: `Aws & Khazraj`, group: `Pure — Kahlan`, leader: `Tha‘labah bin ‘Amr -> Haritha`, region: `Madinah (via Tha‘labiyah & Dhi Qar; An-Nadwi notes possible Nabataean origin)` },
+      { tribe: `Khuza‘a`, group: `Pure — Kahlan`, leader: `Haritha bin ‘Amr`, region: `Mar Az-Zahran -> Makkah (expelled Jurhum)` },
+      { tribe: `Azd of ‘Oman / Shanu’a`, group: `Pure — Kahlan`, leader: `‘Imran bin ‘Amr`, region: `‘Oman and Tihama` },
+      { tribe: `Ghassanids`, group: `Pure — Kahlan`, leader: `Jafna bin ‘Amr`, region: `Old Syria (named after a spring in Hijaz)` },
+      { tribe: `Lakhm & Judham (Manadhira)`, group: `Pure — Kahlan`, leader: `Nasr bin Rabi‘a`, region: `Heerah (borders of Iraq)` },
+      { tribe: `Banu Tai’`, group: `Pure — Kahlan`, leader: `Kahlan sept`, region: `Aja & Salma (Tai’) Mountains; also between Banu Asad & Taima’ (5-day walk from Kufa)` },
+      { tribe: `Kinda`, group: `Pure — Kahlan`, leader: `Kahlan sept`, region: `Bahrain -> expelled to Hadramout & Najd (brief rule, faded away)` },
+      { tribe: `Jurhum the Second`, group: `Pure — Kahlan`, leader: `Mudad bin ‘Amr`, region: `Valleys around Makkah & inside Makkah until displaced by Khuza‘a` },
+      { tribe: `Nabataeans (Banu Nabet)`, group: `Arabized — Nabet`, leader: `Nabet bin Ishmael`, region: `Northern Hijaz, capital at Petra (eliminated by Rome)` },
+      { tribe: `‘Abdul Qais`, group: `Arabized — Rabi‘a`, leader: `Rabi‘a bin Nizar`, region: `Bahrain` },
+      { tribe: `Banu Hanifa`, group: `Arabized — Rabi‘a`, leader: `Sa‘b bin Ali bin Bakr`, region: `Hijr, capital of Yamama` },
+      { tribe: `Bakr bin Wa’il`, group: `Arabized — Rabi‘a`, leader: `Wa’il bin Rabi‘a`, region: `Yamama, Bahrain, Saif Kazima, sea shore, outer Iraq, Ablah & Hait` },
+      { tribe: `Taghlib bin Wa’il`, group: `Arabized — Rabi‘a`, leader: `Wa’il bin Rabi‘a`, region: `Euphrates area (majority) and alongside Bakr` },
+      { tribe: `Banu Saleem`, group: `Arabized — Mudar (Qais ‘Ailan)`, leader: `Qais ‘Ailan bin Mudar`, region: `Vicinity of Madinah: Wadi Al-Qura to Khaibar & eastern mountains to Harrah` },
+      { tribe: `Thaqif & Hawazin`, group: `Arabized — Mudar (Qais ‘Ailan)`, leader: `Qais ‘Ailan bin Mudar`, region: `Thaqif in Ta’if; Hawazin east of Makkah near Autas (Makkah–Basra road)` },
+      { tribe: `Zubyan (of Ghatafan)`, group: `Arabized — Mudar (Qais ‘Ailan)`, leader: `Ghatafan bin Qais ‘Ailan`, region: `Plot between Taima’ and Hawran` },
+      { tribe: `Banu Tamim`, group: `Arabized — Mudar (Elias)`, leader: `Tamim bin Murra`, region: `Basra semi-desert (and some septs to Bahrain)` },
+      { tribe: `Banu Asad`, group: `Arabized — Mudar (Elias)`, leader: `Asad bin Khuzaimah`, region: `East of Taima’ and west of Kufa` },
+      { tribe: `Kinana`, group: `Arabized — Mudar (Elias)`, leader: `Kinana bin Khuzaimah`, region: `Some septs in Tihama` },
+      { tribe: `Quraish (Hashim & sister clans)`, group: `Arabized — Mudar (Elias)`, leader: `Fahr bin Malik / Qusai bin Kilab`, region: `Makkah and its suburbs (rallied by Qusai bin Kilab)` }
+    ];
+
+    const MAP_LAYERS = {
+      bounds: {
+        subtitle: `Showing: Borders & Geographic Setting`,
+        points: [
+          { id: `makkah`, name: `Makkah (Zamzam & Al-Ka‘bah)`, coords: [21.4225, 39.8262], color: `--primary`, tag: `Sacred Center`, desc: `A plantless valley in Hijaz where Abraham left Hagar and Ishmael beside Zamzam, and where father and son later built Al-Ka‘bah. Later inhabited by Jurhum, Khuza‘a, and finally Quraish.` },
+          { id: `redsea`, name: `West Border: Red Sea & Sinai`, coords: [23.5, 36.2], color: `--data-4`, tag: `Western Boundary`, desc: `Forms the western boundary of the Arabian Peninsula along with Sinai, linking Hijaz and Yemen with Egypt and the Mediterranean world.` },
+          { id: `gulf`, name: `East Border: Arabian Gulf`, coords: [26.8, 51.5], color: `--data-4`, tag: `Eastern Boundary`, desc: `Encloses the eastern flank of the peninsula, bordering Bahrain, Yamama, and the maritime routes toward Iraq.` },
+          { id: `arabiansea`, name: `South Border: Arabian Sea`, coords: [14.0, 52.0], color: `--data-4`, tag: `Southern Boundary`, desc: `An extension of the Indian Ocean enclosing Yemen, Hadramout, and ‘Oman along the southern maritime trade corridor.` },
+          { id: `north`, name: `North Border: Old Syria & Iraq`, coords: [32.8, 40.5], color: `--data-4`, tag: `Northern Boundary`, desc: `Where the peninsula meets Old Syria and part of Iraq—the frontier facing the two neighbouring great empires.` },
+          { id: `interior`, name: `Interior Deserts (Liberty Shield)`, coords: [23.2, 45.2], color: `--primary`, tag: `Social Nature`, desc: `Mostly waterless, treeless deserts and sandy places (1–1.25M sq mi) that rendered the interior inaccessible to foreign invaders, preserving complete liberty and independence.` }
+        ],
+        routes: []
+      },
+      kahlan: {
+        subtitle: `Showing: Kahlan & Himyar Migrations from Yemen`,
+        points: [
+          { id: `yemen`, name: `Yemen (Ma’rib Origin)`, coords: [15.42, 45.32], color: `--data-4`, tag: `Qahtanian Homeland`, desc: `Original home of the Pure Arabs (Himyar & Kahlan). Kahlan emigrated prior to the Great Flood (Sail Al-‘Arim of Ma’rib Dam) after Roman control of Egypt and Syria crippled trade.` },
+          { id: `madinah_k`, name: `Madinah (Aws & Khazraj)`, coords: [24.4672, 39.6111], color: `--primary`, tag: `Azd · Tha‘labah`, desc: `Tha‘labah bin ‘Amr left Al-Azd for Hijaz (between Tha‘labiyah & Dhi Qar) and settled in Madinah; of his seed came Aws and Khazraj.` },
+          { id: `makkah_k`, name: `Makkah (Khuza‘a)`, coords: [21.4225, 39.8262], color: `--primary`, tag: `Azd · Haritha`, desc: `Haritha bin ‘Amr (Khuza‘a) wandered to Mar Az-Zahran, conquered the Haram, and settled in Makkah after driving out Jurhum.` },
+          { id: `oman_k`, name: `‘Oman (Azd-of-Shanu’a)`, coords: [22.9, 57.5], color: `--secondary`, tag: `Azd · ‘Imran`, desc: `‘Imran bin ‘Amr and his followers established Azd in ‘Oman; their descendants inhabited Tihama as Azd-of-Shanu’a.` },
+          { id: `ghassan_k`, name: `Syria (Kingdom of Ghassan)`, coords: [33.1, 36.4], color: `--secondary`, tag: `Azd · Jafna`, desc: `Jafna bin ‘Amr headed to Syria and founded the Ghassanid kingdom, named after a water spring in Hijaz where they paused.` },
+          { id: `heerah_k`, name: `Heerah (Lakhm & Judham)`, coords: [31.88, 44.49], color: `--secondary`, tag: `Manadhira Kings`, desc: `Lakhm and Judham moved to the Iraqi frontier; from them came Nasr bin Rabi‘a, father of the Manadhira kings of Heerah.` },
+          { id: `tai_k`, name: `Tai’ Mountains (Aja & Salma)`, coords: [27.52, 41.69], color: `--secondary`, tag: `Banu Tai’`, desc: `Banu Tai’ migrated northward from Yemen to settle by the Aja and Salma Mountains, which took their name.` },
+          { id: `najd_k`, name: `Bahrain -> Hadramout & Najd`, coords: [24.1, 46.5], color: `--secondary`, tag: `Kinda`, desc: `Kinda settled in Bahrain before being expelled to Hadramout and Najd, establishing a strong but short-lived government.` },
+          { id: `samawa_k`, name: `Samawa (Quda‘a of Himyar)`, coords: [31.32, 45.28], color: `--data-4`, tag: `Himyarite Emigrants`, desc: `Quda‘a, a famous sept of Himyar, left Yemen and dwelt in the Samawa semi-desert on the borders of Iraq.` }
+        ],
+        routes: [
+          [[15.42, 45.32], [21.42, 39.82], [24.47, 39.61]],
+          [[15.42, 45.32], [21.42, 39.82], [33.1, 36.4]],
+          [[15.42, 45.32], [22.9, 57.5]],
+          [[15.42, 45.32], [27.52, 41.69]],
+          [[15.42, 45.32], [31.88, 44.49]]
+        ]
+      },
+      adnan: {
+        subtitle: `Showing: Abraham’s Path & ‘Adnanian Dispersion`,
+        points: [
+          { id: `ur`, name: `“Ar” (Ur near Kufa, Iraq)`, coords: [31.95, 44.32], color: `--data-4`, tag: `Abraham’s Origin`, desc: `Town near Kufa on the west bank of the Euphrates where Abraham’s family originated before moving to Harran and Palestine.` },
+          { id: `petra`, name: `Petra (Nabataeans / Nabet)`, coords: [30.3285, 35.4444], color: `--tertiary`, tag: `Son of Ishmael`, desc: `Capital of the Nabataean kingdom founded by descendants of Nabet in northern Hijaz; later eliminated by Rome.` },
+          { id: `makkah_a`, name: `Makkah (Quraish & Qusai)`, coords: [21.4225, 39.8262], color: `--primary`, tag: `Elias -> Kinana`, desc: `Heartland of Quraish, unified on honourable terms by Qusai bin Kilab; birthplace of Hashim’s Prophetic household.` },
+          { id: `madinah_a`, name: `Wadi Al-Qura to Khaibar (Saleem)`, coords: [25.7, 39.29], color: `--tertiary`, tag: `Qais ‘Ailan`, desc: `Banu Saleem settled in the vicinity of Madinah from Wadi Al-Qura to Khaibar and onwards to the eastern mountains of Harrah.` },
+          { id: `taif`, name: `Ta’if & Autas (Thaqif & Hawazin)`, coords: [21.2703, 40.4158], color: `--tertiary`, tag: `Qais ‘Ailan`, desc: `Thaqif dwelt in Ta’if while Hawazin lived east of Makkah near Autas along the Makkah–Basra road.` },
+          { id: `yamama`, name: `Hijr / Yamama (Banu Hanifa)`, coords: [24.63, 46.71], color: `--tertiary`, tag: `Rabi‘a · Bakr`, desc: `Banu Hanifa bin Sa‘b bin Ali bin Bakr settled in Hijr, the capital of Yamama.` },
+          { id: `bahrain_a`, name: `Bahrain (‘Abdul Qais, Bakr & Tamim)`, coords: [26.07, 50.55], color: `--tertiary`, tag: `Rabi‘a & Elias`, desc: `‘Abdul Qais, along with septs of Bakr bin Wa’il and Tamim, emigrated to Bahrain.` },
+          { id: `basra`, name: `Basra Semi-Desert (Tamim) & Euphrates (Taghlib)`, coords: [30.5, 47.8], color: `--tertiary`, tag: `Elias & Rabi‘a`, desc: `Banu Tamim inhabited the Basra semi-desert while most of Taghlib lived along the Euphrates.` },
+          { id: `taima`, name: `Taima’ & Hawran (Asad, Tai’, Zubyan)`, coords: [27.63, 38.54], color: `--tertiary`, tag: `Northern Frontier`, desc: `Banu Asad dwelt east of Taima’ and west of Kufa; Tai’ lived between Banu Asad and Taima’ (5 days’ walk from Kufa); Zubyan dwelt between Taima’ and Hawran.` }
+        ],
+        routes: [
+          [[31.95, 44.32], [35.5, 39.0], [31.77, 35.21], [21.42, 39.82]],
+          [[21.42, 39.82], [25.7, 39.29], [30.33, 35.44]],
+          [[21.42, 39.82], [24.63, 46.71], [26.07, 50.55], [30.5, 47.8]]
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Geography & Language`,
+        q: `Linguistically, what does the word “Arab” signify in the chapter, and what is the estimated area of the Arabian Peninsula?`,
+        options: [
+          `Fertile highlands; roughly 500,000 square miles`,
+          `Deserts and waste barren land, nearly waterless and treeless; 1.0 to 1.25 million square miles`,
+          `Coastal trading towns; roughly 2.5 million square miles`,
+          `Nomadic tent-dwellers; roughly 750,000 square miles`
+        ],
+        correct: 1,
+        rationale: `The text explains that linguistically “Arab” means deserts and waste barren land well-nigh waterless and treeless, covering an estimated 1,000,000 to 1,250,000 square miles.`
+      },
+      {
+        topic: `Geographic Boundaries`,
+        q: `Which set correctly identifies the four geographic borders enclosing the Arabian Peninsula?`,
+        options: [
+          `West: Mediterranean; East: Red Sea; South: Caspian Sea; North: Egypt`,
+          `West: Red Sea & Sinai; East: Arabian Gulf; South: Arabian Sea; North: Old Syria & part of Iraq`,
+          `West: Nile Valley; East: Indian Ocean; South: Yemen; North: Anatolia`,
+          `West: Red Sea; East: Euphrates; South: Persian Gulf; North: Hijaz`
+        ],
+        correct: 1,
+        rationale: `The peninsula is enclosed by the Red Sea and Sinai on the west, the Arabian Gulf on the east, the Arabian Sea (an extension of the Indian Ocean) on the south, and Old Syria and part of Iraq on the north.`
+      },
+      {
+        topic: `Social Nature`,
+        q: `How did the peninsula’s internal setting shape the political life of pre-Islamic Arab tribes?`,
+        options: [
+          `It forced all tribes under Persian administration`,
+          `Its deserts rendered it inaccessible to invaders, granting complete liberty and independence despite two neighbouring great empires`,
+          `Its rivers prevented tribal movement and led to centralized monarchy`,
+          `It isolated Arabia completely from all foreign trade or cultural contact`
+        ],
+        correct: 1,
+        rationale: `Internally, its deserts kept foreigners and invaders out, preserving liberty and independence; externally, its central position gave it sea and land links for trade, culture, religion, and art.`
+      },
+      {
+        topic: `Lineage Divisions`,
+        q: `Which group belongs to the “Perishing Arabs” (ancient peoples of whose history little is known)?`,
+        options: [
+          `Aws, Khazraj, and Khuza‘a`,
+          `‘Ad, Thamud, Tasam, Jadis, and Emlaq`,
+          `Quraish, Kinana, and Tamim`,
+          `Himyar, Kahlan, and Quda‘a`
+        ],
+        correct: 1,
+        rationale: `The Perishing (Extinct) Arabs include ‘Ad, Thamud, Tasam, Jadis, Emlaq, and others.`
+      },
+      {
+        topic: `Pure Arabs`,
+        q: `Who was the common ancestor of the Pure (Qahtanian) Arabs, and what were their two most famous Yemeni tribes?`,
+        options: [
+          `Nizar bin Ma‘ad; Rabi‘a and Mudar`,
+          `Ya‘rub bin Yashjub bin Qahtan; Himyar and Kahlan`,
+          `Fahr bin Malik; Hashim and ‘Abd Shams`,
+          `Qidar bin Ishmael; Nabet and Qidman`
+        ],
+        correct: 1,
+        rationale: `Pure Arabs originated from Ya‘rub bin Yashjub bin Qahtan in Yemen and divided chiefly into Himyar and Kahlan.`
+      },
+      {
+        topic: `Kahlan Migrations`,
+        q: `What dual causes triggered the emigration of Kahlan septs from Yemen prior to the Great Flood of Ma’rib Dam?`,
+        options: [
+          `Volcanic eruptions in Hijaz and famine in Iraq`,
+          `Failure of trade under Roman domination after occupying Egypt and Syria, combined with rivalry between Kahlan and Himyar`,
+          `Invasion of Yemen by the Nabataeans of Petra`,
+          `A decree from the Kings of Heerah`
+        ],
+        correct: 1,
+        rationale: `Trade collapsed under Roman pressure on sea and land routes following Rome’s occupation of Egypt and Syria, alongside natural competition between Kahlan and Himyar.`
+      },
+      {
+        topic: `Azd Dispersion`,
+        q: `Which Azd leader wandered in Hijaz to Mar Az-Zahran, conquered the Haram, and settled in Makkah after driving out Jurhum?`,
+        options: [
+          `Tha‘labah bin ‘Amr`,
+          `Haritha bin ‘Amr (known as Khuza‘a)`,
+          `Jafna bin ‘Amr`,
+          `Nasr bin Rabi‘a`
+        ],
+        correct: 1,
+        rationale: `Haritha bin ‘Amr (Khuza‘a) conquered the Haram and expelled Jurhum from Makkah; Tha‘labah went to Madinah (Aws & Khazraj), ‘Imran went to ‘Oman, and Jafna founded Ghassan in Syria.`
+      },
+      {
+        topic: `Abraham’s Journeys`,
+        q: `During Abraham’s second visit to Makkah after Ishmael’s marriage, why did he tell Ishmael’s wife to tell her husband to “change his doorstep”?`,
+        options: [
+          `Because the house was damaged by floods`,
+          `Because she complained of poverty and hardship`,
+          `Because Jurhum demanded tribute from them`,
+          `Because Ishmael had moved to Petra`
+        ],
+        correct: 1,
+        rationale: `When Abraham asked how they were doing, the first wife complained of poverty. On his next visit, Ishmael’s new wife (daughter of Mudad bin ‘Amr) thanked Allah, so Abraham told her to “keep his doorstep.”`
+      },
+      {
+        topic: `Sons of Ishmael`,
+        q: `Of Ishmael’s twelve sons, whose descendants alone survived historical oblivion—one ruling Petra and the other leading to ‘Adnan?`,
+        options: [
+          `Edbael and Mebsham`,
+          `Nabet and Qidar`,
+          `Yetma and Nafis`,
+          `Mishma’ and Duma`
+        ],
+        correct: 1,
+        rationale: `Nabet’s descendants (the Nabataeans) built a powerful civilization centered at Petra until eliminated by Rome, while Qidar’s descendants in Makkah produced ‘Adnan.`
+      },
+      {
+        topic: `Prophetic Genealogy`,
+        q: `Where does ‘Adnan sit in Prophet Muhammad’s ancestry, and why did the Prophet stop there when speaking of his lineage?`,
+        options: [
+          `10th grandfather; because records before him were kept in Petra`,
+          `21st grandfather; stopping at ‘Adnan and saying “Genealogists tell lies”`,
+          `40th grandfather; because Abraham forbade tracing further`,
+          `7th grandfather; right above Qusai bin Kilab`
+        ],
+        correct: 1,
+        rationale: `‘Adnan is the 21st grandfather in the Prophetic ancestry, where the Prophet paused saying “Genealogists tell lies,” though some scholars calculated 40 generations between ‘Adnan and Abraham.`
+      },
+      {
+        topic: `Quraish History`,
+        q: `Who united the disunited septs of Quraish in Makkah on honourable terms, elevating their prominence?`,
+        options: [
+          `Fahr bin Malik`,
+          `Qusai bin Kilab`,
+          `‘Abdul-Muttalib`,
+          `Mudad bin ‘Amr`
+        ],
+        correct: 1,
+        rationale: `Quraish remained completely disunited until Qusai bin Kilab rallied their ranks on honourable terms; his three septs included ‘Abd Manaf, ancestor of Hashim.`
+      },
+      {
+        topic: `Tribal Settlements`,
+        q: `Match the ‘Adnanian tribe to its exact settlement described in the source:`,
+        options: [
+          `Banu Hanifa -> Petra; Banu Saleem -> Basra`,
+          `Banu Hanifa -> Hijr (capital of Yamama); Banu Saleem -> vicinity of Madinah (Wadi Al-Qura to Khaibar & Harrah)`,
+          `Banu Tamim -> Ta’if; Thaqif -> Bahrain`,
+          `‘Abdul Qais -> Taima’; Banu Asad -> ‘Oman`
+        ],
+        correct: 1,
+        rationale: `Banu Hanifa settled in Hijr (Yamama), Banu Saleem near Madinah (Wadi Al-Qura to Khaibar to Harrah), Thaqif in Ta’if, Tamim in Basra semi-desert, and ‘Abdul Qais in Bahrain.`
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { category: `Geography`, prompt: `Four boundaries of the Arabian Peninsula`, answer: `West: Red Sea & Sinai · East: Arabian Gulf · South: Arabian Sea (Indian Ocean) · North: Old Syria & part of Iraq.` },
+      { category: `Perishing Arabs`, prompt: `Five named Perishing (Extinct) Arab tribes`, answer: `‘Ad, Thamud, Tasam, Jadis, and Emlaq.` },
+      { category: `Pure Arabs`, prompt: `Two main tribes of Ya‘rub bin Yashjub bin Qahtan`, answer: `Himyar (Zaid Al-Jamhur, Quda‘a, Sakasic) and Kahlan (Azd, Aws, Khazraj, Lakhm, Judham, Tai’, Kinda, Hamdan, Anmar, Mudhhij, Jafna).` },
+      { category: `Kahlan Exodus`, prompt: `Where did the four branches of Al-Azd settle?`, answer: `Tha‘labah -> Madinah (Aws & Khazraj); Haritha (Khuza‘a) -> Makkah; ‘Imran -> ‘Oman & Tihama (Azd-of-Shanu’a); Jafna -> Syria (Ghassan).` },
+      { category: `Kahlan & Himyar`, prompt: `Destinations of Lakhm/Judham, Banu Tai’, Kinda, and Quda‘a`, answer: `Lakhm/Judham -> Heerah (Manadhira); Banu Tai’ -> Aja & Salma (Tai’) Mountains; Kinda -> Bahrain then Hadramout & Najd; Quda‘a -> Samawa (Iraq border).` },
+      { category: `Ishmael’s Sons`, prompt: `Two of Ishmael’s twelve sons whose tidings survived oblivion`, answer: `Nabet (Nabataeans of Petra in northern Hijaz) and Qidar (ancestors of ‘Adnan in Makkah).` },
+      { category: `Nizar’s Four Sons`, prompt: `Four great tribes branched from Nizar bin Ma‘ad bin ‘Adnan`, answer: `Eyad, Anmar, Rabi‘a (Asad, ‘Anazah, ‘Abdul Qais, Bakr, Taghlib, Hanifa), and Mudar (Qais ‘Ailan & Elias).` },
+      { category: `Prophetic Chain`, prompt: `Exact chain selected from Quraish down to Prophet Muhammad (pbuh)`, answer: `Kinana -> Fahr bin Malik (Quraish) -> Qusai bin Kilab -> ‘Abd Manaf -> Hashim -> ‘Abdul-Muttalib -> ‘Abdullah -> Muhammad (pbuh).` },
+      { category: `Eastern Settlements`, prompt: `Which ‘Adnanian tribes dwelt in Bahrain, Yamama, Basra, and Euphrates?`, answer: `Bahrain: ‘Abdul Qais + septs of Bakr & Tamim; Yamama (Hijr): Banu Hanifa; Basra semi-desert: Banu Tamim; Euphrates: Taghlib.` },
+      { category: `Hijaz & Northern Settlements`, prompt: `Where did Banu Saleem, Thaqif, Hawazin, Banu Asad, and Zubyan dwell?`, answer: `Saleem: Madinah/Wadi Al-Qura–Khaibar–Harrah; Thaqif: Ta’if; Hawazin: east of Makkah near Autas; Asad: east of Taima’ & west of Kufa; Zubyan: Taima’–Hawran.` }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Synced with notebookAppApi)
+    // =========================================================================
+    const appState = {
+      exploredSections: {
+        geography: true,
+        divisions: false,
+        migrations: false,
+        abraham: false,
+        directory: false,
+        mastery: false
+      },
+      activeMapLayer: `bounds`,
+      activeDivision: `perishing`,
+      activeMigration: `azd`,
+      activeJourney: 0,
+      activeLineageNode: `hashim`,
+      quizIndex: 0,
+      quizAnswers: {},
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      masteredCards: {}
+    };
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful degradation outside host
+        }
+      }
+    }
+
+    function markSectionExplored(key) {
+      if (!appState.exploredSections[key]) {
+        appState.exploredSections[key] = true;
+        updateProgressUI();
+        persistState();
+      }
+    }
+
+    function updateProgressUI() {
+      const total = Object.keys(appState.exploredSections).length;
+      const done = Object.values(appState.exploredSections).filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const badgeEl = document.getElementById(`quiz-score-badge`);
+
+      if (labelEl) labelEl.textContent = `Mastery Progress: ${done} of ${total} Modules Explored`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach((idxStr) => {
+        const qIdx = Number(idxStr);
+        if (QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[idxStr] === QUIZ_QUESTIONS[qIdx].correct) {
+          score += 1;
+        }
+      });
+      if (badgeEl) badgeEl.textContent = `Quiz: ${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    // =========================================================================
+    // LEAFLET VECTOR MAP (Natural Earth 50m TopoJSON, zero raster tiles)
+    // =========================================================================
+    let leafletMap = null;
+    let overlayLayerGroup = null;
+
+    function initMap() {
+      const mapEl = document.getElementById(`peninsula-map`);
+      if (!mapEl || typeof L === `undefined`) return;
+
+      leafletMap = L.map(`peninsula-map`, {
+        center: [23.8, 44.5],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 7,
+        scrollWheelZoom: false
+      });
+
+      leafletMap.attributionControl.addAttribution(`Boundaries: Natural Earth (public domain)`);
+      overlayLayerGroup = L.layerGroup().addTo(leafletMap);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then((r) => r.json())
+        .then((topo) => {
+          if (typeof topojson === `undefined`) return;
+          const geo = topojson.feature(topo, topo.objects.countries);
+          const arabianCountries = new Set([
+            `Saudi Arabia`, `Yemen`, `Oman`, `United Arab Emirates`, `Qatar`,
+            `Bahrain`, `Kuwait`, `Iraq`, `Jordan`, `Syria`, `Palestine`, `Israel`, `Egypt`
+          ]);
+          L.geoJSON(geo, {
+            style: (f) => {
+              const isFocus = arabianCountries.has(f.properties && f.properties.name);
+              return {
+                fillColor: isFocus ? cssVar(`--surface-container-low`) : cssVar(`--map-land-outside`),
+                fillOpacity: 1,
+                color: cssVar(`--outline-variant`),
+                weight: isFocus ? 1.1 : 0.7
+              };
+            }
+          }).addTo(leafletMap);
+          overlayLayerGroup.bringToFront();
+          renderMapLayer(appState.activeMapLayer);
+          leafletMap.invalidateSize();
+        })
+        .catch(() => {
+          // Fallback: render markers & routes on clean vector canvas even if offline
+          renderMapLayer(appState.activeMapLayer);
+        });
+    }
+
+    function setMapLayer(layerKey) {
+      appState.activeMapLayer = layerKey;
+      markSectionExplored(`geography`);
+      renderMapLayer(layerKey);
+      persistState();
+    }
+
+    function renderMapLayer(layerKey) {
+      const layerData = MAP_LAYERS[layerKey];
+      if (!layerData) return;
+
+      [`bounds`, `kahlan`, `adnan`].forEach((k) => {
+        const btn = document.getElementById(`btn-layer-${k}`);
+        if (btn) btn.className = k === layerKey ? `btn btn-active` : `btn`;
+      });
+
+      const subEl = document.getElementById(`map-layer-subtitle`);
+      if (subEl) subEl.textContent = layerData.subtitle;
+
+      const quickListEl = document.getElementById(`map-quick-list`);
+      if (quickListEl) {
+        quickListEl.innerHTML = ``;
+        layerData.points.forEach((pt, idx) => {
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          b.className = idx === 0 ? `map-point-btn is-selected` : `map-point-btn`;
+          b.innerHTML = `<span>${pt.name}</span><span class="tag">${pt.tag}</span>`;
+          b.onclick = () => inspectMapPoint(layerKey, pt, b);
+          quickListEl.appendChild(b);
+        });
+      }
+
+      if (layerData.points[0]) {
+        updateInspector(layerData.points[0]);
+      }
+
+      if (!leafletMap || !overlayLayerGroup) return;
+      overlayLayerGroup.clearLayers();
+
+      layerData.routes.forEach((coords) => {
+        L.polyline(coords, {
+          color: cssVar(`--secondary`),
+          weight: 2.5,
+          dashArray: `6 5`,
+          opacity: 0.9
+        }).addTo(overlayLayerGroup);
+      });
+
+      layerData.points.forEach((pt) => {
+        const fill = cssVar(pt.color) || cssVar(`--primary`);
+        const marker = L.circleMarker(pt.coords, {
+          radius: 7,
+          color: cssVar(`--on-surface`),
+          weight: 2,
+          fillColor: fill,
+          fillOpacity: 1
+        }).addTo(overlayLayerGroup);
+        marker.bindTooltip(`<strong>${pt.name}</strong>`);
+        marker.on(`click`, () => {
+          const buttons = quickListEl ? Array.from(quickListEl.querySelectorAll(`.map-point-btn`)) : [];
+          const matchIdx = layerData.points.findIndex((x) => x.id === pt.id);
+          inspectMapPoint(layerKey, pt, buttons[matchIdx] || null);
+        });
+      });
+
+      if (layerKey === `kahlan`) {
+        leafletMap.flyTo([23.0, 46.0], 4, { duration: 0.8 });
+      } else if (layerKey === `adnan`) {
+        leafletMap.flyTo([27.0, 42.5], 4, { duration: 0.8 });
+      } else {
+        leafletMap.flyTo([23.8, 44.5], 4, { duration: 0.8 });
+      }
+    }
+
+    function inspectMapPoint(layerKey, pt, btnEl) {
+      const quickListEl = document.getElementById(`map-quick-list`);
+      if (quickListEl) {
+        quickListEl.querySelectorAll(`.map-point-btn`).forEach((el) => el.classList.remove(`is-selected`));
+      }
+      if (btnEl) btnEl.classList.add(`is-selected`);
+      updateInspector(pt);
+      if (leafletMap) {
+        leafletMap.flyTo(pt.coords, 5, { duration: 0.7 });
+      }
+    }
+
+    function updateInspector(pt) {
+      const k = document.getElementById(`inspector-kicker`);
+      const t = document.getElementById(`inspector-title`);
+      const d = document.getElementById(`inspector-desc`);
+      if (k) k.textContent = pt.tag;
+      if (t) t.textContent = pt.name;
+      if (d) d.textContent = pt.desc;
+    }
+
+    // =========================================================================
+    // SECTION II: THREE DIVISIONS
+    // =========================================================================
+    function selectDivision(key) {
+      appState.activeDivision = key;
+      markSectionExplored(`divisions`);
+      renderDivision(key);
+      persistState();
+    }
+
+    function renderDivision(key) {
+      const data = DIVISIONS_DATA[key];
+      if (!data) return;
+
+      [`perishing`, `pure`, `arabized`].forEach((k) => {
+        const el = document.getElementById(`div-tab-${k}`);
+        if (el) el.className = k === key ? `division-card is-selected` : `division-card`;
+      });
+
+      const panel = document.getElementById(`division-detail-panel`);
+      if (!panel) return;
+
+      const chips = data.tribes.map((t) => `<span class="tribe-token">${t}</span>`).join(``);
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <div>
+            <span class="tag tag-claret">${data.kicker}</span>
+            <h3 style="margin-top: 2px;">${data.title}</h3>
+          </div>
+          <span class="tag">Origin: ${data.ancestor}</span>
+        </div>
+        <p>${data.summary}</p>
+        <div>
+          <div class="metric-label">Named Peoples, Tribes &amp; Septs</div>
+          <div class="chip-list">${chips}</div>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant); border-top: var(--rule-column); padding-top: var(--space-sm);">${data.notes}</p>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION III: KAHLAN MIGRATIONS
+    // =========================================================================
+    function selectMigration(key) {
+      appState.activeMigration = key;
+      markSectionExplored(`migrations`);
+      renderMigration(key);
+      persistState();
+    }
+
+    function renderMigration(key) {
+      const data = MIGRATIONS_DATA[key];
+      if (!data) return;
+
+      [`azd`, `lakhm`, `tai`, `kinda`].forEach((k) => {
+        const el = document.getElementById(`mig-tab-${k}`);
+        if (el) el.className = k === key ? `migration-tab is-selected` : `migration-tab`;
+      });
+
+      const detail = document.getElementById(`migration-detail`);
+      if (!detail) return;
+
+      const branchHtml = data.branches.map((b) => `
+        <div class="subbranch-item">
+          <h4 style="font-size: 1.05rem; margin-bottom: 4px;">${b.name}</h4>
+          <p style="font-size: 0.96rem; margin-bottom: 0;">${b.detail}</p>
+        </div>
+      `).join(``);
+
+      detail.innerHTML = `
+        <div>
+          <span class="tag tag-claret">${data.kicker}</span>
+          <h3 style="margin-top: 2px;">${data.title}</h3>
+        </div>
+        <p style="color: var(--on-surface-variant);">${data.cause}</p>
+        <div class="subbranch-list">${branchHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION IV: ABRAHAM'S JOURNEYS, 12 SONS, & LINEAGE SVG
+    // =========================================================================
+    function selectJourney(idx) {
+      appState.activeJourney = idx;
+      markSectionExplored(`abraham`);
+      renderJourney(idx);
+      persistState();
+    }
+
+    function renderJourney(idx) {
+      const j = JOURNEYS_DATA[idx];
+      if (!j) return;
+
+      JOURNEYS_DATA.forEach((_, i) => {
+        const btn = document.getElementById(`j-btn-${i}`);
+        if (btn) btn.className = i === idx ? `journey-step-btn is-selected` : `journey-step-btn`;
+      });
+
+      const box = document.getElementById(`journey-stage-box`);
+      if (!box) return;
+      box.innerHTML = `
+        <div>
+          <span class="tag tag-claret">${j.step}</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">${j.title}</h3>
+          <p>${j.narrative}</p>
+        </div>
+        <div class="journey-context-box">
+          <span class="tag">${j.contextTitle}</span>
+          <p style="font-size: 0.95rem; margin-bottom: 0;">${j.contextText}</p>
+        </div>
+      `;
+    }
+
+    function renderTwelveSons() {
+      const grid = document.getElementById(`twelve-sons-grid`);
+      if (!grid) return;
+      grid.innerHTML = TWELVE_SONS.map((s, idx) => `
+        <div class="son-cell ${s.recorded ? `is-recorded` : ``}">
+          <span class="tag ${s.recorded ? `tag-claret` : `tag-ink`}">#${String(idx + 1).padStart(2, `0`)}</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.05rem;">${s.name}</strong>
+          <span style="font-size: 0.84rem; color: var(--on-surface-variant);">${s.note}</span>
+        </div>
+      `).join(``);
+    }
+
+    function selectLineageNode(nodeId) {
+      appState.activeLineageNode = nodeId;
+      markSectionExplored(`abraham`);
+      renderLineageSVG();
+      renderLineageDetail(nodeId);
+      persistState();
+    }
+
+    function highlightPropheticChain() {
+      selectLineageNode(`hashim`);
+    }
+
+    function renderLineageDetail(nodeId) {
+      const info = LINEAGE_NODES[nodeId];
+      const box = document.getElementById(`lineage-detail`);
+      if (!info || !box) return;
+      box.innerHTML = `
+        <div>
+          <span class="tag tag-claret">${info.tag}</span>
+          <h3 style="margin-top: var(--space-xs);">${info.title}</h3>
+        </div>
+        <p style="font-size: 0.97rem;">${info.body}</p>
+        <div style="border-top: var(--rule-column); padding-top: var(--space-sm);">
+          <span class="tag">Branches &amp; Descendants</span>
+          <p style="font-size: 0.94rem; margin-top: 4px; margin-bottom: 0; font-weight: 600;">${info.children}</p>
+        </div>
+      `;
+    }
+
+    function renderLineageSVG() {
+      const svg = document.getElementById(`lineage-svg`);
+      if (!svg) return;
+
+      const cPrimary = cssVar(`--primary`);
+      const cPrimaryBg = cssVar(`--primary-container`);
+      const cSecondary = cssVar(`--secondary`);
+      const cInk = cssVar(`--on-surface`);
+      const cMuted = cssVar(`--on-surface-variant`);
+      const cPaper = cssVar(`--background`);
+      const cLow = cssVar(`--surface-container-low`);
+      const cRule = cssVar(`--outline-variant`);
+
+      const propheticSet = new Set([`abraham`, `ishmael`, `qidar`, `mudar`, `elias`, `quraish`, `hashim`]);
+
+      const nodes = [
+        { id: `abraham`, x: 250, y: 20, w: 240, h: 46, title: `Abraham [AWS] & Hagar`, sub: `Ar (Iraq) -> Palestine -> Makkah` },
+        { id: `ishmael`, x: 250, y: 94, w: 240, h: 46, title: `Prophet Ishmael`, sub: `12 Sons (with daughter of Mudad)` },
+        { id: `nabataeans`, x: 50, y: 174, w: 220, h: 52, title: `Nabet (Nabataeans)`, sub: `Petra · Northern Hijaz · Rome` },
+        { id: `qidar`, x: 410, y: 174, w: 260, h: 52, title: `Qidar -> ‘Adnan -> Ma‘ad -> Nizar`, sub: `21st Grandfather of Prophet` },
+        { id: `rabia`, x: 110, y: 264, w: 240, h: 52, title: `Rabi‘a bin Nizar`, sub: `Bakr, Taghlib, Hanifa, ‘Abdul Qais` },
+        { id: `mudar`, x: 420, y: 264, w: 240, h: 52, title: `Mudar bin Nizar`, sub: `Alongside Eyad & Anmar` },
+        { id: `qais_ailan`, x: 140, y: 354, w: 230, h: 52, title: `Qais ‘Ailan bin Mudar`, sub: `Saleem, Hawazin, Ghatafan` },
+        { id: `elias`, x: 430, y: 354, w: 230, h: 52, title: `Elias bin Mudar -> Kinana`, sub: `Tamim, Hudhail, Asad, Kinana` },
+        { id: `quraish`, x: 430, y: 436, w: 230, h: 48, title: `Quraish (Fahr bin Malik)`, sub: `Unified by Qusai bin Kilab` },
+        { id: `hashim`, x: 430, y: 504, w: 230, h: 46, title: `Hashim -> Prophet Muhammad`, sub: `‘Abd Manaf -> Hashim -> ‘Abdul-Muttalib` }
+      ];
+
+      const edges = [
+        [370, 66, 370, 94, true],
+        [370, 140, 160, 174, false],
+        [370, 140, 540, 174, true],
+        [540, 226, 230, 264, false],
+        [540, 226, 540, 264, true],
+        [540, 316, 255, 354, false],
+        [540, 316, 545, 354, true],
+        [545, 406, 545, 436, true],
+        [545, 484, 545, 504, true]
+      ];
+
+      let html = ``;
+      edges.forEach(([x1, y1, x2, y2, isProphetic]) => {
+        html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isProphetic ? cPrimary : cRule}" stroke-width="${isProphetic ? 2.5 : 1.5}" ${isProphetic ? `` : `stroke-dasharray="4 3"`} />`;
+      });
+
+      nodes.forEach((n) => {
+        const selected = appState.activeLineageNode === n.id;
+        const isProphetic = propheticSet.has(n.id);
+        const fill = selected ? cPrimaryBg : (isProphetic ? cPaper : cLow);
+        const stroke = selected ? cPrimary : (isProphetic ? cPrimary : cSecondary);
+        const sw = selected ? 2.5 : 1.3;
+
+        html += `
+          <g class="lineage-node-btn" tabindex="0" role="button" aria-label="${n.title}" onclick="selectLineageNode('${n.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLineageNode('${n.id}');}">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+            <text x="${n.x + n.w / 2}" y="${n.y + 20}" text-anchor="middle" fill="${cInk}" font-family="Bitter, serif" font-weight="700" font-size="13">${n.title}</text>
+            <text x="${n.x + n.w / 2}" y="${n.y + 37}" text-anchor="middle" fill="${cMuted}" font-family="Source Sans 3, sans-serif" font-weight="600" font-size="11">${n.sub}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // SECTION V: SEARCHABLE SETTLEMENT DIRECTORY
+    // =========================================================================
+    function filterDirectory() {
+      markSectionExplored(`directory`);
+      const qInput = document.getElementById(`tribe-search`);
+      const gSelect = document.getElementById(`lineage-filter`);
+      const q = qInput ? qInput.value.trim().toLowerCase() : ``;
+      const g = gSelect ? gSelect.value : `all`;
+
+      const filtered = DIRECTORY_ENTRIES.filter((row) => {
+        const matchGroup = g === `all` || row.group === g;
+        const haystack = `${row.tribe} ${row.group} ${row.leader} ${row.region}`.toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+        return matchGroup && matchQuery;
+      });
+
+      renderDirectoryTable(filtered);
+    }
+
+    function clearDirectoryFilters() {
+      const qInput = document.getElementById(`tribe-search`);
+      const gSelect = document.getElementById(`lineage-filter`);
+      if (qInput) qInput.value = ``;
+      if (gSelect) gSelect.value = `all`;
+      filterDirectory();
+    }
+
+    function renderDirectoryTable(rows) {
+      const tbody = document.getElementById(`directory-tbody`);
+      const countEl = document.getElementById(`directory-count`);
+      if (countEl) {
+        countEl.textContent = `Showing ${rows.length} of ${DIRECTORY_ENTRIES.length} recorded tribes & septs`;
+      }
+      if (!tbody) return;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding: var(--space-lg); color: var(--on-surface-variant);">No matching tribes found. Clear the search filter or try terms like “Madinah”, “Bahrain”, or “Quraish”.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${r.tribe}</strong></td>
+          <td><span class="tag">${r.group}</span></td>
+          <td>${r.leader}</td>
+          <td>${r.region}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // SECTION VI: DIAGNOSTIC QUIZ & ACTIVE RECALL FLASHCARDS
+    // =========================================================================
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const tagEl = document.getElementById(`quiz-topic-tag`);
+      const tallyEl = document.getElementById(`quiz-tally-text`);
+      const qTextEl = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (tagEl) tagEl.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length} · ${q.topic}`;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        if (appState.quizAnswers[k] === QUIZ_QUESTIONS[Number(k)].correct) score += 1;
+      });
+      if (tallyEl) tallyEl.textContent = `Score: ${score} / ${answeredCount} answered`;
+      if (qTextEl) qTextEl.textContent = q.q;
+
+      const chosen = appState.quizAnswers[String(idx)];
+      const isAnswered = chosen !== undefined;
+
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          let cls = `quiz-option`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          btn.className = cls;
+          btn.disabled = isAnswered;
+          btn.innerHTML = `<strong style="font-family: var(--font-label);">${letters[oIdx]}.</strong><span>${optText}</span>`;
+          btn.onclick = () => answerQuiz(idx, oIdx);
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (isAnswered) {
+          const right = chosen === q.correct;
+          fbEl.style.display = `block`;
+          fbEl.className = right ? `quiz-feedback is-positive` : `quiz-feedback is-error`;
+          fbEl.innerHTML = `<strong>${right ? `Correct.` : `Review:`}</strong> ${q.rationale}`;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      markSectionExplored(`mastery`);
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function handleQuizReset(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Quiz Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Quiz`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderFlashcard() {
+      const idx = appState.flashcardIndex;
+      const card = FLASHCARDS_DATA[idx];
+      if (!card) return;
+
+      const counterEl = document.getElementById(`flashcard-counter`);
+      const catEl = document.getElementById(`fc-category`);
+      const promptEl = document.getElementById(`fc-prompt`);
+      const ansBox = document.getElementById(`fc-answer-box`);
+      const ansEl = document.getElementById(`fc-answer`);
+      const statusEl = document.getElementById(`fc-status-row`);
+      const flipBtn = document.getElementById(`fc-flip-btn`);
+
+      if (counterEl) counterEl.textContent = `Card ${idx + 1} / ${FLASHCARDS_DATA.length}`;
+      if (catEl) catEl.textContent = card.category;
+      if (promptEl) promptEl.textContent = card.prompt;
+      if (ansEl) ansEl.textContent = card.answer;
+      if (ansBox) ansBox.style.display = appState.flashcardFlipped ? `block` : `none`;
+      if (flipBtn) flipBtn.textContent = appState.flashcardFlipped ? `Hide Answer` : `Reveal Answer`;
+
+      const masteredCount = Object.keys(appState.masteredCards).filter((k) => appState.masteredCards[k]).length;
+      const isMastered = !!appState.masteredCards[String(idx)];
+      if (statusEl) {
+        statusEl.textContent = `${isMastered ? `Status: Mastered` : `Status: In Review`} · ${masteredCount} of ${FLASHCARDS_DATA.length} mastered`;
+      }
+    }
+
+    function toggleFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      markSectionExplored(`mastery`);
+      renderFlashcard();
+      persistState();
+    }
+
+    function markFlashcard(val) {
+      appState.masteredCards[String(appState.flashcardIndex)] = val;
+      markSectionExplored(`mastery`);
+      renderFlashcard();
+      persistState();
+    }
+
+    function stepFlashcard(delta) {
+      const next = (appState.flashcardIndex + delta + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length;
+      appState.flashcardIndex = next;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    // =========================================================================
+    // STUDY EXPORT & GLOBAL RESET
+    // =========================================================================
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Reset All`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> Reset Progress`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState.exploredSections = { geography: true, divisions: false, migrations: false, abraham: false, directory: false, mastery: false };
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      appState.masteredCards = {};
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      updateProgressUI();
+      renderQuiz();
+      renderFlashcard();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        if (appState.quizAnswers[k] === QUIZ_QUESTIONS[Number(k)].correct) score += 1;
+      });
+      const lines = [
+        `LOCATION AND NATURE OF ARAB TRIBES — STUDY SUMMARY`,
+        `Quiz Score: ${score} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `1. GEOGRAPHY & SOCIAL NATURE`,
+        `- "Arab": deserts and waste barren land, nearly waterless and treeless (1.0–1.25M sq mi).`,
+        `- Borders: Red Sea & Sinai (W), Arabian Gulf (E), Arabian Sea (S), Old Syria & Iraq (N).`,
+        `- Internal setting: desert shield preserved liberty & independence despite two neighbouring empires.`,
+        `- External setting: center of old world; sea/land links made it hub of trade, culture, religion, art.`,
+        ``,
+        `2. THREE LINEAGE DIVISIONS`,
+        `- Perishing Arabs: ‘Ad, Thamud, Tasam, Jadis, Emlaq.`,
+        `- Pure (Qahtanian) Arabs: Ya‘rub bin Yashjub bin Qahtan -> Himyar & Kahlan in Yemen.`,
+        `- Arabized (‘Adnanian) Arabs: Ishmael -> Qidar -> ‘Adnan -> Ma‘ad -> Nizar -> Rabi‘a & Mudar -> Quraish -> Hashim.`,
+        ``,
+        `3. KAHLAN MIGRATIONS (BEFORE MA’RIB FLOOD)`,
+        `- Azd: Tha‘labah -> Madinah (Aws & Khazraj); Haritha/Khuza‘a -> Makkah; ‘Imran -> ‘Oman/Tihama; Jafna -> Syria (Ghassan).`,
+        `- Lakhm & Judham -> Heerah (Manadhira); Banu Tai’ -> Aja & Salma Mountains; Kinda -> Bahrain, Hadramout, Najd.`,
+        `- Himyar’s Quda‘a -> Samawa semi-desert (Iraq border).`,
+        ``,
+        `4. ABRAHAM, ISHMAEL & QURAISH`,
+        `- 4 Journeys: Sacrifice trial; "Change doorstep"; "Keep doorstep" (daughter of Mudad); Building Al-Ka‘bah.`,
+        `- 12 Sons of Ishmael: Nabet (Petra/Nabataeans) & Qidar (‘Adnan, 21st grandfather).`,
+        `- Qusai bin Kilab unified Quraish in Makkah; ‘Abd Manaf -> Hashim -> Prophet Muhammad (pbuh).`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `arab-tribes-study-summary.txt`
+        });
+      } else {
+        const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+        const a = document.createElement(`a`);
+        a.href = URL.createObjectURL(blob);
+        a.download = `arab-tribes-study-summary.txt`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function bootstrapApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.exploredSections) Object.assign(appState.exploredSections, saved.exploredSections);
+            if (saved.activeMapLayer) appState.activeMapLayer = saved.activeMapLayer;
+            if (saved.activeDivision) appState.activeDivision = saved.activeDivision;
+            if (saved.activeMigration) appState.activeMigration = saved.activeMigration;
+            if (typeof saved.activeJourney === `number`) appState.activeJourney = saved.activeJourney;
+            if (saved.activeLineageNode) appState.activeLineageNode = saved.activeLineageNode;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+            if (typeof saved.flashcardFlipped === `boolean`) appState.flashcardFlipped = saved.flashcardFlipped;
+            if (saved.masteredCards) appState.masteredCards = saved.masteredCards;
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+
+      renderDivision(appState.activeDivision);
+      renderMigration(appState.activeMigration);
+      renderJourney(appState.activeJourney);
+      renderTwelveSons();
+      renderLineageSVG();
+      renderLineageDetail(appState.activeLineageNode);
+      renderDirectoryTable(DIRECTORY_ENTRIES);
+      renderQuiz();
+      renderFlashcard();
+      updateProgressUI();
+      initMap();
+
+      // Observe scroll to update active nav link & section progress passively
+      const navLinks = Array.from(document.querySelectorAll(`.masthead-nav a`));
+      const sectionIds = [`geography`, `divisions`, `migrations`, `abraham-ishmael`, `directory`, `mastery`];
+      if (`IntersectionObserver` in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((lnk) => {
+              lnk.classList.toggle(`is-active`, lnk.getAttribute(`href`) === `#${id}`);
+            });
+          });
+        }, { threshold: 0.25 });
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`resize`, () => {
+      if (leafletMap) leafletMap.invalidateSize();
+    });
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>

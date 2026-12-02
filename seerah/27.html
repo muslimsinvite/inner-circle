@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 27: Al-Hudaibiyah Treaty — Interactive Study App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --button-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-text-safe: #755119;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #f9e3e3;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em, .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Brass diamond divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary-text-safe);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges & Buttons */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-toggle {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-toggle[aria-pressed="true"],
+    .btn-toggle.is-active {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Study Progress & Landmark Ribbon */
+    .study-hud {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-lg);
+    }
+
+    .progress-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .landmark-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .landmark-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .landmark-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .landmark-link.is-done {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    /* Arch Cards Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Tonal Plaster Band for major sections */
+    .plaster-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+
+    .surface-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Module 1: Journey & Envoys Split Layout */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .timeline-workspace {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .timeline-node {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .timeline-node:hover {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .timeline-node.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .node-index {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 2ch;
+    }
+
+    .node-meta {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .node-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .stage-dossier {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .route-svg-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .dossier-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Envoy comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Module 2: Pledge of the Tree */
+    .pledge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .actor-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .actor-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .actor-btn:hover { background: var(--surface-container-low); }
+    .actor-btn.is-active {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .actor-btn strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+    .actor-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .actor-btn.is-active span {
+      color: var(--on-tertiary-container);
+    }
+
+    .quran-quote {
+      border-left: 3px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+    }
+    .quran-quote blockquote {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    .quran-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Module 3: Treaty Analyzer */
+    .preamble-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .preamble-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .preamble-card.is-settled {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .lens-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .clause-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .clause-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .clause-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .clause-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .clause-analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .analysis-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--background);
+    }
+    .analysis-box.is-hidden { display: none; }
+    .analysis-box.is-wisdom {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Module 4: Aftermath & Sacrifice */
+    .aftermath-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .fidyah-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .dialogue-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .dialogue-turn {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .dialogue-turn.is-prophet {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Module 5: Strategic Victory & Chart */
+    .victory-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 290px;
+      height: 290px;
+      margin-top: var(--space-md);
+    }
+
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Module 6: Quiz & Notes */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-panel {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border: var(--warm-hairline);
+      background: var(--surface-container);
+    }
+
+    .notes-field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .notes-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.3em;
+      margin-top: var(--space-xs);
+    }
+
+    .module-complete-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .timeline-workspace,
+      .pledge-grid,
+      .victory-layout,
+      .quiz-layout,
+      .study-hud {
+        grid-template-columns: 1fr;
+      }
+      .hud-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .plaster-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 27: The Treaty of Al-Hudaibiyah (Dhul-Qa‘dah · 6 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/27.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 27: The Treaty of Al-Hudaibiyah | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 27: The Treaty of Al-Hudaibiyah (Dhul-Qa‘dah · 6 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/27.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 27 — The Treaty of Al-Hudaibiyah","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 27: The Treaty of Al-Hudaibiyah (Dhul-Qa‘dah · 6 AH) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/27.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-27';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-27.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 27)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="26.html" title="Previous Chapter">&#8592; Ch. 26</a>
+    <a class="mi-sb-btn" href="28.html" title="Next Chapter">Ch. 28 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- Opening Title Block -->
+    <header>
+      <div class="kicker-row">
+        <span>Chapter 27 · Seerah Study Dossier</span>
+        <span>Dhul Qa‘dah 6 A.H. · Makkah Corridor</span>
+      </div>
+      <h1 class="title">The Treaty of <em>Al-Hudaibiyah</em></h1>
+      <p class="lede">
+        What looked at first like a painful diplomatic concession—postponing pilgrimage, erasing a prophetic title, and turning back a chained convert—became the turning point that Qur’anic revelation hailed as <strong>a manifest victory</strong>.
+      </p>
+
+      <!-- Key Metrics Arch Row -->
+      <div class="arch-grid" aria-label="Key historical figures of Al-Hudaibiyah">
+        <div class="arch-card is-featured">
+          <div class="arch-label">Pilgrims Marching</div>
+          <div class="arch-value">1,500</div>
+          <div class="arch-caption">Muslims departing Madinah with sheathed swords (1,400 men cited in 8 A.H. comparison)</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Envoys &amp; Talks</div>
+          <div class="arch-value">5</div>
+          <div class="arch-caption">Budail, Mikraz, Al-Hulais, ‘Urwah, and Suhail ibn ‘Amr</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Armistice Term</div>
+          <div class="arch-value">10 Yrs</div>
+          <div class="arch-caption">Mutual suspension of warfare across Arabia</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">Forces in 8 A.H.</div>
+          <div class="arch-value">10,000</div>
+          <div class="arch-caption">Over 7× growth within two years of peace</div>
+        </div>
+      </div>
+
+      <!-- Persistent Study HUD -->
+      <section class="study-hud" aria-label="Study progress and navigation">
+        <div class="progress-track-wrap">
+          <div class="progress-header">
+            <span id="progress-summary">Study Progress: 0 of 5 Modules Completed</span>
+            <span id="quiz-summary-badge">Knowledge Check: 0 / 6 Answered</span>
+          </div>
+          <div class="progress-bar-bg" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <nav class="landmark-pills" aria-label="Jump to study module">
+            <a class="landmark-link" href="#module-1" id="nav-mod-1">01 · Journey &amp; Envoys</a>
+            <a class="landmark-link" href="#module-2" id="nav-mod-2">02 · Pledge of the Tree</a>
+            <a class="landmark-link" href="#module-3" id="nav-mod-3">03 · Treaty Clauses</a>
+            <a class="landmark-link" href="#module-4" id="nav-mod-4">04 · Aftermath &amp; Sacrifice</a>
+            <a class="landmark-link" href="#module-5" id="nav-mod-5">05 · Manifest Victory</a>
+            <a class="landmark-link" href="#module-6" id="nav-mod-6">06 · Study Check</a>
+          </nav>
+        </div>
+        <div class="hud-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportStudySheet()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Export Notes
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reset Progress
+          </button>
+        </div>
+      </section>
+
+      <div class="ornament-rule" aria-hidden="true">&#9670; Madinah to Al-Hudaibiyah &#9670;</div>
+    </header>
+
+    <!-- MODULE 1: INTERACTIVE JOURNEY & DIPLOMATIC ENVOYS -->
+    <section id="module-1" class="reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 01 · Interactive Timeline &amp; Diplomacy</span>
+          <span class="badge-emerald" id="badge-mod-1">In Progress</span>
+        </div>
+        <h2 class="section-title">From a Peaceful Dream to <em>Five Diplomatic Encounters</em></h2>
+        <p class="section-intro">
+          After six years of exile, the Prophet [pbuh] saw in a dream that he and his followers entered the Sacred Sanctuary safely to perform ‘Umrah. Filter between route milestones and Quraish envoys below to trace how military confrontation gave way to negotiation.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter timeline stages">
+        <button type="button" class="btn btn-toggle is-active" data-filter="all" onclick="filterTimeline('all')">All 10 Stages</button>
+        <button type="button" class="btn btn-toggle" data-filter="journey" onclick="filterTimeline('journey')">Journey Milestones</button>
+        <button type="button" class="btn btn-toggle" data-filter="envoy" onclick="filterTimeline('envoy')">Diplomatic Envoys</button>
+      </div>
+
+      <div class="timeline-workspace">
+        <!-- Left Rail: Selectable Chronological Stages -->
+        <div class="timeline-rail" id="timeline-rail" role="list"></div>
+
+        <!-- Right Panel: Active Route Schematic + Stage Dossier -->
+        <div class="surface-panel stage-dossier">
+          <div class="route-svg-card">
+            <div class="arch-label" style="text-align:left; margin-bottom: var(--space-xs);">Corridor Schematic (Madinah &#8594; Makkah Outskirts)</div>
+            <svg id="route-svg" viewBox="0 0 640 130" width="100%" height="130" role="img" aria-label="Schematic route from Madinah to Al-Hudaibiyah">
+              <!-- Route baseline -->
+              <path d="M 48 76 Q 160 28 290 66 T 572 72" fill="none" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Rocky detour dashed arc -->
+              <path d="M 290 66 Q 360 112 430 74" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 5"/>
+              <!-- Nodes -->
+              <g id="svg-stops">
+                <circle cx="48" cy="76" r="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="48" y="106" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">Madinah</text>
+
+                <circle cx="172" cy="48" r="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="172" y="28" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">Dhi Hulaifa</text>
+
+                <circle cx="305" cy="68" r="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="305" y="48" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">Thaniyat Al-Marar</text>
+
+                <circle cx="445" cy="73" r="9" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="445" y="106" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">Al-Hudaibiyah</text>
+
+                <circle cx="578" cy="72" r="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="578" y="106" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">Makkah (Blocked)</text>
+              </g>
+              <!-- Active indicator -->
+              <circle id="svg-active-dot" cx="48" cy="76" r="11" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div id="stage-detail-content"></div>
+
+          <div class="dossier-nav">
+            <button type="button" class="btn btn-secondary" id="prev-stage-btn" onclick="stepTimeline(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Previous Stage
+            </button>
+            <span id="stage-counter" class="section-kicker">Stage 1 of 10</span>
+            <button type="button" class="btn btn-primary" id="next-stage-btn" onclick="stepTimeline(1)">
+              Next Stage
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envoy Quick Reference Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Envoy</th>
+              <th>Tribal Standing</th>
+              <th>Encounter &amp; Key Detail</th>
+              <th>Report to Quraish</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Budail bin Warqa’ Al-Khuza‘i</strong></td>
+              <td>Khuza‘ah tribe (Prophet’s confidants)</td>
+              <td>Asked the Muslims’ purpose; heard that they came solely for ‘Umrah, not war, yet would fight if debarred.</td>
+              <td>Carried the peaceful pilgrimage declaration back to Quraish.</td>
+            </tr>
+            <tr>
+              <td><strong>Mikraz bin Hafs</strong></td>
+              <td>Quraish emissary</td>
+              <td>Recognized immediately by the Prophet [pbuh] as a treacherous man; received the exact same firm message.</td>
+              <td>Relayed that the Muslims would not yield on their peaceful intent.</td>
+            </tr>
+            <tr>
+              <td><strong>Al-Hulais bin ‘Alqamah</strong></td>
+              <td>Ally of Quraish</td>
+              <td>Saw the garlanded sacrificial animals and deep reverence of pilgrims for the Sacred House.</td>
+              <td>Warned Quraish he would break his alliance if they barred believers from honouring Allâh’s House.</td>
+            </tr>
+            <tr>
+              <td><strong>‘Urwah bin Mas‘ud Ath-Thaqafi</strong></td>
+              <td>Senior Ta’if statesman</td>
+              <td>Provoked Abu Bakr &amp; Al-Mugheerah bin Shu‘bah, while closely watching the Companions’ extraordinary devotion.</td>
+              <td>Compared Muhammad’s [pbuh] following above Chosroes, Caesar, and Negus; urged Quraish to accept his reasonable plan.</td>
+            </tr>
+            <tr>
+              <td><strong>Suhail bin ‘Amr</strong></td>
+              <td>Makkan plenipotentiary</td>
+              <td>Disputed preamble wording (<em>Ar-Rahman</em> and <em>Messenger of Allâh</em>) and demanded the return of his son Abu Jandal.</td>
+              <td>Signed and sealed the 10-year truce on behalf of Quraish.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="module-complete-bar">
+        <span class="status-note" id="note-mod-1">Explore the timeline stages above, then mark this module reviewed.</span>
+        <button type="button" class="btn btn-toggle" id="complete-btn-1" onclick="toggleModuleComplete(1)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Mark Module 01 Reviewed
+        </button>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 'UTHMAN'S MISSION & BAI'AT AR-RIDWAN -->
+    <section id="module-2" class="plaster-band reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 02 · Bai‘at Ar-Ridwan</span>
+          <span class="badge-emerald" id="badge-mod-2">In Progress</span>
+        </div>
+        <h2 class="section-title">The Pledge Under the Tree &amp; <em>‘Uthman’s Loyalty</em></h2>
+        <p class="section-intro">
+          When negotiations stalled, sending an envoy inside Makkah carried lethal risk. The choice of ‘Uthman bin ‘Affan—and the rumor of his detention—triggered the solemn covenant that broke Quraish’s resolve.
+        </p>
+      </div>
+
+      <div class="pledge-grid">
+        <div class="surface-panel">
+          <h3>Why ‘Uthman Was Chosen Over ‘Umar</h3>
+          <p>
+            The Prophet [pbuh] initially asked <strong>‘Umar bin Al-Khattab</strong> to meet Quraish’s nobles. ‘Umar candidly excused himself due to intense personal enmity with Quraish and the absence of protective kinsmen in Makkah, pointing instead to <strong>‘Uthman bin ‘Affan</strong>, who belonged to one of Makkah’s most powerful families.
+          </p>
+          <p>
+            In Makkah, ‘Uthman assured Abu Sufyan and the chiefs that the Muslims came solely to pay homage to the Sacred House and would depart peacefully. Quraish refused access to the group—yet offered ‘Uthman permission to perform pilgrimage alone.
+          </p>
+          <div class="quran-quote">
+            <blockquote>“How is it possible that I avail myself of this opportunity, when the Prophet [pbuh] is denied of it?”</blockquote>
+            <cite>‘Uthman bin ‘Affan’s reply to Quraish</cite>
+          </div>
+          <p>
+            When ‘Uthman’s return was severely delayed, the Muslim camp feared foul play and swore a covenant of death and steadfastness—<strong>Bay‘at Ar-Ridwan</strong>.
+          </p>
+        </div>
+
+        <div class="surface-panel">
+          <h3>Anatomy of the Pledge Under the Tree</h3>
+          <p class="section-intro" style="margin-bottom: var(--space-md);">
+            Select each participant below to examine their exact role at the tree of Al-Hudaibiyah.
+          </p>
+
+          <div class="actor-pills" role="group" aria-label="Participants of Bai'at Ar-Ridwan">
+            <button type="button" class="actor-btn is-active" data-actor="prophet" onclick="selectPledgeActor('prophet')">
+              <strong>The Prophet [pbuh]</strong>
+              <span>Receives the fealty</span>
+            </button>
+            <button type="button" class="actor-btn" data-actor="abu-sinan" onclick="selectPledgeActor('abu-sinan')">
+              <strong>Abu Sinan &amp; Salamah</strong>
+              <span>First to pledge</span>
+            </button>
+            <button type="button" class="actor-btn" data-actor="umar-maqil" onclick="selectPledgeActor('umar-maqil')">
+              <strong>‘Umar &amp; Ma‘qil bin Yasar</strong>
+              <span>Supporting the covenant</span>
+            </button>
+            <button type="button" class="actor-btn" data-actor="uthman" onclick="selectPledgeActor('uthman')">
+              <strong>‘Uthman (In Absentia)</strong>
+              <span>Represented by the Prophet</span>
+            </button>
+          </div>
+
+          <div class="analysis-box" id="pledge-actor-detail"></div>
+
+          <div class="quran-quote" style="margin-top: var(--space-md);">
+            <blockquote>“Indeed, Allâh was pleased with the believers when they gave their Bai‘a (pledge) to you (O Muhammad [pbuh]) under the tree.”</blockquote>
+            <cite>Al-Qur’an 48:18 · Surah Al-Fath</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-complete-bar">
+        <span class="status-note" id="note-mod-2">Seeing the Muslims’ readiness to die rather than retreat, Quraish sent Suhail bin ‘Amr to negotiate peace.</span>
+        <button type="button" class="btn btn-toggle" id="complete-btn-2" onclick="toggleModuleComplete(2)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Mark Module 02 Reviewed
+        </button>
+      </div>
+    </section>
+
+    <!-- MODULE 3: CLAUSE-BY-CLAUSE TREATY ANALYZER -->
+    <section id="module-3" class="reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 03 · Legal &amp; Diplomatic Breakdown</span>
+          <span class="badge-emerald" id="badge-mod-3">In Progress</span>
+        </div>
+        <h2 class="section-title">Preamble Disputes &amp; <em>Clause-by-Clause</em> Analysis</h2>
+        <p class="section-intro">
+          ‘Ali bin Abi Talib acted as scribe while Suhail bin ‘Amr represented Quraish. Examine the opening wording disputes, then switch lenses across all five clauses to contrast immediate emotional hardship against long-term strategic gain.
+        </p>
+      </div>
+
+      <!-- Preamble Disputes -->
+      <div class="preamble-compare">
+        <div class="preamble-card">
+          <div class="arch-label" style="text-align:left;">Dispute 01 · Opening Invocation</div>
+          <h3><em>Bismillâh ir-Rahman ir-Raheem</em> &#8594; <em>Bi-ismika Allâhumma</em></h3>
+          <p>
+            ‘Ali began writing “In the Name of Allâh, the Most Beneficent, the Most Merciful.” Suhail objected that he knew nothing of <em>Ar-Rahman</em> and demanded the customary formula “In Your Name, O Allâh.” Despite Muslim grumbling, the Prophet [pbuh] accepted the change.
+          </p>
+        </div>
+        <div class="preamble-card is-settled">
+          <div class="arch-label" style="text-align:left;">Dispute 02 · Prophetic Title</div>
+          <h3><em>Messenger of Allâh</em> &#8594; <em>Muhammad, son of ‘Abdullah</em></h3>
+          <p>
+            Suhail protested: “Had we acknowledged you as Prophet, we would not have debarred you from the Sacred House, nor fought against you.” When the Companions refused to erase the title, the Prophet [pbuh] erased the words himself and dictated “Muhammad, the son of ‘Abdullah,” placing the larger interest of Islam above verbal protocol.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lens Selector -->
+      <div class="lens-controls">
+        <div class="section-kicker" style="margin:0;">Inspection Lens for Clauses 1–5 &amp; Exceptions</div>
+        <div class="filter-bar" style="margin:0;" role="group" aria-label="Clause analysis lens">
+          <button type="button" class="btn btn-toggle is-active" data-lens="both" onclick="setClauseLens('both')">Compare Both</button>
+          <button type="button" class="btn btn-toggle" data-lens="apparent" onclick="setClauseLens('apparent')">Apparent Hardship</button>
+          <button type="button" class="btn btn-toggle" data-lens="wisdom" onclick="setClauseLens('wisdom')">Strategic Wisdom</button>
+        </div>
+      </div>
+
+      <div class="clause-list" id="clause-list"></div>
+
+      <!-- Tribal Alliance Result -->
+      <div class="surface-panel" style="margin-top: var(--space-lg);">
+        <div class="arch-label" style="text-align:left;">Immediate Consequence of Clause 5</div>
+        <h3>Tribal Realignment After the Ink Dried</h3>
+        <div class="preamble-compare" style="margin-bottom:0; margin-top: var(--space-sm);">
+          <div class="analysis-box is-wisdom">
+            <strong>Khuza‘ah Clan &#8594; Joined Muhammad [pbuh]</strong>
+            <p style="margin-top: var(--space-xs);">A former ally of Banu Hashim, Khuza‘ah formally entered the Prophet’s [pbuh] pact under Clause 5.</p>
+          </div>
+          <div class="analysis-box">
+            <strong>Banu Bakr &#8594; Joined Quraish</strong>
+            <p style="margin-top: var(--space-xs);">Banu Bakr formally aligned with Quraish, establishing the bilateral alliance system across the Hijaz.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-complete-bar">
+        <span class="status-note" id="note-mod-3">Notice how Clause 4 excluded believing women emigrants (Al-Qur’an 60:10 &amp; 60:12).</span>
+        <button type="button" class="btn btn-toggle" id="complete-btn-3" onclick="toggleModuleComplete(3)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Mark Module 03 Reviewed
+        </button>
+      </div>
+    </section>
+
+    <!-- MODULE 4: EMOTIONAL AFTERMATH & SACRIFICE -->
+    <section id="module-4" class="plaster-band reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 04 · Fidelity, Grief &amp; Counsel</span>
+          <span class="badge-emerald" id="badge-mod-4">In Progress</span>
+        </div>
+        <h2 class="section-title">Abu Jandal’s Chains, <em>Umm Salamah’s Counsel</em> &amp; the Sacrifice</h2>
+        <p class="section-intro">
+          Even before the document was finished, the treaty demanded excruciating moral discipline—testing the Companions’ obedience, grief, and faith until revelation intervened.
+        </p>
+      </div>
+
+      <div class="aftermath-grid">
+        <article class="surface-panel">
+          <div class="badge-terracotta" style="margin-bottom: var(--space-sm);">Trial 01 · Honouring the Word</div>
+          <h3>The Return of Abu Jandal</h3>
+          <p>
+            While the treaty was being written, Suhail’s own son <strong>Abu Jandal</strong> staggered into the camp brutally chained, begging: “Am I to be returned to the polytheists that they might entice me from my religion?”
+          </p>
+          <p>
+            Though the treaty was not yet signed, Suhail insisted the terms were already agreed. The Prophet [pbuh] refused to break his pledge: <em>“Be patient, resign yourself to the Will of Allâh. Allâh is going to provide for you and your helpless companions relief and means of escape.”</em> Abu Jandal spared his father despite ‘Umar’s indignation and was led away in chains.
+          </p>
+        </article>
+
+        <article class="surface-panel">
+          <div class="badge-emerald" style="margin-bottom: var(--space-sm);">Trial 02 · Leadership Through Action</div>
+          <h3>Umm Salamah’s Wisdom &amp; Sacrifice</h3>
+          <p>
+            Three times the Prophet [pbuh] instructed his Companions to slaughter their sacrificial animals and shave their heads; crushed by disappointment, none moved. He consulted his wife <strong>Umm Salamah</strong>, who advised him to go out silently, slaughter his own animal, and shave his head.
+          </p>
+          <p>
+            Seeing him act, the Muslims rushed with rended hearts to sacrifice (a camel or cow per seven men—including Abu Jahl’s camel seized at Badr). The Prophet [pbuh] prayed <strong>three times</strong> for those who shaved and <strong>once</strong> for those who clipped their hair.
+          </p>
+        </article>
+
+        <article class="surface-panel">
+          <div class="badge-emerald" style="margin-bottom: var(--space-sm);">Fiqh Concession · Al-Qur’an 2:196</div>
+          <h3>Ka‘b bin ‘Ujrah’s <em>Fidyah</em> Options</h3>
+          <p>
+            Because of a scalp ailment while in <em>Ihram</em>, Ka‘b bin ‘Ujrah was permitted to shave early upon offering a ransom (<em>Fidyah</em>)—revealing a lasting ruling in Al-Qur’an 2:196:
+          </p>
+          <div class="fidyah-pills" role="group" aria-label="Fidyah compensation options">
+            <button type="button" class="btn btn-toggle is-active" data-fidyah="fast" onclick="selectFidyah('fast')">3 Days Fasting</button>
+            <button type="button" class="btn btn-toggle" data-fidyah="charity" onclick="selectFidyah('charity')">Feed 6 Needy</button>
+            <button type="button" class="btn btn-toggle" data-fidyah="sacrifice" onclick="selectFidyah('sacrifice')">1 Sheep Sacrifice</button>
+          </div>
+          <p id="fidyah-detail" style="margin-top: var(--space-sm); font-size: 0.94rem; color: var(--on-surface-variant);"></p>
+        </article>
+      </div>
+
+      <!-- Interactive Dialogue: 'Umar, the Prophet, and Abu Bakr -->
+      <div class="dialogue-box">
+        <div class="lens-controls" style="margin-bottom: var(--space-sm);">
+          <div>
+            <div class="arch-label" style="text-align:left;">Interactive Exchange · Returning from Al-Hudaibiyah</div>
+            <h3 style="margin:0;">‘Umar’s Distress &amp; the Clarity of Prophethood</h3>
+          </div>
+          <button type="button" class="btn btn-primary" id="advance-dialogue-btn" onclick="advanceDialogue()">
+            Reveal Next Exchange
+            <i data-lucide="message-square" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="dialogue-container"></div>
+      </div>
+
+      <div class="module-complete-bar">
+        <span class="status-note" id="note-mod-4">When Surah Al-Fath (48:1) was revealed, ‘Umar fasted, prayed, gave charity, and freed slaves in expiation.</span>
+        <button type="button" class="btn btn-toggle" id="complete-btn-4" onclick="toggleModuleComplete(4)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Mark Module 04 Reviewed
+        </button>
+      </div>
+    </section>
+
+    <!-- MODULE 5: SURAH AL-FATH & STRATEGIC CONSEQUENCES -->
+    <section id="module-5" class="reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 05 · Socio-Political Impact</span>
+          <span class="badge-emerald" id="badge-mod-5">In Progress</span>
+        </div>
+        <h2 class="section-title">Why Surah Al-Fath Hailed a <em>“Manifest Victory”</em></h2>
+        <p class="section-intro">
+          With warfare suspended, Arabia’s tribes could meet and examine Islam without coercion (Al-Qur’an 18:29). Within two years, conversions doubled—expanding the Muslim force more than sevenfold by the Liberation of Makkah.
+        </p>
+      </div>
+
+      <div class="victory-layout">
+        <!-- Chart.js Visualization -->
+        <div class="chart-box">
+          <div class="arch-label" style="text-align:left;">Demographic &amp; Strategic Leap (6 A.H. &#8594; 8 A.H.)</div>
+          <h3>Muslim Force Size: Al-Hudaibiyah vs. Liberation of Makkah</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Within two years of the armistice, double as many entered Islam as ever before.
+          </p>
+          <div class="chart-canvas-wrap">
+            <canvas id="growth-chart" aria-label="Bar chart comparing 1,400 men at Al-Hudaibiyah in 6 A.H. to 10,000 men at the Liberation of Makkah in 8 A.H."></canvas>
+          </div>
+        </div>
+
+        <!-- 4 Pillars Interactive Explorer -->
+        <div class="surface-panel">
+          <h3>Four Pillars of the Manifest Victory</h3>
+          <div class="pillar-tabs" role="group" aria-label="Strategic consequences of Al-Hudaibiyah">
+            <button type="button" class="btn btn-toggle is-active" data-pillar="recognition" onclick="selectVictoryPillar('recognition')">01 · Equal Recognition</button>
+            <button type="button" class="btn btn-toggle" data-pillar="abubaseer" onclick="selectVictoryPillar('abubaseer')">02 · Abu Baseer Reversal</button>
+            <button type="button" class="btn btn-toggle" data-pillar="dawah" onclick="selectVictoryPillar('dawah')">03 · Freedom of Da‘wah</button>
+            <button type="button" class="btn btn-toggle" data-pillar="leaders" onclick="selectVictoryPillar('leaders')">04 · 7 A.H. Converts</button>
+          </div>
+          <div id="victory-pillar-detail" class="analysis-box" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <div class="module-complete-bar">
+        <span class="status-note" id="note-mod-5">“Quraish has given us its own blood” — upon the Islamization of Khalid, ‘Amr, and ‘Uthman bin Talhah.</span>
+        <button type="button" class="btn btn-toggle" id="complete-btn-5" onclick="toggleModuleComplete(5)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          Mark Module 05 Reviewed
+        </button>
+      </div>
+    </section>
+
+    <!-- MODULE 6: INTERACTIVE STUDY CHECK & PERSISTENT NOTES -->
+    <section id="module-6" class="plaster-band reveal-section">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-kicker">Module 06 · Comprehension Check &amp; Synthesis</span>
+          <span class="badge-emerald" id="quiz-score-pill">Score: 0 / 6</span>
+        </div>
+        <h2 class="section-title">Test Your Mastery &amp; <em>Record Key Insights</em></h2>
+        <p class="section-intro">
+          Verify your command of the envoys, legal clauses, Qur’anic revelations, and aftermath. Your answers, module completions, and study notes save automatically across sessions.
+        </p>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Diagnostic Quiz -->
+        <div class="surface-panel">
+          <div class="lens-controls" style="margin-bottom: var(--space-sm);">
+            <span class="section-kicker" id="quiz-q-counter">Question 1 of 6</span>
+            <div style="display:flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)">Prev</button>
+              <button type="button" class="btn btn-secondary" id="quiz-next-btn" onclick="moveQuiz(1)">Next</button>
+            </div>
+          </div>
+
+          <h3 id="quiz-question-text"></h3>
+          <div id="quiz-options-list"></div>
+          <div class="feedback-panel" id="quiz-feedback" hidden></div>
+        </div>
+
+        <!-- Study Reflection & Notes -->
+        <div class="surface-panel">
+          <h3>Personal Study Takeaways</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Capture reflections on why apparent concessions produced long-term victory. Notes persist automatically via the notebook session store.
+          </p>
+          <label for="study-notes-input" class="notes-field-label">Study Notes &amp; Reflections</label>
+          <textarea
+            id="study-notes-input"
+            class="notes-textarea"
+            placeholder="Summarize your takeaways on Al-Hudaibiyah's diplomacy, Umm Salamah's counsel, or Surah Al-Fath..."
+            oninput="handleNotesInput(this.value)"></textarea>
+          <div class="status-note" id="notes-save-status">Ready to save notes.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Source Grounding:</strong> Built directly from Chapter 27, <em>Al-Hudaibiyah Treaty (Dhul Qa‘dah 6 A.H.)</em>, citing Fath Al-Bari (7/439–458), Sahih Al-Bukhari (1/378–381), and Al-Qur’an verses 2:196, 18:29, 48:1, 48:18, 48:24, 60:10, and 60:12.
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2027%3A%20The%20Treaty%20of%20Al-Hudaibiyah">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backticks for apostrophe safety)
+    // =========================================================================
+    const TIMELINE_STAGES = [
+      {
+        id: 1,
+        type: `journey`,
+        typeLabel: `Journey Milestone`,
+        stopKey: 0,
+        title: `The Dream & Departure from Madinah`,
+        actor: `Prophet Muhammad [pbuh] & 1,500 Muslims`,
+        location: `Madinah`,
+        summary: `In the sixth year Hijri, the Prophet [pbuh] dreamt of entering Makkah’s Sacred Sanctuary in security with heads shaved and hair cut. Overjoyed after six years of exile, 1,500 Muslims—including his wife Umm Salamah—marched forth carrying only sheathed swords, leaving Ibn Umm Maktum in charge of Madinah. Some lukewarm desert bedouins stayed behind making excuses.`,
+        takeaway: `Carrying only sheathed swords proved the expedition’s peaceful intent for ‘Umrah, not conquest.`
+      },
+      {
+        id: 2,
+        type: `journey`,
+        typeLabel: `Journey Milestone`,
+        stopKey: 1,
+        title: `Al-Ihrâm at Dhi Hulaifa & Prayer of Fear`,
+        actor: `Muslims vs. Khalid bin Al-Waleed (200 Horsemen)`,
+        location: `Dhi Hulaifa`,
+        summary: `At Dhi Hulaifa, sacrificial animals were garlanded and believers donned Al-Ihrâm. A scout warned that a huge Quraish army blocked the road to Makkah. Quraish dispatched 200 horsemen under Khalid bin Al-Waleed to ambush the Muslims during Zuhr prayer—but the rules of Salat Al-Khawf (Prayer of Fear) were revealed, thwarting the surprise. The Muslims took a rugged rocky detour.`,
+        takeaway: `Tactical vigilance and revelation preserved the peaceful caravan from an ambush.`
+      },
+      {
+        id: 3,
+        type: `journey`,
+        typeLabel: `Journey Milestone`,
+        stopKey: 2,
+        title: `The Camel Kneels at Thaniyat Al-Marar`,
+        actor: `Prophet Muhammad [pbuh]`,
+        location: `Thaniyat Al-Marar`,
+        summary: `At Thaniyat Al-Marar, the Prophet’s camel stumbled, knelt down, and refused to rise. The Prophet [pbuh] declared an extraordinary diplomatic principle: he swore he would willingly accede to any plan Quraish put forward that glorified Allâh’s sanctities. He then spurred his camel, and it leapt back up.`,
+        takeaway: `Signals complete willingness to negotiate peace rather than shed blood near the Sacred Sanctuary.`
+      },
+      {
+        id: 4,
+        type: `journey`,
+        typeLabel: `Journey Milestone`,
+        stopKey: 3,
+        title: `Water Gushes at Al-Hudaibiyah Well`,
+        actor: `Prophet Muhammad [pbuh] & Companions`,
+        location: `Furthest part of Al-Hudaibiyah`,
+        summary: `The Muslims pitched tents beside a well with scanty water and reported severe thirst. The Prophet [pbuh] drew an arrow from his quiver and placed it in the ditch; water immediately gushed forth until all 1,500 followers drank to their fill.`,
+        takeaway: `Sustained the camp materially as prolonged diplomatic shuttling began.`
+      },
+      {
+        id: 5,
+        type: `envoy`,
+        typeLabel: `Diplomatic Envoy 01`,
+        stopKey: 3,
+        title: `Budail bin Warqa’ Al-Khuza‘i`,
+        actor: `Chiefs of Khuza‘ah (Prophet’s Confidants)`,
+        location: `Al-Hudaibiyah Camp`,
+        summary: `Budail and notables of the Khuza‘ah tribe asked what the Muslims had come for. The Prophet [pbuh] answered clearly: he came solely to perform ‘Umrah, welcomed Quraish if they embraced Islam, yet warned that if they debarred Muslims from pilgrimage, he would fight to the last man so Allâh’s Order is fulfilled.`,
+        takeaway: `Established the firm baseline: peaceful intent paired with absolute resolve.`
+      },
+      {
+        id: 6,
+        type: `envoy`,
+        typeLabel: `Diplomatic Envoy 02`,
+        stopKey: 3,
+        title: `Mikraz bin Hafs`,
+        actor: `Quraish Emissary`,
+        location: `Al-Hudaibiyah Camp`,
+        summary: `Quraish next sent Mikraz bin Hafs. Upon seeing him approach, the Prophet [pbuh] identified him as a treacherous man. Mikraz was given the exact same declaration to communicate back to Quraish’s leadership.`,
+        takeaway: `Demonstrated prophetic discernment while keeping diplomatic channels open.`
+      },
+      {
+        id: 7,
+        type: `envoy`,
+        typeLabel: `Diplomatic Envoy 03`,
+        stopKey: 3,
+        title: `Al-Hulais bin ‘Alqamah`,
+        actor: `Ally & Military Leader`,
+        location: `Al-Hudaibiyah Camp`,
+        summary: `Seeing the Muslims’ garlanded sacrificial animals and unmistakable devotion toward the Sacred Ka‘bah, Al-Hulais was deeply moved. He returned to Quraish and threatened to break his alliance with them if they dared block Muhammad [pbuh] from honouring Allâh’s House.`,
+        takeaway: `Fractured Quraish’s own coalition by exposing the impiety of blocking pilgrims.`
+      },
+      {
+        id: 8,
+        type: `envoy`,
+        typeLabel: `Diplomatic Envoy 04`,
+        stopKey: 3,
+        title: `‘Urwah bin Mas‘ud Ath-Thaqafi`,
+        actor: `Senior Statesman of Ta’if`,
+        location: `Al-Hudaibiyah Camp`,
+        summary: `‘Urwah taunted that mixed followers would desert the Prophet [pbuh]—drawing a sharp rebuke from Abu Bakr and warning from Al-Mugheerah bin Shu‘bah when ‘Urwah reached for the Prophet’s beard. Yet ‘Urwah carefully observed the Companions’ reverence and told Quraish: “I have been to Chosroes, Caesar and Negus, but never have I seen a king among a people like Muhammad among his Companions... He offers you a reasonable plan.”`,
+        takeaway: `Transformed Quraish’s most skeptical envoy into an advocate for accepting peace.`
+      },
+      {
+        id: 9,
+        type: `journey`,
+        typeLabel: `Security Incident`,
+        stopKey: 3,
+        title: `Sabotage Thwarted & Prisoners Freed`,
+        actor: `Muhammad bin Maslamah (Guard Chief)`,
+        location: `Al-Hudaibiyah Camp`,
+        summary: `Seeing Quraish chiefs leaning toward peace, reckless youths infiltrated the Muslim camp to spark skirmishes and sabotage talks. Guard chief Muhammad bin Maslamah captured them—but for the sake of the imminent peace, the Prophet [pbuh] set them free. Allâh revealed Al-Qur’an 48:24 noting He withheld their hands from one another.`,
+        takeaway: `Restraint prevented extremists from hijacking the peace process.`
+      },
+      {
+        id: 10,
+        type: `envoy`,
+        typeLabel: `Diplomatic Envoy 05`,
+        stopKey: 4,
+        title: `Suhail bin ‘Amr Signs the Treaty`,
+        actor: `Plenipotentiary of Quraish & ‘Ali bin Abi Talib (Scribe)`,
+        location: `Al-Hudaibiyah`,
+        summary: `After Bay‘at Ar-Ridwan convinced Quraish that Muslims would not back down, Quraish sent Suhail bin ‘Amr to finalize a written truce. Suhail negotiated hard on the preamble wording and five clauses, resulting in a landmark ten-year peace.`,
+        takeaway: `Marks the formal diplomatic recognition of the Muslim community as an equal state.`
+      }
+    ];
+
+    const STOP_COORDS = [
+      { x: 48, y: 76 },
+      { x: 172, y: 48 },
+      { x: 305, y: 68 },
+      { x: 445, y: 73 },
+      { x: 578, y: 72 }
+    ];
+
+    const PLEDGE_ACTORS = {
+      prophet: {
+        title: `Prophet Muhammad [pbuh] — Anchor of the Covenant`,
+        text: `Sitting beneath the tree at Al-Hudaibiyah, the Prophet [pbuh] accepted the solemn oath of life-and-death steadfastness from every Companion when foul play against ‘Uthman was suspected. He also placed his own left hand into his right hand to pledge on behalf of the absent ‘Uthman.`
+      },
+      'abu-sinan': {
+        title: `Abu Sinan Al-Asadi & Salamah bin Al-Akwa‘ — First to Pledge`,
+        text: `Abu Sinan Al-Asadi and Salamah bin Al-Akwa‘ stepped forward first to pledge. Salamah bin Al-Akwa‘ famously gave his solemn promise to die in the cause of Truth three separate times—at the front of the army, in the middle, and in the rear.`
+      },
+      'umar-maqil': {
+        title: `‘Umar bin Al-Khattab & Ma‘qil bin Yasar — Sustaining the Scene`,
+        text: `While the Companions lined up beneath the tree, ‘Umar bin Al-Khattab held the Prophet’s [pbuh] hand to assist him, and Ma‘qil bin Yasar held up a low-hanging branch of the tree so the believers could pledge comfortably.`
+      },
+      uthman: {
+        title: `‘Uthman bin ‘Affan — Honoured in Absentia`,
+        text: `Sent because of his powerful clan protection in Makkah, ‘Uthman declined Quraish’s offer to perform ‘Umrah alone while the Prophet [pbuh] was barred. His delayed return sparked Bay‘at Ar-Ridwan, and the Prophet [pbuh] clasped his own left hand in ‘Uthman’s place.`
+      }
+    };
+
+    const TREATY_CLAUSES = [
+      {
+        num: `Clause 01`,
+        title: `Deferral of ‘Umrah to Next Year (Three-Day Stay)`,
+        terms: `The Muslims shall return this year without entering Makkah and come back next year, staying in Makkah for no more than three days.`,
+        apparent: `Deep emotional heartbreak: after six years of exile and wearing Al-Ihrâm, 1,500 pilgrims had to turn homewards just miles from the Ka‘bah.`,
+        wisdom: `Guaranteed unhindered, safe entry to Makkah the very next year as a recognized sovereign community—Quraish effectively evacuated the city for three days during the make-up ‘Umrah.`
+      },
+      {
+        num: `Clause 02`,
+        title: `Weapons Restricted to Sheathed Swords in Bags`,
+        terms: `When returning next year, Muslims shall not carry weapons except swords sheathed in scabbards and kept inside travel bags.`,
+        apparent: `Appeared to restrict Muslim self-defense inside hostile territory.`,
+        wisdom: `Matches what the Muslims already carried in 6 A.H., confirming their pilgrimage was purely devotional while preventing armed provocation.`
+      },
+      {
+        num: `Clause 03`,
+        title: `Ten-Year Suspension of Hostilities`,
+        terms: `War activities shall be suspended for ten years, during which both parties live in full security and neither raises the sword against the other.`,
+        apparent: `Some Companions feared peace with pagans meant abandoning military momentum.`,
+        wisdom: `Total collapse of Quraish’s war posture. Peace removed barriers of hostility so people across Arabia could converse freely about Islam—doubling conversions in two years.`
+      },
+      {
+        num: `Clause 04`,
+        title: `Asymmetric Extradition (Men Without Guardian’s Permission)`,
+        terms: `Anyone from Quraish coming to Muhammad [pbuh] without his guardian’s permission must be sent back to Quraish; anyone leaving Muhammad’s followers for Quraish shall not be sent back.`,
+        apparent: `Most distressing clause—dramatized immediately when Suhail’s chained son Abu Jandal had to be returned.`,
+        wisdom: `Muslims sent back did not apostatize; instead they became beacons of Islam inside Makkah or joined Abu Baseer’s coastal colony at Saif Al-Bahr, cutting Quraish’s trade until Quraish begged to abolish the clause! (Believing women were excluded under Al-Qur’an 60:10 & 60:12.)`
+      },
+      {
+        num: `Clause 05`,
+        title: `Freedom of Tribal Alliances`,
+        terms: `Whoever wishes to join Muhammad [pbuh] or enter into treaty with him has liberty to do so; likewise whoever wishes to join Quraish or enter into treaty with them may do so.`,
+        apparent: `Looked like a routine administrative clause permitting tribal pacts.`,
+        wisdom: `Quraish formally relinquished its claim to sole religious and political leadership in Arabia, recognizing Madinah as an equal power. Khuza‘ah immediately allied with the Prophet [pbuh], while Banu Bakr sided with Quraish.`
+      }
+    ];
+
+    const FIDYAH_DETAILS = {
+      fast: `Option 1 — Fast for three days as compensation for shaving the head early during Ihram due to illness (Al-Qur’an 2:196).`,
+      charity: `Option 2 — Give Sadaqa by feeding six needy persons, easing hardship without voiding the pilgrimage (Al-Qur’an 2:196).`,
+      sacrifice: `Option 3 — Offer a sacrifice of one sheep in expiation for the necessary shaving due to scalp ailment (Al-Qur’an 2:196).`
+    };
+
+    const DIALOGUE_TURNS = [
+      {
+        speaker: `‘Umar bin Al-Khattab`,
+        role: `user`,
+        line: `“Aren’t you the true Messenger of Allâh?”`
+      },
+      {
+        speaker: `Prophet Muhammad [pbuh]`,
+        role: `prophet`,
+        line: `“Why not?”`
+      },
+      {
+        speaker: `‘Umar bin Al-Khattab`,
+        role: `user`,
+        line: `“Aren’t we on the path of righteousness and our enemies in the wrong? Then we should not suffer any humiliation in the matter of Faith.”`
+      },
+      {
+        speaker: `Prophet Muhammad [pbuh]`,
+        role: `prophet`,
+        line: `“I am the true Messenger of Allâh, I never disobey Him, He shall help me.”`
+      },
+      {
+        speaker: `‘Umar bin Al-Khattab`,
+        role: `user`,
+        line: `“Did you not tell us that we shall perform pilgrimage?”`
+      },
+      {
+        speaker: `Prophet Muhammad [pbuh]`,
+        role: `prophet`,
+        line: `“But I have never told you that we shall do so this very year.” (Abu Bakr later repeated the exact same reassurance to ‘Umar, until Surah Al-Fath 48:1 was revealed—filling ‘Umar with joy and lifelong expiation through charity, fasting, prayer, and freeing slaves.)`
+      }
+    ];
+
+    const VICTORY_PILLARS = {
+      recognition: {
+        title: `Political & Religious Recognition on Equal Terms`,
+        body: `By signing a bilateral treaty, Quraish recognized the legitimate political existence of the Muslim state in Arabia and implicitly surrendered its claim to exclusive religious leadership over the Peninsula. Quraish effectively washed its hands of dictating the religious choices of non-Quraishi tribes.`
+      },
+      abubaseer: {
+        title: `How Abu Baseer & Saif Al-Bahr Reversed Clause 4`,
+        body: `After returning to Madinah, Abu Baseer escaped from Quraish. True to his word, the Prophet [pbuh] handed him over to two Quraish pursuers. On the road, Abu Baseer killed one and the other fled; returning to Madinah, he realized he would be extradited again and fled to Saif Al-Bahr on the coast. Escaping Makkan Muslims—including Abu Jandal—joined him, forming a colony that intercepted Quraish’s trade caravans until Quraish begged the Prophet [pbuh] by Allâh and kinship to cancel the extradition clause and welcome them safely to Madinah.`
+      },
+      dawah: {
+        title: `Armistice Unlocked Explosive Peaceful Da‘wah`,
+        body: `With war suspended, Islam spread without coercion—guided by “Then whosoever wills, let him believe, and whosoever wills, let him disbelieve” (Al-Qur’an 18:29). Men met and conversed intelligently, and within two years double as many embraced Islam as ever before: growing from 1,400 men at Al-Hudaibiyah to 10,000 at the Liberation of Makkah.`
+      },
+      leaders: {
+        title: `Early 7 A.H.: Quraish’s Finest Commanders Embrace Islam`,
+        body: `In the early part of 7 A.H., three towering Makkan figures—‘Amr bin Al-‘As, Khalid bin Al-Waleed (who had led the 200 horsemen against the Muslims just months prior), and ‘Uthman bin Talhah—journeyed to Madinah and entered Islam. The Prophet [pbuh] remarked: “Quraish has given us its own blood.”`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Why did ‘Umar bin Al-Khattab excuse himself from serving as the Prophet’s envoy inside Makkah, recommending ‘Uthman bin ‘Affan instead?`,
+        options: [
+          `‘Umar was wounded at Thaniyat Al-Marar and could not ride.`,
+          `‘Umar had personal enmity with Quraish and no influential relatives in Makkah to protect him, whereas ‘Uthman belonged to a powerful Makkan family.`,
+          `‘Umar was already mandated to govern Madinah in the Prophet’s absence.`,
+          `Quraish specifically requested ‘Uthman by name.`
+        ],
+        correct: 1,
+        explanation: `‘Umar noted his personal enmity with Quraish and lack of protective clan relatives in Makkah (Ibn Umm Maktum was left in charge of Madinah), recommending ‘Uthman bin ‘Affan due to his influential family standing.`
+      },
+      {
+        question: `Which Makkan envoy was deeply impressed by the Muslims’ devotion and warned Quraish he would break his alliance if they barred pilgrims from the Ka‘bah?`,
+        options: [
+          `Mikraz bin Hafs`,
+          `Suhail bin ‘Amr`,
+          `Al-Hulais bin ‘Alqamah`,
+          `Budail bin Warqa’ Al-Khuza‘i`
+        ],
+        correct: 2,
+        explanation: `Al-Hulais bin ‘Alqamah witnessed the Muslims’ devotion to the Sacred Ka‘bah and warned Quraish against blocking them on peril of breaking his alliance.`
+      },
+      {
+        question: `When the Companions were too heartbroken to slaughter their sacrificial animals after three commands, whose advice resolved the impasse?`,
+        options: [
+          `Abu Bakr As-Siddiq, who urged them to read Surah Al-Fath.`,
+          `Umm Salamah, who advised the Prophet [pbuh] to step out silently, slaughter his animal, and shave his head first.`,
+          `‘Ali bin Abi Talib, who reread the preamble aloud.`,
+          `‘Uthman bin ‘Affan, upon returning from Makkah.`
+        ],
+        correct: 1,
+        explanation: `Umm Salamah wisely advised the Prophet [pbuh] to take the silent initiative—once the Companions saw him slaughter his animal and shave his head, they immediately followed.`
+      },
+      {
+        question: `How was Ka‘b bin ‘Ujrah permitted to shave his head during Ihram due to a scalp ailment (Al-Qur’an 2:196)?`,
+        options: [
+          `By paying a Fidyah of fasting 3 days, feeding 6 needy persons, or sacrificing 1 sheep.`,
+          `By repeating his ‘Umrah twice the following year.`,
+          `By donating his sheathed sword to the camp guards.`,
+          `No compensation was required because of illness.`
+        ],
+        correct: 0,
+        explanation: `Al-Qur’an 2:196 was revealed granting Ka‘b bin ‘Ujrah permission to shave upon offering a Fidyah of 3 days fasting, feeding 6 poor persons, or sacrificing one sheep.`
+      },
+      {
+        question: `Why did Quraish eventually beg the Prophet [pbuh] to abolish the extradition clause (Clause 4)?`,
+        options: [
+          `Because Abu Jandal escaped immediately inside Makkah.`,
+          `Because Abu Baseer and other escaping Muslims formed a colony at Saif Al-Bahr that intercepted Quraish’s trade caravans.`,
+          `Because Banu Bakr demanded the clause be struck down.`,
+          `Because believing women emigrants fought back at Dhi Hulaifa.`
+        ],
+        correct: 1,
+        explanation: `Abu Baseer settled at Saif Al-Bahr, joined by Abu Jandal and others, forming a coastal settlement that intercepted Quraish’s caravans until Quraish implored the Prophet [pbuh] to cancel the extradition clause.`
+      },
+      {
+        question: `What dramatic demographic shift occurred in the two years following the Al-Hudaibiyah Treaty (6 A.H. to 8 A.H.)?`,
+        options: [
+          `The army stayed at roughly 1,500 men until the ten years ended.`,
+          `Muslim numbers grew from 1,400 men at Al-Hudaibiyah to 10,000 men at the Liberation of Makkah.`,
+          `Only three leaders in Makkah accepted Islam during the truce.`,
+          `Khuza‘ah broke away and joined Banu Bakr.`
+        ],
+        correct: 1,
+        explanation: `During the peace, double as many entered Islam as ever before—expanding the force from 1,400 men at Al-Hudaibiyah (6 A.H.) to 10,000 men at the Liberation of Makkah (8 A.H.).`
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      timelineFilter: `all`,
+      activeStageId: 1,
+      activePledgeActor: `prophet`,
+      clauseLens: `both`,
+      activeFidyah: `fast`,
+      dialogueStep: 2,
+      activePillar: `recognition`,
+      completedModules: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      studyNotes: ``
+    };
+
+    let growthChartInstance = null;
+    let notesSaveTimer = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience in case preview host does not expose setAppState
+      }
+    }
+
+    // =========================================================================
+    // MODULE 1: TIMELINE & ENVOYS
+    // =========================================================================
+    function getFilteredStages() {
+      if (appState.timelineFilter === `all`) return TIMELINE_STAGES;
+      return TIMELINE_STAGES.filter(function (item) {
+        return item.type === appState.timelineFilter;
+      });
+    }
+
+    function filterTimeline(filterKey) {
+      appState.timelineFilter = filterKey;
+      const buttons = document.querySelectorAll(`[data-filter]`);
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute(`data-filter`) === filterKey;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const visible = getFilteredStages();
+      const stillVisible = visible.some(function (s) { return s.id === appState.activeStageId; });
+      if (!stillVisible && visible.length > 0) {
+        appState.activeStageId = visible[0].id;
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function selectTimelineStage(stageId) {
+      appState.activeStageId = stageId;
+      renderTimeline();
+      persistState();
+    }
+
+    function stepTimeline(delta) {
+      const visible = getFilteredStages();
+      const idx = visible.findIndex(function (s) { return s.id === appState.activeStageId; });
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < visible.length) {
+        appState.activeStageId = visible[nextIdx].id;
+        renderTimeline();
+        persistState();
+      }
+    }
+
+    function renderTimeline() {
+      const rail = document.getElementById(`timeline-rail`);
+      const detail = document.getElementById(`stage-detail-content`);
+      const counter = document.getElementById(`stage-counter`);
+      const prevBtn = document.getElementById(`prev-stage-btn`);
+      const nextBtn = document.getElementById(`next-stage-btn`);
+      const activeDot = document.getElementById(`svg-active-dot`);
+      if (!rail || !detail) return;
+
+      const visible = getFilteredStages();
+      rail.innerHTML = ``;
+      visible.forEach(function (stage) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `timeline-node` + (stage.id === appState.activeStageId ? ` is-active` : ``);
+        btn.onclick = function () { selectTimelineStage(stage.id); };
+
+        const num = String(stage.id).padStart(2, `0`);
+        btn.innerHTML = `<span class="node-index">${num}</span><span><span class="node-meta">${stage.typeLabel} · ${stage.location}</span><span class="node-title">${stage.title}</span></span>`;
+        rail.appendChild(btn);
+      });
+
+      const activeIdx = visible.findIndex(function (s) { return s.id === appState.activeStageId; });
+      const activeStage = visible[activeIdx >= 0 ? activeIdx : 0];
+      if (!activeStage) return;
+
+      const badgeClass = activeStage.type === `envoy` ? `badge-terracotta` : `badge-emerald`;
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="${badgeClass}">${activeStage.typeLabel}</span>
+          <span class="section-kicker" style="margin:0;">${activeStage.location}</span>
+        </div>
+        <h3 style="margin-top:var(--space-xs);">${activeStage.title}</h3>
+        <p style="font-size:0.92rem; color:var(--secondary-text-safe); font-weight:600; margin-bottom:var(--space-sm);">Key Figures: ${activeStage.actor}</p>
+        <p>${activeStage.summary}</p>
+        <div class="analysis-box is-wisdom">
+          <strong>Strategic Takeaway:</strong> ${activeStage.takeaway}
+        </div>
+      `;
+
+      if (activeDot && STOP_COORDS[activeStage.stopKey]) {
+        const pt = STOP_COORDS[activeStage.stopKey];
+        activeDot.setAttribute(`cx`, String(pt.x));
+        activeDot.setAttribute(`cy`, String(pt.y));
+      }
+
+      if (counter) counter.textContent = `Stage ${activeIdx + 1} of ${visible.length}`;
+      if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+      if (nextBtn) nextBtn.disabled = activeIdx >= visible.length - 1;
+    }
+
+    // =========================================================================
+    // MODULE 2: BAI'AT AR-RIDWAN
+    // =========================================================================
+    function selectPledgeActor(actorKey) {
+      appState.activePledgeActor = actorKey;
+      renderPledgeActor();
+      persistState();
+    }
+
+    function renderPledgeActor() {
+      const box = document.getElementById(`pledge-actor-detail`);
+      if (!box) return;
+      const buttons = document.querySelectorAll(`[data-actor]`);
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute(`data-actor`) === appState.activePledgeActor;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      const data = PLEDGE_ACTORS[appState.activePledgeActor] || PLEDGE_ACTORS.prophet;
+      box.innerHTML = `<strong style="display:block; margin-bottom:var(--space-xs); color:var(--primary);">${data.title}</strong><p style="margin:0;">${data.text}</p>`;
+    }
+
+    // =========================================================================
+    // MODULE 3: TREATY CLAUSES
+    // =========================================================================
+    function setClauseLens(lens) {
+      appState.clauseLens = lens;
+      renderClauses();
+      persistState();
+    }
+
+    function renderClauses() {
+      const container = document.getElementById(`clause-list`);
+      if (!container) return;
+
+      const lensButtons = document.querySelectorAll(`[data-lens]`);
+      lensButtons.forEach(function (btn) {
+        const active = btn.getAttribute(`data-lens`) === appState.clauseLens;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const showApparent = appState.clauseLens === `both` || appState.clauseLens === `apparent`;
+      const showWisdom = appState.clauseLens === `both` || appState.clauseLens === `wisdom`;
+
+      container.innerHTML = ``;
+      TREATY_CLAUSES.forEach(function (clause) {
+        const card = document.createElement(`article`);
+        card.className = `clause-card`;
+        card.innerHTML = `
+          <div class="clause-top">
+            <div>
+              <span class="clause-num">${clause.num}</span>
+              <h3 style="margin-top:var(--space-xs);">${clause.title}</h3>
+            </div>
+            <span class="badge-emerald">Written Term</span>
+          </div>
+          <p><strong>Treaty Stipulation:</strong> ${clause.terms}</p>
+          <div class="clause-analysis-grid">
+            <div class="analysis-box ${showApparent ? `` : `is-hidden`}">
+              <strong style="display:block; margin-bottom:var(--space-xs); color:var(--primary);">Apparent Hardship (6 A.H. Perspective)</strong>
+              <p style="margin:0; font-size:0.95rem;">${clause.apparent}</p>
+            </div>
+            <div class="analysis-box is-wisdom ${showWisdom ? `` : `is-hidden`}">
+              <strong style="display:block; margin-bottom:var(--space-xs);">Strategic Wisdom &amp; Outcome</strong>
+              <p style="margin:0; font-size:0.95rem;">${clause.wisdom}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Believing Women Emigrants Exception Card
+      const womenCard = document.createElement(`article`);
+      womenCard.className = `clause-card`;
+      womenCard.innerHTML = `
+        <div class="clause-top">
+          <div>
+            <span class="clause-num">Qur’anic Exception</span>
+            <h3 style="margin-top:var(--space-xs);">Believing Women Emigrants Excluded from Clause 4</h3>
+          </div>
+          <span class="badge-terracotta">Al-Qur’an 60:10 &amp; 60:12</span>
+        </div>
+        <p>
+          When believing women emigrated to Madinah seeking refuge, the Prophet [pbuh] refused to hand them back because Clause 4 mentioned only men—or was abrogated regarding women by Al-Qur’an 60:10 &amp; 60:12. Their faith was examined, their Mahr was returned to the disbelievers, and Muslim men terminated marriages to disbelieving wives (for example, ‘Umar divorced two wives, who later married Mu‘awiyah and Safwan bin Omaiyah).
+        </p>
+      `;
+      container.appendChild(womenCard);
+    }
+
+    // =========================================================================
+    // MODULE 4: FIDYAH & DIALOGUE
+    // =========================================================================
+    function selectFidyah(key) {
+      appState.activeFidyah = key;
+      renderFidyah();
+      persistState();
+    }
+
+    function renderFidyah() {
+      const detail = document.getElementById(`fidyah-detail`);
+      if (!detail) return;
+      const btns = document.querySelectorAll(`[data-fidyah]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-fidyah`) === appState.activeFidyah;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      detail.textContent = FIDYAH_DETAILS[appState.activeFidyah] || FIDYAH_DETAILS.fast;
+    }
+
+    function advanceDialogue() {
+      if (appState.dialogueStep < DIALOGUE_TURNS.length) {
+        appState.dialogueStep += 1;
+      } else {
+        appState.dialogueStep = 2;
+      }
+      renderDialogue();
+      persistState();
+    }
+
+    function renderDialogue() {
+      const container = document.getElementById(`dialogue-container`);
+      const btn = document.getElementById(`advance-dialogue-btn`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      const visibleCount = Math.min(Math.max(appState.dialogueStep, 1), DIALOGUE_TURNS.length);
+      for (let i = 0; i < visibleCount; i += 1) {
+        const turn = DIALOGUE_TURNS[i];
+        const div = document.createElement(`div`);
+        div.className = `dialogue-turn` + (turn.role === `prophet` ? ` is-prophet` : ``);
+        div.innerHTML = `<strong style="display:block; font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase;">${turn.speaker}</strong><span>${turn.line}</span>`;
+        container.appendChild(div);
+      }
+
+      if (btn) {
+        if (visibleCount >= DIALOGUE_TURNS.length) {
+          btn.textContent = `Restart Exchange`;
+        } else {
+          btn.textContent = `Reveal Next Exchange (${visibleCount}/${DIALOGUE_TURNS.length})`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODULE 5: VICTORY PILLARS & CHART
+    // =========================================================================
+    function selectVictoryPillar(key) {
+      appState.activePillar = key;
+      renderVictoryPillar();
+      persistState();
+    }
+
+    function renderVictoryPillar() {
+      const box = document.getElementById(`victory-pillar-detail`);
+      if (!box) return;
+      const btns = document.querySelectorAll(`[data-pillar]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-pillar`) === appState.activePillar;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      const data = VICTORY_PILLARS[appState.activePillar] || VICTORY_PILLARS.recognition;
+      box.innerHTML = `<h3 style="margin-bottom:var(--space-xs);">${data.title}</h3><p style="margin:0;">${data.body}</p>`;
+    }
+
+    function initGrowthChart() {
+      const canvas = document.getElementById(`growth-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue(`--data-1`).trim();
+      const data2 = styles.getPropertyValue(`--data-2`).trim();
+      const textColor = styles.getPropertyValue(`--on-surface`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (growthChartInstance) {
+        growthChartInstance.destroy();
+      }
+
+      growthChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Al-Hudaibiyah (6 A.H.)`, `Liberation of Makkah (8 A.H.)`],
+          datasets: [{
+            label: `Muslim Forces`,
+            data: [1400, 10000],
+            backgroundColor: [data1, data2],
+            borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
+            barPercentage: 0.52
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.parsed.y.toLocaleString() + ` men`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: `Plus Jakarta Sans`, weight: `600` } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 11500,
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                callback: function (val) { return val.toLocaleString(); }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // MODULE 6: QUIZ, NOTES & PROGRESS TRACKING
+    // =========================================================================
+    function renderQuiz() {
+      const qCounter = document.getElementById(`quiz-q-counter`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optList = document.getElementById(`quiz-options-list`);
+      const feedback = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (!qText || !optList || !feedback) return;
+
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      if (qCounter) qCounter.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length}`;
+      qText.textContent = q.question;
+      optList.innerHTML = ``;
+
+      const savedChoice = appState.quizAnswers[idx];
+      const hasAnswered = typeof savedChoice === `number`;
+
+      q.options.forEach(function (optText, optIdx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `quiz-option`;
+        if (hasAnswered) {
+          if (optIdx === q.correct) btn.classList.add(`is-correct`);
+          else if (optIdx === savedChoice) btn.classList.add(`is-wrong`);
+        }
+        btn.onclick = function () { answerQuiz(idx, optIdx); };
+        btn.innerHTML = `<strong>${String.fromCharCode(65 + optIdx)}.</strong><span>${optText}</span>`;
+        optList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isCorrect = savedChoice === q.correct;
+        feedback.hidden = false;
+        feedback.innerHTML = `<strong style="display:block; margin-bottom:var(--space-xs); color:${isCorrect ? `var(--tertiary)` : `var(--error)`};">${isCorrect ? `Correct Answer` : `Review Needed`}</strong><p style="margin:0; font-size:0.94rem;">${q.explanation}</p>`;
+      } else {
+        feedback.hidden = true;
+        feedback.innerHTML = ``;
+      }
+
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= QUIZ_QUESTIONS.length - 1;
+      updateProgressUI();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function toggleModuleComplete(modNum) {
+      const pos = appState.completedModules.indexOf(modNum);
+      if (pos === -1) {
+        appState.completedModules.push(modNum);
+      } else {
+        appState.completedModules.splice(pos, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const completedCount = appState.completedModules.length;
+      const pct = Math.round((completedCount / 5) * 100);
+
+      const summary = document.getElementById(`progress-summary`);
+      const fill = document.getElementById(`progress-fill`);
+      const bar = document.getElementById(`progress-bar`);
+      if (summary) summary.textContent = `Study Progress: ${completedCount} of 5 Modules Reviewed`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+
+      for (let m = 1; m <= 5; m += 1) {
+        const isDone = appState.completedModules.indexOf(m) !== -1;
+        const badge = document.getElementById(`badge-mod-${m}`);
+        const nav = document.getElementById(`nav-mod-${m}`);
+        const btn = document.getElementById(`complete-btn-${m}`);
+        if (badge) badge.textContent = isDone ? `Reviewed` : `In Progress`;
+        if (nav) nav.classList.toggle(`is-done`, isDone);
+        if (btn) {
+          btn.classList.toggle(`is-active`, isDone);
+          btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
+          btn.textContent = isDone ? `Reviewed (Click to Undo)` : `Mark Module 0${m} Reviewed`;
+        }
+      }
+
+      // Quiz score calculation
+      let answered = 0;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function (q, i) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answered += 1;
+          if (appState.quizAnswers[i] === q.correct) correct += 1;
+        }
+      });
+
+      const quizBadge = document.getElementById(`quiz-summary-badge`);
+      const quizPill = document.getElementById(`quiz-score-pill`);
+      if (quizBadge) quizBadge.textContent = `Knowledge Check: ${correct} / ${QUIZ_QUESTIONS.length} Correct`;
+      if (quizPill) quizPill.textContent = `Score: ${correct} / ${QUIZ_QUESTIONS.length} (${answered} answered)`;
+    }
+
+    function handleNotesInput(val) {
+      appState.studyNotes = val;
+      const status = document.getElementById(`notes-save-status`);
+      if (status) status.textContent = `Saving notes…`;
+      clearTimeout(notesSaveTimer);
+      notesSaveTimer = setTimeout(function () {
+        persistState().then(function () {
+          if (status) status.textContent = `Notes saved to study session.`;
+        });
+      }, 300);
+    }
+
+    function exportStudySheet() {
+      const lines = [
+        `CHAPTER 27: AL-HUDAIBIYAH TREATY (DHUL QA'DAH 6 A.H.) — STUDY SUMMARY`,
+        `======================================================================`,
+        `Modules Reviewed: ${appState.completedModules.length} / 5`,
+        ``,
+        `KEY CLAUSES:`,
+        ...TREATY_CLAUSES.map(function (c) {
+          return `- ${c.num} (${c.title}): ${c.terms}\n  Strategic Wisdom: ${c.wisdom}`;
+        }),
+        ``,
+        `PERSONAL STUDY NOTES:`,
+        appState.studyNotes.trim() ? appState.studyNotes.trim() : `(No personal notes recorded yet.)`
+      ];
+      const text = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `al_hudaibiyah_study_notes.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = {
+        timelineFilter: `all`,
+        activeStageId: 1,
+        activePledgeActor: `prophet`,
+        clauseLens: `both`,
+        activeFidyah: `fast`,
+        dialogueStep: 2,
+        activePillar: `recognition`,
+        completedModules: [],
+        quizIndex: 0,
+        quizAnswers: {},
+        studyNotes: ``
+      };
+      const notesEl = document.getElementById(`study-notes-input`);
+      if (notesEl) notesEl.value = ``;
+      const status = document.getElementById(`notes-save-status`);
+      if (status) status.textContent = `Progress and notes reset.`;
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // RENDER & INITIALIZATION
+    // =========================================================================
+    function renderAll() {
+      filterTimeline(appState.timelineFilter);
+      renderPledgeActor();
+      renderClauses();
+      renderFidyah();
+      renderDialogue();
+      renderVictoryPillar();
+      renderQuiz();
+      updateProgressUI();
+
+      const notesEl = document.getElementById(`study-notes-input`);
+      if (notesEl && notesEl.value !== appState.studyNotes) {
+        notesEl.value = appState.studyNotes || ``;
+      }
+    }
+
+    function setupScrollReveal() {
+      if (!(`IntersectionObserver` in window)) return;
+      const sections = document.querySelectorAll(`.reveal-section`);
+      sections.forEach(function (sec) { sec.classList.add(`is-pending`); });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if host storage unavailable
+      }
+
+      renderAll();
+      initGrowthChart();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

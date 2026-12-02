@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Phases and Stages of the Call — Chapter 8 Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared semantic & foundation tokens */
+      --positive: #3b5937;
+      --positive-surface: #e3eadf;
+      --warning: #8a6f48;
+      --warning-surface: #efe8d8;
+      --error-surface: #f2e1de;
+      --focus: #1c1b18;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.125rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 34ch;
+    }
+
+    h3.subsection-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 58ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Header & Hanko Seal */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    /* Ledger & Navigation strip */
+    .study-ledger {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .ledger-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .ledger-stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .ledger-stat .stat-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .chapter-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-nav a:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Sections */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .narrative-section:first-of-type {
+      border-top: none;
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Washi Panels (Kiln defining treatment 2) */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-quiet {
+      border-color: var(--outline-variant);
+      background: transparent;
+      color: var(--on-surface-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      border-color: var(--outline);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    .tag-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: transparent;
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Interactive 23-Year Mission Timeline */
+    .timeline-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: 3fr 7fr 3fr 10fr;
+      gap: 2px;
+      background: var(--outline-variant);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .phase-segment {
+      appearance: none;
+      border: none;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 76px;
+      align-content: space-between;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .phase-segment:hover {
+      background: var(--surface-container);
+    }
+
+    .phase-segment.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .phase-segment.is-selected .seg-meta {
+      color: var(--surface-container);
+    }
+
+    .phase-segment .seg-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .phase-segment .seg-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .phase-bracket-row {
+      display: grid;
+      grid-template-columns: 13fr 10fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .bracket-label {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .bracket-label.madinese {
+      border-top-color: var(--outline-variant);
+    }
+
+    /* Tables */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.kiln-table thead th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    table.kiln-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.kiln-table tbody tr:last-child td {
+      border-bottom: var(--rule-sumi);
+    }
+
+    /* Converts Explorer */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kiln-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      min-width: 220px;
+    }
+
+    .converts-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .convert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .convert-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 68px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .convert-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .convert-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .convert-btn.is-selected .conv-sub {
+      color: var(--surface-container);
+    }
+
+    .convert-btn .conv-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .convert-btn .conv-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .inspected-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .convert-btn.is-selected .inspected-dot {
+      background: var(--on-primary);
+    }
+
+    .profile-inspector {
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    /* Revelation Lens Tabs */
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Prayer & Escalation Interactive Controls */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-card-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 88px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-card-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .step-card-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .step-card-btn.is-selected .label {
+      color: var(--surface-container);
+    }
+
+    /* Checkpoints */
+    .checkpoint-box {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .checkpoint-box.is-mastered {
+      border-left-color: var(--positive);
+    }
+
+    .checkpoint-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .checkpoint-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 2px 6px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feedback-note {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      background: var(--background);
+      font-size: 0.9375rem;
+      display: none;
+    }
+
+    .feedback-note.is-visible {
+      display: block;
+    }
+    .feedback-note.is-correct {
+      border-left-color: var(--positive);
+    }
+    .feedback-note.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Glossary / Recall Deck */
+    .recall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .recall-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .recall-answer {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    .recall-answer[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .status-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .timeline-bar {
+        grid-template-columns: 1fr;
+      }
+      .phase-bracket-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .split-layout,
+      .split-layout-wide,
+      .converts-workspace {
+        grid-template-columns: 1fr;
+      }
+      .profile-inspector {
+        position: static;
+      }
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .timeline-bar {
+        grid-template-columns: 1fr;
+      }
+      .phase-bracket-row {
+        grid-template-columns: 1fr;
+      }
+      .kiln-input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 8: Phases and Stages of the Call (Years 1–3 · Makkah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/8.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 8: Phases and Stages of the Call | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 8: Phases and Stages of the Call (Years 1–3 · Makkah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/8.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 8 — Phases and Stages of the Call","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 8: Phases and Stages of the Call (Years 1–3 · Makkah) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/8.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-8';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-8.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 8)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="7.html" title="Previous Chapter">&#8592; Ch. 7</a>
+    <a class="mi-sb-btn" href="9.html" title="Next Chapter">Ch. 9 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- Masthead & Title Block -->
+    <header class="title-block">
+      <div>
+        <div class="label">Chapter 08 · Seerah Study Monograph</div>
+        <h1 class="display">Phases and Stages of the Call</h1>
+        <p class="subhead-moss">
+          How twenty-three years of prophetic mission unfolded—from a three-year clandestine circle in Makkah to a complete community in Madinah.
+        </p>
+        <nav class="chapter-nav" aria-label="Chapter sections">
+          <a href="#sec-overview">01 · Mission Division</a>
+          <a href="#sec-secrecy">02 · Clandestine Strategy</a>
+          <a href="#sec-converts">03 · Early Converts</a>
+          <a href="#sec-sanctuary">04 · Dar Al-Arqam &amp; Revelation</a>
+          <a href="#sec-prayer">05 · Early Prayer</a>
+          <a href="#sec-quraish">06 · Quraish &amp; Transition</a>
+          <a href="#sec-mastery">07 · Mastery Ledger</a>
+        </nav>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">SEERAH · CH 08</div>
+    </header>
+
+    <!-- Persistent Study Ledger -->
+    <section class="study-ledger" aria-label="Study progress tracker">
+      <div class="ledger-stats">
+        <div class="ledger-stat">
+          <span class="label">Checkpoints</span>
+          <span class="stat-num" id="ledger-checkpoints">0 / 5</span>
+        </div>
+        <div class="ledger-stat">
+          <span class="label">Stages Examined</span>
+          <span class="stat-num" id="ledger-stages">1 / 4</span>
+        </div>
+        <div class="ledger-stat">
+          <span class="label">Converts Explored</span>
+          <span class="stat-num" id="ledger-converts">1 / 20</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-quiet" id="btn-export-notes" onclick="exportStudySummary()">Export Study Notes</button>
+        <button type="button" class="btn btn-quiet" id="btn-reset-progress" onclick="handleResetProgress(this)">Reset Progress</button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Overarching Division & Makkan Stages -->
+    <section id="sec-overview" class="narrative-section">
+      <div class="section-head">
+        <div class="label">01 · Structural Architecture</div>
+        <h2 class="section-title">Twenty-three years divided into two phases and three Makkan stages</h2>
+        <p class="prose">
+          The Muhammadan Call is distinctively demarcated into two overarching phases, each shaped by starkly different circumstances. Before the emigration to Madinah, the Makkan phase itself progressed through three deliberate stages—moving from intimate secrecy, to local proclamation, and finally to outreach beyond Makkah.
+        </p>
+      </div>
+
+      <div class="metric-grid">
+        <article class="washi-card">
+          <div class="label">Makkan Phase</div>
+          <div class="value">~13 Years</div>
+          <p class="note">Three distinct stages in Makkah &amp; beyond</p>
+        </article>
+        <article class="washi-card moss-spine">
+          <div class="label">Madinese Phase</div>
+          <div class="value">10 Years</div>
+          <p class="note">Full decade following the Hijrah</p>
+        </article>
+        <article class="washi-card">
+          <div class="label">Stage 1 · Secret Call</div>
+          <div class="value">3 Years</div>
+          <p class="note">Clandestine, individual invitation</p>
+        </article>
+        <article class="washi-card cinnabar-spine">
+          <div class="label">Early Vanguard</div>
+          <div class="value">40+ Converts</div>
+          <p class="note">Counted by biographer Ibn Hisham</p>
+        </article>
+      </div>
+
+      <!-- Interactive Proportional Mission Timeline -->
+      <div class="timeline-box card-wrapper">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm);">
+          <div class="label">Interactive 23-Year Mission Map · Select a Segment</div>
+          <span class="tag" id="timeline-active-tag">Makkan · Stage 1</span>
+        </div>
+
+        <div>
+          <div class="timeline-bar" role="group" aria-label="Prophetic mission phases and stages">
+            <button type="button" class="phase-segment is-selected" id="seg-m1" onclick="selectMissionStage('m1')">
+              <span class="seg-meta">YRS 1–3 · ~3 YRS</span>
+              <span class="seg-title">1. Secret Call</span>
+            </button>
+            <button type="button" class="phase-segment" id="seg-m2" onclick="selectMissionStage('m2')">
+              <span class="seg-meta">YRS 4–10 · ~7 YRS</span>
+              <span class="seg-title">2. Proclamation in Makkah</span>
+            </button>
+            <button type="button" class="phase-segment" id="seg-m3" onclick="selectMissionStage('m3')">
+              <span class="seg-meta">YRS 10–13 · ~3 YRS</span>
+              <span class="seg-title">3. Beyond Makkah</span>
+            </button>
+            <button type="button" class="phase-segment" id="seg-mad" onclick="selectMissionStage('mad')">
+              <span class="seg-meta">YRS 13–23 · 10 YRS</span>
+              <span class="seg-title">Madinese Phase</span>
+            </button>
+          </div>
+
+          <div class="phase-bracket-row" aria-hidden="true">
+            <div class="bracket-label">
+              <span>Makkan Phase</span>
+              <span>Nearly 13 Years</span>
+            </div>
+            <div class="bracket-label madinese">
+              <span>Madinese Phase</span>
+              <span>Fully 10 Years</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adjacent Detail Plate (Spatial Contiguity) -->
+        <div class="washi-card moss-spine" id="stage-detail-panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <span class="label" id="stage-detail-kicker">Makkan Phase · Stage 1 of 3</span>
+            <span class="label" id="stage-detail-span">Years 1–3 of Prophethood</span>
+          </div>
+          <h3 class="subsection-title" id="stage-detail-title">The Stage of the Secret Call</h3>
+          <p class="prose" id="stage-detail-desc" style="margin-bottom:var(--space-sm);">
+            Lasting three full years, the Prophet [pbuh] conducted the Call clandestinely on an individual basis—starting within his household and closest circle—to cultivate a resilient nucleus without triggering an immediate backlash from Makkah’s idol-guardians.
+          </p>
+          <p class="note" id="stage-detail-focus">
+            Core Objective: Sanctifying souls, establishing fraternity, and teaching the faith in quiet privacy.
+          </p>
+        </div>
+      </div>
+
+      <!-- Complete Stage Reference Table -->
+      <div class="kiln-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th scope="col">Phase / Stage</th>
+              <th scope="col">Timeframe</th>
+              <th scope="col">Scope &amp; Audience</th>
+              <th scope="col">Defining Characteristic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Makkan · Stage 1</strong><br>The Secret Call</td>
+              <td>3 years<br>(Years 1–3)</td>
+              <td>Household, intimate friends, trusted individuals</td>
+              <td>Clandestine outreach; private teaching; rhythmic, soul-sanctifying short verses</td>
+            </tr>
+            <tr>
+              <td><strong>Makkan · Stage 2</strong><br>Open Proclamation in Makkah</td>
+              <td>Beginning of Year 4 to almost end of Year 10</td>
+              <td>Tribes and public assemblies of Makkah</td>
+              <td>Commanded by Revelation to confront falsehood and invalidate idolatrous practices openly</td>
+            </tr>
+            <tr>
+              <td><strong>Makkan · Stage 3</strong><br>Calling Beyond Makkah</td>
+              <td>End of Year 10 until Hijrah to Madinah</td>
+              <td>Pilgrim tribes, delegations, and regions outside Makkah</td>
+              <td>Expanding the invitation beyond Makkan resistance until emigration</td>
+            </tr>
+            <tr>
+              <td><strong>Madinese Phase</strong><br>State &amp; Community Consolidation</td>
+              <td>10 full years<br>(Post-Hijrah)</td>
+              <td>Madinan society, tribes, and broader Arabia</td>
+              <td>Distinctive Madinan era following emigration (treated in later chapters)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Why Secrecy? The Makkan Context & Stage 1 Strategy -->
+    <section id="sec-secrecy" class="narrative-section">
+      <div class="section-head">
+        <div class="label">02 · First Stage · Strife in the Way of the Call</div>
+        <h2 class="section-title">Why reform in the custodian city of Arab idolatry began in silence</h2>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            Makkah was not an ordinary town; it was the religious nerve center for all the Arabs and housed the custodians of Al-Ka‘bah. Protection and guardianship of the stone idols and graven images venerated across Arabia rested squarely in the hands of the Makkans.
+          </p>
+          <p class="prose">
+            Attempting moral and theological reform inside what the sources describe as a "den of idolatry" demanded unshakable will and strategic prudence. Had the Prophet [pbuh] confronted the entire Makkan establishment overnight, an unexpected shock would have enraged the custodians immediately. Clandestine outreach prevented premature confrontation while forging a dedicated core of believers.
+          </p>
+        </div>
+
+        <aside class="washi-card cinnabar-spine">
+          <div class="label">Strategic Logic of Stage 1</div>
+          <h3 class="subsection-title" style="margin-top:var(--space-xs);">Three Years of Underground Activism</h3>
+          <ul style="margin:0; padding-left:1.2rem; display:grid; gap:var(--space-sm);">
+            <li><strong>Prevent sudden outrage:</strong> Avoid provoking Quraish’s idol-guardians before the message took root.</li>
+            <li><strong>Select by trust:</strong> Approach only those who held zero seed of doubt regarding the Prophet’s [pbuh] truthfulness.</li>
+            <li><strong>Build fraternity:</strong> Form a tightly knit circle bound by cooperation and one clear aim—establishing Islam.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Checkpoint 1 -->
+      <div class="checkpoint-box" id="cp-box-1">
+        <div class="checkpoint-header">
+          <span class="label">Checkpoint 01 · Strategic Context</span>
+          <span class="tag" id="cp-status-1">Unanswered</span>
+        </div>
+        <p class="prose" style="margin:0;">
+          <strong>Why did the Call to Islam assume a clandestine, individual form during its first three years in Makkah?</strong>
+        </p>
+        <div class="checkpoint-options" role="group" aria-label="Checkpoint 1 options">
+          <button type="button" class="option-btn" onclick="answerCheckpoint(1, 'a', this)">
+            <span class="option-letter">A</span>
+            <span>Because Makkah had very few inhabitants and the Prophet [pbuh] waited for pilgrim caravans to arrive.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(1, 'b', this)">
+            <span class="option-letter">B</span>
+            <span>Because Makkans were the custodians of Al-Ka‘bah and guardians of Arabia’s idols, and sudden public shock would have enraged them prematurely.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(1, 'c', this)">
+            <span class="option-letter">C</span>
+            <span>Because the Prophet [pbuh] had already decided to emigrate to Madinah within the first year.</span>
+          </button>
+        </div>
+        <div class="feedback-note" id="cp-feedback-1" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: The Early Converts (As-Sabiqun Al-Awwalun) -->
+    <section id="sec-converts" class="narrative-section">
+      <div class="section-head">
+        <div class="label">03 · As-Sabiqun Al-Awwalun · The Early Vanguard</div>
+        <h2 class="section-title">Over forty pioneers from Quraish’s clans embraced the Call in its earliest days</h2>
+        <p class="prose">
+          The Prophet [pbuh] began naturally at home, then moved outward to close companions who never doubted his integrity. Four embraced Islam on the very first day. Abu Bakr As-Siddiq immediately became an energetic activist, drawing respected figures from across Makkan society into the vanguard until Ibn Hisham counted more than forty early Muslims.
+        </p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="filter-row">
+        <div class="control-group" style="flex:1 1 auto;">
+          <span class="label">Filter by Circle</span>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);" role="group" aria-label="Filter early converts by group">
+            <button type="button" class="btn is-active" id="filter-all" onclick="filterConverts('all')">All Named (20)</button>
+            <button type="button" class="btn" id="filter-day1" onclick="filterConverts('day1')">Very First Day (4)</button>
+            <button type="button" class="btn" id="filter-abubakr" onclick="filterConverts('abubakr')">Via Abu Bakr (5)</button>
+            <button type="button" class="btn" id="filter-clans" onclick="filterConverts('clans')">Across Quraish &amp; Allies (11)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="label" for="convert-search">Search Name or Clan</label>
+          <input type="text" id="convert-search" class="kiln-input" placeholder="e.g. Bilal, Makhzum, Khadijah" oninput="searchConverts(this.value)">
+        </div>
+      </div>
+
+      <!-- Interactive Converts Workspace -->
+      <div class="converts-workspace">
+        <div>
+          <div class="convert-grid" id="converts-grid" role="list" aria-label="Early converts directory"></div>
+          <p class="prose-muted" id="converts-empty" style="display:none; margin-top:var(--space-md);">
+            No named convert matches that filter or search query. Clear the search field or select "All Named" to view every early pioneer.
+          </p>
+        </div>
+
+        <!-- Sticky Adjacent Profile Inspector -->
+        <aside class="washi-card moss-spine profile-inspector" id="convert-inspector" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <span class="label" id="insp-circle">Very First Day · Household</span>
+            <span class="tag" id="insp-badge">First Believer</span>
+          </div>
+          <h3 class="subsection-title" id="insp-name">Khadijah bint Khuwaylid</h3>
+          <p class="prose" id="insp-summary" style="margin-bottom:var(--space-sm);">
+            The Prophet’s [pbuh] spouse and Mother of the Believers—she was the very first person on earth to enter the fold of Islam on the first day of the Call.
+          </p>
+          <div style="border-top:var(--rule-linen); padding-top:var(--space-sm); display:grid; gap:var(--space-xs);">
+            <div class="label">Tribe / Relation</div>
+            <div id="insp-relation" style="font-size:0.9375rem;">Spouse of the Prophet [pbuh]</div>
+            <div class="label" style="margin-top:var(--space-xs);">Role in the Early Call</div>
+            <div id="insp-role" style="font-size:0.9375rem; color:var(--on-surface-variant);">Anchored the private household foundation from which the Call radiated outward.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="washi-card">
+        <div class="label">Historical Note · The Eight Vanguard Men &amp; Ibn Ishaq’s Summary</div>
+        <p class="prose" style="margin-top:var(--space-xs); margin-bottom:0;">
+          Alongside Khadijah, the three men of the first day (Zaid bin Harithah, ‘Ali bin Abi Talib, and Abu Bakr As-Siddiq) together with the five men invited directly by Abu Bakr (‘Uthman bin ‘Affan, Az-Zubair bin ‘Awwam, ‘Abdur Rahman bin ‘Awf, Sa‘d bin Abi Waqqas, and Talhah bin ‘Ubaidullah) constituted the eight male forerunners and vanguard of the new faith in Arabia. Later, as Ibn Ishaq summarized, people entered Islam in hosts—men and women—until the new faith could no longer remain hidden.
+        </p>
+      </div>
+
+      <!-- Checkpoint 2 -->
+      <div class="checkpoint-box" id="cp-box-2">
+        <div class="checkpoint-header">
+          <span class="label">Checkpoint 02 · The Early Converts</span>
+          <span class="tag" id="cp-status-2">Unanswered</span>
+        </div>
+        <p class="prose" style="margin:0;">
+          <strong>Which four individuals embraced Islam on the very first day of the Call, and how many early converts did Ibn Hisham count across Quraish’s septs?</strong>
+        </p>
+        <div class="checkpoint-options" role="group" aria-label="Checkpoint 2 options">
+          <button type="button" class="option-btn" onclick="answerCheckpoint(2, 'a', this)">
+            <span class="option-letter">A</span>
+            <span>‘Uthman, Talhah, Bilal, and Khabbab on day one; around twelve converts total.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(2, 'b', this)">
+            <span class="option-letter">B</span>
+            <span>Khadijah, Zaid bin Harithah, ‘Ali bin Abi Talib, and Abu Bakr As-Siddiq on day one; more than forty early Muslims counted by Ibn Hisham.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(2, 'c', this)">
+            <span class="option-letter">C</span>
+            <span>Abu Bakr, Abu ‘Ubaidah, Fatimah bint Al-Khattab, and Sa‘id bin Zaid on day one; roughly twenty converts total.</span>
+          </button>
+        </div>
+        <div class="feedback-note" id="cp-feedback-2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Dar Al-Arqam, Private Teaching & Early Revelation -->
+    <section id="sec-sanctuary" class="narrative-section">
+      <div class="section-head">
+        <div class="label">04 · Sanctuary &amp; Formation</div>
+        <h2 class="section-title">Private instruction, Dar Al-Arqam, and the cadence of early Revelation</h2>
+      </div>
+
+      <div class="split-layout-wide">
+        <div style="display:grid; gap:var(--space-md);">
+          <p class="prose">
+            Because the Call operated on an individual and clandestine basis, the Prophet [pbuh] met and taught the new converts in strict privacy. Among the early converts from the Makhzum clan was <strong>Al-Arqam bin Abi Al-Arqam</strong>, whose home—<em>Dar Al-Arqam</em>—became the quiet sanctuary where the growing circle could gather safely away from Makkan hostility to learn the Qur’an and nurture Islamic brotherhood.
+          </p>
+          <p class="prose">
+            Revelation accelerated rapidly after the opening verses of <em>"O you wrapped in garments"</em> (Surah Al-Muddaththir). The chapters and passages revealed during this period were brief, punctuated by powerful pauses and captivating rhythms that matched the delicate, whispered atmosphere of those clandestine gatherings.
+          </p>
+        </div>
+
+        <!-- Interactive 3-Pillar Revelation Lens -->
+        <div class="washi-card">
+          <div class="label">Explore Early Revelation Themes</div>
+          <div class="lens-tabs" style="margin-top:var(--space-sm); margin-bottom:var(--space-md);" role="group" aria-label="Early revelation theme selector">
+            <button type="button" class="btn is-active" id="rev-btn-1" onclick="selectRevelationTheme(1)">1. Soul Sanctification</button>
+            <button type="button" class="btn" id="rev-btn-2" onclick="selectRevelationTheme(2)">2. Worldly Detachment</button>
+            <button type="button" class="btn" id="rev-btn-3" onclick="selectRevelationTheme(3)">3. Paradise &amp; Hell</button>
+          </div>
+          <div id="rev-panel" aria-live="polite">
+            <h3 class="subsection-title" id="rev-title">Purifying and Sanctifying the Soul</h3>
+            <p class="prose" id="rev-body" style="margin-bottom:var(--space-xs);">
+              The central current of early Makkan verses centered on inner purification—cultivating sincerity, uprightness, and spiritual clarity before any public confrontation began.
+            </p>
+            <p class="note" id="rev-contrast">
+              Tone: Short passages, strong rhythmic pauses, harmonized with whispered private instruction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkpoint 3 -->
+      <div class="checkpoint-box" id="cp-box-3">
+        <div class="checkpoint-header">
+          <span class="label">Checkpoint 03 · Sanctuary &amp; Revelation</span>
+          <span class="tag" id="cp-status-3">Unanswered</span>
+        </div>
+        <p class="prose" style="margin:0;">
+          <strong>How did the style and subject matter of the early revelations align with the secret stage of the Call?</strong>
+        </p>
+        <div class="checkpoint-options" role="group" aria-label="Checkpoint 3 options">
+          <button type="button" class="option-btn" onclick="answerCheckpoint(3, 'a', this)">
+            <span class="option-letter">A</span>
+            <span>Long legal statutes regulating civic taxation and interstate treaties in Madinah.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(3, 'b', this)">
+            <span class="option-letter">B</span>
+            <span>Short verses with strong pauses and captivating rhythms focused on sanctifying the soul, resisting worldly glamour, and vivid accounts of Paradise and Hell.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(3, 'c', this)">
+            <span class="option-letter">C</span>
+            <span>Military dispatches instructing Muslims to march openly against Quraish’s caravans.</span>
+          </button>
+        </div>
+        <div class="feedback-note" id="cp-feedback-3" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Early Prayer Practices (As-Salah & Wudu) -->
+    <section id="sec-prayer" class="narrative-section">
+      <div class="section-head">
+        <div class="label">05 · As-Salah · Early Worship</div>
+        <h2 class="section-title">Twice-daily prayer, Gabriel’s lesson in Wudu, and hidden mountain valleys</h2>
+      </div>
+
+      <div class="split-layout">
+        <div style="display:grid; gap:var(--space-md);">
+          <p class="prose">
+            Worship took shape at the very dawn of the Call. According to Muqatil bin Sulaiman, <em>Salah</em> (prayer) was established early as two <em>rak‘ah</em> in the morning and two <em>rak‘ah</em> in the evening, grounded in the Qur’anic command: <em>"And glorify the praises of your Lord in the ‘Ashi [after mid-noon till sunset] and in the Ibkar [early morning or sunrise till before mid-noon]."</em> (Surah Ghafir, 40:55).
+          </p>
+          <p class="prose">
+            Ibn Hajar noted that while the Prophet [pbuh] definitely prayed prior to <em>The Night Journey</em> (when the five daily prayers were instituted), scholars discuss whether it was formally obligatory before then—with narrations affirming two daily prayers: before sunrise and after sunset.
+          </p>
+          <p class="prose">
+            A chain of narrators further relates that right after the first Revelation, the angel Gabriel taught the Prophet [pbuh] how to perform <em>Wudu</em> (ablution); upon finishing, the Prophet [pbuh] took a handful of water and sprinkled it on his loins.
+          </p>
+        </div>
+
+        <!-- Valley Prayer & Abu Talib Vignette + Practice Comparison -->
+        <div style="display:grid; gap:var(--space-md);">
+          <article class="washi-card cinnabar-spine">
+            <div class="label">Ibn Hisham’s Report · Mountain Valleys</div>
+            <h3 class="subsection-title" style="margin-top:var(--space-xs);">Abu Talib’s Encounter in the Valley</h3>
+            <p class="prose" style="margin-bottom:var(--space-sm);">
+              When prayer time arrived, the Messenger of Allah [pbuh] and his Companions withdrew into secluded mountain valleys to pray in secret. Once, his uncle <strong>Abu Talib</strong> came upon the Prophet [pbuh] and young <strong>‘Ali</strong> praying together and asked what they were doing.
+            </p>
+            <p class="note">
+              Upon learning it was obligatory prayer, Abu Talib told them: “Stay constant in your practice.”
+            </p>
+          </article>
+
+          <div class="kiln-table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th scope="col">Aspect</th>
+                  <th scope="col">Early Secret Stage</th>
+                  <th scope="col">Later Institution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Frequency</strong></td>
+                  <td>2 <em>rak‘ah</em> morning (<em>Ibkar</em>) &amp; 2 <em>rak‘ah</em> evening (<em>‘Ashi</em>)</td>
+                  <td>Five daily obligatory prayers (instituted at <em>The Night Journey</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Ablution (Wudu)</strong></td>
+                  <td>Taught directly by angel Gabriel after the first Revelation</td>
+                  <td>Established ritual purification prior to prayer</td>
+                </tr>
+                <tr>
+                  <td><strong>Location</strong></td>
+                  <td>Mountain valleys and private homes away from Quraish view</td>
+                  <td>Public sanctuaries and congregational spaces</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkpoint 4 -->
+      <div class="checkpoint-box" id="cp-box-4">
+        <div class="checkpoint-header">
+          <span class="label">Checkpoint 04 · Early Prayer Practices</span>
+          <span class="tag" id="cp-status-4">Unanswered</span>
+        </div>
+        <p class="prose" style="margin:0;">
+          <strong>Before the five daily prayers were instituted during The Night Journey, how were early prayers observed according to Muqatil bin Sulaiman and Ibn Hisham?</strong>
+        </p>
+        <div class="checkpoint-options" role="group" aria-label="Checkpoint 4 options">
+          <button type="button" class="option-btn" onclick="answerCheckpoint(4, 'a', this)">
+            <span class="option-letter">A</span>
+            <span>Two rak‘ah in the morning and two in the evening, prayed secretly in mountain valleys after Gabriel taught Wudu.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(4, 'b', this)">
+            <span class="option-letter">B</span>
+            <span>Only once a week inside the courtyard of Al-Ka‘bah before Quraish’s elders.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(4, 'c', this)">
+            <span class="option-letter">C</span>
+            <span>No physical prayer or ablution existed at all during the Makkan phase.</span>
+          </button>
+        </div>
+        <div class="feedback-note" id="cp-feedback-4" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Quraish Learns About the Call & Transition to Stage 2 -->
+    <section id="sec-quraish" class="narrative-section">
+      <div class="section-head">
+        <div class="label">06 · Public Awareness &amp; Turning Point</div>
+        <h2 class="section-title">Makkan leaders mistook the Call for solitary philosophy—until its spread alarmed them</h2>
+        <p class="prose">
+          Even though conducted quietly and person-to-person, word of the Call inevitably leaked out and became a matter of public interest across Makkah. Step through the three-beat shift in Quraish’s posture as the secret phase drew to its close.
+        </p>
+      </div>
+
+      <!-- Interactive 3-Step Quraish Escalation -->
+      <div class="step-strip" role="group" aria-label="Quraish reaction progression">
+        <button type="button" class="step-card-btn is-selected" id="qstep-1" onclick="selectQuraishStep(1)">
+          <span class="label">Step 01 · Indifference</span>
+          <strong>“Merely a Religious Philosophist”</strong>
+        </button>
+        <button type="button" class="step-card-btn" id="qstep-2" onclick="selectQuraishStep(2)">
+          <span class="label">Step 02 · Apprehension</span>
+          <strong>Close &amp; Anxious Surveillance</strong>
+        </button>
+        <button type="button" class="step-card-btn" id="qstep-3" onclick="selectQuraishStep(3)">
+          <span class="label">Step 03 · Year 4 Threshold</span>
+          <strong>Command to Preach Openly</strong>
+        </button>
+      </div>
+
+      <div class="washi-card" id="quraish-detail" aria-live="polite">
+        <div class="label" id="quraish-kicker">Step 01 · Initial Makkan Reaction</div>
+        <h3 class="subsection-title" id="quraish-title" style="margin-top:var(--space-xs);">Dismissed Like Pre-Islamic Monotheistic Philosophers</h3>
+        <p class="prose" id="quraish-body" style="margin-bottom:var(--space-xs);">
+          At first, Makkan leaders paid little attention and took no heed of Muhammad’s [pbuh] teachings. They assumed he was merely another religious philosopher like Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, or ‘Amr bin Nufail—figures who privately mused on godship and religious duties without threatening tribal institutions.
+        </p>
+        <p class="note" id="quraish-note">
+          Key Contrast: Those philosophers remained isolated voices; the Muhammadan Call was actively building a unified community.
+        </p>
+      </div>
+
+      <!-- Checkpoint 5 -->
+      <div class="checkpoint-box" id="cp-box-5">
+        <div class="checkpoint-header">
+          <span class="label">Checkpoint 05 · Quraish &amp; Stage Transition</span>
+          <span class="tag" id="cp-status-5">Unanswered</span>
+        </div>
+        <p class="prose" style="margin:0;">
+          <strong>Who did the Makkan leaders initially equate the Prophet [pbuh] with before their indifference turned into anxiety, and what triggered the shift to Stage 2?</strong>
+        </p>
+        <div class="checkpoint-options" role="group" aria-label="Checkpoint 5 options">
+          <button type="button" class="option-btn" onclick="answerCheckpoint(5, 'a', this)">
+            <span class="option-letter">A</span>
+            <span>They mistook him for a military general from Yemen, until he signed a treaty with Rome.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(5, 'b', this)">
+            <span class="option-letter">B</span>
+            <span>They thought he was merely a religious philosopher like Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, and ‘Amr bin Nufail; after three years, Gabriel brought Revelation commanding him to preach openly.</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerCheckpoint(5, 'c', this)">
+            <span class="option-letter">C</span>
+            <span>They thought he was a poet of Al-Ka‘bah and immediately crowned him leader of Makkah.</span>
+          </button>
+        </div>
+        <div class="feedback-note" id="cp-feedback-5" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Mastery Summary & Interactive Recall Cards -->
+    <section id="sec-mastery" class="narrative-section">
+      <div class="section-head">
+        <div class="label">07 · Chapter Mastery &amp; Recall</div>
+        <h2 class="section-title">Consolidate every key concept from Chapter 8</h2>
+        <p class="prose">
+          Test your recall before moving on. Click any concept card below to reveal its precise definition from the chapter.
+        </p>
+      </div>
+
+      <div class="washi-card moss-spine" id="mastery-banner">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <div class="label">Mastery Standing</div>
+            <div class="value" id="mastery-score-text">0 of 5 Checkpoints Mastered</div>
+            <p class="note" id="mastery-subnote">Complete all five checkpoints above to verify mastery of Chapter 8.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealAllRecall()">Reveal All Flashcards</button>
+        </div>
+      </div>
+
+      <div class="recall-grid" id="recall-grid"></div>
+      <div class="status-banner" id="action-status" aria-live="polite"></div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <div class="label">Sources &amp; Attributions</div>
+      <p style="margin:0; max-width:72ch;">
+        Compiled and structured directly from Chapter 8, <em>Phases and Stages of the Call</em> (<em>Ar-Raheeq Al-Makhtum</em> / <em>The Sealed Nectar</em>), incorporating historical citations therein: <em>Rahmat-ul-lil‘alameen</em>, the biographies of Ibn Hisham and Ibn Ishaq, <em>Mukhtasar Seerat-ur-Rasool</em>, <em>Fiqh As-Seerah</em>, commentaries of Muqatil bin Sulaiman and Ibn Hajar, and Qur’an 40:55 (Surah Ghafir).
+      </p>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%208%3A%20Phases%20and%20Stages%20of%20the%20Call">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES_DATA = {
+      m1: {
+        tag: `Makkan · Stage 1`,
+        kicker: `Makkan Phase · Stage 1 of 3`,
+        span: `Years 1–3 of Prophethood`,
+        title: `The Stage of the Secret Call`,
+        desc: `Lasting three full years, the Prophet [pbuh] conducted the Call clandestinely on an individual basis—starting within his household and closest circle—to cultivate a resilient nucleus without triggering an immediate backlash from Makkah’s idol-guardians.`,
+        focus: `Core Objective: Sanctifying souls, establishing fraternity, and teaching the faith in quiet privacy.`
+      },
+      m2: {
+        tag: `Makkan · Stage 2`,
+        kicker: `Makkan Phase · Stage 2 of 3`,
+        span: `Year 4 to Almost End of Year 10`,
+        title: `The Stage of Open Proclamation in Makkah`,
+        desc: `After three underground years formed a cohesive, fraternal circle, angel Gabriel delivered a further Revelation instructing the Prophet [pbuh] to preach openly to his people, confront falsehood, and invalidate idolatrous practices across Makkah.`,
+        focus: `Core Objective: Public confrontation of idolatry in Makkah over nearly seven years.`
+      },
+      m3: {
+        tag: `Makkan · Stage 3`,
+        kicker: `Makkan Phase · Stage 3 of 3`,
+        span: `End of Year 10 until Hijrah (Year 13)`,
+        title: `Calling to Islam Beyond Makkah`,
+        desc: `Spanning from the close of the tenth year of Prophethood until the Prophet’s [pbuh] emigration (Hijrah) to Madinah, this final Makkan stage carried the invitation beyond Makkah’s borders to outside tribes and regions.`,
+        focus: `Core Objective: Propagating the Call beyond Makkan resistance and securing a new sanctuary.`
+      },
+      mad: {
+        tag: `Madinese Phase`,
+        kicker: `Second Overarching Phase`,
+        span: `10 Full Years (Post-Hijrah)`,
+        title: `The Madinese Phase`,
+        desc: `Following nearly thirteen years in Makkah, the prophetic mission entered its second grand phase in Madinah for ten full years—marked by its own distinctive societal circumstances and considered in subsequent chapters.`,
+        focus: `Core Objective: Full consolidation of the Muslim community and state in Madinah.`
+      }
+    };
+
+    const CONVERTS_DATA = [
+      {
+        id: `khadijah`,
+        name: `Khadijah bint Khuwaylid`,
+        circle: `day1`,
+        circleLabel: `Very First Day · Household`,
+        badge: `First Believer`,
+        relation: `Spouse of the Prophet [pbuh], Mother of the Believers`,
+        summary: `The Prophet’s [pbuh] wife was the very first person to enter the fold of Islam on the first day of the Call, responding immediately without a seed of doubt.`,
+        role: `Anchored the Prophet’s [pbuh] home as the earliest hearth of faith.`
+      },
+      {
+        id: `zaid`,
+        name: `Zaid bin Harithah`,
+        circle: `day1`,
+        circleLabel: `Very First Day · Household`,
+        badge: `First Freed Slave`,
+        relation: `Freed slave and adopted companion of the Prophet [pbuh]`,
+        summary: `Embraced Islam on the very first day immediately following Khadijah, living intimately within the Prophet’s [pbuh] household.`,
+        role: `One of the three male Day-One converts forming the innermost household circle.`
+      },
+      {
+        id: `ali`,
+        name: `‘Ali bin Abi Talib`,
+        circle: `day1`,
+        circleLabel: `Very First Day · Household`,
+        badge: `First Youth`,
+        relation: `Cousin of the Prophet [pbuh], raised in his household since childhood`,
+        summary: `Accepted Islam on the very first day of the Call after living under the Prophet’s [pbuh] care since early childhood; later spotted by Abu Talib praying alongside the Prophet [pbuh] in a valley.`,
+        role: `Early companion in secret mountain-valley prayers and the innermost circle.`
+      },
+      {
+        id: `abubakr`,
+        name: `Abu Bakr As-Siddiq`,
+        circle: `day1`,
+        circleLabel: `Very First Day · Intimate Friend`,
+        badge: `Truth Verifier`,
+        relation: `Intimate lifelong friend of the Prophet [pbuh]`,
+        summary: `Accepted Islam on day one and proved an energetic, zealous activist. Wealthy, obliging, mild, and upright, his house was frequented for knowledge, amity, pleasant company, and business.`,
+        role: `Personally invited trusted associates, bringing in the five vanguard converts below.`
+      },
+      {
+        id: `uthman`,
+        name: `‘Uthman bin ‘Affan Al-Umawi`,
+        circle: `abubakr`,
+        circleLabel: `Abu Bakr’s Circle`,
+        badge: `Eight Vanguard`,
+        relation: `Banu Umayyah (Quraish)`,
+        summary: `Responded to Abu Bakr’s personal invitation in the earliest days of the Call.`,
+        role: `Part of the eight-man vanguard that spearheaded Islam in Arabia.`
+      },
+      {
+        id: `zubair`,
+        name: `Az-Zubair bin ‘Awwam Al-Asadi`,
+        circle: `abubakr`,
+        circleLabel: `Abu Bakr’s Circle`,
+        badge: `Eight Vanguard`,
+        relation: `Banu Asad (Quraish)`,
+        summary: `Brought into Islam through the personal outreach and confidence of Abu Bakr As-Siddiq.`,
+        role: `Member of the eight-man vanguard of the early Makkan Call.`
+      },
+      {
+        id: `abdurrahman`,
+        name: `‘Abdur Rahman bin ‘Awf`,
+        circle: `abubakr`,
+        circleLabel: `Abu Bakr’s Circle`,
+        badge: `Eight Vanguard`,
+        relation: `Banu Zuhrah (Quraish)`,
+        summary: `Embraced Islam early through Abu Bakr’s circle of trusted friends and merchants.`,
+        role: `Member of the eight-man vanguard of the faith in Arabia.`
+      },
+      {
+        id: `sad`,
+        name: `Sa‘d bin Abi Waqqas Az-Zuhri`,
+        circle: `abubakr`,
+        circleLabel: `Abu Bakr’s Circle`,
+        badge: `Eight Vanguard`,
+        relation: `Banu Zuhrah (Quraish)`,
+        summary: `Converted through Abu Bakr’s personal activism during the earliest clandestine phase.`,
+        role: `Member of the eight-man vanguard of the early Muslim community.`
+      },
+      {
+        id: `talhah`,
+        name: `Talhah bin ‘Ubaidullah At-Tamimy`,
+        circle: `abubakr`,
+        circleLabel: `Abu Bakr’s Circle`,
+        badge: `Eight Vanguard`,
+        relation: `Banu Taym (Quraish)`,
+        summary: `Invited personally by Abu Bakr As-Siddiq, becoming one of the earliest pioneers.`,
+        role: `Completed the five converts of Abu Bakr’s immediate outreach (eight vanguard men total).`
+      },
+      {
+        id: `bilal`,
+        name: `Bilal bin Rabah`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `The Abyssinian`,
+        relation: `Abyssinian convert among the Makkan predecessors`,
+        summary: `Named prominently among the early Muslim predecessors who entered Islam during the clandestine stage.`,
+        role: `Demonstrated that the earliest Call transcended tribal lineage and social status.`
+      },
+      {
+        id: `ubaida`,
+        name: `Abu ‘Ubaidah bin Al-Jarrah`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Most Trustworthy`,
+        relation: `Bani Harith bin Fahr (Quraish)`,
+        summary: `Described in the source as "the most trustworthy of the Muslim Nation," joining during the secret stage.`,
+        role: `Early stalwart from Bani Harith bin Fahr.`
+      },
+      {
+        id: `abusalamah`,
+        name: `Abu Salamah bin ‘Abd Al-Asad`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Early Pioneer`,
+        relation: `Banu Makhzum (Quraish)`,
+        summary: `Listed among the earliest Muslim predecessors during the private Makkan Call.`,
+        role: `Helped extend the faith inside prominent Makkan clans.`
+      },
+      {
+        id: `arqam`,
+        name: `Al-Arqam bin Abi Al-Arqam`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Host of Sanctuary`,
+        relation: `Tribe of Makhzum (Quraish)`,
+        summary: `Early convert from Makhzum whose house (Dar Al-Arqam) became the famed discreet gathering sanctuary where the Prophet [pbuh] taught Companions privately.`,
+        role: `Provided the physical sanctuary for covert education and solidarity.`
+      },
+      {
+        id: `mazoun1`,
+        name: `‘Uthman bin Maz‘oun`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Maz‘oun Brothers`,
+        relation: `Banu Jumah (Quraish)`,
+        summary: `Joined the early Muslims alongside his brothers Qudama and ‘Abdullah during the secret stage.`,
+        role: `Part of a notable family conversion within Quraish.`
+      },
+      {
+        id: `mazoun2`,
+        name: `Qudama bin Maz‘oun`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Maz‘oun Brothers`,
+        relation: `Brother of ‘Uthman bin Maz‘oun`,
+        summary: `Converted early alongside his brothers ‘Uthman and ‘Abdullah.`,
+        role: `Contributed to the 40+ early converts recorded by Ibn Hisham.`
+      },
+      {
+        id: `mazoun3`,
+        name: `‘Abdullah bin Maz‘oun`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Maz‘oun Brothers`,
+        relation: `Brother of ‘Uthman and Qudama`,
+        summary: `Third of the Maz‘oun brothers to enter the fold of Islam in the early Makkan phase.`,
+        role: `Strengthened familial solidarity within the underground circle.`
+      },
+      {
+        id: `ubaidahharith`,
+        name: `‘Ubaidah bin Al-Harith`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Banu Al-Muttalib`,
+        relation: `Bin Al-Muttalib bin ‘Abd Munaf (Quraish)`,
+        summary: `Early convert from the Prophet’s [pbuh] extended ‘Abd Munaf lineage.`,
+        role: `Broadened support among the kin-clans of Quraish.`
+      },
+      {
+        id: `said`,
+        name: `Sa‘id bin Zaid Al-‘Adawi`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Al-‘Adawi`,
+        relation: `Banu ‘Adi; husband of Fatimah bint Al-Khattab`,
+        summary: `Embraced Islam early together with his wife Fatimah, establishing a believing household in Banu ‘Adi.`,
+        role: `Early household pioneer from ‘Umar bin Al-Khattab’s clan.`
+      },
+      {
+        id: `fatimah`,
+        name: `Fatimah bint Al-Khattab`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Sister of ‘Umar`,
+        relation: `Daughter of Al-Khattab; wife of Sa‘id bin Zaid`,
+        summary: `Sister of ‘Umar bin Al-Khattab who embraced Islam secretly alongside her husband Sa‘id bin Zaid.`,
+        role: `Part of the quiet family network inside Banu ‘Adi.`
+      },
+      {
+        id: `khabbab_masud`,
+        name: `Khabbab bin Al-Aratt & ‘Abdullah bin Mas‘ud`,
+        circle: `clans`,
+        circleLabel: `Early Predecessors`,
+        badge: `Early Stalwarts`,
+        relation: `Allies & Companions across Makkan society`,
+        summary: `Both Khabbab bin Al-Aratt and ‘Abdullah bin Mas‘ud Al-Hadhali are named explicitly among the earliest predecessors before the Call went public.`,
+        role: `Key teachers and reciters nurtured in the private circle.`
+      }
+    ];
+
+    const REVELATION_THEMES = {
+      1: {
+        title: `Purifying and Sanctifying the Soul`,
+        body: `After the opening verses of "O you wrapped in garments," early revelations centered on sanctifying the soul—cultivating sincerity, uprightness, and spiritual clarity before any public confrontation began.`,
+        contrast: `Tone: Short verses, strong pauses, and captivating rhythms in harmony with whispered private teaching.`
+      },
+      2: {
+        title: `Deterring Believers from Worldly Glamour`,
+        body: `Early verses warned Muslims against falling prey to the deceptive glamour of worldly life, charting a moral course diametrically opposed to the rampant ill practices of their Makkan compatriots.`,
+        contrast: `Outcome: Forged a community unshaken by Makkan status, wealth, or tribal pressure.`
+      },
+      3: {
+        title: `Vivid Accounts of Hell and Paradise`,
+        body: `Short, powerful chapters delivered highly accurate, vivid accounts of Hell and the Garden (Paradise), anchoring moral accountability in the Hereafter rather than tribal custom.`,
+        contrast: `Impact: Grounded the new circle’s determination to establish Islam regardless of risk.`
+      }
+    };
+
+    const QURAISH_STEPS = {
+      1: {
+        kicker: `Step 01 · Initial Makkan Reaction`,
+        title: `Dismissed Like Pre-Islamic Monotheistic Philosophers`,
+        body: `At first, Makkan leaders paid little attention and took no heed of Muhammad’s [pbuh] teachings. They assumed he was merely another religious philosopher like Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, or ‘Amr bin Nufail—figures who privately mused on godship and religious duties without threatening tribal institutions.`,
+        note: `Key Contrast: Those philosophers remained isolated voices; the Muhammadan Call was actively building a unified community.`
+      },
+      2: {
+        kicker: `Step 02 · Growing Realization`,
+        title: `Indifference Turns into Anxious Surveillance`,
+        body: `As news of the Call leaked into public conversation across Makkah, indifference quickly turned into real apprehension. The polytheists of Quraish began watching Muhammad’s [pbuh] movements closely and anxiously, fearing his Call would spread and overturn the prevalent idolatrous mentality.`,
+        note: `Turning Point: Quraish recognized the Call was not abstract philosophy—it aimed at societal transformation.`
+      },
+      3: {
+        kicker: `Step 03 · End of Year 3`,
+        title: `A Cohesive Brotherhood Ready for Open Proclamation`,
+        body: `After three underground years of activism, a group of believers emerged stamped by fraternity, cooperation, and one definite objective: propagating and deeply establishing Islam. Now angel Gabriel brought down a further Revelation commanding Muhammad [pbuh] to preach openly, confront his people, invalidate falsehood, and crush idolatry.`,
+        note: `Transition: Stage 1 concludes; Stage 2 (Proclamation in Makkah, Years 4–10) begins.`
+      }
+    };
+
+    const CHECKPOINT_FEEDBACK = {
+      1: {
+        correct: `b`,
+        rightMsg: `Correct. Makkah was the custodian city of Al-Ka‘bah and Arabia’s idols; a secret beginning prevented immediate outrage while forming a dedicated nucleus.`,
+        wrongMsg: `Not quite. The source explains that Makkah was the center of Arab idolatry and custodianship of Al-Ka‘bah, so secrecy prevented enraging the Makkans through an unexpected shock.`
+      },
+      2: {
+        correct: `b`,
+        rightMsg: `Correct. Khadijah, Zaid bin Harithah, ‘Ali bin Abi Talib, and Abu Bakr As-Siddiq professed Islam on day one, and Ibn Hisham counted over forty early converts across Quraish’s septs.`,
+        wrongMsg: `Review Section 3: Khadijah, Zaid, ‘Ali, and Abu Bakr embraced Islam on the very first day, and Ibn Hisham counted more than forty early converts.`
+      },
+      3: {
+        correct: `b`,
+        rightMsg: `Correct. The early passages featured short verses with strong pauses and fascinating rhythms focused on soul sanctification, resisting deceptive worldly glamour, and Paradise and Hell.`,
+        wrongMsg: `Look again at Section 4: Early verses were short and rhythmic, matching the whispering setting, and centered on sanctifying the soul, resisting worldly glamour, and Paradise and Hell.`
+      },
+      4: {
+        correct: `a`,
+        rightMsg: `Correct. Muqatil bin Sulaiman reported two rak‘ah in the morning and evening (Qur’an 40:55), Gabriel taught Wudu after the first Revelation, and Companions prayed secretly in mountain valleys.`,
+        wrongMsg: `Check Section 5: Early prayer consisted of two rak‘ah morning and evening (Ibkar and ‘Ashi), Gabriel taught Wudu early on, and Muslims prayed discreetly in mountain valleys.`
+      },
+      5: {
+        correct: `b`,
+        rightMsg: `Correct. Leaders initially likened him to philosophers like Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, and ‘Amr bin Nufail before growing anxious—and after 3 years Gabriel brought the command to preach openly.`,
+        wrongMsg: `Review Section 6: Quraish first thought Muhammad [pbuh] was a religious philosopher like Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, and ‘Amr bin Nufail until fear of his Call’s spread changed their posture.`
+      }
+    };
+
+    const RECALL_ITEMS = [
+      {
+        term: `Makkan vs. Madinese Split`,
+        prompt: `How long did each overarching phase of the Muhammadan Call last?`,
+        answer: `Nearly 13 years in the Makkan phase (divided into 3 stages) and fully 10 years in the Madinese phase.`
+      },
+      {
+        term: `The Three Makkan Stages`,
+        prompt: `What are the three stages within the Makkan phase?`,
+        answer: `1) Secret Call (3 years); 2) Open Proclamation in Makkah (Year 4 to almost end of Year 10); 3) Calling beyond Makkah (end of Year 10 until Hijrah).`
+      },
+      {
+        term: `The Eight Vanguard Men`,
+        prompt: `Which eight men formed the vanguard alongside Khadijah?`,
+        answer: `Zaid bin Harithah, ‘Ali bin Abi Talib, Abu Bakr As-Siddiq, plus Abu Bakr’s five converts: ‘Uthman bin ‘Affan, Az-Zubair bin ‘Awwam, ‘Abdur Rahman bin ‘Awf, Sa‘d bin Abi Waqqas, and Talhah bin ‘Ubaidullah.`
+      },
+      {
+        term: `Dar Al-Arqam & Private Teaching`,
+        prompt: `How were early converts taught during Stage 1?`,
+        answer: `Individually and in strict privacy—including the discreet sanctuary associated with early convert Al-Arqam bin Abi Al-Arqam (from Bani Makhzum).`
+      },
+      {
+        term: `Ibkar & ‘Ashi (Qur’an 40:55)`,
+        prompt: `What early prayer schedule is cited by Muqatil bin Sulaiman?`,
+        answer: `Two rak‘ah in the morning before sunrise (Ibkar) and two rak‘ah in the evening after sunset (‘Ashi), performed secretly in mountain valleys.`
+      },
+      {
+        term: `Pre-Islamic Philosophers`,
+        prompt: `Which three figures did Makkan leaders initially compare the Prophet [pbuh] to?`,
+        answer: `Omaiyah bin Abi As-Salt, Quss bin Sa‘idah, and ‘Amr bin Nufail—whom Quraish saw as harmless philosophers until the Call’s spread alarmed them.`
+      }
+    ];
+
+    // Application state (persisted via notebookAppApi)
+    let appState = {
+      selectedStage: `m1`,
+      exploredStages: [`m1`],
+      selectedConvertId: `khadijah`,
+      exploredConverts: [`khadijah`],
+      currentFilter: `all`,
+      searchQuery: ``,
+      selectedRevTheme: 1,
+      selectedQuraishStep: 1,
+      checkpointAnswers: {},
+      revealedRecall: []
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function updateLedger() {
+      const cpKeys = Object.keys(appState.checkpointAnswers || {});
+      const masteredCount = cpKeys.filter(function (k) {
+        return appState.checkpointAnswers[k] === CHECKPOINT_FEEDBACK[k].correct;
+      }).length;
+
+      const elCp = document.getElementById(`ledger-checkpoints`);
+      if (elCp) elCp.textContent = `${masteredCount} / 5`;
+
+      const elStages = document.getElementById(`ledger-stages`);
+      if (elStages) elStages.textContent = `${appState.exploredStages.length} / 4`;
+
+      const elConv = document.getElementById(`ledger-converts`);
+      if (elConv) elConv.textContent = `${appState.exploredConverts.length} / ${CONVERTS_DATA.length}`;
+
+      const scoreText = document.getElementById(`mastery-score-text`);
+      if (scoreText) scoreText.textContent = `${masteredCount} of 5 Checkpoints Mastered`;
+
+      const subnote = document.getElementById(`mastery-subnote`);
+      if (subnote) {
+        subnote.textContent = masteredCount === 5
+          ? `All five checkpoints verified. You have covered every core pillar of Chapter 8.`
+          : `Complete all five checkpoints above to verify mastery of Chapter 8.`;
+      }
+    }
+
+    function selectMissionStage(stageKey) {
+      const data = STAGES_DATA[stageKey];
+      if (!data) return;
+      appState.selectedStage = stageKey;
+      if (appState.exploredStages.indexOf(stageKey) === -1) {
+        appState.exploredStages.push(stageKey);
+      }
+
+      [`m1`, `m2`, `m3`, `mad`].forEach(function (id) {
+        const seg = document.getElementById(`seg-${id}`);
+        if (seg) seg.classList.toggle(`is-selected`, id === stageKey);
+      });
+
+      const tag = document.getElementById(`timeline-active-tag`);
+      const kicker = document.getElementById(`stage-detail-kicker`);
+      const span = document.getElementById(`stage-detail-span`);
+      const title = document.getElementById(`stage-detail-title`);
+      const desc = document.getElementById(`stage-detail-desc`);
+      const focus = document.getElementById(`stage-detail-focus`);
+
+      if (tag) tag.textContent = data.tag;
+      if (kicker) kicker.textContent = data.kicker;
+      if (span) span.textContent = data.span;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (focus) focus.textContent = data.focus;
+
+      updateLedger();
+      saveState();
+    }
+
+    function filterConverts(filterKey) {
+      appState.currentFilter = filterKey;
+      [`all`, `day1`, `abubakr`, `clans`].forEach(function (key) {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === filterKey);
+      });
+      renderConvertsGrid();
+      saveState();
+    }
+
+    function searchConverts(query) {
+      appState.searchQuery = query || ``;
+      renderConvertsGrid();
+    }
+
+    function renderConvertsGrid() {
+      const grid = document.getElementById(`converts-grid`);
+      const emptyEl = document.getElementById(`converts-empty`);
+      if (!grid) return;
+
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      const filtered = CONVERTS_DATA.filter(function (c) {
+        const matchesFilter = appState.currentFilter === `all` || c.circle === appState.currentFilter;
+        const matchesQuery = !q ||
+          c.name.toLowerCase().indexOf(q) !== -1 ||
+          c.relation.toLowerCase().indexOf(q) !== -1 ||
+          c.badge.toLowerCase().indexOf(q) !== -1;
+        return matchesFilter && matchesQuery;
+      });
+
+      grid.innerHTML = ``;
+      if (filtered.length === 0) {
+        if (emptyEl) emptyEl.style.display = `block`;
+        return;
+      }
+      if (emptyEl) emptyEl.style.display = `none`;
+
+      filtered.forEach(function (c) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `convert-btn` + (c.id === appState.selectedConvertId ? ` is-selected` : ``);
+        btn.setAttribute(`role`, `listitem`);
+        btn.onclick = function () { selectConvert(c.id); };
+
+        const explored = appState.exploredConverts.indexOf(c.id) !== -1;
+        btn.innerHTML = `
+          <span class="conv-name">
+            <span>${c.name}</span>
+            ${explored ? `<span class="inspected-dot" title="Inspected"></span>` : ``}
+          </span>
+          <span class="conv-sub">${c.badge}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectConvert(convertId) {
+      const item = CONVERTS_DATA.find(function (c) { return c.id === convertId; });
+      if (!item) return;
+
+      appState.selectedConvertId = convertId;
+      if (appState.exploredConverts.indexOf(convertId) === -1) {
+        appState.exploredConverts.push(convertId);
+      }
+
+      const elCircle = document.getElementById(`insp-circle`);
+      const elBadge = document.getElementById(`insp-badge`);
+      const elName = document.getElementById(`insp-name`);
+      const elSummary = document.getElementById(`insp-summary`);
+      const elRelation = document.getElementById(`insp-relation`);
+      const elRole = document.getElementById(`insp-role`);
+
+      if (elCircle) elCircle.textContent = item.circleLabel;
+      if (elBadge) elBadge.textContent = item.badge;
+      if (elName) elName.textContent = item.name;
+      if (elSummary) elSummary.textContent = item.summary;
+      if (elRelation) elRelation.textContent = item.relation;
+      if (elRole) elRole.textContent = item.role;
+
+      renderConvertsGrid();
+      updateLedger();
+      saveState();
+    }
+
+    function selectRevelationTheme(num) {
+      const theme = REVELATION_THEMES[num];
+      if (!theme) return;
+      appState.selectedRevTheme = num;
+
+      [1, 2, 3].forEach(function (i) {
+        const btn = document.getElementById(`rev-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === num);
+      });
+
+      const title = document.getElementById(`rev-title`);
+      const body = document.getElementById(`rev-body`);
+      const contrast = document.getElementById(`rev-contrast`);
+
+      if (title) title.textContent = theme.title;
+      if (body) body.textContent = theme.body;
+      if (contrast) contrast.textContent = theme.contrast;
+
+      saveState();
+    }
+
+    function selectQuraishStep(stepNum) {
+      const data = QURAISH_STEPS[stepNum];
+      if (!data) return;
+      appState.selectedQuraishStep = stepNum;
+
+      [1, 2, 3].forEach(function (i) {
+        const btn = document.getElementById(`qstep-${i}`);
+        if (btn) btn.classList.toggle(`is-selected`, i === stepNum);
+      });
+
+      const kicker = document.getElementById(`quraish-kicker`);
+      const title = document.getElementById(`quraish-title`);
+      const body = document.getElementById(`quraish-body`);
+      const note = document.getElementById(`quraish-note`);
+
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+      if (note) note.textContent = data.note;
+
+      saveState();
+    }
+
+    function answerCheckpoint(cpNum, choice, btnEl) {
+      const meta = CHECKPOINT_FEEDBACK[cpNum];
+      if (!meta) return;
+
+      appState.checkpointAnswers[cpNum] = choice;
+      applyCheckpointUI(cpNum, choice);
+      updateLedger();
+      saveState();
+    }
+
+    function applyCheckpointUI(cpNum, choice) {
+      const meta = CHECKPOINT_FEEDBACK[cpNum];
+      const box = document.getElementById(`cp-box-${cpNum}`);
+      const status = document.getElementById(`cp-status-${cpNum}`);
+      const fb = document.getElementById(`cp-feedback-${cpNum}`);
+      if (!meta || !box) return;
+
+      const buttons = box.querySelectorAll(`.option-btn`);
+      const letters = [`a`, `b`, `c`];
+      const isRight = choice === meta.correct;
+
+      buttons.forEach(function (btn, idx) {
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (letters[idx] === choice) {
+          btn.classList.add(isRight ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      box.classList.toggle(`is-mastered`, isRight);
+      if (status) {
+        status.textContent = isRight ? `Mastered` : `Review & Retry`;
+        status.className = isRight ? `tag` : `tag tag-cinnabar`;
+      }
+      if (fb) {
+        fb.textContent = isRight ? meta.rightMsg : meta.wrongMsg;
+        fb.className = `feedback-note is-visible ` + (isRight ? `is-correct` : `is-wrong`);
+      }
+    }
+
+    function renderRecallDeck() {
+      const grid = document.getElementById(`recall-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      RECALL_ITEMS.forEach(function (item, idx) {
+        const isOpen = appState.revealedRecall.indexOf(idx) !== -1;
+        const card = document.createElement(`article`);
+        card.className = `recall-card`;
+        card.innerHTML = `
+          <div class="label">${item.term}</div>
+          <div style="font-weight:500;">${item.prompt}</div>
+          <button type="button" class="btn btn-quiet" style="justify-self:start;" onclick="toggleRecall(${idx})">
+            ${isOpen ? `Hide Answer` : `Reveal Answer`}
+          </button>
+          <div class="recall-answer" ${isOpen ? `` : `hidden`}>${item.answer}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleRecall(idx) {
+      const pos = appState.revealedRecall.indexOf(idx);
+      if (pos === -1) {
+        appState.revealedRecall.push(idx);
+      } else {
+        appState.revealedRecall.splice(pos, 1);
+      }
+      renderRecallDeck();
+      saveState();
+    }
+
+    function revealAllRecall() {
+      appState.revealedRecall = RECALL_ITEMS.map(function (_, idx) { return idx; });
+      renderRecallDeck();
+      saveState();
+    }
+
+    function exportStudySummary() {
+      const masteredCount = Object.keys(appState.checkpointAnswers).filter(function (k) {
+        return appState.checkpointAnswers[k] === CHECKPOINT_FEEDBACK[k].correct;
+      }).length;
+
+      const lines = [
+        `CHAPTER 8: PHASES AND STAGES OF THE CALL — STUDY SUMMARY`,
+        `=========================================================`,
+        `Checkpoints Mastered: ${masteredCount} / 5`,
+        `Stages Explored: ${appState.exploredStages.length} / 4`,
+        `Converts Inspected: ${appState.exploredConverts.length} / ${CONVERTS_DATA.length}`,
+        ``,
+        `1. OVERARCHING DIVISION`,
+        `- Makkan Phase: nearly 13 years (3 stages: Secret Call 3 yrs; Proclamation in Makkah Yrs 4–10; Calling Beyond Makkah Yrs 10–13).`,
+        `- Madinese Phase: fully 10 years.`,
+        ``,
+        `2. EARLY CONVERTS (AS-SABIQUUN AL-AWWALUN)`,
+        `- Very First Day: Khadijah, Zaid bin Harithah, 'Ali bin Abi Talib, Abu Bakr As-Siddiq.`,
+        `- Abu Bakr's Circle: 'Uthman bin 'Affan, Az-Zubair bin 'Awwam, 'Abdur Rahman bin 'Awf, Sa'd bin Abi Waqqas, Talhah bin 'Ubaidullah.`,
+        `- Total counted by Ibn Hisham: 40+ across Quraish's septs, including Bilal bin Rabah, Abu 'Ubaidah bin Al-Jarrah, Al-Arqam bin Abi Al-Arqam, and more.`,
+        ``,
+        `3. PRIVATE TEACHING & EARLY PRAYER`,
+        `- Early verses: short, strong pauses, captivating rhythm; focused on soul sanctification, deterring worldly glamour, Paradise & Hell.`,
+        `- Early Salah: 2 rak'ah morning (Ibkar) & 2 rak'ah evening ('Ashi) per Qur'an 40:55; Gabriel taught Wudu; prayed secretly in mountain valleys.`
+      ];
+
+      const statusEl = document.getElementById(`action-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-8-phases-of-the-call-summary.txt`
+        });
+        if (statusEl) statusEl.textContent = `Study summary exported as chapter-8-phases-of-the-call-summary.txt.`;
+      } else {
+        if (statusEl) statusEl.textContent = `Summary prepared (${masteredCount}/5 checkpoints mastered).`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+
+      appState = {
+        selectedStage: `m1`,
+        exploredStages: [`m1`],
+        selectedConvertId: `khadijah`,
+        exploredConverts: [`khadijah`],
+        currentFilter: `all`,
+        searchQuery: ``,
+        selectedRevTheme: 1,
+        selectedQuraishStep: 1,
+        checkpointAnswers: {},
+        revealedRecall: []
+      };
+
+      const searchEl = document.getElementById(`convert-search`);
+      if (searchEl) searchEl.value = ``;
+
+      [1, 2, 3, 4, 5].forEach(function (cpNum) {
+        const box = document.getElementById(`cp-box-${cpNum}`);
+        const status = document.getElementById(`cp-status-${cpNum}`);
+        const fb = document.getElementById(`cp-feedback-${cpNum}`);
+        if (box) {
+          box.classList.remove(`is-mastered`);
+          box.querySelectorAll(`.option-btn`).forEach(function (b) {
+            b.classList.remove(`is-correct`, `is-wrong`);
+          });
+        }
+        if (status) {
+          status.textContent = `Unanswered`;
+          status.className = `tag`;
+        }
+        if (fb) {
+          fb.textContent = ``;
+          fb.className = `feedback-note`;
+        }
+      });
+
+      selectMissionStage(`m1`);
+      filterConverts(`all`);
+      selectConvert(`khadijah`);
+      selectRevelationTheme(1);
+      selectQuraishStep(1);
+      renderRecallDeck();
+      updateLedger();
+      saveState();
+
+      const statusEl = document.getElementById(`action-status`);
+      if (statusEl) statusEl.textContent = `All study progress has been reset.`;
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.selectedStage && STAGES_DATA[saved.selectedStage]) appState.selectedStage = saved.selectedStage;
+      if (Array.isArray(saved.exploredStages) && saved.exploredStages.length) appState.exploredStages = saved.exploredStages;
+      if (saved.selectedConvertId) appState.selectedConvertId = saved.selectedConvertId;
+      if (Array.isArray(saved.exploredConverts) && saved.exploredConverts.length) appState.exploredConverts = saved.exploredConverts;
+      if (saved.currentFilter) appState.currentFilter = saved.currentFilter;
+      if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+      if (saved.selectedRevTheme) appState.selectedRevTheme = saved.selectedRevTheme;
+      if (saved.selectedQuraishStep) appState.selectedQuraishStep = saved.selectedQuraishStep;
+      if (saved.checkpointAnswers && typeof saved.checkpointAnswers === `object`) appState.checkpointAnswers = saved.checkpointAnswers;
+      if (Array.isArray(saved.revealedRecall)) appState.revealedRecall = saved.revealedRecall;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (e) {}
+      }
+
+      const searchEl = document.getElementById(`convert-search`);
+      if (searchEl) searchEl.value = appState.searchQuery || ``;
+
+      selectMissionStage(appState.selectedStage);
+      filterConverts(appState.currentFilter);
+      selectConvert(appState.selectedConvertId);
+      selectRevelationTheme(appState.selectedRevTheme);
+      selectQuraishStep(appState.selectedQuraishStep);
+
+      Object.keys(appState.checkpointAnswers || {}).forEach(function (cpNum) {
+        applyCheckpointUI(Number(cpNum), appState.checkpointAnswers[cpNum]);
+      });
+
+      renderRecallDeck();
+      updateLedger();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

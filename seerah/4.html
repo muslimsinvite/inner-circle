@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Aspects of Pre-Islamic Arabian Society — The Sealed Nectar, Chapter IV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:ital,wght@0,300..500;1,300..500&display=swap" rel="stylesheet">
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Semantic */
+      --positive: #2d5a40;
+      --warning: #8a5a18;
+      --focus: #111111;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.65rem, 1.5rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: 0 var(--space-xl) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, h2 em, h3 em { font-style: italic; }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: calc(var(--body-size) * 1.22);
+      line-height: 1.6;
+      max-width: 60ch;
+      color: var(--on-surface);
+      margin-top: var(--space-lg);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Top Gallery Header & Navigation */
+    .gallery-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) 0;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .mastery-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .mastery-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mastery-track {
+      width: 96px;
+      height: 2px;
+      background-color: var(--outline-variant);
+      position: relative;
+    }
+
+    .mastery-fill {
+      height: 2px;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Title Block */
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    /* Atelier Treatments: Ruled Top & Dividers */
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+
+    .ruled-top .note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .divider {
+      border-top: var(--rule-stone);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+
+    /* Key Figures Grid */
+    .key-figures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-2xl);
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-heading-group {
+      max-width: 44rem;
+    }
+
+    .section-index {
+      display: block;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .master-toggle-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .master-toggle-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .master-toggle-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Asymmetric Editorial Columns */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    /* Stone Plate (rare object container) */
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive Selector Bar */
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .selector-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .selector-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .selector-btn[aria-selected="true"],
+    .selector-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-ink);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Detail Grid inside Stone Plate */
+    .plate-wrapper { container-type: inline-size; }
+
+    .plate-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+
+    @container (max-width: 460px) {
+      .plate-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verdict-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .verdict-retained { color: var(--positive); }
+    .verdict-abolished { color: var(--error); }
+    .verdict-paradox { color: var(--secondary); }
+
+    /* Ruled Matrix / Tables (Atelier spec: no vertical lines, no zebra) */
+    .atelier-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.atelier-table thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    table.atelier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      font-size: 0.96875rem;
+      line-height: 1.55;
+    }
+
+    table.atelier-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    .td-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* 12-Month Calendar Strip */
+    .calendar-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .month-cell {
+      background: transparent;
+      border: var(--rule-stone);
+      border-top: var(--rule-ink);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 76px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .month-cell:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .month-cell.is-sacred {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .month-cell.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .month-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .month-cell.is-selected .month-num,
+    .month-cell.is-selected .month-status {
+      color: var(--on-primary);
+    }
+
+    .month-name {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    .month-status {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Map Container & Exhibition Label */
+    .map-frame {
+      border-top: var(--rule-ink);
+      background-color: var(--background);
+      position: relative;
+    }
+
+    #arabia-map {
+      width: 100%;
+      min-height: 440px;
+      height: 440px;
+      display: block;
+    }
+
+    .map-node-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Six Virtues Grid */
+    .virtues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+
+    .virtue-entry {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+
+    .virtue-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    .virtue-entry h3 {
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-md) 0;
+    }
+
+    .pull-quote blockquote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      max-width: 52ch;
+    }
+
+    .pull-quote cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Quiz / Mastery Check */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-xl);
+    }
+
+    .quiz-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      line-height: 1.28;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 56ch;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 46rem;
+    }
+
+    .quiz-option-btn {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-stone);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .quiz-option-btn.is-correct {
+      border-color: var(--positive);
+      background-color: var(--background);
+      box-shadow: inset 3px 0 0 0 var(--positive);
+    }
+
+    .quiz-option-btn.is-wrong {
+      border-color: var(--error);
+      background-color: var(--background);
+      box-shadow: inset 3px 0 0 0 var(--error);
+    }
+
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--secondary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+      max-width: 46rem;
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .quiz-dot-btn {
+      width: 36px;
+      height: 36px;
+      border: var(--rule-stone);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-dot-btn.is-current {
+      border-color: var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .quiz-dot-btn.is-answered-ok {
+      border-bottom: 3px solid var(--positive);
+    }
+
+    .quiz-dot-btn.is-answered-no {
+      border-bottom: 3px solid var(--error);
+    }
+
+    /* Footer */
+    .atelier-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .key-figures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .asymmetric-split,
+      .asymmetric-split-reverse {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .calendar-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-header {
+        padding: var(--space-md) var(--space-md) 0;
+      }
+      .page-grid {
+        padding: 0 var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .key-figures-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .calendar-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-shell {
+        padding: var(--space-lg) var(--space-md);
+      }
+      #arabia-map {
+        min-height: 340px;
+        height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 4: Aspects of Pre-Islamic Arabian Society (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/4.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 4: Aspects of Pre-Islamic Arabian Society | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 4: Aspects of Pre-Islamic Arabian Society (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/4.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 4 — Aspects of Pre-Islamic Arabian Society","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 4: Aspects of Pre-Islamic Arabian Society (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/4.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-4';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-4.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 4)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="3.html" title="Previous Chapter">&#8592; Ch. 3</a>
+    <a class="mi-sb-btn" href="5.html" title="Next Chapter">Ch. 5 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+
+  <header class="gallery-header">
+    <nav class="nav-bar" aria-label="Chapter sections">
+      <ul class="nav-links">
+        <li><a href="#social-strata">Social Strata</a></li>
+        <li><a href="#four-marriages">Four Marriages</a></li>
+        <li><a href="#tribal-solidarity">Tribal Code</a></li>
+        <li><a href="#economic-routes">Economy &amp; Trade</a></li>
+        <li><a href="#moral-landscape">Moral Paradox</a></li>
+        <li><a href="#mastery-check">Mastery Check</a></li>
+      </ul>
+      <div class="mastery-status">
+        <div class="mastery-meter-wrap">
+          <span class="label" id="mastery-label">0 / 6 Mastered</span>
+          <div class="mastery-track" aria-hidden="true">
+            <div class="mastery-fill" id="mastery-fill"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="title-block">
+      <h1 class="display">The <em>Paradox</em> of Pre-Islamic Arabia</h1>
+      <p class="label kicker">The Sealed Nectar · Chapter IV: Aspects of Pre-Islamic Arabian Society</p>
+      <p class="lede">
+        Before the prophetic mission, Arabian society did not lack moral conviction—it lived inside fierce contradictions. High noble honour coexisted with commodified guardianship, perpetual clan bloodshed paused for sacred trade fairs, and extravagant generosity intertwined with destructive excess.
+      </p>
+
+      <div class="key-figures-grid">
+        <div class="ruled-top">
+          <span class="label">Marriage Forms</span>
+          <div class="value">04</div>
+          <p class="note">Recorded by Abu Da’ud via ‘Aishah; three cancelled by Islam, one retained.</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Prohibited Months</span>
+          <div class="value">04</div>
+          <p class="note">Muharram, Rajab, Dhul-Qa‘dah, and Dhul-Hijjah suspended tribal warfare.</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Priceless Virtues</span>
+          <div class="value">06</div>
+          <p class="note">Core ethical traits later rectified to carry the universal message.</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Poetry Heritage</span>
+          <div class="value">~50%</div>
+          <p class="note">Share of classical pre-Islamic verse devoted to praising hospitality.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION I: SOCIAL STRATA & WOMEN -->
+    <section id="social-strata" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section I · Social Framework &amp; Offspring</span>
+          <h2>Honour and <em>Property</em> Across Social Strata</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s1" aria-pressed="false" onclick="toggleMastered('s1')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p>
+            Pre-Islamic Arabian society presented a heterogeneous medley of strata with starkly unequal protections. Among the nobility, a woman enjoyed considerable free will, her decisions were often enforced, and her honour was so fiercely guarded that blood was shed immediately in its defence—making her the decisive hinge between bloody conflict and friendly peace.
+          </p>
+          <p>
+            Yet even noble privilege operated inside an uncompromisingly patriarchal legal order. The marriage contract rested wholly in the hands of the woman’s legal guardian, whose word regarding her marital status could never be questioned. Outside the free nobility, female slaves endured the greatest calamity, while prostitution and adultery prevailed across nearly every class except among a dignified minority.
+          </p>
+          <p>
+            Attitudes toward offspring were equally paradoxical. While many Arabs cherished their children deeply, others buried infant daughters alive out of an illusory fear of poverty and shame. Still, infanticide never became universal—the clans had a dire, constant need for male children to defend them against rival tribes.
+          </p>
+        </div>
+
+        <div class="stone-plate plate-wrapper">
+          <span class="label">Interactive Stratum Lens</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Inspect Status by Social Position</h3>
+          <div class="selector-bar" role="tablist" aria-label="Social position lens">
+            <button type="button" class="selector-btn is-active" role="tab" aria-selected="true" id="stratum-btn-noble" onclick="selectStratum('noble')">Noble Woman</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="stratum-btn-slave" onclick="selectStratum('slave')">Female Slave</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="stratum-btn-guardian" onclick="selectStratum('guardian')">Guardian &amp; Husband</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="stratum-btn-offspring" onclick="selectStratum('offspring')">Sons vs. Daughters</button>
+          </div>
+
+          <div id="stratum-display" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: FOUR TYPES OF MARRIAGE -->
+    <section id="four-marriages" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section II · Familial Institutions</span>
+          <h2>Four <em>Contracts</em> of Union</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s2" aria-pressed="false" onclick="toggleMastered('s2')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <div class="asymmetric-split-reverse">
+        <div class="stone-plate plate-wrapper">
+          <span class="label">Abu Da’ud · The Book of Marriage (via ‘Aishah)</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Select a Marriage Form to Examine</h3>
+          <div class="selector-bar" role="tablist" aria-label="Four pre-Islamic marriage forms">
+            <button type="button" class="selector-btn is-active" role="tab" aria-selected="true" id="marr-btn-0" onclick="selectMarriage(0)">Form I · Dowry</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="marr-btn-1" onclick="selectMarriage(1)">Form II · Conception</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="marr-btn-2" onclick="selectMarriage(2)">Form III · Group &lt;10</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="marr-btn-3" onclick="selectMarriage(3)">Form IV · Flagged Gate</button>
+          </div>
+          <div id="marriage-display" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <p>
+            Beyond the four arrangements documented by ‘Aishah (R), pre-Islamic Arabia placed no limit on the number of wives a man could take. Men could marry two sisters simultaneously, or even marry their own fathers’ divorced or widowed wives. Divorce remained overwhelmingly in the husband’s unilateral power.
+          </p>
+          <p>
+            Women regularly accompanied men into battle; victorious fighters freely engaged in sexual intercourse with captured women, though lifelong social disgrace followed any child conceived in that way. When Islam arrived, Prophet Muhammad (pbuh) abolished all promiscuous or coerced unions, preserving only the formal dowry-and-guardian marriage—and settling historical ambiguity with a clear legal rule.
+          </p>
+
+          <div class="pull-quote">
+            <blockquote>“No claim in Islam for pre-Islamic affairs. The child is to be attributed to the one on whose bed it was born, and stoning is the lot of a fornicator.”</blockquote>
+            <cite>Prophetic Verdict · Abu Da’ud, Chapter on Paternity</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="atelier-table-wrap">
+        <table class="atelier-table">
+          <thead>
+            <tr>
+              <th>Marital / Familial Practice</th>
+              <th>Pre-Islamic Custom</th>
+              <th>Social Consequence</th>
+              <th>Islamic Resolution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-title">Polygyny &amp; Kinship</td>
+              <td>No upper limit on wives; marrying two sisters simultaneously or a father’s divorced/widowed wife.</td>
+              <td>Concentrated female dependence inside patriarchal households without legal protections.</td>
+              <td>Prohibited incestuous/simultaneous-sister unions and capped marital obligations with legal rights.</td>
+            </tr>
+            <tr>
+              <td class="td-title">Divorce Authority</td>
+              <td>Divorce rested to a very great extent solely in the power of the husband.</td>
+              <td>Women held fragile security inside marriage despite tribal pride in honour.</td>
+              <td>Regulated divorce within structured waiting periods and mutual accountability.</td>
+            </tr>
+            <tr>
+              <td class="td-title">War Captives</td>
+              <td>Women accompanied men to war; victors freely had intercourse with captive women.</td>
+              <td>Children conceived in wartime captivity carried lifelong social disgrace.</td>
+              <td>Ended unregulated wartime abuse and protected lineage dignity.</td>
+            </tr>
+            <tr>
+              <td class="td-title">Pre-Islamic Claims</td>
+              <td>Disputes over biological lineage from pre-Islamic illicit unions persisted into early Islam.</td>
+              <td>Threatened family stability through retroactive paternity claims.</td>
+              <td>Attributed children strictly to the marital bed; no retroactive claims allowed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION III: TRIBAL SOLIDARITY & SACRED MONTHS -->
+    <section id="tribal-solidarity" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section III · Asabiyyah &amp; Inter-Tribal Politics</span>
+          <h2>Blood, Pride, and the <em>Truce</em> Months</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s3" aria-pressed="false" onclick="toggleMastered('s3')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p>
+            The bedouin’s deepest emotional attachment belonged to his clan. Family and tribal pride (<em>Asabiyyah</em>), anchored in the doctrine of unity of blood, served as the supreme principle of social cohesion. Yet avarice for leadership and fierce mutual emulation turned even closely related clans—descended from a single common ancestor—into bitter enemies locked in wars of attrition, such as <strong>Aws and Khazraj</strong>, <strong>‘Abs and Dhubyan</strong>, and <strong>Bakr and Taghlib</strong>.
+          </p>
+          <p>
+            Three forces periodically restrained this thirst for blood: deep devotion to religious superstitions and venerated customs; respect for sworn alliances, loyalty, and dependency; and the time-honoured institution of four <strong>prohibited months</strong>, during which hostilities ceased so tribes could travel, trade, and survive.
+          </p>
+
+          <div class="stone-plate" style="margin-top: var(--space-lg);">
+            <span class="label">Motto Transformation</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-md);">“Support your brother whether oppressor or oppressed”</h3>
+            <div class="selector-bar" role="tablist" aria-label="Motto interpretation toggle">
+              <button type="button" class="selector-btn is-active" role="tab" aria-selected="true" id="motto-btn-pre" onclick="selectMotto('pre')">Pre-Islamic Literalism</button>
+              <button type="button" class="selector-btn" role="tab" aria-selected="false" id="motto-btn-islam" onclick="selectMotto('islam')">Islamic Amendment</button>
+            </div>
+            <div id="motto-display" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="label">12-Month Hijri Truce Cycle (Click Any Month)</span>
+            <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0 var(--space-md);" onclick="jumpToSacredMonth()">Focus Prohibited Months</button>
+          </div>
+
+          <div class="calendar-strip" id="calendar-strip" role="group" aria-label="Twelve lunar months"></div>
+
+          <div class="stone-plate" id="month-detail-plate" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: ECONOMIC ACTIVITIES & TRADE ROUTES -->
+    <section id="economic-routes" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section IV · Livelihood &amp; Geography</span>
+          <h2>Trade Routes in an <em>Arid</em> Economy</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s4" aria-pressed="false" onclick="toggleMastered('s4')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <p>
+            Economic conditions mirrored the instability of tribal politics. <strong>Trade</strong> was the primary means of securing life’s necessities, yet overland caravan journeys depended entirely on route security and inter-tribal peace—two conditions reliably present only during the four prohibited months, when Arabs gathered at great seasonal markets such as <strong>‘Ukaz</strong>, <strong>Dhil-Majaz</strong>, and <strong>Mijannah</strong>.
+          </p>
+          <p>
+            Manual industry was largely alien to the Arabian psychology. Available trades such as <strong>knitting and tannage</strong> were overwhelmingly performed by outsiders coming from <strong>Yemen</strong>, <strong>Heerah</strong>, and the <strong>borders of Syria</strong>. Inside Arabia itself, livelihood rested on modest farming and stock-breeding, while almost all Arabian women worked in <strong>yarn spinning</strong>—an occupation perpetually disrupted by raids and wars.
+          </p>
+          <p>
+            Taken together, the prevailing economic reality across the peninsula was marked by <strong>poverty, hunger, and insufficient clothing</strong>. Yet Arabia’s strategic geographical position between continents would later prove indispensable when paired with Islam’s unifying order.
+          </p>
+
+          <div class="divider">
+            <span class="label">Select Trade or Craft Hub</span>
+            <div class="map-node-btn-row" id="map-node-buttons"></div>
+          </div>
+        </div>
+
+        <figure style="margin: 0;">
+          <div class="map-frame">
+            <div id="arabia-map" role="img" aria-label="Vector map of pre-Islamic Arabian trade corridors, seasonal markets, and imported craft centers"></div>
+          </div>
+          <figcaption id="map-caption" aria-live="polite">
+            <span class="label">Exhibition Plate · Arabia &amp; Borderland Corridors</span>
+            <span id="map-caption-text">Select a hub on the map or buttons to inspect its economic role. Boundaries: Natural Earth (public domain).</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION V: ETHICS — VICES & PRAISEWORTHY VIRTUES -->
+    <section id="moral-landscape" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section V · Contrasting Moral Landscape</span>
+          <h2>The <em>Paradox</em> of Vice and Virtue</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s5" aria-pressed="false" onclick="toggleMastered('s5')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <p>
+        While pre-Islamic Arabia harboured severe moral evils—indecency, adultery, female infanticide, avarice for wealth, superstitious paralysis, and futile bloodshed—those vices never obscured a striking constellation of noble virtues. Understanding Chapter IV requires holding both realities together: even some vices grew directly out of distorted ideals of generosity.
+      </p>
+
+      <div class="virtues-grid">
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 01</span>
+          <h3>Extreme Hospitality</h3>
+          <p class="muted-note">
+            Tribes vied fiercely to outdo one another in welcoming guests; nearly half of their poetic heritage praised hospitality. Hosts sacrificed their own meagre sustenance for a cold or hungry stranger and willingly shouldered crushing blood-money burdens to halt bloodshed and win eulogy.
+          </p>
+        </article>
+
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 02</span>
+          <h3>Keeping a Covenant</h3>
+          <p class="muted-note">
+            To give one’s word was to incur an absolute debt. An Arab would sooner endure the death of his children or the ruin of his entire household than violate a sworn covenant—a merit celebrated throughout classical Arabian literature.
+          </p>
+        </article>
+
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 03</span>
+          <h3>Honour &amp; Refusal of Injustice</h3>
+          <p class="muted-note">
+            Rooted in excess courage, acute self-esteem, and impetuosity, the bedouin revolted instantly against the faintest hint of humiliation or slackness, never hesitating to sacrifice his life to preserve self-respect.
+          </p>
+        </article>
+
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 04</span>
+          <h3>Firm Will &amp; Determination</h3>
+          <p class="muted-note">
+            Once committed to an avenue leading to pride or standing of honour, an Arab would never turn back—persisting even at the direct cost of his life.
+          </p>
+        </article>
+
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 05</span>
+          <h3>Admired Forbearance &amp; Mildness</h3>
+          <p class="muted-note">
+            Precisely because their impetuous, courage-driven daily existence lacked calm restraint, Arabs held forbearance, perseverance, and mildness in extraordinary admiration.
+          </p>
+        </article>
+
+        <article class="virtue-entry">
+          <span class="virtue-num">Virtue 06</span>
+          <h3>Simple Bedouin Candour</h3>
+          <p class="muted-note">
+            Untarnished by deceptive urban artifice, the pure and simple desert life fostered natural truthfulness, honesty, and detachment from intrigue and treachery.
+          </p>
+        </article>
+      </div>
+
+      <div class="asymmetric-split" style="margin-top: var(--space-md);">
+        <div class="stone-plate">
+          <span class="label">The Generosity–Vice Paradox</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-md);">How Wine and Gambling Attached to Hospitality</h3>
+          <div class="selector-bar" role="tablist" aria-label="Moral paradox inspector">
+            <button type="button" class="selector-btn is-active" role="tab" aria-selected="true" id="paradox-btn-wine" onclick="selectParadox('wine')">Wine Drinking</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="paradox-btn-gamble" onclick="selectParadox('gamble')">Charity Gambling</button>
+            <button type="button" class="selector-btn" role="tab" aria-selected="false" id="paradox-btn-avarice" onclick="selectParadox('avarice')">Avarice &amp; Vices</button>
+          </div>
+          <div id="paradox-display" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <span class="label">The Historical Synthesis</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-md);">Why the Arabs Were Chosen to Carry the Message</h3>
+          <p>
+            Chapter IV concludes with a decisive insight: these raw ethical traits—though destructive where misdirected and in need of prophetic rectification—were extraordinarily valuable for humanity’s welfare. Next to <strong>covenant-keeping</strong>, the Arabs’ <strong>sense of self-esteem</strong> and <strong>strong determination</strong> were the two indispensable human qualities needed to combat evil, eliminate moral corruption, and build a justice-oriented civilization.
+          </p>
+          <p>
+            Combined with Arabia’s favourable geographical position at the crossroads of the old world, Islam did not annihilate the Arab character; it purified its excesses and redirected its iron resolve toward universal truth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION VI: MASTERY CHECK -->
+    <section id="mastery-check" class="narrative-section reveal-item">
+      <div class="section-header-row">
+        <div class="section-heading-group">
+          <span class="label section-index">Section VI · Interactive Recall &amp; Synthesis</span>
+          <h2>Verify Your <em>Mastery</em> of Chapter IV</h2>
+        </div>
+        <button type="button" class="master-toggle-btn" id="btn-master-s6" aria-pressed="false" onclick="toggleMastered('s6')">
+          Mark Section Mastered
+        </button>
+      </div>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-progress-row">
+          <div>
+            <span class="label" id="quiz-counter">Question 1 of 8</span>
+            <span class="label" style="color: var(--secondary); margin-left: var(--space-md);" id="quiz-score-label">Score: 0 / 8</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn-secondary" style="min-height: 38px; padding: 0 var(--space-md);" onclick="exportStudyNotes()">Export Study Notes</button>
+            <button type="button" class="btn-secondary" style="min-height: 38px; padding: 0 var(--space-md);" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Check</button>
+          </div>
+        </div>
+
+        <h3 class="quiz-question" id="quiz-question-text"></h3>
+        <div class="quiz-options" id="quiz-options-list"></div>
+        <div class="quiz-feedback" id="quiz-feedback-box" hidden aria-live="polite"></div>
+
+        <div class="quiz-controls">
+          <div class="quiz-dots" id="quiz-dots-row" role="navigation" aria-label="Jump to question"></div>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous</button>
+            <button type="button" class="btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="atelier-footer">
+      <div>
+        <span class="label">Source Attribution</span>
+        <p class="muted-note" style="margin-top: var(--space-xs);">
+          Grounded strictly in Chapter 4: <em>Aspects of Pre-Islamic Arabian Society</em> from <em>The Sealed Nectar</em> (<em>Ar-Raheeq Al-Makhtum</em>), citing Abu Da’ud (<em>The Book of Marriage</em>) and Al-Qur’an 2:219. Geographic boundaries rendered from Natural Earth (public domain).
+        </p>
+      </div>
+      <div style="text-align: left;">
+        <span class="label">Persistence Status</span>
+        <p class="muted-note" id="persistence-note" style="margin-top: var(--space-xs);">Ready to save mastery progress.</p>
+      </div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%204%3A%20Aspects%20of%20Pre-Islamic%20Arabian%20Society">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA MODELS (Strictly grounded in Chapter 4 of The Sealed Nectar)
+    // =========================================================================
+
+    const STRATUM_DATA = {
+      noble: {
+        verdictClass: 'verdict-paradox',
+        verdictLabel: 'Elevated Honour · Constrained Agency',
+        title: `The Noblewoman in Tribal Society`,
+        summary: `Among the Arab nobility, a woman commanded deep esteem and considerable free will, and her decisions were frequently enforced. Her honour was guarded so fiercely that bloodshed followed any slight—making her the decisive catalyst between war and friendly peace.`,
+        authority: `Despite high social esteem, her marriage contract rested exclusively in the hands of her legal guardian, whose word on her marital status could never be questioned.`,
+        vulnerability: `Outside noble protection, the overarching system still treated women legally as marketable commodities and inanimate property within a wholly patriarchal family order.`
+      },
+      slave: {
+        verdictClass: 'verdict-abolished',
+        verdictLabel: 'Severe Vulnerability · Systemic Abuse',
+        title: `Female Slaves & Lower Strata`,
+        summary: `Free women occupied markedly better conditions than female slaves, who constituted what the source calls the greatest social calamity of pre-Islamic Arabia. Prostitution and indecency operated openly in lower strata.`,
+        authority: `Possessed virtually no autonomous legal standing over marriage, consent, or bodily dignity; women captured in war were treated as sexual spoils by victors.`,
+        vulnerability: `Adultery prevailed across almost all social classes except a dignified minority, and children born to captive women carried lifelong social disgrace.`
+      },
+      guardian: {
+        verdictClass: 'verdict-paradox',
+        verdictLabel: 'Absolute Patriarchal Mandate',
+        title: `The Legal Guardian & Husband`,
+        summary: `The family framework was wholly patriarchal. Legal guardians held unchallengeable authority over a daughter’s marriage contract, while husbands exercised near-total unilateral control over divorce.`,
+        authority: `No limit existed on the number of wives; men could marry two sisters simultaneously or inherit their fathers’ divorced or widowed wives.`,
+        vulnerability: `In distorted marital forms, husbands even directed wives to cohabit with other men to conceive, or fathers were forcibly assigned by a woman or seeress.`
+      },
+      offspring: {
+        verdictClass: 'verdict-paradox',
+        verdictLabel: 'Cherished Sons · Endangered Daughters',
+        title: `Paradoxical Treatment of Offspring`,
+        summary: `Pre-Islamic attitudes toward children formed a gloomy picture of contrasts. Many parents held children dear to their hearts and cherished them deeply, yet others buried infant daughters alive.`,
+        authority: `Male children were urgently desired and prized as future defenders capable of guarding the clan against hostile tribes.`,
+        vulnerability: `Female infanticide stemmed from an illusory fear of poverty and shame, though it was not universally rampant due to demographic survival needs.`
+      }
+    };
+
+    const MARRIAGE_DATA = [
+      {
+        title: `Form I · Guardian Contract & Dowry`,
+        verdictClass: 'verdict-retained',
+        verdictLabel: 'Retained by Islam',
+        mechanism: `A man gives his daughter in marriage to another man after a mutual dowry (mahr) has been agreed upon—mirroring formal Islamic marriage procedures.`,
+        paternity: `Clear, unambiguous paternal lineage anchored in an acknowledged marital contract between families.`,
+        outcome: `When Prophet Muhammad (pbuh) declared Islam in Arabia, he cancelled all other sexual arrangements and upheld this dignified contract alone.`
+      },
+      {
+        title: `Form II · Post-Menstrual Conception Union`,
+        verdictClass: 'verdict-abolished',
+        verdictLabel: 'Cancelled by Islam',
+        mechanism: `Immediately after her menstruation period, a husband would send his wife to cohabit with another man specifically in order to conceive. Once pregnancy occurred, her husband could resume intercourse with her if he desired.`,
+        paternity: `Biological paternity belonged to the outside man while social household attachment returned to the husband—prioritizing lineage traits over marital fidelity.`,
+        outcome: `Abolished completely upon the advent of Islam as a violation of marital sanctity.`
+      },
+      {
+        title: `Form III · Polyandrous Group (<10 Men)`,
+        verdictClass: 'verdict-abolished',
+        verdictLabel: 'Cancelled by Islam',
+        mechanism: `A group of fewer than ten men engaged in sexual intercourse with one woman. If she conceived and gave birth, she summoned all of them—and none could abstain from appearing at her house.`,
+        paternity: `The mother pointed directly to one man among the group and declared the child his; the chosen man was culturally bound to accept paternity without refusal.`,
+        outcome: `Cancelled completely by Islam due to indiscriminate sexual contact and arbitrary attribution of lineage.`
+      },
+      {
+        title: `Form IV · Flagged Gate & Seeress Attribution`,
+        verdictClass: 'verdict-abolished',
+        verdictLabel: 'Cancelled by Islam',
+        mechanism: `A prostitute refused no man and hoisted a recognizable flag at her gate to invite anyone inside. Upon giving birth, she gathered all participating men together.`,
+        paternity: `A seeress (diviner) examined the child and declared which man was the father, forcing the appointed man to take the child and claim it as his own.`,
+        outcome: `Cancelled completely by Islam along with all forms of public prostitution and divination-based lineage.`
+      }
+    ];
+
+    const MOTTO_DATA = {
+      pre: {
+        label: `Pre-Islamic Literal Interpretation`,
+        title: `Blind Tribal Partisanship (Asabiyyah)`,
+        text: `Taken strictly at face value, the maxim “Support your brother whether he is an oppressor or oppressed” bound every clansman to defend his kin militarily regardless of justice or guilt. Unity of blood overruled moral truth, perpetuating blood-feuds even among sibling-descended tribes such as Aws and Khazraj, ‘Abs and Dhubyan, and Bakr and Taghlib.`
+      },
+      islam: {
+        label: `Islamic Ethical Rectification`,
+        title: `Supporting Through Deterrence & Justice`,
+        text: `Islam preserved the duty of solidarity while transforming its meaning: supporting an oppressed brother means aiding and defending him, whereas supporting an oppressor brother means actively deterring him from transgression. Blood loyalty was subordinated to moral accountability.`
+      }
+    };
+
+    const HIJRI_MONTHS = [
+      { num: 1, name: `Muharram`, sacred: true, type: `Prohibited Month`, detail: `Hostilities were strictly suspended. Alongside the seasonal peace window, caravans could traverse inter-tribal territories safely to earn a living and coexist in peace.` },
+      { num: 2, name: `Safar`, sacred: false, type: `Ordinary Month`, detail: `Outside the sacred truce, fragile inter-tribal ties meant raids, blood-feuds, and wars of attrition could resume whenever avarice for leadership or slighted honour flared.` },
+      { num: 3, name: `Rabi‘ al-Awwal`, sacred: false, type: `Ordinary Month`, detail: `Caravan movement faced severe risk without formal tribal alliances or dependency pacts; domestic yarn spinning and herding continued under threat of conflict.` },
+      { num: 4, name: `Rabi‘ al-Thani`, sacred: false, type: `Ordinary Month`, detail: `Inter-tribal relations remained fragile unless restrained by venerated superstitions or sworn pacts of loyalty and mutual protection.` },
+      { num: 5, name: `Jumada al-Ula`, sacred: false, type: `Ordinary Month`, detail: `Ongoing insecurity hampered interior agriculture and craft exchange, deepening seasonal scarcity across Arabian settlements.` },
+      { num: 6, name: `Jumada al-Akhirah`, sacred: false, type: `Ordinary Month`, detail: `Tribal emulation and rivalry continually threatened fragile peace prior to the mid-year sacred pause in Rajab.` },
+      { num: 7, name: `Rajab`, sacred: true, type: `Prohibited Month`, detail: `The solitary mid-year prohibited month. Suspension of warfare gave tribes an indispensable breathing space for safe travel, trade exchange, and peaceful coexistence.` },
+      { num: 8, name: `Sha‘ban`, sacred: false, type: `Ordinary Month`, detail: `Hostilities could legally resume following Rajab, leaving trade routes vulnerable until the three-month pilgrimage and market truce arrived.` },
+      { num: 9, name: `Ramadan`, sacred: false, type: `Ordinary Month`, detail: `Before Islam, this remained an ordinary calendar month subject to clan disputes, blood vengeance, and caravan insecurity.` },
+      { num: 10, name: `Shawwal`, sacred: false, type: `Ordinary Month`, detail: `Communities prepared for the upcoming three consecutive sacred months, the longest annual window of guaranteed peace.` },
+      { num: 11, name: `Dhul-Qa‘dah`, sacred: true, type: `Prohibited Month`, detail: `Opened the three-month sacred season. Guaranteed caravan security unlocked major Arabian seasonal assemblies and markets including ‘Ukaz, Dhil-Majaz, and Mijannah.` },
+      { num: 12, name: `Dhul-Hijjah`, sacred: true, type: `Prohibited Month`, detail: `Peak season of sacred truce and assembly. Tribes traded goods, recited poetry celebrating hospitality and covenants, and settled affairs before Muharram closed the truce.` }
+    ];
+
+    const TRADE_NODES = [
+      {
+        id: 'hejaz',
+        name: `‘Ukaz, Dhil-Majaz & Mijannah`,
+        role: `Seasonal Trade Assemblies (Hejaz)`,
+        lat: 21.4,
+        lon: 40.2,
+        description: `Held during the prohibited months when warfare stopped, these assemblies enabled tribes to conduct vital trade caravans in safety—the primary lifeline of Arabian sustenance.`
+      },
+      {
+        id: 'yemen',
+        name: `Yemen`,
+        role: `Southern Craft & Trade Source`,
+        lat: 15.35,
+        lon: 44.2,
+        description: `Because manual industry was alien to interior Arabian psychology, skilled workers from Yemen supplied key industries such as knitting and tannage.`
+      },
+      {
+        id: 'heerah',
+        name: `Heerah`,
+        role: `Northeastern Craft Borderland`,
+        lat: 31.9,
+        lon: 44.4,
+        description: `Situated on the Euphrates frontier, artisans from Heerah—alongside Yemen and Syria’s borders—performed most of the knitting and leather tannage used in Arabia.`
+      },
+      {
+        id: 'syria',
+        name: `Borders of Syria`,
+        role: `Northern Caravan & Craft Frontier`,
+        lat: 32.8,
+        lon: 36.4,
+        description: `Connected northern Arabian caravan routes to Levantine markets and supplied specialized artisans in knitting and tannage.`
+      },
+      {
+        id: 'interior',
+        name: `Central Arabia (Najd)`,
+        role: `Stock-Breeding & Yarn Spinning`,
+        lat: 24.7,
+        lon: 46.7,
+        description: `Inside the peninsula, limited farming and stock-breeding sustained clans while nearly all Arabian women spun yarn—though constant tribal wars threatened even this craft, leaving poverty, hunger, and scarce clothing.`
+      }
+    ];
+
+    const PARADOX_DATA = {
+      wine: {
+        label: `Hospitality’s Excess · Wine Drinking`,
+        title: `Why Wine Was Celebrated as Generosity`,
+        body: `Pre-Islamic Arabs viewed wine drinking not merely as indulgence, but as a badge of hospitality and open-handedness. In Arabic, the word for “grapes” shares its pronunciation and spelling with “generosity” (karam), and the greatest poets filled their suspended odes (Mu‘allaqat) with ornate boasts of drinking gatherings.`,
+        quran: `Al-Qur’an 2:219 acknowledges perceived social benefits alongside moral harm: “And the sin of them is greater than their benefit.”`
+      },
+      gamble: {
+        label: `Hospitality’s Excess · Gambling`,
+        title: `Charity Proceeds from Games of Chance`,
+        body: `Gambling (maysir) was similarly linked to noble generosity because its proceeds were routinely distributed to the poor and needy as charity. Yet this charitable veneer masked destructive social ruin and rivalry.`,
+        quran: `Al-Qur’an 2:219 explicitly weighs both wine and gambling together: “And the sin of them is greater than their benefit.”`
+      },
+      avarice: {
+        label: `Moral Corruption · Rampant Evils`,
+        title: `Avarice, Indecency & Superstition`,
+        body: `Alongside distorted hospitality, pre-Islamic Arabia suffered rampant prostitution, widespread adultery across classes, female infanticide, avarice for wealth and leadership, and a mesh of religious superstitions that paralyzed reason and fueled futile wars of attrition.`,
+        quran: `Islam intervened not by erasing Arab courage or self-esteem, but by uprooting indecency, superstition, and injustice while purifying noble resolve.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `In the social hierarchy of pre-Islamic Arabia, what contradiction defined the status of a noblewoman?`,
+        options: [
+          `She held absolute legal authority over her own marriage contract but was excluded from all tribal honour.`,
+          `She enjoyed high esteem and free will—even sparking war or peace—yet her marriage contract lay wholly in her guardian’s unchallengeable hands.`,
+          `She was legally barred from owning or influencing anything, yet female slaves enjoyed equal marriage rights.`,
+          `She could unilaterally divorce her husband at any time, though her clan refused to defend her honour.`
+        ],
+        correct: 1,
+        explanation: `Chapter IV highlights this sharp paradox: a noblewoman enjoyed deep esteem and free will, and blood was shed to defend her honour, yet the wholly patriarchal system left her marriage contract completely in her legal guardian’s hands.`
+      },
+      {
+        question: `According to Abu Da’ud on the authority of ‘Aishah (R), how was paternity determined in the fourth pre-Islamic form of marriage (flagged gates)?`,
+        options: [
+          `The husband designated his wife’s child after her menstrual cycle ended.`,
+          `The woman pointed to any one of fewer than ten men, who could not refuse.`,
+          `A seeress examined the child among the gathered men and declared whose child it was.`,
+          `The tribal chief attributed the child to the wealthiest caravan merchant present.`
+        ],
+        correct: 2,
+        explanation: `In the fourth form, a prostitute hoisted a flag at her gate admitting many men; when she gave birth, a seeress was summoned to declare paternity, and the appointed father had to claim the child.`
+      },
+      {
+        question: `Which of the four marital forms documented by ‘Aishah (R) survived after Prophet Muhammad (pbuh) declared Islam?`,
+        options: [
+          `Only Form I: a guardian giving his daughter in marriage after an agreed dowry.`,
+          `Forms I and II, provided the husband consented to the post-menstrual arrangement.`,
+          `Form III, if fewer than four men were involved.`,
+          `All four forms were temporarily retained during the prohibited months.`
+        ],
+        correct: 0,
+        explanation: `Prophet Muhammad (pbuh) cancelled all promiscuous and coerced sexual arrangements except Form I—the formal marriage contract with guardian consent and an agreed dowry.`
+      },
+      {
+        question: `Why did female infanticide not become universally rampant across all pre-Islamic Arabian tribes despite fear of poverty and shame?`,
+        options: [
+          `Strict caravan laws in ‘Ukaz imposed blood-money fines on every household that practiced it.`,
+          `It remained limited because clans still had a dire need for male children to guard against enemies (and many cherished their children).`,
+          `Female slaves outnumbered free women and performed all defensive military duties.`,
+          `Tribal seeresses forbade burying daughters during the eight ordinary months.`
+        ],
+        correct: 1,
+        explanation: `The text notes two balancing realities: while some buried daughters alive out of illusory fear of poverty and shame, others cherished children dearly—and the practice could not become irrevocably rampant given their dire need for sons to defend against enemies.`
+      },
+      {
+        question: `How did Islam amend the literal pre-Islamic tribal motto, “Support your brother whether he is an oppressor or oppressed”?`,
+        options: [
+          `By abolishing all duties of mutual support between clansmen.`,
+          `By limiting tribal support strictly to the four prohibited months.`,
+          `By defining support for an oppressor brother as deterring him from transgression.`,
+          `By transferring all blood-money debts exclusively to the markets of Yemen and Heerah.`
+        ],
+        correct: 2,
+        explanation: `Pre-Islamic tribes enforced the motto literally out of blind blood-pride (Asabiyyah). Islam amended it so that supporting an oppressor means stopping him from committing injustice.`
+      },
+      {
+        question: `Which combination correctly identifies the four prohibited months that enabled safe trade at assemblies such as ‘Ukaz, Dhil-Majaz, and Mijannah?`,
+        options: [
+          `Safar, Rajab, Ramadan, and Shawwal`,
+          `Muharram, Rajab, Dhul-Qa‘dah, and Dhul-Hijjah`,
+          `Muharram, Rabi‘ al-Awwal, Sha‘ban, and Dhul-Hijjah`,
+          `Rajab, Ramadan, Dhul-Qa‘dah, and Safar`
+        ],
+        correct: 1,
+        explanation: `Hostilities were suspended during Muharram, Rajab, Dhul-Qa‘dah, and Dhul-Hijjah—allowing tribes to earn their living, attend seasonal assemblies, and coexist in peace.`
+      },
+      {
+        question: `Who performed most of the available knitting and tannage industries in pre-Islamic Arabia, and why?`,
+        options: [
+          `Noblewomen in central Arabia, who controlled all caravan guilds.`,
+          `People coming from Yemen, Heerah, and the borders of Syria, as manual industry was alien to interior Arabian psychology.`,
+          `Arabian men during the eight months of warfare, while women handled caravan routes.`,
+          `Merchants exclusively stationed inside the market of Mijannah.`
+        ],
+        correct: 1,
+        explanation: `Because industry was alien to the Arabian psychology, knitting and tannage were largely carried out by people from Yemen, Heerah, and the borders of Syria, while Arabian women mainly worked in yarn spinning.`
+      },
+      {
+        question: `According to Chapter IV, which priceless ethical traits—alongside covenant-keeping and favourable geography—made the Arabs suited to carry the Message of Islam?`,
+        options: [
+          `Military reliance on war captives and strict adherence to urban luxury.`,
+          `Sense of self-esteem and strong determination, indispensable for combating evil and establishing justice.`,
+          `Elimination of all tribal poetry and abandonment of caravan commerce.`,
+          `Unconditional obedience to diviners and seeresses.`
+        ],
+        correct: 1,
+        explanation: `The Sealed Nectar identifies sense of self-esteem and strong determination—next to covenant-keeping—as the two indispensable human traits for fighting moral corruption and building a justice-oriented society.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+
+    const appState = {
+      stratum: 'noble',
+      marriageIdx: 0,
+      motto: 'pre',
+      monthNum: 11, // Dhul-Qa'dah default
+      tradeNode: 'hejaz',
+      paradox: 'wine',
+      masteredSections: [],
+      quizIndex: 0,
+      quizAnswers: {} // { questionIdx: chosenOptionIdx }
+    };
+
+    let mapNodesSelection = null;
+    let mapLabelsSelection = null;
+
+    async function saveState() {
+      const noteEl = document.getElementById('persistence-note');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            stratum: appState.stratum,
+            marriageIdx: appState.marriageIdx,
+            motto: appState.motto,
+            monthNum: appState.monthNum,
+            tradeNode: appState.tradeNode,
+            paradox: appState.paradox,
+            masteredSections: appState.masteredSections,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers
+          });
+          if (noteEl) noteEl.textContent = `Study progress saved (` + appState.masteredSections.length + `/6 sections mastered).`;
+        }
+      } catch (err) {
+        if (noteEl) noteEl.textContent = `Session active (local preview mode).`;
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.stratum && STRATUM_DATA[saved.stratum]) appState.stratum = saved.stratum;
+            if (typeof saved.marriageIdx === 'number' && MARRIAGE_DATA[saved.marriageIdx]) appState.marriageIdx = saved.marriageIdx;
+            if (saved.motto && MOTTO_DATA[saved.motto]) appState.motto = saved.motto;
+            if (typeof saved.monthNum === 'number' && saved.monthNum >= 1 && saved.monthNum <= 12) appState.monthNum = saved.monthNum;
+            if (saved.tradeNode) appState.tradeNode = saved.tradeNode;
+            if (saved.paradox && PARADOX_DATA[saved.paradox]) appState.paradox = saved.paradox;
+            if (Array.isArray(saved.masteredSections)) appState.masteredSections = saved.masteredSections;
+            if (typeof saved.quizIndex === 'number' && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        }
+      } catch (err) {
+        // Ignore gracefully in static preview
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE SECTION RENDERERS (Hoisted function declarations)
+    // =========================================================================
+
+    function selectStratum(key) {
+      if (!STRATUM_DATA[key]) return;
+      appState.stratum = key;
+
+      const keys = ['noble', 'slave', 'guardian', 'offspring'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById('stratum-btn-' + k);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+
+      const d = STRATUM_DATA[key];
+      const container = document.getElementById('stratum-display');
+      if (container) {
+        container.innerHTML =
+          `<span class="verdict-tag ` + d.verdictClass + `">` + d.verdictLabel + `</span>` +
+          `<h3 style="margin-bottom: var(--space-sm);">` + d.title + `</h3>` +
+          `<p>` + d.summary + `</p>` +
+          `<div class="plate-meta-grid">` +
+            `<div>` +
+              `<span class="label" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">Legal &amp; Clan Authority</span>` +
+              `<p class="muted-note">` + d.authority + `</p>` +
+            `</div>` +
+            `<div>` +
+              `<span class="label" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">Structural Vulnerability</span>` +
+              `<p class="muted-note">` + d.vulnerability + `</p>` +
+            `</div>` +
+          `</div>`;
+      }
+      saveState();
+    }
+
+    function selectMarriage(idx) {
+      if (!MARRIAGE_DATA[idx]) return;
+      appState.marriageIdx = idx;
+
+      for (let i = 0; i < MARRIAGE_DATA.length; i++) {
+        const btn = document.getElementById('marr-btn-' + i);
+        if (btn) {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      const d = MARRIAGE_DATA[idx];
+      const container = document.getElementById('marriage-display');
+      if (container) {
+        container.innerHTML =
+          `<span class="verdict-tag ` + d.verdictClass + `">` + d.verdictLabel + `</span>` +
+          `<h3 style="margin-bottom: var(--space-sm);">` + d.title + `</h3>` +
+          `<p>` + d.mechanism + `</p>` +
+          `<div class="plate-meta-grid">` +
+            `<div>` +
+              `<span class="label" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">Paternity &amp; Lineage</span>` +
+              `<p class="muted-note">` + d.paternity + `</p>` +
+            `</div>` +
+            `<div>` +
+              `<span class="label" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">Prophetic Verdict</span>` +
+              `<p class="muted-note">` + d.outcome + `</p>` +
+            `</div>` +
+          `</div>`;
+      }
+      saveState();
+    }
+
+    function selectMotto(mode) {
+      if (!MOTTO_DATA[mode]) return;
+      appState.motto = mode;
+
+      ['pre', 'islam'].forEach(function (k) {
+        const btn = document.getElementById('motto-btn-' + k);
+        if (btn) {
+          const active = k === mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+
+      const d = MOTTO_DATA[mode];
+      const container = document.getElementById('motto-display');
+      if (container) {
+        container.innerHTML =
+          `<span class="label" style="color: ` + (mode === 'islam' ? `var(--positive)` : `var(--error)`) + `; display: block; margin-bottom: var(--space-xs);">` + d.label + `</span>` +
+          `<h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.2rem; margin: 0 0 var(--space-sm) 0;">` + d.title + `</h4>` +
+          `<p class="muted-note">` + d.text + `</p>`;
+      }
+      saveState();
+    }
+
+    function renderCalendarStrip() {
+      const strip = document.getElementById('calendar-strip');
+      if (!strip) return;
+
+      let html = '';
+      HIJRI_MONTHS.forEach(function (m) {
+        const sacredClass = m.sacred ? 'is-sacred' : '';
+        const selectedClass = m.num === appState.monthNum ? 'is-selected' : '';
+        const numFormatted = m.num < 10 ? '0' + m.num : String(m.num);
+        html +=
+          `<button type="button" class="month-cell ` + sacredClass + ` ` + selectedClass + `" onclick="selectMonth(` + m.num + `)" aria-pressed="` + (m.num === appState.monthNum ? 'true' : 'false') + `">` +
+            `<span class="month-num">` + numFormatted + `</span>` +
+            `<span class="month-name">` + m.name + `</span>` +
+            `<span class="month-status">` + (m.sacred ? `Sacred Truce` : `Attrition Risk`) + `</span>` +
+          `</button>`;
+      });
+      strip.innerHTML = html;
+      renderMonthDetail();
+    }
+
+    function selectMonth(monthNum) {
+      appState.monthNum = monthNum;
+      renderCalendarStrip();
+      saveState();
+    }
+
+    function jumpToSacredMonth() {
+      const sacredOrder = [1, 7, 11, 12];
+      const currentIdx = sacredOrder.indexOf(appState.monthNum);
+      const nextSacred = currentIdx === -1 ? 1 : sacredOrder[(currentIdx + 1) % sacredOrder.length];
+      selectMonth(nextSacred);
+    }
+
+    function renderMonthDetail() {
+      const plate = document.getElementById('month-detail-plate');
+      if (!plate) return;
+      const m = HIJRI_MONTHS.find(function (item) { return item.num === appState.monthNum; }) || HIJRI_MONTHS[0];
+      const tagClass = m.sacred ? 'verdict-retained' : 'verdict-paradox';
+      plate.innerHTML =
+        `<span class="verdict-tag ` + tagClass + `">` + m.type + ` · Month ` + m.num + ` of 12</span>` +
+        `<h3 style="margin-bottom: var(--space-xs);">` + m.name + `</h3>` +
+        `<p class="muted-note">` + m.detail + `</p>`;
+    }
+
+    function selectTradeNode(nodeId) {
+      const node = TRADE_NODES.find(function (n) { return n.id === nodeId; });
+      if (!node) return;
+      appState.tradeNode = nodeId;
+
+      TRADE_NODES.forEach(function (n) {
+        const btn = document.getElementById('map-btn-' + n.id);
+        if (btn) {
+          const active = n.id === nodeId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+
+      const captionLabel = document.querySelector('#map-caption .label');
+      const captionText = document.getElementById('map-caption-text');
+      if (captionLabel) captionLabel.textContent = `Exhibition Plate · ` + node.name + ` (` + node.role + `)`;
+      if (captionText) captionText.textContent = node.description + ` Boundaries: Natural Earth (public domain).`;
+
+      if (mapNodesSelection) {
+        mapNodesSelection
+          .attr('r', function (d) { return d.id === nodeId ? 8 : 5; })
+          .attr('fill', function (d) { return d.id === nodeId ? 'var(--primary)' : 'var(--secondary)'; })
+          .attr('stroke', 'var(--background)')
+          .attr('stroke-width', 1.5);
+      }
+      if (mapLabelsSelection) {
+        mapLabelsSelection
+          .attr('font-weight', function (d) { return d.id === nodeId ? '500' : '400'; })
+          .attr('fill', function (d) { return d.id === nodeId ? 'var(--on-surface)' : 'var(--on-surface-variant)'; });
+      }
+      saveState();
+    }
+
+    function selectParadox(key) {
+      if (!PARADOX_DATA[key]) return;
+      appState.paradox = key;
+
+      ['wine', 'gamble', 'avarice'].forEach(function (k) {
+        const btn = document.getElementById('paradox-btn-' + k);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+
+      const d = PARADOX_DATA[key];
+      const container = document.getElementById('paradox-display');
+      if (container) {
+        container.innerHTML =
+          `<span class="label" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">` + d.label + `</span>` +
+          `<h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.25rem; margin: 0 0 var(--space-sm) 0;">` + d.title + `</h4>` +
+          `<p class="muted-note" style="margin-bottom: var(--space-md);">` + d.body + `</p>` +
+          `<div style="border-top: var(--rule-stone); padding-top: var(--space-sm);">` +
+            `<span class="label" style="color: var(--on-surface); display: block; margin-bottom: var(--space-xs);">Scriptural Evaluation</span>` +
+            `<p class="muted-note" style="font-style: italic;">` + d.quran + `</p>` +
+          `</div>`;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // MASTERY TRACKER
+    // =========================================================================
+
+    function toggleMastered(sectionId) {
+      const idx = appState.masteredSections.indexOf(sectionId);
+      if (idx === -1) {
+        appState.masteredSections.push(sectionId);
+      } else {
+        appState.masteredSections.splice(idx, 1);
+      }
+      updateMasteryUI();
+      saveState();
+    }
+
+    function updateMasteryUI() {
+      const allIds = ['s1', 's2', 's3', 's4', 's5', 's6'];
+      allIds.forEach(function (id) {
+        const btn = document.getElementById('btn-master-' + id);
+        if (btn) {
+          const done = appState.masteredSections.indexOf(id) !== -1;
+          btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+          btn.textContent = done ? `Mastered` : `Mark Section Mastered`;
+        }
+      });
+
+      const count = appState.masteredSections.length;
+      const labelEl = document.getElementById('mastery-label');
+      const fillEl = document.getElementById('mastery-fill');
+      if (labelEl) labelEl.textContent = count + ` / 6 Mastered`;
+      if (fillEl) fillEl.style.width = Math.round((count / 6) * 100) + '%';
+    }
+
+    // =========================================================================
+    // MASTERY CHECK (QUIZ)
+    // =========================================================================
+
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!q) return;
+
+      const counterEl = document.getElementById('quiz-counter');
+      const scoreEl = document.getElementById('quiz-score-label');
+      const qTextEl = document.getElementById('quiz-question-text');
+      const optionsEl = document.getElementById('quiz-options-list');
+      const feedbackEl = document.getElementById('quiz-feedback-box');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const dotsRow = document.getElementById('quiz-dots-row');
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        if (appState.quizAnswers[idx] === item.correct) correctCount++;
+      });
+
+      if (counterEl) counterEl.textContent = `Question ` + (appState.quizIndex + 1) + ` of ` + QUIZ_QUESTIONS.length;
+      if (scoreEl) scoreEl.textContent = `Score: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length;
+      if (qTextEl) qTextEl.textContent = q.question;
+
+      const userChoice = appState.quizAnswers[appState.quizIndex];
+      const hasAnswered = typeof userChoice === 'number';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (optionsEl) {
+        let optsHtml = '';
+        q.options.forEach(function (optText, i) {
+          let stateClass = '';
+          if (hasAnswered) {
+            if (i === q.correct) stateClass = 'is-correct';
+            else if (i === userChoice) stateClass = 'is-wrong';
+          }
+          optsHtml +=
+            `<button type="button" class="quiz-option-btn ` + stateClass + `" onclick="answerQuiz(` + i + `)">` +
+              `<span class="quiz-letter">` + letters[i] + `</span>` +
+              `<span>` + optText + `</span>` +
+            `</button>`;
+        });
+        optionsEl.innerHTML = optsHtml;
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isOk = userChoice === q.correct;
+          feedbackEl.hidden = false;
+          feedbackEl.innerHTML =
+            `<span class="verdict-tag ` + (isOk ? `verdict-retained` : `verdict-abolished`) + `">` +
+              (isOk ? `Correct Synthesis` : `Review Source Distinction`) +
+            `</span>` +
+            `<p class="muted-note">` + q.explanation + `</p>`;
+        } else {
+          feedbackEl.hidden = true;
+          feedbackEl.innerHTML = '';
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+      if (nextBtn) {
+        nextBtn.disabled = appState.quizIndex === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `End of Deck` : `Next Question`;
+      }
+
+      if (dotsRow) {
+        let dotsHtml = '';
+        QUIZ_QUESTIONS.forEach(function (item, idx) {
+          let dotCls = '';
+          if (idx === appState.quizIndex) dotCls += ' is-current';
+          if (typeof appState.quizAnswers[idx] === 'number') {
+            dotCls += appState.quizAnswers[idx] === item.correct ? ' is-answered-ok' : ' is-answered-no';
+          }
+          dotsHtml += `<button type="button" class="quiz-dot-btn` + dotCls + `" onclick="jumpQuiz(` + idx + `)" aria-label="Question ` + (idx + 1) + `">` + (idx + 1) + `</button>`;
+        });
+        dotsRow.innerHTML = dotsHtml;
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function jumpQuiz(idx) {
+      if (idx >= 0 && idx < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = idx;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Check`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    function exportStudyNotes() {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        if (appState.quizAnswers[idx] === item.correct) correctCount++;
+      });
+
+      const lines = [
+        `THE SEALED NECTAR — CHAPTER IV: ASPECTS OF PRE-ISLAMIC ARABIAN SOCIETY`,
+        `Study & Mastery Summary`,
+        `Sections Mastered: ` + appState.masteredSections.length + ` / 6`,
+        `Mastery Check Score: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length,
+        ``,
+        `1. SOCIAL STRATA & WOMEN`,
+        `- Noble women enjoyed high esteem and free will, yet legal guardianship remained patriarchal.`,
+        `- Female slaves endured severe exploitation; adultery was widespread outside a dignified few.`,
+        `- Offspring paradox: cherished deeply by some, yet female infanticide practiced from fear of poverty/shame; sons needed for clan defence.`,
+        ``,
+        `2. FOUR MARRIAGE FORMS (ABU DA'UD VIA 'AISHAH)`,
+        `- Form I: Formal guardian contract & dowry (Retained by Islam).`,
+        `- Form II: Post-menstrual cohabitation with another man for conception (Cancelled).`,
+        `- Form III: <10 men sharing a woman who assigns paternity (Cancelled).`,
+        `- Form IV: Flagged prostitution with seeress assigning paternity (Cancelled).`,
+        ``,
+        `3. TRIBAL SOLIDARITY (ASABIYYAH) & PROHIBITED MONTHS`,
+        `- Motto: "Support your brother whether oppressor or oppressed" (Islamic amendment: deter the oppressor).`,
+        `- Prohibited Months: Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah.`,
+        ``,
+        `4. ECONOMY & TRADE`,
+        `- Trade caravans depended on prohibited-month truces ('Ukaz, Dhil-Majaz, Mijannah).`,
+        `- Knitting & tannage handled largely by workers from Yemen, Heerah, and Syria's borders.`,
+        `- Interior: limited farming, stock-breeding, women's yarn spinning; prevailing poverty and hunger.`,
+        ``,
+        `5. SIX PRAISEWORTHY VIRTUES VS. VICES`,
+        `- Virtues: Hospitality (~50% of poetry), Covenant-keeping, Honour/repudiation of injustice, Firm determination, Admired forbearance, Bedouin truthfulness.`,
+        `- Wine (karam) & charity gambling condemned by Qur'an 2:219 ("sin greater than benefit").`,
+        `- Covenant-keeping, self-esteem, and strong determination + geography suited the Arabs to carry Islam.`
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'sealed-nectar-chapter-4-notes.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // D3 VECTOR MAP OF ARABIAN PENINSULA & CRAFT CORRIDORS
+    // =========================================================================
+
+    function initTradeButtons() {
+      const container = document.getElementById('map-node-buttons');
+      if (!container) return;
+      let html = '';
+      TRADE_NODES.forEach(function (n) {
+        const active = n.id === appState.tradeNode;
+        html += `<button type="button" class="selector-btn ` + (active ? 'is-active' : '') + `" id="map-btn-` + n.id + `" aria-pressed="` + (active ? 'true' : 'false') + `" onclick="selectTradeNode('` + n.id + `')">` + n.name + `</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function initArabiaMap() {
+      const container = document.getElementById('arabia-map');
+      if (!container || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+
+      const width = container.clientWidth || 640;
+      const height = 440;
+
+      const svg = d3.select(container)
+        .append('svg')
+        .attr('viewBox', '0 0 ' + width + ' ' + height)
+        .attr('width', '100%')
+        .attr('height', height)
+        .style('display', 'block');
+
+      const projection = d3.geoMercator()
+        .center([44.5, 24.5])
+        .scale(width < 500 ? 780 : 1080)
+        .translate([width / 2, height / 2]);
+
+      const path = d3.geoPath(projection);
+
+      // Background subtle graticule
+      svg.append('path')
+        .datum(d3.geoGraticule().step([10, 10])())
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--outline-variant)')
+        .attr('stroke-width', 0.5)
+        .attr('stroke-dasharray', '2 3');
+
+      const mapLayer = svg.append('g');
+      const routeLayer = svg.append('g');
+      const nodeLayer = svg.append('g');
+
+      fetch('/vendor/countries-50m.json')
+        .then(function (r) { return r.json(); })
+        .then(function (topo) {
+          const countries = topojson.feature(topo, topo.objects.countries);
+
+          mapLayer.selectAll('path')
+            .data(countries.features)
+            .join('path')
+            .attr('d', path)
+            .attr('fill', 'var(--surface-container-low)')
+            .attr('stroke', 'var(--outline-variant)')
+            .attr('stroke-width', 0.9);
+
+          // Corridor links radiating to Hejaz seasonal fairs
+          const hub = TRADE_NODES[0];
+          const links = TRADE_NODES.slice(1).map(function (target) {
+            return {
+              type: 'LineString',
+              coordinates: [[hub.lon, hub.lat], [target.lon, target.lat]]
+            };
+          });
+
+          routeLayer.selectAll('path')
+            .data(links)
+            .join('path')
+            .attr('d', path)
+            .attr('fill', 'none')
+            .attr('stroke', 'var(--on-surface)')
+            .attr('stroke-width', 1.25)
+            .attr('stroke-dasharray', '4 3');
+
+          mapNodesSelection = nodeLayer.selectAll('circle')
+            .data(TRADE_NODES)
+            .join('circle')
+            .attr('cx', function (d) { return projection([d.lon, d.lat])[0]; })
+            .attr('cy', function (d) { return projection([d.lon, d.lat])[1]; })
+            .attr('r', function (d) { return d.id === appState.tradeNode ? 8 : 5; })
+            .attr('fill', function (d) { return d.id === appState.tradeNode ? 'var(--primary)' : 'var(--secondary)'; })
+            .attr('stroke', 'var(--background)')
+            .attr('stroke-width', 1.5)
+            .style('cursor', 'pointer')
+            .on('click', function (event, d) {
+              selectTradeNode(d.id);
+            });
+
+          mapLabelsSelection = nodeLayer.selectAll('text')
+            .data(TRADE_NODES)
+            .join('text')
+            .attr('x', function (d) { return projection([d.lon, d.lat])[0] + 10; })
+            .attr('y', function (d) {
+              if (d.id === 'heerah') return projection([d.lon, d.lat])[1] + 4;
+              if (d.id === 'syria') return projection([d.lon, d.lat])[1] - 4;
+              return projection([d.lon, d.lat])[1] + 4;
+            })
+            .text(function (d) { return d.name; })
+            .attr('font-family', 'var(--font-label)')
+            .attr('font-size', '11px')
+            .attr('letter-spacing', '0.08em')
+            .attr('fill', function (d) { return d.id === appState.tradeNode ? 'var(--on-surface)' : 'var(--on-surface-variant)'; })
+            .style('cursor', 'pointer')
+            .on('click', function (event, d) {
+              selectTradeNode(d.id);
+            });
+
+          selectTradeNode(appState.tradeNode);
+        })
+        .catch(function () {
+          // Graceful schematic fallback if offline
+          routeLayer.append('text')
+            .attr('x', 24)
+            .attr('y', 40)
+            .attr('fill', 'var(--on-surface-variant)')
+            .attr('font-family', 'var(--font-body)')
+            .text('Geographic boundaries unavailable offline; use hub buttons to explore trade roles.');
+        });
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL OBSERVER
+    // =========================================================================
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      await loadState();
+
+      selectStratum(appState.stratum);
+      selectMarriage(appState.marriageIdx);
+      selectMotto(appState.motto);
+      renderCalendarStrip();
+      initTradeButtons();
+      selectTradeNode(appState.tradeNode);
+      selectParadox(appState.paradox);
+      updateMasteryUI();
+      renderQuiz();
+      initArabiaMap();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 3: Religions of the Arabs — Interactive Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet.min.css">
+  <script src="/vendor/leaflet.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #f9e2e2;
+
+      /* Semantic & focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --warning-container: #f7eedc;
+      --focus: #b84a24;
+
+      /* Cartography surface tokens */
+      --map-sea: #e8eef0;
+      --map-land: #efe5d6;
+      --map-land-arabia: #f7efe3;
+      --map-border: #baa895;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Shape */
+      --rounded-xs: 0.25rem;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 18ch;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose:last-child { margin-bottom: 0; }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges & Buttons */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-mastered {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-mastered[aria-pressed="true"] {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .pill-btn[aria-pressed="true"],
+    .pill-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-long) var(--ease-out),
+                  box-shadow var(--dur-long) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2.125rem, 1.8rem + 1.5vw, 2.85rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .arch-caption {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Mastery Progress Strip */
+    .study-strip {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .study-strip-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out);
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .toc-link.is-done {
+      border-color: var(--emerald-border);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Narrative Section Framing */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .section-header-copy {
+      flex: 1 1 480px;
+    }
+
+    .tonal-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Map & Geography Layout */
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .map-shell {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+    }
+
+    #arabia-map {
+      width: 100%;
+      height: 460px;
+      min-height: 460px;
+      background: var(--map-sea);
+    }
+
+    .leaflet-container {
+      background: var(--map-sea);
+      font-family: var(--font-body);
+    }
+
+    .map-caption-bar {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+
+    .atlas-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .site-detail-card {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .site-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .site-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .site-item-btn:hover {
+      background: var(--surface-container);
+    }
+    .site-item-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Two-column asymmetric grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* 6 Features of Idol Worship */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .practice-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .practice-tab {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .practice-tab:hover {
+      background: var(--surface-container);
+    }
+    .practice-tab.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .practice-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+      width: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .practice-detail {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .verse-quote {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .verse-ref {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Dedicated Animals Explorer */
+    .animal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .animal-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .animal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+    .animal-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    /* Divination Lab */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .select-input:focus {
+      border-color: var(--primary);
+    }
+
+    .arrow-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arrow-slot {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .arrow-slot.is-drawn {
+      background: var(--primary-container);
+      border-style: solid;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .foreteller-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .foreteller-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Comparative Table & Pilgrim Inspector */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .ritual-row-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .ritual-row-btn:hover { background: var(--surface-container); }
+    .ritual-row-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    /* Assessment Cards */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .verdict-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz / Mastery Check */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--background);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-dot {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.is-current {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .q-dot.is-right {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .atlas-layout,
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      #arabia-map {
+        height: 360px;
+        min-height: 360px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 3: Religions of the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/3.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 3: Religions of the Arabs | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 3: Religions of the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/3.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 3 — Religions of the Arabs","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 3: Religions of the Arabs (Pre-Islamic Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/3.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-3';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-3.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 3)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="2.html" title="Previous Chapter">&#8592; Ch. 2</a>
+    <a class="mi-sb-btn" href="4.html" title="Next Chapter">Ch. 4 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- HERO & CHAPTER OVERVIEW -->
+    <header>
+      <div class="kicker-row">
+        <p class="kicker">Chapter 3 · Pre-Islamic Religious History</p>
+        <span class="badge-emerald" id="hero-mastery-badge">0 of 5 Modules Reviewed</span>
+      </div>
+      <h1 class="title">The Religious Landscape of Pre-Islamic <em>Arabia</em></h1>
+      <p class="lede">
+        Most Arabs originally followed the monotheism of Abraham and Ishmael. Yet over centuries, a single borrowed idol placed inside Al-Ka‘bah unleashed a dense culture of tribal pantheons, sacred livestock taboos, divining arrows, and distorted pilgrimage customs—leaving Arabia spiritually adrift even as Jewish, Christian, Magian, and Sabian communities settled across its borders.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true"><span>◆</span> Chapter Keystones <span>◆</span></div>
+
+      <section class="arch-grid" aria-label="Chapter key figures">
+        <article class="arch-card is-featured">
+          <p class="arch-label">Al-Ka‘bah Sanctuary</p>
+          <p class="arch-value">360</p>
+          <p class="arch-caption">Idols cleared at the Conquest of Makkah</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label">Antediluvian Relics</p>
+          <p class="arch-value">5</p>
+          <p class="arch-caption">Idols of Noah’s folk dug up in Jeddah</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label">Dedicated Livestock</p>
+          <p class="arch-value">4</p>
+          <p class="arch-caption">Classes: Sa’iba, Bahira, Wasila, Hami</p>
+        </article>
+        <article class="arch-card">
+          <p class="arch-label">Coexisting Faiths</p>
+          <p class="arch-value">4</p>
+          <p class="arch-caption">Judaism, Christianity, Magianism, Sabianism</p>
+        </article>
+      </section>
+    </header>
+
+    <!-- STUDY TRACKER & NAVIGATION -->
+    <nav class="study-strip" aria-label="Chapter study progress and sections">
+      <div class="study-strip-top">
+        <div>
+          <span class="field-label">Study Mastery Progress</span>
+          <p class="prose-muted" style="margin: 0;" id="progress-summary-text">
+            Explore each section below and mark it reviewed to track your command of Chapter 3.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <span class="badge-terracotta" id="quiz-score-pill">Quiz: 0 / 10</span>
+          <button type="button" class="btn btn-secondary" onclick="exportStudySummary()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Export Notes
+          </button>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progressbar">
+        <div class="progress-fill" id="mastery-progress-fill"></div>
+      </div>
+      <div class="toc-row">
+        <a class="toc-link" href="#sec-origins" id="toc-origins">I. Origins &amp; Sacred Atlas</a>
+        <a class="toc-link" href="#sec-idolatry" id="toc-idolatry">II. Idol Worship &amp; Animals</a>
+        <a class="toc-link" href="#sec-divination" id="toc-divination">III. Divination &amp; Omens</a>
+        <a class="toc-link" href="#sec-remnants" id="toc-remnants">IV. Abrahamic Remnants</a>
+        <a class="toc-link" href="#sec-religions" id="toc-religions">V. Neighboring Faiths</a>
+        <a class="toc-link" href="#sec-quiz">VI. Mastery Check</a>
+      </div>
+    </nav>
+
+    <!-- SECTION I: ORIGINS & INTERACTIVE ATLAS -->
+    <section class="chapter-section reveal" id="sec-origins">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part I · The Shift from Monotheism</p>
+          <h2 class="section-heading">‘Amr bin Luhai brought <em>Hubal</em> from Syria and turned Makkah into the hub of Arabian polytheism</h2>
+        </div>
+        <button type="button" class="btn btn-mastered" id="master-btn-origins" aria-pressed="false" onclick="toggleSectionMastered('origins')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Mark Reviewed
+        </button>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            For generations, most Arabs answered the call of Ishmael and practiced the religion of his father Abraham—worshipping Allah alone and professing His Oneness. Over time they forgot portions of what they had been reminded of, yet still retained foundational monotheism and Abrahamic rites.
+          </p>
+          <p class="prose">
+            The decisive rupture came through <strong>‘Amr bin Luhai</strong>, a chief of the Khuza‘a tribe celebrated for charity, righteousness, and care for religion, who commanded unreserved obedience. Returning from a journey to Syria—then revered as the land of Messengers and Scriptures—he admired how locals worshipped idols and mistook the custom for piety. He brought back the idol <strong>Hubal</strong>, installed it inside Al-Ka‘bah, and called people to revere it.
+          </p>
+        </div>
+        <div class="tonal-band">
+          <h3 class="subhead">How Idolatry Spread Across Hijaz</h3>
+          <p class="prose-muted">
+            Because the people of Makkah were custodians of both the Sacred House and the entire Haram, whatever Makkah adopted quickly spread throughout Hijaz. Soon regional shrines arose—<strong>Manat</strong> at Al-Mushallal near Qadid on the Red Sea, <strong>Al-Lat</strong> in Ta’if, and <strong>Al-‘Uzza</strong> in the valley of Nakhlah.
+          </p>
+          <p class="prose-muted">
+            According to reports in Sahih al-Bukhari, ‘Amr bin Luhai also acted on a jinn companion’s tip to unearth the buried idols of Noah’s people—<strong>Wadd, Suwa‘, Yaguth, Ya‘uk, and Nasr</strong>—from Jeddah, bringing them to Tihama and distributing them to tribes during the pilgrimage season until every tribe and household kept its own idols.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Interactive Religious &amp; Shrine Atlas of Pre-Islamic Arabia</h3>
+        <p class="prose-muted">
+          Filter by tradition or click any marker on the vector map to inspect where major idols stood and where Jewish, Christian, Magian, and Sabian communities took root.
+        </p>
+
+        <div class="atlas-layout">
+          <div class="map-shell">
+            <div id="arabia-map" role="region" aria-label="Interactive map of pre-Islamic Arabian religious sites"></div>
+            <div class="map-caption-bar">
+              <span>Boundaries: Natural Earth (public domain)</span>
+              <span id="map-status-note">Showing all 11 historical sites</span>
+            </div>
+          </div>
+
+          <div class="atlas-sidebar">
+            <div class="filter-row" role="group" aria-label="Filter map sites by tradition">
+              <button type="button" class="pill-btn is-active" onclick="filterAtlas('all', this)">All Sites</button>
+              <button type="button" class="pill-btn" onclick="filterAtlas('idol', this)">Idol Shrines</button>
+              <button type="button" class="pill-btn" onclick="filterAtlas('judaism', this)">Judaism</button>
+              <button type="button" class="pill-btn" onclick="filterAtlas('christianity', this)">Christianity</button>
+              <button type="button" class="pill-btn" onclick="filterAtlas('eastern', this)">Magian &amp; Sabian</button>
+            </div>
+
+            <div class="site-detail-card" id="atlas-detail-card" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="site-list" id="atlas-site-list" aria-label="List of historical sites">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: SIX FEATURES OF IDOLATRY & FOUR SACRED ANIMALS -->
+    <section class="chapter-section reveal" id="sec-idolatry">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part II · Rituals &amp; Innovations</p>
+          <h2 class="section-heading">Six idolatrous ceremonies recast polytheism as <em>mediation</em> with Allah</h2>
+        </div>
+        <button type="button" class="btn btn-mastered" id="master-btn-idolatry" aria-pressed="false" onclick="toggleSectionMastered('idolatry')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Mark Reviewed
+        </button>
+      </div>
+
+      <p class="prose">
+        Pre-Islamic Arabs rarely claimed to abandon Abraham’s God outright. Instead, the ceremonies devised by ‘Amr bin Luhai were celebrated as commendable innovations—ways to draw closer to Allah through intermediary deities (as critiqued in Qur’an 39:3 and 10:18). Select each of the six practices below to examine its ritual logic and scriptural evidence.
+      </p>
+
+      <div class="practice-grid">
+        <div class="practice-list" role="tablist" aria-label="Six features of pre-Islamic idol worship">
+          <button type="button" class="practice-tab is-active" role="tab" aria-selected="true" onclick="selectPractice(0, this)">
+            <span class="practice-num">01</span>
+            <span>Self-Devotion &amp; Intercession</span>
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" onclick="selectPractice(1, this)">
+            <span class="practice-num">02</span>
+            <span>Pilgrimage, Circumrotation &amp; Prostration</span>
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" onclick="selectPractice(2, this)">
+            <span class="practice-num">03</span>
+            <span>Sacrifices on Stone-Altars (An-Nusub)</span>
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" onclick="selectPractice(3, this)">
+            <span class="practice-num">04</span>
+            <span>Asymmetric Crop &amp; Cattle Portions</span>
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" onclick="selectPractice(4, this)">
+            <span class="practice-num">05</span>
+            <span>Votive Prohibitions on Harvests &amp; Herds</span>
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" onclick="selectPractice(5, this)">
+            <span class="practice-num">06</span>
+            <span>Dedicating Exempt Animals to Idols</span>
+          </button>
+        </div>
+
+        <div class="practice-detail" id="practice-detail-panel" role="tabpanel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-md);">
+        <h3 class="subhead">The Four Dedicated Animals Invented by ‘Amr bin Luhai</h3>
+        <p class="prose-muted">
+          To honor heathen deities, Arabs freed specific camels and sheep from labor, shearing, or ordinary milking—practices explicitly rejected in Qur’an 5:103 and 6:139. Select each category to compare Ibn Ishaq’s historical definitions and gender restrictions.
+        </p>
+
+        <div class="animal-cards" role="group" aria-label="Four consecrated animal categories">
+          <button type="button" class="animal-btn is-active" onclick="selectAnimal(0, this)">
+            <span class="kicker">She-Camel · Mother</span>
+            <span class="subhead" style="margin:0;">Sa’iba</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">10 successive female calves</span>
+          </button>
+          <button type="button" class="animal-btn" onclick="selectAnimal(1, this)">
+            <span class="kicker">She-Camel · Daughter</span>
+            <span class="subhead" style="margin:0;">Bahira</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">Slit ear, spared milk</span>
+          </button>
+          <button type="button" class="animal-btn" onclick="selectAnimal(2, this)">
+            <span class="kicker">Female Sheep / Camel</span>
+            <span class="subhead" style="margin:0;">Wasila</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">Successive female births</span>
+          </button>
+          <button type="button" class="animal-btn" onclick="selectAnimal(3, this)">
+            <span class="kicker">Stallion Camel</span>
+            <span class="subhead" style="margin:0;">Hami</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">Freed after siring females</span>
+          </button>
+        </div>
+
+        <div class="tonal-band" style="margin-top: var(--space-md);" id="animal-detail-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: DIVINATION, FORETELLERS & OMENS -->
+    <section class="chapter-section reveal" id="sec-divination">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part III · Superstition &amp; Augury</p>
+          <h2 class="section-heading">Featherless <em>Azlam</em> arrows, star lore, and bird auguries ruled daily decisions</h2>
+        </div>
+        <button type="button" class="btn btn-mastered" id="master-btn-divination" aria-pressed="false" onclick="toggleSectionMastered('divination')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Mark Reviewed
+        </button>
+      </div>
+
+      <p class="prose">
+        Pre-Islamic society relied heavily on divination and omens before embarking on travel, marriage, disputes over water or blood-money, or resolving doubtful paternity. Even the slaughter of camels was gamified through arrow-shafting to divide the meat.
+      </p>
+
+      <!-- Interactive Azlam & Augury Lab -->
+      <div class="lab-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div>
+            <span class="kicker">Interactive Simulation</span>
+            <h3 class="subhead" style="margin:0;">Pre-Islamic Divination &amp; Augury Lab</h3>
+          </div>
+          <span class="badge-brass" id="lab-draws-badge">0 Rituals Tested</span>
+        </div>
+
+        <div class="lab-controls">
+          <div class="field-group">
+            <label class="field-label" for="divination-mode">Select Divination Tradition</label>
+            <select id="divination-mode" class="select-input" onchange="changeDivinationMode(this.value)">
+              <option value="decision">Azlam Arrows — Life Decisions (Yes / No / Blank)</option>
+              <option value="filiation">Azlam at Hubal — Doubtful Filiation (100-Camel Gift)</option>
+              <option value="augury">Animal Augury — Released Bird or Deer (Right vs. Left)</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="matter-select-wrap">
+            <label class="field-label" for="decision-matter">Matter Under Inquiry</label>
+            <select id="decision-matter" class="select-input">
+              <option value="Caravan Travel">Caravan Travel</option>
+              <option value="Marriage Contract">Marriage Contract</option>
+              <option value="Water Rights">Water Rights</option>
+              <option value="Blood-Money Settlement">Blood-Money Settlement</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="runDivination()" id="run-divination-btn">
+            <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Cast Azlam Arrows
+          </button>
+        </div>
+
+        <div class="arrow-stage" id="arrow-stage">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="quiz-feedback" id="divination-output" aria-live="polite">
+          Select a tradition above and cast to observe how pre-Islamic Arabs interpreted chance as fate.
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Three Classes of Foretellers &amp; Popular Superstitions</h3>
+        <div class="foreteller-grid">
+          <article class="foreteller-card">
+            <span class="badge-terracotta" style="justify-self:start;">Category 1</span>
+            <h4 class="subhead" style="margin:var(--space-xs) 0 0;">Soothsayers</h4>
+            <p class="prose-muted" style="margin:0;">
+              Trafficked in foretelling future events and uncovering private secrets. They claimed either a special granted power or subordinate jinn who communicated unseen news to them.
+            </p>
+          </article>
+          <article class="foreteller-card">
+            <span class="badge-emerald" style="justify-self:start;">Category 2</span>
+            <h4 class="subhead" style="margin:var(--space-xs) 0 0;">Diviners</h4>
+            <p class="prose-muted" style="margin:0;">
+              Claimed to divulge secrets through a cause-and-effect inductive process—used specifically to detect stolen commodities, locate thefts, or find stray animals.
+            </p>
+          </article>
+          <article class="foreteller-card">
+            <span class="badge-brass" style="justify-self:start;">Category 3</span>
+            <h4 class="subhead" style="margin:var(--space-xs) 0 0;">Astrologers</h4>
+            <p class="prose-muted" style="margin:0;">
+              Observed the stars and calculated their movements and orbits to foretell future events. Arabs attached particular belief to star movements as the cause of rainfall.
+            </p>
+          </article>
+        </div>
+
+        <div class="tonal-band" style="margin-top: var(--space-md);">
+          <p class="prose" style="margin:0;">
+            <strong>Additional Folk Superstitions:</strong> Particular days, months, and animals were deemed ominous. Arabs also believed that the soul of a murdered person flew restlessly through the wilderness and could never rest until blood vengeance was exacted.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: ABRAHAMIC REMNANTS & PILGRIM HERESIES -->
+    <section class="chapter-section reveal" id="sec-remnants">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part IV · Preserved Rites, Altered Rules</p>
+          <h2 class="section-heading">Pilgrimage and <em>‘Arafah</em> endured, adulterated by Quraishi arrogance and consecration taboos</h2>
+        </div>
+        <button type="button" class="btn btn-mastered" id="master-btn-remnants" aria-pressed="false" onclick="toggleSectionMastered('remnants')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Mark Reviewed
+        </button>
+      </div>
+
+      <p class="prose">
+        Even amid rampant superstition, pre-Islamic Arabs still observed core Abrahamic rituals: devotion to the Holy Sanctuary, circumambulation (Tawaf), pilgrimage, the vigil on ‘Arafah, and animal sacrifices. Yet tribal pride and fabricated rules distorted how those rituals were performed. Select any innovation below to inspect the distortion alongside its Qur’anic correction.
+      </p>
+
+      <div class="practice-grid">
+        <div class="practice-list" role="tablist" aria-label="Five pilgrim innovations">
+          <button type="button" class="ritual-row-btn is-active" role="tab" aria-selected="true" onclick="selectRitual(0, this)">
+            <span class="kicker" style="margin:0;">Status &amp; Territory</span>
+            <strong>1. Quraish Stopping at Muzdalifah Instead of ‘Arafah</strong>
+          </button>
+          <button type="button" class="ritual-row-btn" role="tab" aria-selected="false" onclick="selectRitual(1, this)">
+            <span class="kicker" style="margin:0;">Clothing &amp; Modesty</span>
+            <strong>2. Quraish Uniforms &amp; Naked Circumambulation</strong>
+          </button>
+          <button type="button" class="ritual-row-btn" role="tab" aria-selected="false" onclick="selectRitual(2, this)">
+            <span class="kicker" style="margin:0;">Consecration Custom</span>
+            <strong>3. Entering Houses Through Back-Wall Holes</strong>
+          </button>
+          <button type="button" class="ritual-row-btn" role="tab" aria-selected="false" onclick="selectRitual(3, this)">
+            <span class="kicker" style="margin:0;">Diet &amp; Shelter</span>
+            <strong>4. Bans on Fat, Dried Yoghurt &amp; Camel-Hair Tents</strong>
+          </button>
+          <button type="button" class="ritual-row-btn" role="tab" aria-selected="false" onclick="selectRitual(4, this)">
+            <span class="kicker" style="margin:0;">Pilgrim Provisions</span>
+            <strong>5. Denying Outside Pilgrims Their Own Food</strong>
+          </button>
+        </div>
+
+        <div class="practice-detail" id="ritual-detail-panel" role="tabpanel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: OTHER RELIGIONS & SPIRITUAL STAGNATION -->
+    <section class="chapter-section reveal" id="sec-religions">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part V · Monotheistic &amp; Imperial Traditions</p>
+          <h2 class="section-heading">Judaism, Christianity, Magianism, and Sabianism reached Arabia—yet played a <em>marginal</em> moral role</h2>
+        </div>
+        <button type="button" class="btn btn-mastered" id="master-btn-religions" aria-pressed="false" onclick="toggleSectionMastered('religions')">
+          <i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Mark Reviewed
+        </button>
+      </div>
+
+      <p class="prose">
+        Arabian polytheism did not exist in isolation. Migrations, imperial conquests, and missionary journeys introduced four major external religions across Hijaz, Yemen, and the Arabian Gulf coast.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tradition</th>
+              <th>Entry &amp; Historical Waves</th>
+              <th>Key Regions &amp; Tribes</th>
+              <th>Notable Figures &amp; Events</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Judaism</strong></td>
+              <td>Two waves from Palestine: (1) <strong>587 BCE</strong> under King Bukhtanassar after temple destruction &amp; Babylonian captivity; (2) <strong>70 CE</strong> under Roman general Buts.</td>
+              <td>Northern Hijaz—especially <strong>Yathrib, Khaibar, Taima’</strong>; up to 20 tribes including Khabeer, Al-Mustaliq, An-Nadeer, Quraizah, and Qainuqa‘. Also <strong>Yemen</strong>.</td>
+              <td><strong>As‘ad Abi Karb</strong> embraced Judaism in Yathrib and brought two Bani Quraizah rabbis to Yemen. His son <strong>Yusuf Dhu Nawas</strong> burned 20,000–40,000 Najran Christians in a pit of fire (Surah Al-Buruj).</td>
+            </tr>
+            <tr>
+              <td><strong>Christianity</strong></td>
+              <td>Entered alongside <strong>Abyssinian (Ethiopian)</strong> and <strong>Roman</strong> colonists and missions—intensifying in Yemen as retaliation against Dhu Nawas.</td>
+              <td>Yemen, Najran, Roman frontier tribes: <strong>Ghassan, Taghlib, Tai’</strong>, and some Himyarite kings.</td>
+              <td><strong>Fimion</strong>, an ascetic miracle-working missionary, won Najran through honesty and devotion. Abyssinians built a rival “Yemeni Al-Ka‘bah” and attempted to demolish Al-Ka‘bah in Makkah before divine punishment.</td>
+            </tr>
+            <tr>
+              <td><strong>Magianism</strong></td>
+              <td>Spread through proximity to Persia and Persian occupation in southern and eastern Arabia.</td>
+              <td>Arabs bordering Persia, <strong>Iraq, Bahrain, Al-Ahsa’</strong>, Arabian Gulf coast, and some Yemenis.</td>
+              <td>Persisted along Persian-influenced trade corridors and Gulf settlements prior to Islam.</td>
+            </tr>
+            <tr>
+              <td><strong>Sabianism</strong></td>
+              <td>Ancient tradition revealed in Iraqi excavations; gradually receded with the arrival of Judaism and Christianity.</td>
+              <td><strong>Kaldanian (Chaldean)</strong> folks, Syrians, and Yemenis; remnant groups mixed near Magians in Iraq and the Arabian Gulf.</td>
+              <td>Retained small adjacent pockets alongside Magian communities despite broader religious shifts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 class="subhead">Chapter Conclusion: Why Prevalent Religions Failed to Transform Arabia</h3>
+        <div class="verdict-grid">
+          <article class="verdict-card">
+            <span class="badge-terracotta" style="justify-self:start;">Polytheists</span>
+            <h4 class="subhead" style="margin:0;">Detached Fake Abrahamism</h4>
+            <p class="prose-muted" style="margin:0;">
+              Claimed Abraham’s legacy while utterly detached from his precepts and virtues—plunging into ungodliness and superstitions that warped Arabia’s religious and socio-political life.
+            </p>
+          </article>
+          <article class="verdict-card">
+            <span class="badge-emerald" style="justify-self:start;">Judaism</span>
+            <h4 class="subhead" style="margin:0;">Hypocrisy &amp; Hegemony</h4>
+            <p class="prose-muted" style="margin:0;">
+              Rabbis acted as lords over followers to the exclusion of the Lord, exercising dictatorial control over speech and thought while chasing wealth and power at the expense of faith.
+            </p>
+          </article>
+          <article class="verdict-card">
+            <span class="badge-brass" style="justify-self:start;">Christianity</span>
+            <h4 class="subhead" style="margin:0;">Alien Medley of Man &amp; God</h4>
+            <p class="prose-muted" style="margin:0;">
+              Opened its doors to polytheism and grew opaque as a heavenly creed—bearing no real influence on Arab souls because it remained alien to their style and practical life.
+            </p>
+          </article>
+          <article class="verdict-card">
+            <span class="badge-terracotta" style="justify-self:start;">Other Sects</span>
+            <h4 class="subhead" style="margin:0;">Convergence with Paganism</h4>
+            <p class="prose-muted" style="margin:0;">
+              Adherents of the remaining traditions mirrored the polytheists in their inclinations, dogmas, customs, and social habits—leaving Arabia’s spiritual impact next to nothing.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION VI: MASTERY CHECK QUIZ -->
+    <section class="chapter-section reveal" id="sec-quiz">
+      <div class="section-header-bar">
+        <div class="section-header-copy">
+          <p class="kicker">Part VI · Self-Assessment</p>
+          <h2 class="section-heading">Mastery Check: Verify your command of <em>Chapter 3</em></h2>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-header">
+          <div>
+            <span class="kicker" id="quiz-progress-label" style="margin:0;">Question 1 of 10</span>
+            <p class="prose-muted" style="margin:0;" id="quiz-score-line">Score: 0 answered · 0 correct</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+            <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <div class="q-dots" id="quiz-dots" aria-label="Question navigator">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="quiz-question-stage">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-secondary" id="prev-q-btn" onclick="stepQuestion(-1)">Previous</button>
+          <button type="button" class="btn btn-primary" id="next-q-btn" onclick="stepQuestion(1)">Next Question</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p style="margin:0;">
+        <strong>Sources &amp; Scholarship:</strong> Grounded in Chapter 3, <em>Religions of the Arabs</em>, drawing upon classical historical and Qur’anic references cited within the chapter: Ibn Hisham (<em>Seerah</em>), <em>Sahih al-Bukhari</em>, <em>Sahih Muslim</em> with An-Nawawi, <em>Mukhtasar Seerat-ar-Rasool</em>, <em>Muhadrat Tareekh Al-Umam Al-Islamiyah</em>, <em>Mirqat Al-Mafateeh</em>, <em>Qalb Jazeerat Al-Arab</em>, <em>Tareekh Ard Al-Qur’an</em>, <em>Tafheem-ul-Qur’an</em>, and Al-Qur’an (2:189, 2:199, 5:3, 5:103, 6:121, 6:136, 6:138–139, 7:31, 10:18, 39:3, and Surah Al-Buruj).
+      </p>
+      <p style="margin:0;">
+        Cartography: Vector map rendered from Natural Earth 50m public-domain boundaries via TopoJSON and Leaflet.
+      </p>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%203%3A%20Religions%20of%20the%20Arabs">Report a Seerah or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA MODELS (Using template literals so apostrophes never break syntax)
+    // =========================================================================
+    const ATLAS_SITES = [
+      {
+        id: `makkah`,
+        name: `Makkah (Al-Ka‘bah)`,
+        category: `idol`,
+        categoryLabel: `Idol Shrine`,
+        lat: 21.4225,
+        lng: 39.8262,
+        headline: `Hubal & the 360 Idols`,
+        summary: `‘Amr bin Luhai placed the Syrian idol Hubal in the center of Al-Ka‘bah. Because Makkans were custodians of the Sacred House and the entire Haram, paganism spread rapidly from here across Hijaz. At the Conquest of Makkah, 360 idols stood around Al-Ka‘bah.`
+      },
+      {
+        id: `mushallal`,
+        name: `Al-Mushallal (near Qadid)`,
+        category: `idol`,
+        categoryLabel: `Idol Shrine`,
+        lat: 22.8,
+        lng: 39.15,
+        headline: `Shrine of Manat`,
+        summary: `Situated along the Red Sea coast near Qadid, Al-Mushallal housed the major idol Manat—one of the earliest principal deities erected after Hubal.`
+      },
+      {
+        id: `taif`,
+        name: `Ta’if`,
+        category: `idol`,
+        categoryLabel: `Idol Shrine`,
+        lat: 21.2703,
+        lng: 40.4158,
+        headline: `Shrine of Al-Lat`,
+        summary: `In the highlands southeast of Makkah, Ta’if became the principal sanctuary for the idol Al-Lat.`
+      },
+      {
+        id: `nakhlah`,
+        name: `Valley of Nakhlah`,
+        category: `idol`,
+        categoryLabel: `Idol Shrine`,
+        lat: 21.62,
+        lng: 40.15,
+        headline: `Shrine of Al-‘Uzza`,
+        summary: `Located between Makkah and Ta’if, the valley of Nakhlah was the cult center of Al-‘Uzza.`
+      },
+      {
+        id: `jeddah`,
+        name: `Jeddah & Tihama`,
+        category: `idol`,
+        categoryLabel: `Idol Shrine`,
+        lat: 21.4858,
+        lng: 39.1925,
+        headline: `The Five Idols of Noah’s Folk`,
+        summary: `Guided by a jinn companion, ‘Amr bin Luhai unearthed Wadd, Suwa‘, Yaguth, Ya‘uk, and Nasr in Jeddah, carried them to Tihama, and distributed them to visiting tribes during the pilgrimage.`
+      },
+      {
+        id: `syria`,
+        name: `Syria (Levant)`,
+        category: `idol`,
+        categoryLabel: `Origin & Christian Frontier`,
+        lat: 33.5138,
+        lng: 36.2765,
+        headline: `Source of Hubal & Christian Tribes`,
+        summary: `Revered by ‘Amr bin Luhai as the locus of Messengers and Scriptures, Syria was where he first observed idol worship and acquired Hubal. Later, Arab tribes along the Roman frontier (such as Ghassan) embraced Christianity.`
+      },
+      {
+        id: `yathrib`,
+        name: `Yathrib (Madinah)`,
+        category: `judaism`,
+        categoryLabel: `Judaism`,
+        lat: 24.4672,
+        lng: 39.6111,
+        headline: `Jewish Stronghold in Hijaz`,
+        summary: `Following the 70 CE Roman occupation under Roman Buts, waves of Jewish migrants settled in Yathrib, built forts and villages, proselytized local tribes, and played a major political role (including Bani Quraizah, An-Nadeer, and Qainuqa‘).`
+      },
+      {
+        id: `khaibar`,
+        name: `Khaibar & Taima’`,
+        category: `judaism`,
+        categoryLabel: `Judaism`,
+        lat: 25.6986,
+        lng: 39.2914,
+        headline: `Northern Hijaz Jewish Settlements`,
+        summary: `Along with Yathrib, Khaibar and Taima’ absorbed Jewish refugees from the 587 BCE Babylonian captivity (under Bukhtanassar) and the 70 CE Roman wave, forming fortified agricultural settlements.`
+      },
+      {
+        id: `najran`,
+        name: `Najran`,
+        category: `christianity`,
+        categoryLabel: `Christianity & Conflict`,
+        lat: 17.5656,
+        lng: 44.2289,
+        headline: `Fimion’s Mission & Dhu Nawas Massacre`,
+        summary: `Christianized through the ascetic missionary Fimion. Later, the Jewish ruler of Yemen, Yusuf Dhu Nawas, ordered Najran’s Christians to convert; when they refused, 20,000–40,000 were burned in a pit of fire (recounted in Surah Al-Buruj).`
+      },
+      {
+        id: `yemen`,
+        name: `Yemen (Sana’a / Himyar)`,
+        category: `christianity`,
+        categoryLabel: `Judaism & Christianity`,
+        lat: 15.3694,
+        lng: 44.191,
+        headline: `As‘ad Abi Karb & the “Yemeni Al-Ka‘bah”`,
+        summary: `Judaism arrived via As‘ad Abi Karb with two rabbis from Bani Quraizah. In retaliation for Dhu Nawas, Abyssinian forces colonized Yemen, built a rival church called the “Yemeni Al-Ka‘bah” to divert pilgrims, and marched to destroy Makkah’s Sacred House before being punished by Allah.`
+      },
+      {
+        id: `gulf`,
+        name: `Iraq, Bahrain & Al-Ahsa’`,
+        category: `eastern`,
+        categoryLabel: `Magianism & Sabianism`,
+        lat: 26.2285,
+        lng: 50.586,
+        headline: `Persian Frontier & Gulf Communities`,
+        summary: `Magianism flourished among Arabs bordering Persia, Iraq, Bahrain, Al-Ahsa’, and the Gulf coast. Sabianism—attested in Iraqi excavations among Kaldanians, Syrians, and Yemenis—retained remnant followers beside Magians here.`
+      }
+    ];
+
+    const IDOL_PRACTICES = [
+      {
+        title: `1. Self-Devotion & Seeking Mediation`,
+        summary: `People devoted themselves to idols, sought refuge in them, acclaimed their names, called upon them during hardship, and supplicated for wishes—convinced that heathen deities would mediate with Allah on their behalf.`,
+        verse: `“We worship them only that they may bring us near to Allah.” — And: “And they worship besides Allah things that hurt them not, nor profit them, and they say: These are our intercessors with Allah.”`,
+        ref: `Al-Qur’an 39:3 & 10:18`
+      },
+      {
+        title: `2. Pilgrimage, Circumrotation & Prostration`,
+        summary: `Idols were treated as full sanctuaries: devotees made dedicated pilgrimages to their shrines, performed circumambulation (circumrotation) around them, lowered themselves in self-abasement, and prostrated before carved stones.`,
+        verse: `Ritual devotion originally owed solely to Allah’s Sacred House was replicated at regional shrines across Hijaz—such as Manat, Al-Lat, and Al-‘Uzza.`,
+        ref: `Historical Practice (Chapter 3)`
+      },
+      {
+        title: `3. Sacrifices on Stone-Altars (An-Nusub)`,
+        summary: `Worshippers curried favor with idols through animal sacrifices and immolations slaughtered upon An-Nusub (stone-altars) without pronouncing Allah’s Name over the meat.`,
+        verse: `“And that which is sacrificed (slaughtered) on An-Nusub (stone-altars)” — And: “Eat not (O believers) of that (meat) on which Allah’s Name has not been pronounced (at the time of the slaughtering of the animal).”`,
+        ref: `Al-Qur’an 5:3 & 6:121`
+      },
+      {
+        title: `4. Asymmetric Portions of Food, Drink & Cattle`,
+        summary: `Arabs consecrated portions of crops, drink, and cattle to idols—and even set aside a portion for Allah Himself. Whenever Allah’s share prospered or a pretext arose, they diverted Allah’s portion to the idols, yet never transferred an idol’s portion to Allah.`,
+        verse: `“And they assign to Allah a share of the tilth and cattle which He has created, and they say: ‘This is for Allah’ according to their pretending, and this is for our (Allah’s so-called) partners.’ But the share of their (Allah’s so-called) ‘partners’ reaches not Allah, while the share of Allah reaches their (Allah’s so-called) ‘partners’. Evil is the way they judge.”`,
+        ref: `Al-Qur’an 6:136`
+      },
+      {
+        title: `5. Votive Prohibitions on Crops & Work Animals`,
+        summary: `To gain favor with idols, they imposed arbitrary vows forbidding certain harvests or cattle to all except privileged eaters, exempting designated animals from carrying burdens, and withholding Allah’s Name at slaughter.`,
+        verse: `“And according to their pretending, they say that such and such cattle and crops are forbidden, and none should eat of them except those whom we allow. And (they say) there are cattle forbidden to be used for burden or any other work, and cattle on which (at slaughtering) the Name of Allah is not pronounced; lying against Him (Allah).”`,
+        ref: `Al-Qur’an 6:138`
+      },
+      {
+        title: `6. Dedication of Sacred Animals (Bahira, Sa’iba, Wasila, Hami)`,
+        summary: `Four specific classes of camels and sheep were liberated from useful labor and reserved in honor of idols—superstitions authentically traced to ‘Amr bin Luhai in Sahih al-Bukhari.`,
+        verse: `“Allah has not instituted things like Bahira or a Sa’iba or a Wasila or a Hami. But those who disbelieve invent lies against Allah, and most of them have no understanding.”`,
+        ref: `Al-Qur’an 5:103`
+      }
+    ];
+
+    const SACRED_ANIMALS = [
+      {
+        name: `Sa’iba`,
+        origin: `Female camel that gave birth to ten successive female calves with no male offspring (also described in Qur’anic commentary as a she-camel let loose for free pasture for false gods).`,
+        rules: `Set completely free; forbidden to yoke, load with burdens, shear of her wool, or milk—except so that guests might drink from her.`,
+        extra: `Served as the progenitor of the Bahira category below.`
+      },
+      {
+        name: `Bahira`,
+        origin: `According to historian Ibn Ishaq, the female offspring of a Sa’iba—and likewise all her subsequent female offspring—whose ears were slit as a ritual mark.`,
+        rules: `Shared her mother’s exemption: forbidden to yoke, burden, shear, or milk except for guests. Qur’an 5:103 describes her as a she-camel whose milk was spared for idols and forbidden to people.`,
+        extra: `Named “Bahira” specifically from having her ears slit.`
+      },
+      {
+        name: `Wasila`,
+        origin: `Ibn Ishaq defines Wasila as a female sheep producing ten successive female daughters across five pregnancies (or, per Qur’an 5:103 notes, a she-camel delivering female calves consecutively on first and second births).`,
+        rules: `Any new births from a Wasila were assigned exclusively to males and forbidden to girls and women—unless the fetus was born dead, in which case both males and females shared in eating it (Qur’an 6:139).`,
+        extra: `Explicitly criticized in Qur’an 6:139 for gender-skewed dietary taboos.`
+      },
+      {
+        name: `Hami`,
+        origin: `A male (stallion) camel that sired ten progressive female offspring (or completed a designated number of copulations).`,
+        rules: `Liberated from all burden and work in honor of heathen idols for the rest of its life.`,
+        extra: `Completes the quartet of superstitions invented by ‘Amr bin Luhai.`
+      }
+    ];
+
+    const PILGRIM_INNOVATIONS = [
+      {
+        title: `1. Stopping Short at Muzdalifah Instead of ‘Arafah`,
+        origin: `Abrahamic Standard: All pilgrims assemble together for the vigil at ‘Arafah before departing together.`,
+        distortion: `Pre-Islamic Innovation: Out of arrogance, pride in their custodianship of the Sacred House, and a sense of superiority over other tribes, Quraish refused to stand at ‘Arafah with the general crowd and stopped short at Muzdalifah.`,
+        verse: `“Then depart from the place whence all the people depart.”`,
+        ref: `Al-Qur’an 2:199`
+      },
+      {
+        title: `2. Quraish Uniforms & Naked Circumambulation`,
+        origin: `Abrahamic Standard: Circumambulate the House clothed in clean, dignified garments.`,
+        distortion: `Pre-Islamic Innovation: Makkans ordered outside pilgrims to perform Tawaf in Quraish uniform clothes. Anyone who could not afford them had to circumambulate naked (men) or with only a tiny cloth hiding the groin (women). Those who wore their own clothes out of generosity had to discard them permanently afterward.`,
+        verse: `“O Children of Adam! Take your adornment (by wearing your clean clothes), while praying [and going round (the Tawaf of) the Ka‘bah].”`,
+        ref: `Al-Qur’an 7:31`
+      },
+      {
+        title: `3. Entering Homes Through Back-Wall Holes`,
+        origin: `Abrahamic Standard: Enter dwellings normally through their proper doors; true piety lies in reverence toward Allah.`,
+        distortion: `Pre-Islamic Innovation: When Makkans entered pilgrimage consecration, they refused to walk through their front doors and instead dug holes through their back walls, considering the hardship a mark of god-fearing piety.`,
+        verse: `“It is not Al-Birr (piety, righteousness, etc.) that you enter the houses from the back but Al-Birr (is the quality of the one) who fears Allah. So enter houses through their proper doors, and fear Allah that you may be successful.”`,
+        ref: `Al-Qur’an 2:189`
+      },
+      {
+        title: `4. Arbitrary Dietary & Shelter Prohibitions`,
+        origin: `Abrahamic Standard: Observe lawful pilgrim consecration without inventing burdensome physical taboos.`,
+        distortion: `Pre-Islamic Innovation: Deeply rooted social heresy dictated that as long as pilgrims held the intention of pilgrimage, they would not eat dried yoghurt or cooked fat, nor enter a tent made of camel hair, nor seek shade except inside a house of adobe bricks.`,
+        verse: `Presented in Chapter 3 as an example of fabricated religious hardship mixed into surviving Abrahamic devotion.`,
+        ref: `Social Tradition (Ibn Hisham & Bukhari)`
+      },
+      {
+        title: `5. Denying Outside Pilgrims Their Own Food`,
+        origin: `Abrahamic Standard: Hospitality and shared sustenance for visitors to the Sacred Sanctuary.`,
+        distortion: `Pre-Islamic Innovation: Out of a deeply rooted misconception, Makkans prohibited pilgrims arriving from outside Makkah from eating the food provisions they had brought with them for the pilgrimage or lesser pilgrimage.`,
+        verse: `Exemplified how Makkan custodianship was turned into exclusive control over visiting worshippers.`,
+        ref: `Social Tradition (Chapter 3)`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Who was the Khuza‘a chief credited with introducing idol worship into Al-Ka‘bah after visiting Syria?`,
+        options: [
+          `As‘ad Abi Karb`,
+          `‘Amr bin Luhai`,
+          `Yusuf Dhu Nawas`,
+          `Fimion`
+        ],
+        correct: 1,
+        explanation: `‘Amr bin Luhai, renowned for charity and religious zeal, saw idol worship in Syria, mistook it for righteousness because Syria was the land of Messengers and Scriptures, and placed Hubal inside Al-Ka‘bah.`
+      },
+      {
+        q: `Which three major regional idols were worshipped at Al-Mushallal (near Qadid), Ta’if, and the valley of Nakhlah respectively?`,
+        options: [
+          `Wadd, Suwa‘, and Yaguth`,
+          `Manat, Al-Lat, and Al-‘Uzza`,
+          `Hubal, Nasr, and Ya‘uk`,
+          `Al-Lat, Hubal, and Manat`
+        ],
+        correct: 1,
+        explanation: `Manat stood at Al-Mushallal near Qadid on the Red Sea, Al-Lat was worshipped in Ta’if, and Al-‘Uzza stood in the valley of Nakhlah.`
+      },
+      {
+        q: `How many idols were found around Al-Ka‘bah upon the Prophet’s conquest of Makkah?`,
+        options: [
+          `60`,
+          `120`,
+          `360`,
+          `500`
+        ],
+        correct: 2,
+        explanation: `360 idols crowded around Al-Ka‘bah at the conquest of Makkah; they were broken down, removed, and burned.`
+      },
+      {
+        q: `According to Ibn Ishaq, what distinguished a “Bahira” from a “Sa’iba”?`,
+        options: [
+          `Bahira was a stallion camel freed after siring ten females`,
+          `Bahira was the female offspring of a Sa’iba whose ear was slit and milk/labor spared`,
+          `Bahira was a sheep whose dead fetuses were forbidden to men`,
+          `Bahira was the only animal permitted to carry loads to ‘Arafah`
+        ],
+        correct: 1,
+        explanation: `A Sa’iba bore ten successive female camels and was set free; her female offspring (and their daughters) had their ears slit and were named Bahira, sharing the same exemptions.`
+      },
+      {
+        q: `Why did pre-Islamic Arabs say they worshipped idols alongside acknowledging Allah (Qur’an 39:3 & 10:18)?`,
+        options: [
+          `To replace Allah entirely in their cosmic theology`,
+          `So the idols would bring them nearer to Allah and act as intercessors with Him`,
+          `Because they believed idols created the heavens and earth`,
+          `To appease Persian Magian rulers`
+        ],
+        correct: 1,
+        explanation: `They claimed “We worship them only that they may bring us near to Allah” and viewed idols as mediators and intercessors with Him.`
+      },
+      {
+        q: `When Azlam arrows were cast before Hubal to settle doubtful lineage, what did the “Mulsaq” (consociated) arrow signify?`,
+        options: [
+          `The child held full tribal lineage`,
+          `The child was exiled from Hijaz`,
+          `The person retained his position without lineage or an alliance contract`,
+          `The person became a formal tribal ally (“from others”)`
+        ],
+        correct: 2,
+        explanation: `“From you” conferred tribal membership, “from others” made him an ally, and “Mulsaq” meant he kept his position with neither lineage nor an alliance contract.`
+      },
+      {
+        q: `How did “Diviners” differ from “Soothsayers” and “Astrologers” in Chapter 3?`,
+        options: [
+          `Diviners used star orbits to predict rainfall`,
+          `Diviners claimed jinn subordinates whispered news from heaven`,
+          `Diviners boasted of uncovering secrets (like stolen goods or stray animals) via a cause-and-effect inductive process`,
+          `Diviners only cast Azlam arrows for marriage`
+        ],
+        correct: 2,
+        explanation: `Soothsayers claimed jinn subordinates or granted power; astrologers calculated star orbits; diviners used cause-and-effect inductive reasoning to locate thefts, stolen items, and stray animals.`
+      },
+      {
+        q: `Which Abrahamic ritual distortion did Quraish practice out of pride in their custodianship of the Sacred House?`,
+        options: [
+          `Refusing to stand at ‘Arafah with the crowd and stopping short at Muzdalifah`,
+          `Refusing to perform Tawaf altogether`,
+          `Making pilgrimage only to Yemen`,
+          `Holding the vigil at Jeddah instead of Makkah`
+        ],
+        correct: 0,
+        explanation: `Out of arrogance, Quraish stopped at Muzdalifah instead of proceeding to ‘Arafah, prompting the Qur’anic command (2:199): “Then depart from the place whence all the people depart.”`
+      },
+      {
+        q: `What triggered the two historical phases of Jewish migration from Palestine into Hijaz?`,
+        options: [
+          `587 BCE Babylonian captivity under Bukhtanassar, and 70 CE Roman occupation under Buts`,
+          `100 BCE Persian conquest, and 300 CE Abyssinian invasion`,
+          `500 CE treaty with Ghassan, and 570 CE Year of the Elephant`,
+          `Only a single migration during As‘ad Abi Karb’s reign`
+        ],
+        correct: 0,
+        explanation: `The first phase followed the 587 BCE temple destruction and Babylonian captivity under Bukhtanassar; the second followed the 70 CE Roman occupation under Roman Buts, sending waves into Yathrib, Khaibar, and Taima’.`
+      },
+      {
+        q: `How does Chapter 3 summarize the moral impact of Judaism and Christianity on pre-Islamic Arabs?`,
+        options: [
+          `Both reformed Arabian tribal ethics and ended idolatry`,
+          `Both played a marginal (“next to nothing”) role—Judaism devolved into rabbinic hegemony and wealth-seeking, while Christianity became a confusing medley alien to Arab life`,
+          `Judaism eliminated superstitions in Hijaz while Christianity converted Makkah`,
+          `Both traditions were banned from entering Yemen or Iraq`
+        ],
+        correct: 1,
+        explanation: `Chapter 3 concludes that prevalent religions had next to no moral impact: Jewish rabbis pursued power and wealth like lords over followers, while Christianity embraced polytheistic elements alien to Arab practical life.`
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      masteredSections: [],
+      atlasFilter: `all`,
+      selectedSiteId: `makkah`,
+      selectedPracticeIdx: 0,
+      selectedAnimalIdx: 0,
+      selectedRitualIdx: 0,
+      divinationMode: `decision`,
+      drawsCount: 0,
+      currentQuestionIdx: 0,
+      quizAnswers: {} // { [qIndex]: chosenOptionIdx }
+    };
+
+    let mapInstance = null;
+    let markersLayer = null;
+    let saveTimer = null;
+
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function scheduleSaveState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (e) {
+          // Graceful no-op outside host
+        }
+      }, 150);
+    }
+
+    // =========================================================================
+    // MASTERY TRACKER
+    // =========================================================================
+    function updateMasteryUI() {
+      const sections = [`origins`, `idolatry`, `divination`, `remnants`, `religions`];
+      const count = appState.masteredSections.length;
+      const pct = Math.round((count / sections.length) * 100);
+
+      const heroBadge = document.getElementById(`hero-mastery-badge`);
+      if (heroBadge) heroBadge.textContent = `${count} of 5 Modules Reviewed`;
+
+      const bar = document.getElementById(`mastery-progressbar`);
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+
+      const fill = document.getElementById(`mastery-progress-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const summary = document.getElementById(`progress-summary-text`);
+      if (summary) {
+        summary.textContent = count === 5
+          ? `All 5 narrative modules reviewed. Test your retention in the Mastery Check below.`
+          : `${count} of 5 narrative modules reviewed (${pct}%). Mark each section as you finish studying it.`;
+      }
+
+      sections.forEach(sec => {
+        const isDone = appState.masteredSections.includes(sec);
+        const btn = document.getElementById(`master-btn-${sec}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
+          btn.innerHTML = isDone
+            ? `<i data-lucide="check-circle" aria-hidden="true" style="width:16px;height:16px;"></i> Reviewed`
+            : `<i data-lucide="circle" aria-hidden="true" style="width:16px;height:16px;"></i> Mark Reviewed`;
+        }
+        const toc = document.getElementById(`toc-${sec}`);
+        if (toc) {
+          toc.classList.toggle(`is-done`, isDone);
+        }
+      });
+
+      // Update quiz score pill
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(k => {
+        const idx = Number(k);
+        if (QUIZ_QUESTIONS[idx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[idx].correct) {
+          correctCount++;
+        }
+      });
+      const pill = document.getElementById(`quiz-score-pill`);
+      if (pill) pill.textContent = `Quiz: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleSectionMastered(sec) {
+      const idx = appState.masteredSections.indexOf(sec);
+      if (idx === -1) {
+        appState.masteredSections.push(sec);
+      } else {
+        appState.masteredSections.splice(idx, 1);
+      }
+      updateMasteryUI();
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // SECTION I: VECTOR MAP & RELIGIOUS ATLAS
+    // =========================================================================
+    function initArabiaMap() {
+      const container = document.getElementById(`arabia-map`);
+      if (!container || typeof L === 'undefined') return;
+
+      mapInstance = L.map(`arabia-map`, {
+        center: [24.2, 42.5],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 7,
+        scrollWheelZoom: false
+      });
+
+      mapInstance.attributionControl.addAttribution(`Boundaries: Natural Earth (public domain)`);
+      markersLayer = L.layerGroup().addTo(mapInstance);
+
+      const arabiaRegion = new Set([
+        `Saudi Arabia`, `Yemen`, `Oman`, `United Arab Emirates`, `Qatar`,
+        `Bahrain`, `Kuwait`, `Iraq`, `Jordan`, `Syria`, `Israel`, `Palestine`, `Lebanon`
+      ]);
+
+      fetch(`/vendor/countries-50m.json`)
+        .then(r => {
+          if (!r.ok) throw new Error(`Map geometry unavailable`);
+          return r.json();
+        })
+        .then(topo => {
+          if (typeof topojson === 'undefined') throw new Error(`TopoJSON missing`);
+          const geo = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(geo, {
+            style: f => ({
+              fillColor: arabiaRegion.has(f.properties.name)
+                ? cssToken(`--map-land-arabia`)
+                : cssToken(`--map-land`),
+              fillOpacity: 1,
+              color: cssToken(`--map-border`),
+              weight: 0.9
+            })
+          }).addTo(mapInstance);
+          markersLayer.bringToFront();
+          renderAtlas();
+          mapInstance.invalidateSize();
+        })
+        .catch(() => {
+          const note = document.getElementById(`map-status-note`);
+          if (note) note.textContent = `Vector basemap unavailable offline — markers active`;
+          renderAtlas();
+        });
+    }
+
+    function siteMarkerColor(cat) {
+      if (cat === `idol`) return cssToken(`--data-1`);
+      if (cat === `judaism`) return cssToken(`--data-2`);
+      if (cat === `christianity`) return cssToken(`--data-3`);
+      return cssToken(`--data-4`);
+    }
+
+    function renderAtlas() {
+      const filtered = appState.atlasFilter === `all`
+        ? ATLAS_SITES
+        : ATLAS_SITES.filter(s => s.category === appState.atlasFilter);
+
+      if (!filtered.some(s => s.id === appState.selectedSiteId) && filtered.length > 0) {
+        appState.selectedSiteId = filtered[0].id;
+      }
+
+      const note = document.getElementById(`map-status-note`);
+      if (note) {
+        note.textContent = `Showing ${filtered.length} of ${ATLAS_SITES.length} historical sites`;
+      }
+
+      // Update markers
+      if (markersLayer && typeof L !== 'undefined') {
+        markersLayer.clearLayers();
+        filtered.forEach(site => {
+          const isSelected = site.id === appState.selectedSiteId;
+          const color = siteMarkerColor(site.category);
+          const marker = L.circleMarker([site.lat, site.lng], {
+            radius: isSelected ? 10 : 7,
+            color: cssToken(`--on-surface`),
+            weight: isSelected ? 2.5 : 1.5,
+            fillColor: color,
+            fillOpacity: 0.95
+          });
+          marker.bindTooltip(`${site.name}: ${site.headline}`, { direction: `top` });
+          marker.on(`click`, () => {
+            selectAtlasSite(site.id);
+          });
+          marker.addTo(markersLayer);
+        });
+      }
+
+      // Update detail card
+      const selected = ATLAS_SITES.find(s => s.id === appState.selectedSiteId) || filtered[0];
+      const detail = document.getElementById(`atlas-detail-card`);
+      if (detail && selected) {
+        detail.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <span class="kicker" style="margin:0;">${selected.name}</span>
+            <span class="badge-emerald">${selected.categoryLabel}</span>
+          </div>
+          <h4 class="subhead" style="margin:0;">${selected.headline}</h4>
+          <p class="prose" style="margin:0;font-size:0.9375rem;">${selected.summary}</p>
+        `;
+      }
+
+      // Update site list
+      const list = document.getElementById(`atlas-site-list`);
+      if (list) {
+        list.innerHTML = filtered.map(site => `
+          <button type="button"
+                  class="site-item-btn ${site.id === appState.selectedSiteId ? `is-selected` : ``}"
+                  onclick="selectAtlasSite('${site.id}')">
+            <span>
+              <strong>${site.name}</strong><br>
+              <small style="color:var(--on-surface-variant);">${site.headline}</small>
+            </span>
+            <span class="kicker" style="margin:0;font-size:0.6875rem;">${site.categoryLabel}</span>
+          </button>
+        `).join(``);
+      }
+    }
+
+    function filterAtlas(category, btnEl) {
+      appState.atlasFilter = category;
+      document.querySelectorAll(`.filter-row .pill-btn`).forEach(b => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderAtlas();
+      scheduleSaveState();
+    }
+
+    function selectAtlasSite(siteId) {
+      appState.selectedSiteId = siteId;
+      renderAtlas();
+      const site = ATLAS_SITES.find(s => s.id === siteId);
+      if (site && mapInstance) {
+        mapInstance.panTo([site.lat, site.lng], { animate: true });
+      }
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // SECTION II: SIX PRACTICES & FOUR ANIMALS
+    // =========================================================================
+    function renderPractice(idx) {
+      const item = IDOL_PRACTICES[idx];
+      const panel = document.getElementById(`practice-detail-panel`);
+      if (!item || !panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="kicker" style="margin:0;">Feature ${idx + 1} of 6</span>
+          <h3 class="subhead" style="margin:var(--space-xs) 0 0;">${item.title}</h3>
+        </div>
+        <p class="prose" style="margin:0;">${item.summary}</p>
+        <blockquote class="verse-quote">
+          ${item.verse}
+          <span class="verse-ref">${item.ref}</span>
+        </blockquote>
+      `;
+    }
+
+    function selectPractice(idx, btnEl) {
+      appState.selectedPracticeIdx = idx;
+      document.querySelectorAll(`.practice-tab`).forEach(b => {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      renderPractice(idx);
+      scheduleSaveState();
+    }
+
+    function renderAnimal(idx) {
+      const item = SACRED_ANIMALS[idx];
+      const box = document.getElementById(`animal-detail-box`);
+      if (!item || !box) return;
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+          <h4 class="subhead" style="margin:0;">${item.name}</h4>
+          <span class="badge-terracotta">Al-Qur’an 5:103</span>
+        </div>
+        <p class="prose" style="margin:0 0 var(--space-sm);"><strong>Qualifying Condition:</strong> ${item.origin}</p>
+        <p class="prose" style="margin:0 0 var(--space-sm);"><strong>Ritual Restriction:</strong> ${item.rules}</p>
+        <p class="prose-muted" style="margin:0;font-size:0.9375rem;">${item.extra}</p>
+      `;
+    }
+
+    function selectAnimal(idx, btnEl) {
+      appState.selectedAnimalIdx = idx;
+      document.querySelectorAll(`.animal-btn`).forEach(b => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderAnimal(idx);
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // SECTION III: DIVINATION & AUGURY LAB
+    // =========================================================================
+    function renderArrowStage(drawnIdx) {
+      const stage = document.getElementById(`arrow-stage`);
+      const matterWrap = document.getElementById(`matter-select-wrap`);
+      const runBtn = document.getElementById(`run-divination-btn`);
+      if (!stage) return;
+
+      let slots = [];
+      if (appState.divinationMode === `decision`) {
+        if (matterWrap) matterWrap.style.display = `grid`;
+        if (runBtn) runBtn.textContent = `Cast Azlam Arrows`;
+        slots = [
+          { title: `Arrow 1: “Yes”`, desc: `Proceed immediately with the planned matter.` },
+          { title: `Arrow 2: “No”`, desc: `Abort and delay the matter until the following year.` },
+          { title: `Arrow 3: Blank`, desc: `No verdict rendered; ritual arrow cast again.` }
+        ];
+      } else if (appState.divinationMode === `filiation`) {
+        if (matterWrap) matterWrap.style.display = `none`;
+        if (runBtn) runBtn.textContent = `Present 100 Camels & Cast`;
+        slots = [
+          { title: `“From You”`, desc: `Child is affirmed as belonging to the tribe.` },
+          { title: `“From Others”`, desc: `Child is regarded as an external ally.` },
+          { title: `“Mulsaq” (Consociated)`, desc: `Retains position without tribal lineage or alliance.` }
+        ];
+      } else {
+        if (matterWrap) matterWrap.style.display = `none`;
+        if (runBtn) runBtn.textContent = `Release Bird or Deer`;
+        slots = [
+          { title: `Turns Right`, desc: `Auspicious omen — embark on the endeavor.` },
+          { title: `Turns Left`, desc: `Pessimistic omen — withhold and abandon the plan.` }
+        ];
+      }
+
+      stage.innerHTML = slots.map((slot, i) => `
+        <div class="arrow-slot ${drawnIdx === i ? `is-drawn` : ``}">
+          <span class="kicker" style="margin:0;">${drawnIdx === i ? `Result Drawn` : `Possible Outcome`}</span>
+          <strong>${slot.title}</strong>
+          <small style="color:var(--on-surface-variant);">${slot.desc}</small>
+        </div>
+      `).join(``);
+    }
+
+    function changeDivinationMode(mode) {
+      appState.divinationMode = mode;
+      renderArrowStage(-1);
+      const out = document.getElementById(`divination-output`);
+      if (out) {
+        out.className = `quiz-feedback`;
+        out.textContent = `Ready to test this tradition. Click the button above to simulate a ritual outcome.`;
+      }
+      scheduleSaveState();
+    }
+
+    function runDivination() {
+      appState.drawsCount += 1;
+      const badge = document.getElementById(`lab-draws-badge`);
+      if (badge) badge.textContent = `${appState.drawsCount} Rituals Tested`;
+
+      const out = document.getElementById(`divination-output`);
+      const matterSel = document.getElementById(`decision-matter`);
+      const matter = matterSel ? matterSel.value : `Travel`;
+
+      if (appState.divinationMode === `decision`) {
+        const pick = Math.floor(Math.random() * 3);
+        renderArrowStage(pick);
+        if (out) {
+          out.className = `quiz-feedback is-correct`;
+          if (pick === 0) {
+            out.innerHTML = `<strong>Outcome: “Yes” Arrow</strong> — For <em>${matter}</em>, the featherless arrow signaled approval to proceed immediately.`;
+          } else if (pick === 1) {
+            out.innerHTML = `<strong>Outcome: “No” Arrow</strong> — For <em>${matter}</em>, the tribesman would halt and postpone the decision for a full year.`;
+          } else {
+            out.innerHTML = `<strong>Outcome: Blank Arrow</strong> — Neither yes nor no appeared; the arrow caster had to draw again.`;
+          }
+        }
+      } else if (appState.divinationMode === `filiation`) {
+        const pick = Math.floor(Math.random() * 3);
+        renderArrowStage(pick);
+        if (out) {
+          out.className = `quiz-feedback is-correct`;
+          if (pick === 0) {
+            out.innerHTML = `<strong>At Hubal’s Shrine (“From You”):</strong> After presenting the 100-camel gift to the arrow caster, the child is declared a full member of the tribe.`;
+          } else if (pick === 1) {
+            out.innerHTML = `<strong>At Hubal’s Shrine (“From Others”):</strong> The arrows declare the person is not of the tribe’s blood, classifying him as an ally.`;
+          } else {
+            out.innerHTML = `<strong>At Hubal’s Shrine (“Mulsaq”):</strong> Consociated status—he keeps his social standing in the community but holds neither tribal lineage nor an alliance contract.`;
+          }
+        }
+      } else {
+        const pick = Math.floor(Math.random() * 2);
+        renderArrowStage(pick);
+        if (out) {
+          out.className = `quiz-feedback is-correct`;
+          out.innerHTML = pick === 0
+            ? `<strong>Auspicious Sign (Rightward Turn):</strong> Releasing the bird or deer caused it to veer right—so they embarked confidently on their journey or enterprise.`
+            : `<strong>Ominous Sign (Leftward Turn):</strong> Because the released animal turned left, pessimism took hold and they withheld from pursuing the undertaking.`;
+        }
+      }
+
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // SECTION IV: PILGRIM INNOVATIONS INSPECTOR
+    // =========================================================================
+    function renderRitual(idx) {
+      const item = PILGRIM_INNOVATIONS[idx];
+      const panel = document.getElementById(`ritual-detail-panel`);
+      if (!item || !panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="kicker" style="margin:0;">Comparative Ritual ${idx + 1} of 5</span>
+          <h3 class="subhead" style="margin:var(--space-xs) 0 0;">${item.title}</h3>
+        </div>
+        <p class="prose" style="margin:0;"><strong>${item.origin.split(`:`)[0]}:</strong> ${item.origin.split(`:`).slice(1).join(`:`)}</p>
+        <p class="prose" style="margin:0;"><strong>${item.distortion.split(`:`)[0]}:</strong> ${item.distortion.split(`:`).slice(1).join(`:`)}</p>
+        <blockquote class="verse-quote">
+          ${item.verse}
+          <span class="verse-ref">${item.ref}</span>
+        </blockquote>
+      `;
+    }
+
+    function selectRitual(idx, btnEl) {
+      appState.selectedRitualIdx = idx;
+      document.querySelectorAll(`.ritual-row-btn`).forEach(b => {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      renderRitual(idx);
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // SECTION VI: MASTERY CHECK QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const idx = appState.currentQuestionIdx;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(k => {
+        const qi = Number(k);
+        if (QUIZ_QUESTIONS[qi] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qi].correct) {
+          correctCount++;
+        }
+      });
+
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      if (progLabel) progLabel.textContent = `Question ${idx + 1} of ${QUIZ_QUESTIONS.length}`;
+
+      const scoreLine = document.getElementById(`quiz-score-line`);
+      if (scoreLine) scoreLine.textContent = `Score: ${answeredCount} answered · ${correctCount} correct`;
+
+      // Question dots
+      const dotsEl = document.getElementById(`quiz-dots`);
+      if (dotsEl) {
+        dotsEl.innerHTML = QUIZ_QUESTIONS.map((_, i) => {
+          const ans = appState.quizAnswers[i];
+          let cls = `q-dot`;
+          if (i === idx) cls += ` is-current`;
+          if (ans !== undefined) {
+            cls += ans === QUIZ_QUESTIONS[i].correct ? ` is-right` : ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`;
+        }).join(``);
+      }
+
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = chosen !== undefined;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const stage = document.getElementById(`quiz-question-stage`);
+      if (stage) {
+        stage.innerHTML = `
+          <h3 class="subhead" style="margin:0 0 var(--space-md);">${q.q}</h3>
+          <div class="quiz-options">
+            ${q.options.map((opt, oi) => {
+              let cls = `quiz-opt-btn`;
+              if (hasAnswered) {
+                if (oi === q.correct) cls += ` is-correct`;
+                else if (oi === chosen) cls += ` is-wrong`;
+              }
+              return `
+                <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuestion(${oi})">
+                  <strong style="color:var(--primary);">${letters[oi]}.</strong>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+          ${hasAnswered ? `
+            <div class="quiz-feedback ${chosen === q.correct ? `is-correct` : `is-wrong`}" style="margin-top:var(--space-md);">
+              <strong>${chosen === q.correct ? `Correct.` : `Not quite.`}</strong> ${q.explanation}
+            </div>
+          ` : ``}
+        `;
+      }
+
+      const prevBtn = document.getElementById(`prev-q-btn`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+
+      const nextBtn = document.getElementById(`next-q-btn`);
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `End of Check` : `Next Question`;
+      }
+    }
+
+    function answerQuestion(optionIdx) {
+      const idx = appState.currentQuestionIdx;
+      if (appState.quizAnswers[idx] !== undefined) return;
+      appState.quizAnswers[idx] = optionIdx;
+      renderQuiz();
+      updateMasteryUI();
+      scheduleSaveState();
+    }
+
+    function stepQuestion(delta) {
+      const next = appState.currentQuestionIdx + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.currentQuestionIdx = next;
+        renderQuiz();
+        scheduleSaveState();
+      }
+    }
+
+    function jumpToQuestion(i) {
+      appState.currentQuestionIdx = i;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      appState.quizAnswers = {};
+      appState.currentQuestionIdx = 0;
+      renderQuiz();
+      updateMasteryUI();
+      scheduleSaveState();
+    }
+
+    // =========================================================================
+    // STUDY SUMMARY EXPORT
+    // =========================================================================
+    function exportStudySummary() {
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(k => {
+        const qi = Number(k);
+        if (QUIZ_QUESTIONS[qi] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qi].correct) {
+          correctCount++;
+        }
+      });
+
+      const content = [
+        `CHAPTER 3: RELIGIONS OF THE ARABS — STUDY SUMMARY`,
+        `Modules Reviewed: ${appState.masteredSections.length} / 5 (${appState.masteredSections.join(`, `) || `None yet`})`,
+        `Mastery Check Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `1. ORIGINS OF ARABIAN IDOLATRY`,
+        `- Arabs initially followed the monotheism of Ishmael and Abraham.`,
+        `- ‘Amr bin Luhai (chief of Khuza‘a) brought Hubal from Syria and placed it in Al-Ka‘bah.`,
+        `- Key idols: Manat (Al-Mushallal near Qadid), Al-Lat (Ta’if), Al-‘Uzza (Nakhlah), and Noah’s folk’s 5 idols dug from Jeddah (Wadd, Suwa‘, Yaguth, Ya‘uk, Nasr).`,
+        `- 360 idols stood around Al-Ka‘bah by the Conquest of Makkah.`,
+        ``,
+        `2. SIX FEATURES OF IDOLATRY & FOUR SACRED ANIMALS`,
+        `- Seeking intercession with Allah (Qur’an 39:3, 10:18); pilgrimage & prostration; sacrifices on An-Nusub (5:3, 6:121); diverting Allah’s share to idols (6:136); votive prohibitions (6:138); freeing Sa’iba, Bahira, Wasila, and Hami (5:103, 6:139).`,
+        ``,
+        `3. DIVINATION & SUPERSTITIONS`,
+        `- Azlam featherless arrows (Yes/No/Blank; or Hubal filiation: From you, From others, Mulsaq).`,
+        `- Soothsayers (jinn/secrets), Diviners (inductive clues for thefts/strays), Astrologers (star orbits & rain).`,
+        `- Animal augury (deer/bird turning right = auspicious, left = ominous); restless soul of murdered awaiting revenge.`,
+        ``,
+        `4. ABRAHAMIC REMNANTS & PILGRIM HERESIES`,
+        `- Quraish stopped at Muzdalifah instead of ‘Arafah (rebuked in Qur’an 2:199); forced Quraish uniforms or naked Tawaf (7:31); entered homes via back-wall holes (2:189); banned fat/dried yoghurt/camel-hair tents & denied outside pilgrims their food.`,
+        ``,
+        `5. NEIGHBORING RELIGIONS & VERDICT`,
+        `- Judaism (587 BCE & 70 CE migrations to Yathrib, Khaibar, Taima’; As‘ad Abi Karb & Dhu Nawas in Yemen/Najran).`,
+        `- Christianity (Abyssinian/Roman missions, Fimion in Najran; Ghassan, Taghlib, Tai’; failed attack on Makkah).`,
+        `- Magianism (Iraq, Bahrain, Al-Ahsa’, Gulf, Yemen) & Sabianism (Iraq excavations, Kaldanians, Syrians, Yemenis).`,
+        `- Moral impact of all prevalent traditions was negligible prior to Islam.`
+      ].join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `chapter-3-religions-of-the-arabs-notes.txt`
+          });
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `chapter-3-religions-of-the-arabs-notes.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      // Load persisted state if inside Notebook host
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      // Sync UI controls from restored state
+      const modeSel = document.getElementById(`divination-mode`);
+      if (modeSel) modeSel.value = appState.divinationMode || `decision`;
+
+      const drawsBadge = document.getElementById(`lab-draws-badge`);
+      if (drawsBadge) drawsBadge.textContent = `${appState.drawsCount || 0} Rituals Tested`;
+
+      // Restore active filter button
+      const filterBtns = document.querySelectorAll(`.filter-row .pill-btn`);
+      filterBtns.forEach(b => {
+        const match = (b.getAttribute(`onclick`) || ``).includes(`'${appState.atlasFilter}'`);
+        b.classList.toggle(`is-active`, match);
+      });
+
+      // Restore practice, animal, ritual tabs
+      const pTabs = document.querySelectorAll(`.practice-tab`);
+      pTabs.forEach((b, i) => {
+        b.classList.toggle(`is-active`, i === appState.selectedPracticeIdx);
+        b.setAttribute(`aria-selected`, i === appState.selectedPracticeIdx ? `true` : `false`);
+      });
+
+      const aBtns = document.querySelectorAll(`.animal-btn`);
+      aBtns.forEach((b, i) => b.classList.toggle(`is-active`, i === appState.selectedAnimalIdx));
+
+      const rBtns = document.querySelectorAll(`.ritual-row-btn`);
+      rBtns.forEach((b, i) => {
+        b.classList.toggle(`is-active`, i === appState.selectedRitualIdx);
+        b.setAttribute(`aria-selected`, i === appState.selectedRitualIdx ? `true` : `false`);
+      });
+
+      renderPractice(appState.selectedPracticeIdx || 0);
+      renderAnimal(appState.selectedAnimalIdx || 0);
+      renderArrowStage(-1);
+      renderRitual(appState.selectedRitualIdx || 0);
+      renderQuiz();
+      updateMasteryUI();
+      initArabiaMap();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Standalone mode
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

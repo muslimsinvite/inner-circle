@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>From Containment to the World — Chapter 28: The Second Stage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet.min.css">
+  <script src="/vendor/leaflet.min.js"></script>
+  <script src="/vendor/topojson-client.min.js"></script>
+  <script src="/vendor/scrollama.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & map tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fbeae8;
+      --info-bg: #e6eff2;
+      --map-ocean: #e2eaee;
+      --map-land: #f1ede2;
+      --map-border: #c4bfb2;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .wrap * {
+      min-width: 0;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-chip.is-accepted {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .tag-chip.is-respectful {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+
+    .tag-chip.is-conditional {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .tag-chip.is-rejected {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn.is-active:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Hero Masthead */
+    .hero {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .hero-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .hero-nav a:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      margin-bottom: var(--space-md);
+    }
+
+    .standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.42;
+      max-width: 56ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-card .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Layout */
+    .section {
+      padding: var(--space-2xl) 0;
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+      max-width: 34ch;
+    }
+
+    .section-deck {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.42;
+      max-width: 62ch;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Section 01: Strategic Realignment */
+    .shift-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .actor-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .actor-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .actor-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .actor-card p {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    .diagram-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 02: Diplomatic Apparatus */
+    .apparatus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .seal-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .seal-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .seal-svg-wrap {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+
+    .epistle-workbench {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .epistle-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .epistle-clause {
+      padding: var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .epistle-clause:hover,
+    .epistle-clause.is-selected {
+      border-left-color: var(--primary-container);
+      background: var(--surface-container);
+    }
+
+    .epistle-clause-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .epistle-clause-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .epistle-quote {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .epistle-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section 03: Scrollytelling Cartographic Atlas */
+    .scrolly-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .scrolly-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .jump-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .jump-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+
+    /* PIN CORE — sticky on figure, no overflow:hidden ancestors */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+
+    .map-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      height: min(82vh, 660px);
+    }
+
+    .map-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .map-hud-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+
+    .map-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 400px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      background: var(--map-ocean);
+    }
+
+    #diplomatic-map {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      background: var(--map-ocean);
+    }
+
+    .leaflet-container {
+      background: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot.is-accepted { background: var(--data-3); }
+    .legend-dot.is-respectful { background: var(--data-1); }
+    .legend-dot.is-conditional { background: var(--data-2); }
+    .legend-dot.is-rejected { background: var(--data-4); }
+    .legend-dot.is-origin { background: var(--primary); }
+
+    .steps {
+      padding: 20vh 0 28vh;
+    }
+
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+      padding: var(--space-sm) 0;
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-color: var(--outline);
+    }
+
+    .step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step h3 {
+      font-size: 1.45rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-envoy {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-fact {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: Dossier Explorer */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .dossier-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .mission-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .mission-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mission-item:hover {
+      background: var(--surface-container);
+    }
+
+    .mission-item.is-selected {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+
+    .mission-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .mission-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.12rem;
+      color: var(--on-surface);
+    }
+
+    .mission-item-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .detail-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .detail-header h3 {
+      font-size: 1.65rem;
+      margin-top: var(--space-xs);
+    }
+
+    .detail-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .detail-fact-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .detail-fact-val {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .primary-letter-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .primary-letter-box blockquote {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-headline);
+      font-size: 1.03rem;
+      line-height: 1.58;
+      color: var(--on-surface);
+    }
+
+    .dialogue-box {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .dialogue-box h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 05: Knowledge Check */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--section-rule);
+      margin-top: var(--space-xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .footer-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .shift-layout,
+      .apparatus-grid,
+      .dossier-explorer {
+        grid-template-columns: 1fr;
+      }
+
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+
+      .scrolly-graphic {
+        height: 58vh;
+        z-index: 2;
+      }
+
+      .map-shell {
+        height: 54vh;
+      }
+
+      .map-stage,
+      #diplomatic-map {
+        min-height: 260px;
+      }
+
+      .steps {
+        padding: 4vh 0 10vh;
+      }
+
+      .step {
+        min-height: 55vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 var(--space-md);
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .seal-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 28: The Second Stage: Global Diplomatic Offensive (6–7 AH · Beyond Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/seerah/28.html">
+  <meta property="og:title" content="The Sealed Nectar Ch. 28: The Second Stage: Global Diplomatic Offensive | Muslims Invite">
+  <meta property="og:description" content="Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 28: The Second Stage: Global Diplomatic Offensive (6–7 AH · Beyond Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/seerah/28.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 28 — The Second Stage: Global Diplomatic Offensive","description":"Interactive Seerah study companion for The Sealed Nectar (Ar-Raheeq Al-Makhtum) Chapter 28: The Second Stage: Global Diplomatic Offensive (6–7 AH · Beyond Arabia) — historical timelines, maps, and mastery quizzes, free on Muslims Invite.","url":"https://muslimsinvite.com/seerah/28.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Self-paced Seerah study","author":{"@type":"Person","name":"Safi-ur-Rahman al-Mubarakpuri"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_seerah-28';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'sealed-nectar-ch-28.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=seerah">&#8592; All 44 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Sealed Nectar (Ch. 28)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="27.html" title="Previous Chapter">&#8592; Ch. 27</a>
+    <a class="mi-sb-btn" href="29.html" title="Next Chapter">Ch. 29 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <div class="wrap">
+    <!-- HERO / OPENING BRIEFING -->
+    <header class="hero">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapter 28 Briefing</span>
+          <span class="dossier-meta">6–7 A.H. · Post-Hudaibiyah Strategy · Global Diplomacy</span>
+        </div>
+        <span class="dossier-meta">8 Diplomatic Missions</span>
+      </div>
+
+      <nav class="hero-nav" aria-label="Section index">
+        <a href="#geopolitical-shift">01 · Geopolitical Shift</a>
+        <a href="#diplomatic-apparatus">02 · Seal &amp; Epistolary Craft</a>
+        <a href="#cartographic-atlas">03 · Atlas of Envoys</a>
+        <a href="#correspondence-dossier">04 · Royal Dossiers</a>
+        <a href="#synthesis-check">05 · Synthesis Check</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">From Containment to the World: The Post-Hudaibiyah Diplomatic Offensive</h1>
+          <p class="standfirst">How the Truce of Al-Hudaibiyah fractured a three-front Arabian encirclement and turned Madinah from local survival to coordinated statecraft across three empires and regional courts.</p>
+          <p class="hero-lede">When Quraish stepped out of the war arena in late 6 A.H., the geopolitical geometry of Arabia inverted overnight. Within months—and just days before moving decisively against Khaibar in Muharram 7 A.H.—the Prophet Muhammad commissioned a silver seal and dispatched seasoned envoys bearing letters to emperors, vicegerents, and Arabian rulers beyond the Hijaz.</p>
+        </div>
+
+        <div class="kpi-grid" aria-label="Key strategic metrics">
+          <div class="figure-card kpi-card">
+            <span class="kpi-label">Coalition Structure</span>
+            <span class="value">3 → 1</span>
+            <span class="kpi-note">Tripartite alliance (Quraish, Ghatafan, Jews) broken; Khaibar isolated as first military priority.</span>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="kpi-label">Primary Dispatch</span>
+            <span class="value">Muharram 7 A.H.</span>
+            <span class="kpi-note">Envoys sent just days before the Khaibar campaign, authenticated by a silver signet ring.</span>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="kpi-label">Courts Addressed</span>
+            <span class="value">8 Rulers</span>
+            <span class="kpi-note">Byzantium, Persia, Abyssinia, Egypt, plus Bahrain, Yamama, Damascus, and Oman.</span>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="kpi-label">Strategic Shift</span>
+            <span class="value">Da‘wah First</span>
+            <span class="kpi-note">Peaceful propagation gained preponderance over warfare as the primary engine of action.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: GEOPOLITICAL REALIGNMENT -->
+    <section class="section" id="geopolitical-shift">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Strategic Pivot</span>
+          <span class="dossier-meta">Balance of Power in Arabia</span>
+        </div>
+        <span class="index-num">SECTION 01</span>
+      </div>
+
+      <h2 class="section-heading">Neutralizing Quraish broke the tripartite coalition and inverted Madinah’s priorities.</h2>
+      <p class="section-deck">Before Al-Hudaibiyah, Madinah faced an interlocking alliance of Quraish, the Ghatafan confederacy, and the exiled Jewish clans entrenched at Khaibar. The truce dismantled that triangle from its keystone.</p>
+
+      <div class="shift-layout">
+        <div>
+          <div class="toggle-group" role="group" aria-label="Compare strategic eras">
+            <button type="button" class="btn is-active" id="btn-era-after" onclick="setEra('after')">After Al-Hudaibiyah (Two-Track Phase)</button>
+            <button type="button" class="btn" id="btn-era-before" onclick="setEra('before')">Before Al-Hudaibiyah (Tripartite Threat)</button>
+          </div>
+
+          <div class="actor-stack" id="actor-stack">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="figure-card diagram-panel">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta" id="diagram-caption-label">POST-HUDAIBIYAH STRATEGIC ARCHITECTURE</span>
+            <span class="tag-chip is-respectful" id="diagram-state-badge">Da‘wah Preponderant</span>
+          </div>
+
+          <svg id="strategy-svg" class="diagram-svg" viewBox="0 0 540 360" role="img" aria-labelledby="strategy-svg-title">
+            <title id="strategy-svg-title">Strategic shift in Arabia before and after the Treaty of Al-Hudaibiyah</title>
+            <!-- Center Hub: Madinah -->
+            <rect x="20" y="20" width="500" height="320" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+
+            <!-- Connection paths updated by JS -->
+            <g id="svg-links"></g>
+
+            <!-- Node: Madinah -->
+            <g transform="translate(270, 180)">
+              <circle r="44" fill="var(--primary)" stroke="var(--primary-container)" stroke-width="4" />
+              <text text-anchor="middle" y="-4" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="14" font-weight="600">Madinah</text>
+              <text id="svg-madinah-sub" text-anchor="middle" y="14" fill="var(--primary-container)" font-family="var(--font-label)" font-size="9">OUTREACH HUB</text>
+            </g>
+
+            <!-- Node: Quraish (South) -->
+            <g id="node-quraish" transform="translate(115, 275)">
+              <rect x="-78" y="-28" width="156" height="56" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text text-anchor="middle" y="-5" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Quraish (Makkah)</text>
+              <text id="svg-quraish-sub" text-anchor="middle" y="13" fill="var(--positive)" font-family="var(--font-label)" font-size="9">PEACEFUL SETTLEMENT</text>
+            </g>
+
+            <!-- Node: Ghatafan (East) -->
+            <g id="node-ghatafan" transform="translate(425, 275)">
+              <rect x="-78" y="-28" width="156" height="56" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text text-anchor="middle" y="-5" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Ghatafan Tribe</text>
+              <text id="svg-ghatafan-sub" text-anchor="middle" y="13" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">THREAT SUBSIDED</text>
+            </g>
+
+            <!-- Node: Khaibar (North-West / North) -->
+            <g id="node-khaibar" transform="translate(115, 82)">
+              <rect x="-78" y="-28" width="156" height="56" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text text-anchor="middle" y="-5" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Khaibar Stronghold</text>
+              <text id="svg-khaibar-sub" text-anchor="middle" y="13" fill="var(--error)" font-family="var(--font-label)" font-size="9">PRIORITY MILITARY TARGET</text>
+            </g>
+
+            <!-- Node: Neighboring Sovereigns (Top-Right) -->
+            <g id="node-empires" transform="translate(425, 82)">
+              <rect x="-82" y="-28" width="164" height="56" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text text-anchor="middle" y="-5" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">8 Neighboring Courts</text>
+              <text id="svg-empires-sub" text-anchor="middle" y="13" fill="var(--secondary)" font-family="var(--font-label)" font-size="9">CEASELESS DA‘WAH</text>
+            </g>
+          </svg>
+
+          <p class="aside-box" id="diagram-takeaway" style="font-size: 0.94rem;">
+            Because Quraish carried the banner of Arabian paganism, their withdrawal from war lowered pagan hostility peninsula-wide—allowing the Prophet to divide post-treaty action into two tracks: universal peaceful Da‘wah at the top of the agenda, and a focused campaign to dismantle Khaibar’s intrigue network.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: DIPLOMATIC APPARATUS -->
+    <section class="section" id="diplomatic-apparatus">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Diplomatic Craft</span>
+          <span class="dossier-meta">Authentication &amp; Epistolary Architecture</span>
+        </div>
+        <span class="index-num">SECTION 02</span>
+      </div>
+
+      <h2 class="section-heading">A silver signet and calibrated rhetoric transformed letters into sovereign diplomacy.</h2>
+      <p class="section-deck">Foreign monarchs would not receive unsealed correspondence. Returning from Al-Hudaibiyah in late 6 A.H., the Prophet commissioned a formal authentication seal and matched experienced envoys to each court.</p>
+
+      <div class="apparatus-grid">
+        <div class="seal-panel">
+          <div class="seal-card">
+            <div class="seal-svg-wrap">
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="50" cy="50" r="37" fill="none" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <text x="50" y="36" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="600" fill="var(--on-surface-variant)">SILVER SEAL</text>
+                <text x="50" y="51" text-anchor="middle" font-family="var(--font-headline)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Muhammad</text>
+                <text x="50" y="63" text-anchor="middle" font-family="var(--font-headline)" font-size="8.5" fill="var(--secondary)">Messenger of Allâh</text>
+              </svg>
+            </div>
+            <div>
+              <span class="index-num">SAHIH AL-BUKHARI</span>
+              <h3 style="font-size: 1.25rem; margin: var(--space-xs) 0;">The Silver Seal</h3>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant);">Crafted in late 6 A.H. from silver and engraved with the words <em>“Muhammad the Messenger of Allâh”</em> to authenticate the credentials of the envoys before royal chancelleries.</p>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">ENVOY SELECTION</span>
+            <h3 style="font-size: 1.2rem; margin: var(--space-xs) 0 var(--space-sm);">Vetted for Experience &amp; Knowledge</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant);">Envoys were not mere couriers. Men like <strong>Hatib bin Abi Balta‘a</strong>, <strong>‘Amr bin Al-‘As</strong>, and <strong>Dihyah Al-Kalbi</strong> engaged in theological, historical, and political debate inside royal courts—turning delivery into persuasive diplomacy.</p>
+          </div>
+        </div>
+
+        <div class="figure-card epistle-workbench">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">EPISTOLARY STRUCTURE EXPLORER</span>
+            <span class="dossier-meta">Select Audience Type</span>
+          </div>
+
+          <div class="epistle-tabs" role="group" aria-label="Compare epistolary framing by audience">
+            <button type="button" class="btn is-active" id="btn-tone-scripture" onclick="setEpistleMode('scripture')">People of the Scripture (Heraclius, Muqawqas, Negus)</button>
+            <button type="button" class="btn" id="btn-tone-imperial" onclick="setEpistleMode('imperial')">Magian &amp; Arabian Rulers (Chosroes, Haudha, Jaifer)</button>
+          </div>
+
+          <div id="epistle-clauses">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="aside-box" id="epistle-analysis">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: STICKY SCROLLYTELLING ATLAS -->
+    <section class="section" id="cartographic-atlas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Cartographic Atlas</span>
+          <span class="dossier-meta">Scroll Through the Eight Missions</span>
+        </div>
+        <span class="index-num">SECTION 03</span>
+      </div>
+
+      <div class="scrolly-intro">
+        <h2 class="section-heading">Radiating out from Madinah: eight diplomatic routes across the Near East and Arabia.</h2>
+        <p class="section-deck">Scroll through the dispatches below—or jump directly to any court—to trace each envoy’s route, reception, and strategic consequence on the map.</p>
+      </div>
+
+      <div class="scrolly-jump-bar" id="scrolly-jump-bar" aria-label="Jump to diplomatic mission on map">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="map-shell">
+            <div class="map-hud">
+              <div>
+                <span class="index-num" id="map-beat-idx">BEAT 01 / 09</span>
+                <div class="map-hud-title" id="map-beat-title">Madinah — Diplomatic Launch Hub</div>
+              </div>
+              <span class="tag-chip is-respectful" id="map-beat-badge">Muharram 7 A.H.</span>
+            </div>
+
+            <div class="map-stage">
+              <div id="diplomatic-map" aria-label="Vector map showing diplomatic routes from Madinah to eight royal courts"></div>
+            </div>
+
+            <div class="map-legend">
+              <div class="legend-items">
+                <span class="legend-item"><span class="legend-dot is-origin"></span>Madinah</span>
+                <span class="legend-item"><span class="legend-dot is-accepted"></span>Accepted</span>
+                <span class="legend-item"><span class="legend-dot is-respectful"></span>Respectful / Declined</span>
+                <span class="legend-item"><span class="legend-dot is-conditional"></span>Conditional</span>
+                <span class="legend-item"><span class="legend-dot is-rejected"></span>Hostile</span>
+              </div>
+              <span>Boundaries: Natural Earth (public domain)</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CORRESPONDENCE DOSSIER & COURT TRANSCRIPTS -->
+    <section class="section" id="correspondence-dossier">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Primary Dossiers</span>
+          <span class="dossier-meta">Letters, Court Transcripts &amp; Source Notes</span>
+        </div>
+        <span class="index-num">SECTION 04</span>
+      </div>
+
+      <h2 class="section-heading">Eight rulers, four outcomes: inspect every letter, envoy debate, and historical caveat.</h2>
+      <p class="section-deck">Filter the missions by outcome or geopolitical tier, then select any court to read its documented letter text, verbatim courtroom exchange, and source provenance.</p>
+
+      <div class="filter-toolbar">
+        <div class="filter-group">
+          <span class="filter-label">Filter by Reception Outcome</span>
+          <div class="filter-buttons" role="group" aria-label="Filter missions by outcome">
+            <button type="button" class="btn is-active" data-outcome="all" onclick="setOutcomeFilter('all', this)">All (8)</button>
+            <button type="button" class="btn" data-outcome="accepted" onclick="setOutcomeFilter('accepted', this)">Accepted Islam (3)</button>
+            <button type="button" class="btn" data-outcome="respectful" onclick="setOutcomeFilter('respectful', this)">Respectful / Declined (2)</button>
+            <button type="button" class="btn" data-outcome="conditional" onclick="setOutcomeFilter('conditional', this)">Conditional Demand (1)</button>
+            <button type="button" class="btn" data-outcome="rejected" onclick="setOutcomeFilter('rejected', this)">Hostile Rejection (2)</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Geopolitical Tier</span>
+          <div class="filter-buttons" role="group" aria-label="Filter missions by tier">
+            <button type="button" class="btn is-active" data-tier="all" onclick="setTierFilter('all', this)">All Tiers</button>
+            <button type="button" class="btn" data-tier="imperial" onclick="setTierFilter('imperial', this)">Major Powers</button>
+            <button type="button" class="btn" data-tier="regional" onclick="setTierFilter('regional', this)">Arabian &amp; Gulf Courts</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-explorer">
+        <div class="mission-list" id="mission-list" role="listbox" aria-label="Select a ruler dossier">
+          <!-- Populated by JS -->
+        </div>
+
+        <article class="figure-card detail-pane" id="detail-pane" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">COMPARATIVE MATRIX — ALL EIGHT ROYAL MISSIONS</span>
+          <span class="dossier-meta">Chapter 28 Ledger</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Court &amp; Ruler</th>
+              <th>Envoy Sent</th>
+              <th>Dispatch &amp; Route Note</th>
+              <th>Court Reception</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SYNTHESIS CHECK -->
+    <section class="section" id="synthesis-check">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Synthesis Check</span>
+          <span class="dossier-meta">Test Key Historical Insights</span>
+        </div>
+        <span class="index-num">SECTION 05</span>
+      </div>
+
+      <h2 class="section-heading">Verify your grasp of the diplomatic logic and court exchanges.</h2>
+      <p class="section-deck">Four diagnostic questions drawn directly from the primary narratives, dialogues, and chronological nuances of Chapter 28.</p>
+
+      <div class="quiz-summary-bar">
+        <div>
+          <span class="index-num">PROGRESS</span>
+          <div style="font-weight: 600;" id="quiz-score-text">0 of 4 answered</div>
+        </div>
+        <button type="button" class="btn" onclick="resetQuiz()">Reset Responses</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill">Source Provenance</span>
+            <span class="dossier-meta">Grounded Classical &amp; Modern Citations</span>
+          </div>
+          <p class="footer-meta">All historical narratives, epistolary excerpts, dialogues, and chronological notes are grounded in Chapter 28 (“The Second Stage: A New Phase of Islamic Action”) of the provided source text, which cites classical compilations including <strong>Sahih Al-Bukhari</strong>, <strong>Sahih Muslim</strong>, <strong>Za’d Al-Ma‘ad</strong> (Ibn Al-Qaiyim), <strong>Fath Al-Bari</strong>, <strong>Al-Baihaqi</strong> on the authority of <strong>Ibn Ishaq</strong>, <strong>At-Tabari</strong>, <strong>Rahmat-al-lil‘alameen</strong>, <strong>Muhadarat Tareekh Al-Umam Al-Islamiyah</strong>, and verification research by <strong>Dr. Muhammad Hamidullah</strong>.</p>
+        </div>
+        <div class="aside-box">
+          <span class="index-num">CHRONOLOGICAL CAVEAT</span>
+          <p class="footer-meta" style="margin-top: var(--space-xs);">While the primary envoy wave departed in Muharram 7 A.H. before Khaibar, the source explicitly flags two dating questions: (1) At-Tabari’s wording of the Negus letter reflects an earlier Makkan emigration context, whereas Ibn Ishaq and Dr. Hamidullah preserve texts aligned with royal Da‘wah; and (2) ‘Amr bin Al-‘As’s mission to ‘Oman occurred later, likely after the Conquest of Makkah.</p>
+        </div>
+      </div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Sealed%20Nectar%20%C2%B7%20Chapter%2028%3A%20The%20Second%20Stage%3A%20Global%20Diplomatic%20Offensive">Report a Seerah or citation typo</a></div>
+</footer>
+  </div>
+
+  <script>
+    // ── DATA: GEOPOLITICAL SHIFT ────────────────────────────────────────────────
+    const ERA_DATA = {
+      after: {
+        badge: `Da‘wah Preponderant`,
+        badgeClass: `is-respectful`,
+        caption: `POST-HUDAIBIYAH STRATEGIC ARCHITECTURE (LATE 6 – 7 A.H.)`,
+        takeaway: `Because Quraish carried the banner of Arabian paganism, their withdrawal from war lowered pagan hostility peninsula-wide—allowing the Prophet to divide post-treaty action into two tracks: universal peaceful Da‘wah at the top of the agenda, and a focused campaign to dismantle Khaibar’s intrigue network.`,
+        madinahSub: `OUTREACH HUB`,
+        quraishSub: `PEACEFUL SETTLEMENT`,
+        ghatafanSub: `THREAT SUBSIDED`,
+        khaibarSub: `PRIORITY TARGET`,
+        empiresSub: `CEASELESS DA‘WAH`,
+        actors: [
+          {
+            name: `Quraish (Makkah)`,
+            status: `Neutralized`,
+            badgeClass: `is-accepted`,
+            desc: `Withdrew from the war arena via the Hudaibiyah Truce. Removing Quraish shattered the third pillar of the hostile alliance and caused other pagans’ aggressive feelings toward Islam to subside considerably.`
+          },
+          {
+            name: `Ghatafan Tribe`,
+            status: `Contained`,
+            badgeClass: `is-respectful`,
+            desc: `No longer constituted a remarkable independent threat; their provocative deeds were reduced largely to Jewish-instigated actions.`
+          },
+          {
+            name: `Jews at Khaibar`,
+            status: `First Military Priority`,
+            badgeClass: `is-rejected`,
+            desc: `Banished from Madinah earlier, they turned Khaibar into a hotbed of intrigue—hatching plots and luring neighboring Arabs to attack Madinah. The Prophet placed a decisive campaign against them first on his military agenda.`
+          },
+          {
+            name: `8 Neighboring Courts`,
+            status: `Primary Da‘wah Focus`,
+            badgeClass: `is-conditional`,
+            desc: `Peaceful propagation gained preponderance over military activity. Envoys were dispatched in Muharram 7 A.H. to carry Islam’s call to monarchs across Arabia and the surrounding empires.`
+          }
+        ]
+      },
+      before: {
+        badge: `Encirclement`,
+        badgeClass: `is-rejected`,
+        caption: `PRE-HUDAIBIYAH TRIPARTITE HOSTILITY`,
+        takeaway: `Before the Treaty of Al-Hudaibiyah, the Islamic state in Madinah faced a coordinated tripartite enemy—Quraish, Ghatafan, and the banished Jewish factions—keeping military defense dominant over distant international outreach.`,
+        madinahSub: `DEFENSIVE STATE`,
+        quraishSub: `WAR BELLIGERENT`,
+        ghatafanSub: `ACTIVE CONFEDERATE`,
+        khaibarSub: `PLOTTING & INCITING`,
+        empiresSub: `NOT YET ADDRESSED`,
+        actors: [
+          {
+            name: `Quraish (Makkah)`,
+            status: `Bitter Enemy`,
+            badgeClass: `is-rejected`,
+            desc: `Held the banner of paganism in Arabia and sustained active military hostility against the Muslims, rallying wider tribal antagonism.`
+          },
+          {
+            name: `Ghatafan Tribe`,
+            status: `Active Threat`,
+            badgeClass: `is-rejected`,
+            desc: `Formed the second military pillar of the anti-Madinah coalition, amplifying pressure from the central Arabian frontier.`
+          },
+          {
+            name: `Jews at Khaibar`,
+            status: `Hotbed of Intrigue`,
+            badgeClass: `is-rejected`,
+            desc: `Used Khaibar to ignite dissension and recruit Arabs living near Madinah to exterminate the new Islamic state or inflict heavy losses.`
+          },
+          {
+            name: `8 Neighboring Courts`,
+            status: `Awaiting Outreach`,
+            badgeClass: `is-conditional`,
+            desc: `Large-scale royal correspondence waited until Quraish’s withdrawal gave Madinah strategic breathing room to prioritize global Da‘wah.`
+          }
+        ]
+      }
+    };
+
+    // ── DATA: EPISTOLARY ANATOMY ────────────────────────────────────────────────
+    const EPISTLE_MODES = {
+      scripture: {
+        analysis: `<strong>Why Qur’an 3:64 anchors these letters:</strong> To Christian sovereigns and vicegerents (Heraclius, Muqawqas, and Negus in Ibn Ishaq’s narration), the Prophet invoked a shared scriptural foundation—worshipping Allâh alone without partners or taking others as lords—and framed Islam as offering a <em>double reward</em> for believing both in prior revelation and in Muhammad’s message.`,
+        clauses: [
+          {
+            label: `01 · Opening & Authentication`,
+            tag: `Shared Protocol`,
+            quote: `“In the Name of Allâh, the Most Beneficent, the Most Merciful. From Muhammad, the slave of Allâh and His Messenger, to Hercules, king of the Byzantines…”`,
+            note: `Putting the Prophet’s name first signaled sovereign equality under Divine Messengership, authenticated by the new silver seal.`
+          },
+          {
+            label: `02 · Salutation & Conditional Security`,
+            tag: `Universal Formula`,
+            quote: `“Peace be upon him who follows true guidance. I invite you to embrace Islam so that you may live in security.”`,
+            note: `Notice the deliberate precision: peace is conditioned on following true guidance, paired with an offer of political and spiritual security.`
+          },
+          {
+            label: `03 · Double Reward vs. Collective Burden`,
+            tag: `Scriptural Framing`,
+            quote: `“If you come within the fold of Islam, Allâh will give you double reward, but in case you turn your back upon it, then the burden of the sins of all your people [or Copts] shall fall on your shoulders.”`,
+            note: `Monarchs are reminded that royal refusal obstructs their subjects from hearing the truth.`
+          },
+          {
+            label: `04 · The Common Word (Al-Qur’an 3:64)`,
+            tag: `People of the Scripture`,
+            quote: `“‘O people of the Scripture (Jews and Christians), come to a word that is just between us and you, that we worship none but Allâh, and that we associate no partners with Him…’”`,
+            note: `In Dr. Hamidullah’s verified text to Negus, the letter specifically affirms Jesus as the Spirit and Word of Allâh cast into the pure virgin Mary.`
+          }
+        ]
+      },
+      imperial: {
+        analysis: `<strong>How the framing shifts for Persian &amp; Arabian courts:</strong> Without invoking Qur’an 3:64, letters to Chosroes, Haudha, Harith, and Jaifer emphasize universal Prophethood, sovereignty belonging to Allâh, and a direct choice between retaining local rule in peace or facing the rise of Islam.`,
+        clauses: [
+          {
+            label: `01 · Opening & Messengership`,
+            tag: `Sovereign Address`,
+            quote: `“In the Name of Allâh, the Most Beneficent, the Most Merciful. From Muhammad, the Messenger of Allâh to Chosroes, king of Persia.”`,
+            note: `This exact ordering—placing Muhammad’s name above Chosroes’s—enraged the Persian emperor and triggered his tearing of the parchment.`
+          },
+          {
+            label: `02 · Universal Mission Statement`,
+            tag: `Global Scope`,
+            quote: `“I am the Messenger of Allâh sent to all people in order that I may infuse fear of Allâh in every living person, and that the charge may be proved against those who reject the Truth.”`,
+            note: `Used in the letters to both Chosroes of Persia and Jaifer &amp; ‘Abd of ‘Oman to state the universal, non-tribal reach of Islam.`
+          },
+          {
+            label: `03 · Sovereignty & Continuity`,
+            tag: `Arabian Rulers`,
+            quote: `“You should accept Islam, and whatever under your command shall remain yours.”`,
+            note: `Extended to Haudha (Yamama), Al-Harith (Damascus), and Jaifer &amp; ‘Abd (‘Oman)—confirming Islam sought faith and submission to Allâh, not seizure of compliant kingships.`
+          },
+          {
+            label: `04 · Accountability & Consequence`,
+            tag: `Warning`,
+            quote: `“…otherwise, you will be responsible for all the sins of the Magians.” / “My horsemen will appropriate your land, and my Prophethood will assume preponderance over your kingship.”`,
+            note: `For Chosroes, responsibility for the Magians; for ‘Oman’s rulers (sent later, likely after the Conquest of Makkah), a stark warning of waning worldly power.`
+          }
+        ]
+      }
+    };
+
+    // ── DATA: EIGHT MISSIONS (SHARED BY ATLAS & DOSSIER EXPLORER) ──────────────
+    const MISSIONS = [
+      {
+        id: `abyssinia`,
+        num: `01`,
+        court: `Abyssinia (Ethiopia)`,
+        ruler: `Negus Ashama bin Al-Abjar`,
+        envoy: `‘Amr bin Omaiyah Ad-Damari`,
+        tier: `imperial`,
+        outcome: `accepted`,
+        outcomeLabel: `Accepted Islam`,
+        badgeClass: `is-accepted`,
+        coords: [14.13, 38.72],
+        destinationLabel: `Aksum / Abyssinian Court`,
+        timing: `Late 6 A.H. / Muharram 7 A.H. (dating debated)`,
+        summary: `Placed the parchment on his eye, descended to the floor, confessed his faith in Islam, and wrote a pledge back to Madinah.`,
+        letterExcerpt: `“From Muhammad the Messenger of Allâh to Negus, king of Abyssinia (Ethiopia). Peace be upon him who follows true guidance… I bear witness that Jesus, the son of Mary, is the spirit of Allâh and His Word which He cast into Mary, the virgin, the good, the pure, so that she conceived Jesus… I invite you and your men to Allâh, the Glorious, the All-Mighty.”`,
+        dialogueTitle: `Royal Reception & Negus’s Written Reply`,
+        dialogueText: `Receiving the letter from ‘Amr bin Omaiyah Ad-Damari, Negus placed the parchment on his eye, stepped down from his throne to the floor, and declared his faith. He wrote back: “I have received your letter in which you have mentioned about Jesus and by the Lord of heaven and earth, Jesus is not more than what you say… I bear witness that you are the Messenger of Allâh, true and confirming (those who have gone before you), I pledge to you through your cousin and surrender myself through him to the Lord of the worlds.” He also sent Ja‘far and the emigrants back, who reunited with the Prophet at Khaibar. When Negus died in Rajab 9 A.H. after Tabuk, the Prophet observed prayer in absentia for him.`,
+        sourceNote: `Source notes: At-Tabari’s cited wording (“I have despatched my cousin, Ja‘far…”) points to an earlier Makkan-era letter rather than post-Hudaibiyah. Al-Baihaqi (via Ibn Ishaq) includes Qur’an 3:64, while Dr. Hamidullah verified a version matching Ibn Al-Qaiyim’s Za’d Al-Ma‘ad (3/60–61). Another king later succeeded Negus and received a second letter (Sahih Muslim 2/99), though whether he accepted Islam remains unanswered.`
+      },
+      {
+        id: `egypt`,
+        num: `02`,
+        court: `Egypt & Alexandria`,
+        ruler: `Muqawqas (Juraij bin Matta / Binyamin)`,
+        envoy: `Hatib bin Abi Balta‘a`,
+        tier: `imperial`,
+        outcome: `respectful`,
+        outcomeLabel: `Respectful / Declined`,
+        badgeClass: `is-respectful`,
+        coords: [31.20, 29.92],
+        destinationLabel: `Alexandria`,
+        timing: `Muharram 7 A.H.`,
+        summary: `Preserved the letter in an ivory casket and sent noble gifts (including Maria and Sirin), yet did not embrace Islam.`,
+        letterExcerpt: `“From Muhammad slave of Allâh and His Messenger to Muqawqas, vicegerent of Egypt. Peace be upon him who follows true guidance. Thereafter, I invite you to accept Islam. Therefore, if you want security, accept Islam. If you accept Islam, Allâh, the Sublime, shall reward you doubly. But if you refuse to do so, you will bear the burden of the transgression of all the Copts.” (Followed by Al-Qur’an 3:64)`,
+        dialogueTitle: `Hatib’s Audience & Muqawqas’s Ivory Casket`,
+        dialogueText: `Hatib requested an audience before delivering the text and warned Muqawqas by invoking Pharaoh: “There used to be someone before you who had arrogated the status of the Supreme Lord, so Allâh punished him…” When Muqawqas objected that he would not leave his religion except for a better one, Hatib argued that Christians stood closest to the Call, comparing Moses’s tidings of Christ to Christ’s tidings of Muhammad, and assuring him Islam bids adherence to Christ’s true tenets. Muqawqas meditated deeply, concluded the Prophet was “neither a straying magician nor a lying soothsayer” and bore “the true manifest seeds of Prophethood,” and ordered the parchment kept in an ivory casket. In an Arabic reply he noted he had expected the coming Prophet in Syria, and sent gifts: two noble Coptic maids (Maria, who later bore the Prophet’s son Ibrahîm, and Sirin, given to Hassan bin Thabit Al-Ansari), clothing, and a steed.`,
+        sourceNote: `Source notes: Named Juraij bin Matta in Rahmat-al-lil‘alameen (1/178), whereas Dr. Hamidullah identified him as Binyamin. Despite his deep conviction, Muqawqas missed the opportunity to embrace Islam.`
+      },
+      {
+        id: `persia`,
+        num: `03`,
+        court: `Persian Empire`,
+        ruler: `Chosroes Pervez, Emperor of Persia`,
+        envoy: `‘Abdullah bin Hudhafa As-Sahmi`,
+        tier: `imperial`,
+        outcome: `rejected`,
+        outcomeLabel: `Hostile Rejection`,
+        badgeClass: `is-rejected`,
+        coords: [33.09, 44.58],
+        destinationLabel: `Ctesiphon (via Bahrain)`,
+        timing: `Muharram 7 A.H.`,
+        summary: `Tore the letter to shreds in fury over the Prophet’s name preceding his own and ordered his arrest—only to be assassinated by his son Sherweh.`,
+        letterExcerpt: `“From Muhammad, the Messenger of Allâh to Chosroes, king of Persia. Peace be upon him who follows true guidance, believes in Allâh and His Messenger… I am the Messenger of Allâh sent to all people in order that I may infuse fear of Allâh in every living person, and that the charge may be proved against those who reject the Truth. Accept Islam as your religion so that you may live in security, otherwise, you will be responsible for all the sins of the Magians.”`,
+        dialogueTitle: `Torn Parchment, Yemen Troopers & the Fall of Pervez`,
+        dialogueText: `‘Abdullah bin Hudhafa carried the letter to the king of Bahrain (whether Bahrain’s ruler forwarded it or sent ‘Abdullah directly is unconfirmed). Enraged that the Prophet’s name appeared above his own, Chosroes tore the letter into shreds and ordered Bazan, his viceroy in Yemen, to send two troopers to arrest the Prophet. When the troopers reached Madinah, the Prophet—informed by Divine Revelation—stunned them by announcing that Chosroes Pervez had already been murdered by his son, and told them to inform their new monarch that Islam would prevail and outstrip Chosroes’s sovereignty. When Sherweh’s confirming letter reached Bazan ordering a halt, Bazan and the Persians in Yemen entered Islam.`,
+        sourceNote: `Source notes: Recorded in Fath Al-Bari (8/127, 128). While Chosroes rejected the letter violently, the episode catalyzed the conversion of the Persian administration in Yemen.`
+      },
+      {
+        id: `byzantium`,
+        num: `04`,
+        court: `Byzantine Empire (Rome)`,
+        ruler: `Hercules (Heraclius), King of the Byzantines`,
+        envoy: `Dihyah bin Khalifah Al-Kalbi`,
+        tier: `imperial`,
+        outcome: `respectful`,
+        outcomeLabel: `Respectful / Declined`,
+        badgeClass: `is-respectful`,
+        coords: [31.78, 35.22],
+        destinationLabel: `Jerusalem (via King of Busra)`,
+        timing: `Muharram 7 A.H. (during Quraish truce)`,
+        summary: `Cross-examined Abu Sufyan in Jerusalem, became convinced of Muhammad’s prophethood, yet withheld conversion amid court clergy tension.`,
+        letterExcerpt: `“From Muhammad, the slave of Allâh and His Messenger to Hercules, king of the Byzantines. Blessed are those who follow true guidance. I invite you to embrace Islam so that you may live in security. If you come within the fold of Islam, Allâh will give you double reward, but in case you turn your back upon it, then the burden of the sins of all your people shall fall on your shoulders.” (Followed by Al-Qur’an 3:64)`,
+        dialogueTitle: `Abu Sufyan’s Interrogation at the Jerusalem Court`,
+        dialogueText: `Dihyah delivered the letter to the king of Busra to forward to Caesar. Trading in Ash-Sham (Jerusalem) during the truce, Abu Sufyan—then still a staunch opponent—was summoned before Hercules and his chiefs of staff. Under threat that his companions would expose any lie, Abu Sufyan testified that Muhammad came from a noble non-royal lineage, never lied or betrayed, drew growing numbers among the weak with zero apostasy, and enjoined worship of Allâh alone, prayer, honesty, abstinence, and family ties. Hercules deduced from each point that Muhammad was a true Prophet, declaring: “If I were with him, I would wash his feet.” When the letter was read, uproar erupted among the clergy and Abu Sufyan’s party was ordered out; Abu Sufyan remarked to his companions that even the king of Banu Al-Asfar feared Muhammad. Hercules sent Dihyah back with felicitations but did not embrace Islam. On the return journey, Dihyah was robbed by Judham tribesmen at Hasmi; Zaid bin Haritha led 500 men in response, capturing 1,000 camels, 5,000 cattle, and 100 women and boys—all returned when the Muslim chief of Judham appealed to the Prophet.`,
+        sourceNote: `Source notes: Narrated in Sahih Al-Bukhari (1/4, 5) on the authority of Ibn Abbas. Later in Oman, ‘Amr bin Al-‘As also reported that Hercules refused to attack the converted Negus, admitting he would do the same if not sparing of his kingship.`
+      },
+      {
+        id: `bahrain`,
+        num: `05`,
+        court: `Bahrain`,
+        ruler: `Al-Mundhir bin Sawa, Governor of Bahrain`,
+        envoy: `Al-‘Ala’ bin Al-Hadrami`,
+        tier: `regional`,
+        outcome: `accepted`,
+        outcomeLabel: `Accepted Islam`,
+        badgeClass: `is-accepted`,
+        coords: [25.38, 49.59],
+        destinationLabel: `Bahrain / Hajar`,
+        timing: `Muharram 7 A.H.`,
+        summary: `Embraced Islam with part of his population and received a second prophetic letter establishing Jizya policy for resident Jews and Magians.`,
+        letterExcerpt: `“From Muhammad, Messenger of Allâh to Mundhir bin Sawa. Peace be on you!… My messengers have highly praised your behaviour. You shall continue in your present office. Give the new Muslims full chance to preach their religion. I accept your recommendation regarding the people of Bahrain, and I pardon the offences of the offenders… Of the people of Bahrain whoever wants to go on in their Jewish or Magian faith, should be made to pay Jizya (poll-tax).”`,
+        dialogueTitle: `Two-Way Correspondence & Governance Settlement`,
+        dialogueText: `Al-Mundhir replied that he had read the Prophet’s letter to the people of Bahrain: Islam appealed to some, who entered its fold, while others declined, and he asked how to treat the local Magians and Jews. In his reply, the Prophet commended Mundhir’s conduct, confirmed him in office, accepted his intercession to pardon offenders, ensured freedom for new Muslims to preach, and instituted the Jizya poll-tax for Jews and Magians who kept their faiths.`,
+        sourceNote: `Source notes: Preserved in Za’d Al-Ma‘ad (3/61, 62), illustrating an immediate administrative framework for multi-confessional governance.`
+      },
+      {
+        id: `yamama`,
+        num: `06`,
+        court: `Yamama`,
+        ruler: `Haudha bin ‘Ali, Governor of Yamama`,
+        envoy: `Sulait bin ‘Amr Al-‘Amiri`,
+        tier: `regional`,
+        outcome: `conditional`,
+        outcomeLabel: `Conditional Demand`,
+        badgeClass: `is-conditional`,
+        coords: [24.15, 47.30],
+        destinationLabel: `Al-Yamama`,
+        timing: `Muharram 7 A.H.`,
+        summary: `Offered allegiance only if given a share in government; the Prophet rejected the condition and foretold a false prophet’s rise and killing in Yamama.`,
+        letterExcerpt: `“From Muhammad, Messenger of Allâh to Haudha bin ‘Ali. Peace be upon him who follows true guidance. Be informed that my religion shall prevail everywhere. You should accept Islam, and whatever under your command shall remain yours.”`,
+        dialogueTitle: `Power-Sharing Bargain & Prophetic Rejection`,
+        dialogueText: `Haudha rewarded Sulait with clothes of Hajr fabric (which Sulait placed in the Prophet’s trust) and replied: “The Faith, to which you invite me, is very good. I am a famous orator and poet, the Arabs highly respect me and I am of account among them. If you include me in your government, I am prepared to follow you.” The Prophet refused such a peremptory condition, stating the matter belonged to Allâh, Who grants His land to whomever He wills. When Gabriel later revealed that Haudha had died, the Prophet remarked: “Yamama is bound to give rise to a liar who will arrogate Prophethood to himself but he will subsequently be killed”—adding that one of the followers of Islam would kill him.`,
+        sourceNote: `Source notes: Recorded in Za’d Al-Ma‘ad (3/63). Unlike Mundhir’s sincere submission, Haudha treated faith as a political negotiation.`
+      },
+      {
+        id: `damascus`,
+        num: `07`,
+        court: `Damascus (Ghassanids)`,
+        ruler: `Al-Harith bin Abi Shamir Al-Ghassani`,
+        envoy: `Shuja‘ bin Wahab`,
+        tier: `regional`,
+        outcome: `rejected`,
+        outcomeLabel: `Hostile Rejection`,
+        badgeClass: `is-rejected`,
+        coords: [33.51, 36.29],
+        destinationLabel: `Damascus`,
+        timing: `Muharram 7 A.H.`,
+        summary: `Flew into a rage upon hearing the letter read at court and threatened war against Madinah.`,
+        letterExcerpt: `“From Muhammad, Messenger of Allâh to Al-Harith bin Abi Shamir. Peace be upon him who follows true guidance, believes in it and regards it as true. I invite you to believe in Allâh Alone with no associate, thenceafter your kingdom will remain yours.”`,
+        dialogueTitle: `Arrogant Defiance at the Damascus Court`,
+        dialogueText: `When Shuja‘ bin Wahab presented the letter and it was read aloud before Al-Harith’s audience, the Ghassanid king became madly infuriated. Rejecting the invitation outright despite its explicit guarantee that his kingdom would remain his, he declared: “Who dares to dispossess me of my country, I’ll fight him.”`,
+        sourceNote: `Source notes: Cited from Za’d Al-Ma‘ad (3/62) and Muhadarat Tareekh Al-Umam Al-Islamiyah (1/146).`
+      },
+      {
+        id: `oman`,
+        num: `08`,
+        court: `‘Oman`,
+        ruler: `Jaifer & ‘Abd Al-Jalandi, Kings of ‘Oman`,
+        envoy: `‘Amr bin Al-‘As`,
+        tier: `regional`,
+        outcome: `accepted`,
+        outcomeLabel: `Accepted Islam`,
+        badgeClass: `is-accepted`,
+        coords: [24.35, 56.73],
+        destinationLabel: `Sohar / ‘Oman`,
+        timing: `Later date (likely post-Conquest of Makkah)`,
+        summary: `After probing debates with ‘Abd over Negus, Heraclius, and Zakat—and an initial threat from Jaifer—both brothers embraced Islam.`,
+        letterExcerpt: `“From Muhammad bin ‘Abdullah to Jaifer and ‘Abd Al-Jalandi… Embrace Islam. Allâh has sent me as a Prophet to all His creatures… If you two accept Islam, you will remain in command of your country; but if you refuse my Call, you’ve got to remember that all your possessions are perishable. My horsemen will appropriate your land, and my Prophethood will assume preponderance over your kingship.”`,
+        dialogueTitle: `‘Amr bin Al-‘As’s Extended Dialogue with ‘Abd & Jaifer`,
+        dialogueText: `Arriving in ‘Oman, ‘Amr first approached the milder brother, ‘Abd, who asked about ‘Amr’s father’s view and how ‘Amr came to Islam. ‘Amr recounted embracing Islam at Negus’s court, noting that Negus, his bishops, and monks had also embraced Islam and stopped paying land tax to Hercules—who refused his courtiers’ pressure to retaliate, admitting he would do the same if not sparing of his kingship. ‘Abd praised the Prophet’s injunctions (piety, family ties; forbidding aggression, adultery, wine, idolatry, and devotion to the cross) but doubted their people would accept the alms tax (Zakat) from surplus wealth. Admitted to Jaifer’s court after several days, ‘Amr explained that Quraish had already followed the Prophet willingly or after military defeat. After initially threatening ‘Amr the next morning, Jaifer held a private talk with ‘Abd, reconsidered the situation, and both brothers embraced Islam sincerely.`,
+        sourceNote: `Source notes: The dialogue’s reference to Quraish already following the Prophet shows this dispatch occurred at a much later date than the Muharram 7 A.H. wave—most likely after the Conquest of Makkah.`
+      }
+    ];
+
+    // ── DATA: SCROLLYTELLING BEATS ──────────────────────────────────────────────
+    const MADINAH_COORDS = [24.47, 39.61];
+    const SCROLL_BEATS = [
+      {
+        missionId: null,
+        idxLabel: `BEAT 01 / 09`,
+        title: `Madinah — Dispatch Hub (Muharram 7 A.H.)`,
+        badge: `8 Envoys Commissioned`,
+        badgeClass: `is-respectful`,
+        envoy: `Authenticated with the new silver seal`,
+        coords: [27.5, 42.5],
+        zoom: 4,
+        body: `Days before marching to Khaibar in Muharram 7 A.H., the Prophet dispatched seasoned envoys radiating outward from Madinah across the Red Sea, the Nile Delta, the Levant, Mesopotamia, and the Arabian Gulf.`,
+        fact: `Every route below connects Madinah to a sovereign court mentioned in Chapter 28—spanning two superpowers (Byzantium, Persia), two African/Levantine powers (Abyssinia, Egypt), and four Arabian/Gulf jurisdictions.`
+      },
+      ...MISSIONS.map((m, idx) => ({
+        missionId: m.id,
+        idxLabel: `BEAT 0${idx + 2} / 09`,
+        title: `${m.court} — ${m.ruler}`,
+        badge: m.outcomeLabel,
+        badgeClass: m.badgeClass,
+        envoy: `Envoy: ${m.envoy} · ${m.timing}`,
+        coords: m.coords,
+        zoom: 5,
+        body: m.summary,
+        fact: m.dialogueText.split('. ').slice(0, 2).join('. ') + '.'
+      }))
+    ];
+
+    // ── DATA: SYNTHESIS QUIZ ────────────────────────────────────────────────────
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `How did the Truce of Al-Hudaibiyah alter Madinah’s strategic balance against the tripartite enemy?`,
+        options: [
+          `It forced Ghatafan to invade Khaibar on behalf of Madinah.`,
+          `Quraish withdrew from war, breaking the three-part coalition and lowering wider pagan hostility so Madinah could prioritize Khaibar militarily and Da‘wah globally.`,
+          `It dissolved all diplomatic contact outside the Arabian Peninsula for ten years.`
+        ],
+        correct: 1,
+        explanation: `Quraish’s peaceful settlement broke the tripartite alliance (Quraish, Ghatafan, and the Jews), reduced wider pagan hostility, neutralized Ghatafan as an independent threat, and let the Prophet prioritize Khaibar while making global Da‘wah preponderant.`
+      },
+      {
+        id: `q2`,
+        prompt: `During the Jerusalem court inquiry, what did Hercules deduce from Abu Sufyan’s admission that none of Muhammad’s followers had apostatized?`,
+        options: [
+          `That the followers were coerced into remaining by royal guards.`,
+          `That it proved the bliss of faith had found a genuine abode in the human heart.`,
+          `That Muhammad was attempting to reclaim a hereditary monarchy.`
+        ],
+        correct: 1,
+        explanation: `Hercules noted that the absence of apostasy pointed to the genuine bliss of faith in the heart—and separately ruled out monarchical ambition because none of Muhammad’s ancestors had been a king.`
+      },
+      {
+        id: `q3`,
+        prompt: `Why did the Prophet reject Haudha bin ‘Ali’s conditional offer from Yamama?`,
+        options: [
+          `Haudha refused to accept the garments sent by Madinah.`,
+          `Haudha demanded a share in government as a condition for following Islam, and the Prophet maintained that rule belongs solely to Allâh.`,
+          `Sulait bin ‘Amr failed to deliver the letter before Haudha’s death.`
+        ],
+        correct: 1,
+        explanation: `Haudha demanded inclusion in the Prophet’s government; the Prophet rejected such peremptory terms, declaring that Allâh gives His land to whomever He desires, and later foretold a false claimant to Prophethood in Yamama.`
+      },
+      {
+        id: `q4`,
+        prompt: `Which chronological caveat does Chapter 28 explicitly highlight about the mission to Jaifer and ‘Abd in ‘Oman?`,
+        options: [
+          `It was actually dispatched during the Makkan period before the Hijrah.`,
+          `Its dialogue—referencing Quraish already following Islam—shows it was sent much later, most likely after the Conquest of Makkah.`,
+          `‘Amr bin Al-‘As delivered it on his way back from Damascus in late 6 A.H.`
+        ],
+        correct: 1,
+        explanation: `Because ‘Amr told Jaifer that Quraish had already followed the Prophet (some freely, some after military fighting), the source concludes the ‘Oman letter was sent later, most likely after the Conquest of Makkah.`
+      }
+    ];
+
+    // ── HELPERS: READ CSS TOKENS FOR SVG/LEAFLET ────────────────────────────────
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // ── SECTION 01: GEOPOLITICAL ERA TOGGLE ─────────────────────────────────────
+    function setEra(mode) {
+      const data = ERA_DATA[mode];
+      if (!data) return;
+
+      const btnAfter = document.getElementById('btn-era-after');
+      const btnBefore = document.getElementById('btn-era-before');
+      if (btnAfter) btnAfter.classList.toggle('is-active', mode === 'after');
+      if (btnBefore) btnBefore.classList.toggle('is-active', mode === 'before');
+
+      const cap = document.getElementById('diagram-caption-label');
+      const badge = document.getElementById('diagram-state-badge');
+      const takeaway = document.getElementById('diagram-takeaway');
+      if (cap) cap.textContent = data.caption;
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.className = `tag-chip ${data.badgeClass}`;
+      }
+      if (takeaway) takeaway.textContent = data.takeaway;
+
+      const ids = [
+        ['svg-madinah-sub', data.madinahSub],
+        ['svg-quraish-sub', data.quraishSub],
+        ['svg-ghatafan-sub', data.ghatafanSub],
+        ['svg-khaibar-sub', data.khaibarSub],
+        ['svg-empires-sub', data.empiresSub]
+      ];
+      ids.forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+
+      const stack = document.getElementById('actor-stack');
+      if (stack) {
+        stack.innerHTML = data.actors.map((a) => `
+          <div class="figure-card actor-card">
+            <div>
+              <h3>${a.name}</h3>
+              <p>${a.desc}</p>
+            </div>
+            <span class="tag-chip ${a.badgeClass}">${a.status}</span>
+          </div>
+        `).join('');
+      }
+
+      const linksGroup = document.getElementById('svg-links');
+      if (linksGroup) {
+        if (mode === 'after') {
+          linksGroup.innerHTML = `
+            <line x1="270" y1="180" x2="115" y2="275" stroke="var(--positive)" stroke-width="2.5" stroke-dasharray="6 4" />
+            <line x1="270" y1="180" x2="425" y2="275" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="270" y1="180" x2="115" y2="82" stroke="var(--error)" stroke-width="3" />
+            <line x1="270" y1="180" x2="425" y2="82" stroke="var(--secondary)" stroke-width="4" />
+            <line x1="115" y1="82" x2="425" y2="275" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="3 3" />
+          `;
+        } else {
+          linksGroup.innerHTML = `
+            <line x1="115" y1="275" x2="270" y2="180" stroke="var(--error)" stroke-width="3" />
+            <line x1="425" y1="275" x2="270" y2="180" stroke="var(--error)" stroke-width="3" />
+            <line x1="115" y1="82" x2="270" y2="180" stroke="var(--error)" stroke-width="3" />
+            <line x1="115" y1="275" x2="425" y2="275" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <line x1="115" y1="82" x2="425" y2="275" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <line x1="270" y1="180" x2="425" y2="82" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4" />
+          `;
+        }
+      }
+    }
+
+    // ── SECTION 02: EPISTOLARY WORKBENCH ────────────────────────────────────────
+    let currentEpistleMode = 'scripture';
+    let currentClauseIdx = 0;
+
+    function setEpistleMode(mode) {
+      currentEpistleMode = mode;
+      currentClauseIdx = 0;
+      const b1 = document.getElementById('btn-tone-scripture');
+      const b2 = document.getElementById('btn-tone-imperial');
+      if (b1) b1.classList.toggle('is-active', mode === 'scripture');
+      if (b2) b2.classList.toggle('is-active', mode === 'imperial');
+      renderEpistle();
+    }
+
+    function selectClause(idx) {
+      currentClauseIdx = idx;
+      renderEpistle();
+    }
+
+    function renderEpistle() {
+      const data = EPISTLE_MODES[currentEpistleMode];
+      const container = document.getElementById('epistle-clauses');
+      const analysis = document.getElementById('epistle-analysis');
+      if (!data || !container || !analysis) return;
+
+      container.innerHTML = data.clauses.map((c, i) => `
+        <div class="epistle-clause ${i === currentClauseIdx ? 'is-selected' : ''}" role="button" tabindex="0" onclick="selectClause(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClause(${i});}">
+          <div class="epistle-clause-head">
+            <span class="epistle-clause-title">${c.label}</span>
+            <span class="tag-chip is-respectful">${c.tag}</span>
+          </div>
+          <div class="epistle-quote">${c.quote}</div>
+          ${i === currentClauseIdx ? `<p class="epistle-note">${c.note}</p>` : ''}
+        </div>
+      `).join('');
+
+      analysis.innerHTML = data.analysis;
+    }
+
+    // ── SECTION 03: LEAFLET VECTOR MAP & SCROLLYTELLING ─────────────────────────
+    let mapInstance = null;
+    let routeLayers = {};
+    let markerLayers = {};
+    let originMarker = null;
+
+    function outcomeColorToken(outcome) {
+      if (outcome === 'accepted') return cssVar('--data-3');
+      if (outcome === 'respectful') return cssVar('--data-1');
+      if (outcome === 'conditional') return cssVar('--data-2');
+      if (outcome === 'rejected') return cssVar('--data-4');
+      return cssVar('--primary');
+    }
+
+    function initMap() {
+      const mapEl = document.getElementById('diplomatic-map');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      mapInstance = L.map('diplomatic-map', {
+        center: [27.5, 42.5],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 7,
+        scrollWheelZoom: false,
+        attributionControl: true
+      });
+      mapInstance.attributionControl.setPrefix(false);
+      mapInstance.attributionControl.addAttribution('Boundaries: Natural Earth (public domain)');
+
+      const landColor = cssVar('--map-land');
+      const borderColor = cssVar('--map-border');
+      const primaryColor = cssVar('--primary');
+      const goldColor = cssVar('--primary-container');
+
+      // Draw lightweight vector graticule immediately so map never looks blank even before TopoJSON arrives
+      const graticuleLines = [];
+      for (let lat = 10; lat <= 45; lat += 5) {
+        graticuleLines.push([[lat, 20], [lat, 65]]);
+      }
+      for (let lng = 20; lng <= 65; lng += 5) {
+        graticuleLines.push([[10, lng], [45, lng]]);
+      }
+      graticuleLines.forEach((seg) => {
+        L.polyline(seg, { color: borderColor, weight: 0.6, opacity: 0.45, interactive: false }).addTo(mapInstance);
+      });
+
+      // Load Natural Earth 50m vector countries (matches zoom 4-6 cleanly)
+      fetch('/vendor/countries-50m.json')
+        .then((r) => {
+          if (!r.ok) throw new Error('TopoJSON load failed');
+          return r.json();
+        })
+        .then((topo) => {
+          if (!window.topojson || !mapInstance) return;
+          const geo = topojson.feature(topo, topo.objects.countries);
+          const geoLayer = L.geoJSON(geo, {
+            style: {
+              fillColor: landColor,
+              fillOpacity: 1,
+              color: borderColor,
+              weight: 0.8
+            },
+            interactive: false
+          }).addTo(mapInstance);
+          geoLayer.bringToBack();
+        })
+        .catch(() => {
+          // Graceful offline degradation: graticule & coordinates remain legible
+        });
+
+      // Add origin marker at Madinah
+      originMarker = L.circleMarker(MADINAH_COORDS, {
+        radius: 8,
+        color: goldColor,
+        weight: 3,
+        fillColor: primaryColor,
+        fillOpacity: 1
+      }).bindTooltip('<strong>Madinah</strong> (Dispatch Hub)', { direction: 'bottom' }).addTo(mapInstance);
+
+      // Add 8 diplomatic routes & destination markers
+      MISSIONS.forEach((m) => {
+        const col = outcomeColorToken(m.outcome);
+        const line = L.polyline([MADINAH_COORDS, m.coords], {
+          color: col,
+          weight: 2.2,
+          opacity: 0.35,
+          dashArray: '6 5'
+        }).addTo(mapInstance);
+
+        const marker = L.circleMarker(m.coords, {
+          radius: 7,
+          color: primaryColor,
+          weight: 1.5,
+          fillColor: col,
+          fillOpacity: 0.85
+        }).bindTooltip(`<strong>${m.court}</strong><br>${m.ruler} (${m.outcomeLabel})`, { direction: 'top' })
+          .on('click', () => {
+            const idx = SCROLL_BEATS.findIndex((b) => b.missionId === m.id);
+            if (idx >= 0) scrollToBeat(idx);
+          })
+          .addTo(mapInstance);
+
+        routeLayers[m.id] = line;
+        markerLayers[m.id] = marker;
+      });
+
+      mapInstance.invalidateSize();
+    }
+
+    function renderGraphic(beatIdx) {
+      const beat = SCROLL_BEATS[beatIdx];
+      if (!beat) return;
+
+      const idxEl = document.getElementById('map-beat-idx');
+      const titleEl = document.getElementById('map-beat-title');
+      const badgeEl = document.getElementById('map-beat-badge');
+      if (idxEl) idxEl.textContent = beat.idxLabel;
+      if (titleEl) titleEl.textContent = beat.title;
+      if (badgeEl) {
+        badgeEl.textContent = beat.badge;
+        badgeEl.className = `tag-chip ${beat.badgeClass}`;
+      }
+
+      document.querySelectorAll('.jump-btn').forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === beatIdx);
+      });
+
+      if (!mapInstance) return;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      MISSIONS.forEach((m) => {
+        const line = routeLayers[m.id];
+        const marker = markerLayers[m.id];
+        const isTarget = beat.missionId === m.id;
+        const isOverview = beat.missionId === null;
+
+        if (line) {
+          line.setStyle({
+            weight: isTarget ? 4 : isOverview ? 2.4 : 1.5,
+            opacity: isTarget ? 1 : isOverview ? 0.65 : 0.2,
+            dashArray: isTarget ? null : '6 5'
+          });
+          if (isTarget) line.bringToFront();
+        }
+        if (marker) {
+          marker.setRadius(isTarget ? 10 : isOverview ? 7 : 5.5);
+          marker.setStyle({
+            weight: isTarget ? 2.5 : 1.5,
+            fillOpacity: isTarget ? 1 : isOverview ? 0.9 : 0.45
+          });
+          if (isTarget) {
+            marker.bringToFront();
+          }
+        }
+      });
+
+      if (originMarker) originMarker.bringToFront();
+
+      if (beat.missionId === null) {
+        if (reducedMotion) {
+          mapInstance.setView(beat.coords, beat.zoom, { animate: false });
+        } else {
+          mapInstance.flyTo(beat.coords, beat.zoom, { duration: 0.85 });
+        }
+      } else {
+        const midLat = (MADINAH_COORDS[0] + beat.coords[0]) / 2;
+        const midLng = (MADINAH_COORDS[1] + beat.coords[1]) / 2;
+        if (reducedMotion) {
+          mapInstance.setView([midLat, midLng], beat.zoom, { animate: false });
+        } else {
+          mapInstance.flyTo([midLat, midLng], beat.zoom, { duration: 0.9 });
+        }
+      }
+    }
+
+    function scrollToBeat(idx) {
+      const stepEl = document.querySelector(`.scrolly .step[data-step="${idx}"]`);
+      if (stepEl) {
+        stepEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      activateBeat(idx);
+    }
+
+    function buildScrollySteps() {
+      const stepsEl = document.getElementById('steps');
+      const jumpEl = document.getElementById('scrolly-jump-bar');
+      if (!stepsEl || !jumpEl) return;
+
+      jumpEl.innerHTML = SCROLL_BEATS.map((b, i) => `
+        <button type="button" class="jump-btn ${i === 0 ? 'is-active' : ''}" onclick="scrollToBeat(${i})">${i === 0 ? '00 · Overview' : `${MISSIONS[i - 1].num} · ${MISSIONS[i - 1].court.split(' ')[0]}`}</button>
+      `).join('');
+
+      stepsEl.innerHTML = SCROLL_BEATS.map((b, i) => `
+        <div class="step ${i === 0 ? 'is-active' : ''}" data-step="${i}">
+          <div class="step-card">
+            <div class="step-meta-row">
+              <span class="index-num">${b.idxLabel}</span>
+              <span class="tag-chip ${b.badgeClass}">${b.badge}</span>
+            </div>
+            <h3>${b.title}</h3>
+            <div class="step-envoy">${b.envoy}</div>
+            <p>${b.body}</p>
+            <div class="step-fact">${b.fact}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function activateBeat(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach((n) => n.classList.remove('is-active'));
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    // ── SECTION 04: CORRESPONDENCE DOSSIER & TABLE ──────────────────────────────
+    let activeOutcome = 'all';
+    let activeTier = 'all';
+    let selectedMissionId = MISSIONS[0].id;
+
+    function setOutcomeFilter(outcome, btn) {
+      activeOutcome = outcome;
+      document.querySelectorAll('[data-outcome]').forEach((b) => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      renderMissionDossier();
+    }
+
+    function setTierFilter(tier, btn) {
+      activeTier = tier;
+      document.querySelectorAll('[data-tier]').forEach((b) => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      renderMissionDossier();
+    }
+
+    function selectMission(id) {
+      selectedMissionId = id;
+      renderMissionDossier();
+    }
+
+    function renderMissionDossier() {
+      const filtered = MISSIONS.filter((m) => {
+        const matchOutcome = activeOutcome === 'all' || m.outcome === activeOutcome;
+        const matchTier = activeTier === 'all' || m.tier === activeTier;
+        return matchOutcome && matchTier;
+      });
+
+      const listEl = document.getElementById('mission-list');
+      const detailEl = document.getElementById('detail-pane');
+      if (!listEl || !detailEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="figure-card">
+            <p style="font-weight: 600; margin-bottom: var(--space-xs);">No missions match this combination.</p>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Reset either the outcome or geopolitical tier filter to inspect all eight royal dispatches.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!filtered.some((m) => m.id === selectedMissionId)) {
+        selectedMissionId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map((m) => `
+        <button type="button" class="mission-item ${m.id === selectedMissionId ? 'is-selected' : ''}" role="option" aria-selected="${m.id === selectedMissionId}" onclick="selectMission('${m.id}')">
+          <div class="mission-item-top">
+            <span class="index-num">${m.num} · ${m.court.toUpperCase()}</span>
+            <span class="tag-chip ${m.badgeClass}">${m.outcomeLabel}</span>
+          </div>
+          <div class="mission-item-title">${m.ruler}</div>
+          <div class="mission-item-sub">Envoy: ${m.envoy}</div>
+        </button>
+      `).join('');
+
+      const active = filtered.find((m) => m.id === selectedMissionId) || filtered[0];
+      detailEl.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <span class="index-num">MISSION ${active.num} · ${active.court.toUpperCase()}</span>
+            <h3>${active.ruler}</h3>
+          </div>
+          <span class="tag-chip ${active.badgeClass}">${active.outcomeLabel}</span>
+        </div>
+
+        <div class="detail-facts">
+          <div>
+            <span class="detail-fact-label">Appointed Envoy</span>
+            <span class="detail-fact-val">${active.envoy}</span>
+          </div>
+          <div>
+            <span class="detail-fact-label">Route / Destination</span>
+            <span class="detail-fact-val">${active.destinationLabel}</span>
+          </div>
+          <div>
+            <span class="detail-fact-label">Timing / Chronology</span>
+            <span class="detail-fact-val">${active.timing}</span>
+          </div>
+        </div>
+
+        <div class="primary-letter-box">
+          <span class="index-num">DOCUMENTED LETTER EXCERPT</span>
+          <blockquote>${active.letterExcerpt}</blockquote>
+        </div>
+
+        <div class="dialogue-box">
+          <h4>${active.dialogueTitle}</h4>
+          <p style="font-size: 0.96rem;">${active.dialogueText}</p>
+        </div>
+
+        <div class="aside-box" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+          ${active.sourceNote}
+        </div>
+      `;
+    }
+
+    function renderComparisonMatrix() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = MISSIONS.map((m) => `
+        <tr>
+          <td><strong>${m.court}</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">${m.ruler}</span></td>
+          <td>${m.envoy}</td>
+          <td style="font-size: 0.86rem; color: var(--on-surface-variant);">${m.timing}<br>${m.destinationLabel}</td>
+          <td style="font-size: 0.88rem;">${m.summary}</td>
+          <td><span class="tag-chip ${m.badgeClass}">${m.outcomeLabel}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // ── SECTION 05: SYNTHESIS QUIZ ──────────────────────────────────────────────
+    let quizAnswers = {};
+
+    function answerQuiz(qId, optIdx) {
+      if (quizAnswers[qId] !== undefined) return;
+      quizAnswers[qId] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const grid = document.getElementById('quiz-grid');
+      const scoreText = document.getElementById('quiz-score-text');
+      if (!grid || !scoreText) return;
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      const correctCount = QUIZ_QUESTIONS.filter((q) => quizAnswers[q.id] === q.correct).length;
+      scoreText.textContent = answeredCount === 0
+        ? `0 of ${QUIZ_QUESTIONS.length} answered`
+        : `${correctCount} of ${QUIZ_QUESTIONS.length} correct (${answeredCount} answered)`;
+
+      grid.innerHTML = QUIZ_QUESTIONS.map((q, qIndex) => {
+        const chosen = quizAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.correct;
+
+        return `
+          <div class="figure-card quiz-card">
+            <div>
+              <span class="index-num">QUESTION 0${qIndex + 1}</span>
+              <h3 style="font-size: 1.15rem; margin-top: var(--space-xs);">${q.prompt}</h3>
+            </div>
+            <div class="quiz-options">
+              ${q.options.map((opt, idx) => {
+                let cls = 'quiz-opt';
+                if (isAnswered) {
+                  if (idx === q.correct) cls += ' is-correct';
+                  else if (idx === chosen) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="quiz-feedback ${isAnswered ? 'is-visible' : ''}">
+              <strong>${isCorrect ? 'Correct.' : 'Not quite.'}</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── INITIALIZATION ──────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      setEra('after');
+      renderEpistle();
+      buildScrollySteps();
+      initMap();
+      renderGraphic(0);
+      renderMissionDossier();
+      renderComparisonMatrix();
+      renderQuiz();
+
+      // Wire Scrollytelling engine (Scrollama + IntersectionObserver fallback)
+      const stepNodes = document.querySelectorAll('.scrolly .step');
+      if (window.scrollama && stepNodes.length > 0) {
+        const scroller = scrollama();
+        scroller
+          .setup({ step: '.scrolly .step', offset: 0.55 })
+          .onStepEnter(({ index }) => activateBeat(index));
+
+        window.addEventListener('resize', () => {
+          scroller.resize();
+          if (mapInstance) mapInstance.invalidateSize();
+        });
+      } else if (stepNodes.length > 0) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activateBeat(Number(entry.target.dataset.step));
+            }
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        stepNodes.forEach((n) => io.observe(n));
+
+        window.addEventListener('resize', () => {
+          if (mapInstance) mapInstance.invalidateSize();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
