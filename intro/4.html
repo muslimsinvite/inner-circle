@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Chapter 4: The Story of Prophet Muhammad — Interactive Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fcf8f2;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --secondary-border: #c4b29e;
+      --tertiary-border: #b5d6c9;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae5e5;
+      --on-error: #ffffff;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgba(38, 27, 21, 0.04);
+      --soft-shadow-raised: 0 8px 28px rgba(38, 27, 21, 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.55rem);
+      --body-size: clamp(1.025rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title em, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.6;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Ornament Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Hero & Navigation Strip */
+    .hero-block {
+      padding-top: var(--space-md);
+    }
+
+    .study-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .study-bar-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .study-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-subtle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Riad Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .arch-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.65rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+      font-variant-numeric: lining-nums;
+    }
+
+    .arch-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Containers & Editorial Bands */
+    .story-section {
+      padding-block: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+
+    .tonal-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .elevated-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Quote & Revelation Callout */
+    .scripture-quote {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-lg);
+      margin-block: var(--space-lg);
+    }
+    .scripture-quote blockquote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .scripture-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Map & Timeline Layout */
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .map-frame {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      min-height: 340px;
+      display: block;
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .map-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .timeline-item:hover {
+      background: var(--surface-container);
+    }
+    .timeline-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+    .timeline-item-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .timeline-item-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      flex: 1;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Early Life Cards & Two-Column Narrative */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .role-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .role-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Makkah Interactive Turning-Point Stepper */
+    .stage-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .makkah-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .key-fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .key-fact-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-elevated);
+      border-left: 2px solid var(--tertiary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+    }
+
+    /* Madinah Civic & Mercy Comparison */
+    .contrast-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .contrast-box {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .contrast-box.is-mercy {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Final Sermon Interactive Pillar Explorer */
+    .sermon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+
+    .sermon-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sermon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .sermon-btn:hover {
+      background: var(--surface-container);
+    }
+    .sermon-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Mastery Lab: Flashcards, Quiz, Sequencing */
+    .lab-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      margin-bottom: var(--space-md);
+    }
+
+    .flashcard {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .flashcard.is-flipped {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .feedback-banner.is-positive {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+    .feedback-banner.is-negative {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Chronology Challenge List */
+    .sequence-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .sequence-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+    .sequence-row.is-right {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .sequence-row.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .sequence-actions {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    /* Collapsible Details */
+    details.study-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    details.study-drawer summary {
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--on-surface);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .footer-note {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .explorer-split,
+      .asymmetric-grid,
+      .makkah-stage-grid,
+      .sermon-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .tonal-band {
+        padding: var(--space-lg);
+      }
+      .study-bar {
+        padding: var(--space-md);
+      }
+      .flashcard {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for Introduction to Islam Chapter 4: The Story of Prophet Muhammad (ﷺ) (Prophetic Biography) — Traces the life and character of Prophet Muhammad (ﷺ) across four biographical phases—from al-Ameen in Makkah and Cave Hira to Madinah, the Conquest of Makkah, and the Final Sermon. Free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/intro/4.html">
+  <meta property="og:title" content="Introduction to Islam Ch. 4: The Story of Prophet Muhammad (ﷺ) | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for Introduction to Islam Chapter 4: The Story of Prophet Muhammad (ﷺ) (Prophetic Biography) — Traces the life and character of Prophet Muhammad (ﷺ) across four biographical phases—from al-Ameen in Makkah and Cave Hira to Madinah, the Conquest of Makkah, and the Final Sermon. Free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/intro/4.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Introduction to Islam Chapter 4 — The Story of Prophet Muhammad (ﷺ)","description":"Interactive study companion for Introduction to Islam Chapter 4: The Story of Prophet Muhammad (ﷺ) (Prophetic Biography) — Traces the life and character of Prophet Muhammad (ﷺ) across four biographical phases—from al-Ameen in Makkah and Cave Hira to Madinah, the Conquest of Makkah, and the Final Sermon. Free on Muslims Invite.","url":"https://muslimsinvite.com/intro/4.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced beginner Islamic education and foundations study","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}if(typeof ds.borderColor==='string'){ds.borderColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_intro-4';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'intro-to-islam-ch-4.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=intro">&#8592; All 5 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Introduction to Islam (Ch. 4)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="3.html" title="Previous Chapter">&#8592; Ch. 3</a>
+    <a class="mi-sb-btn" href="5.html" title="Next Chapter">Ch. 5 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <main class="page-grid">
+
+    <!-- Opening Hero & Study Progress -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span>Chapter 4 · Interactive Biography &amp; Mastery Guide</span>
+        <span>570 CE — 11 AH</span>
+      </div>
+      <h1 class="title">The Story of Prophet <em>Muhammad</em></h1>
+      <p class="lede">
+        A structured encounter with the life, character, prophethood, and enduring legacy of Prophet Muhammad (peace be upon him) across four biographical phases: his early life in Makkah, the 13 years of revelation and perseverance, the 10 years of community building in Madinah, and his final counsel at Arafah.
+      </p>
+
+      <div class="study-bar" aria-label="Study progress and chapter navigation">
+        <div class="study-bar-left">
+          <div class="study-bar-meta">
+            <span>Chapter Mastery Progress</span>
+            <span id="mastery-summary-label">0 of 10 Milestones · 0/10 Flashcards · Quiz 0/10</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progress-bar">
+            <div class="progress-fill" id="mastery-progress-fill"></div>
+          </div>
+        </div>
+        <nav class="quick-nav" aria-label="Jump to section">
+          <a class="btn btn-subtle" href="#chronology">Journey Map</a>
+          <a class="btn btn-subtle" href="#early-life">Early Life</a>
+          <a class="btn btn-subtle" href="#makkah-period">Makkah</a>
+          <a class="btn btn-subtle" href="#madinah-period">Madinah</a>
+          <a class="btn btn-subtle" href="#final-sermon">Final Sermon</a>
+          <a class="btn btn-primary" href="#mastery-lab">Review &amp; Quiz</a>
+        </nav>
+      </div>
+
+      <!-- Four Phases Overview (Riad Arch Cards) -->
+      <div class="arch-grid" role="list" aria-label="Four biographical phases">
+        <button type="button" class="arch-card" onclick="jumpToPhase('before', 'early-life')" role="listitem">
+          <span class="arch-kicker">Phase 01 · 570–610 CE</span>
+          <span class="arch-figure">40 yrs</span>
+          <span class="arch-title">Before Prophethood</span>
+          <span class="arch-caption">Orphan to al-Ameen</span>
+        </button>
+        <button type="button" class="arch-card is-featured" onclick="jumpToPhase('makkah', 'makkah-period')" role="listitem">
+          <span class="arch-kicker">Phase 02 · 610–622 CE</span>
+          <span class="arch-figure">13 yrs</span>
+          <span class="arch-title">Time in Makkah</span>
+          <span class="arch-caption">Cave Hira to Hijrah</span>
+        </button>
+        <button type="button" class="arch-card" onclick="jumpToPhase('madinah', 'madinah-period')" role="listitem">
+          <span class="arch-kicker">Phase 03 · 1–10 AH</span>
+          <span class="arch-figure">10 yrs</span>
+          <span class="arch-title">Time in Madinah</span>
+          <span class="arch-caption">Brotherhood &amp; Mercy</span>
+        </button>
+        <button type="button" class="arch-card" onclick="jumpToPhase('legacy', 'final-sermon')" role="listitem">
+          <span class="arch-kicker">Phase 04 · 10–11 AH</span>
+          <span class="arch-figure">Age 63</span>
+          <span class="arch-title">Final Sermon &amp; Legacy</span>
+          <span class="arch-caption">Perfected Message</span>
+        </button>
+      </div>
+
+      <div class="ornament-rule" aria-hidden="true"><span>◆ Four Phases of a Completed Mission ◆</span></div>
+    </header>
+
+    <!-- Section 1: Interactive Journey Map & Chronology Explorer -->
+    <section id="chronology" class="story-section reveal" aria-labelledby="chronology-heading">
+      <div class="kicker-row">
+        <span>Interactive Geography &amp; Timeline</span>
+        <span>Module 01</span>
+      </div>
+      <h2 id="chronology-heading" class="section-heading">Every Turning Point Anchored in <em>Place and Time</em></h2>
+      <p class="prose">
+        Trace how the Prophet’s biography moves across Arabia and the Red Sea—from his birthplace in Makkah and childhood loss at al-Abwaa, to trade journeys to Syria, refuge in Abyssinia, the pivotal Hijrah to Madinah, and the Farewell Pilgrimage at Arafah. Select a location on the schematic map or step through the ten biographical milestones.
+      </p>
+
+      <div class="explorer-split">
+        <!-- Left: Custom Vector Schematic Route Map -->
+        <div class="map-frame">
+          <div class="kicker-row">
+            <span>Schematic Route Map</span>
+            <span id="map-active-place">Makkah</span>
+          </div>
+          <svg class="map-svg" viewBox="0 0 540 400" role="img" aria-label="Schematic map of key locations in the life of Prophet Muhammad: Syria, Madinah, al-Abwaa, Makkah, Arafah, and Abyssinia">
+            <!-- Stylized Landmass / Coastline Backdrop -->
+            <rect x="0" y="0" width="540" height="400" fill="var(--surface-elevated)" />
+            <!-- Red Sea Schematic Channel -->
+            <path d="M 135 60 C 155 130, 180 190, 210 260 C 235 320, 255 360, 265 400 L 115 400 C 110 330, 95 240, 80 140 Z"
+                  fill="var(--tertiary-container)" opacity="0.65" />
+            <text x="152" y="255" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="2" transform="rotate(64 152 255)">RED SEA</text>
+
+            <!-- Connecting Historical Route Paths -->
+            <!-- Makkah to Syria (Trade) -->
+            <path id="route-syria" d="M 285 258 Q 275 150 265 55" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 5" opacity="0.55" />
+            <!-- Makkah to Abyssinia (First Safe Migration) -->
+            <path id="route-abyssinia" d="M 285 258 Q 190 295 105 335" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 5" opacity="0.55" />
+            <!-- Makkah - al-Abwaa - Madinah (Childhood & Hijrah) -->
+            <path id="route-hijrah" d="M 285 258 Q 260 212 248 186 Q 245 158 265 135" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <!-- Makkah to Arafah (Final Sermon) -->
+            <path id="route-arafah" d="M 285 258 L 352 264" fill="none" stroke="var(--secondary)" stroke-width="2" />
+
+            <!-- Compass Rose / Minimalist Legend -->
+            <g transform="translate(460, 48)" aria-hidden="true">
+              <circle cx="0" cy="0" r="22" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+              <path d="M 0 -18 L 4 -4 L 0 -8 L -4 -4 Z" fill="var(--primary)" />
+              <text x="0" y="-26" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9" font-weight="700">N</text>
+            </g>
+
+            <!-- Interactive Location Nodes -->
+            <!-- 1. Syria -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select Syria — Business travels for Khadija" onclick="selectPlace('syria')" onkeydown="handleMapKey(event, 'syria')">
+              <circle id="node-ring-syria" cx="265" cy="55" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" opacity="0" />
+              <circle cx="265" cy="55" r="7" fill="var(--data-3)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="282" y="59" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Syria</text>
+              <text x="282" y="73" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Trade agent for Khadija</text>
+            </g>
+
+            <!-- 2. Madinah & Quba -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select Madinah and Quba — Destination of the Hijrah" onclick="selectPlace('madinah')" onkeydown="handleMapKey(event, 'madinah')">
+              <circle id="node-ring-madinah" cx="265" cy="135" r="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0" />
+              <circle cx="265" cy="135" r="8" fill="var(--tertiary)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="284" y="133" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="700">Madinah &amp; Quba</text>
+              <text x="284" y="148" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Hijrah · 10 years · First Mosque</text>
+            </g>
+
+            <!-- 3. al-Abwaa -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select al-Abwaa — Where his mother Aminah passed away" onclick="selectPlace('abwaa')" onkeydown="handleMapKey(event, 'abwaa')">
+              <circle id="node-ring-abwaa" cx="248" cy="186" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0" />
+              <circle cx="248" cy="186" r="6" fill="var(--secondary)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="264" y="190" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">al-Abwaa</text>
+              <text x="264" y="203" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Aminah passed away (Age 6)</text>
+            </g>
+
+            <!-- 4. Makkah & Cave Hira -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select Makkah and Cave Hira — Birthplace, First Revelation, Conquest" onclick="selectPlace('makkah')" onkeydown="handleMapKey(event, 'makkah')">
+              <circle id="node-ring-makkah" cx="285" cy="258" r="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" opacity="1" />
+              <circle cx="285" cy="258" r="9" fill="var(--primary)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="303" y="248" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="700">Makkah &amp; Cave Hira</text>
+              <text x="303" y="263" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">570 CE Birth · 610 Revelation · Ka’ba</text>
+            </g>
+
+            <!-- 5. Plains of Arafah -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select Plains of Arafah — Site of the Final Sermon" onclick="selectPlace('arafah')" onkeydown="handleMapKey(event, 'arafah')">
+              <circle id="node-ring-arafah" cx="352" cy="264" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0" />
+              <circle cx="352" cy="264" r="6" fill="var(--secondary)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="366" y="286" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">Plains of Arafah</text>
+              <text x="366" y="299" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Final Sermon (10 AH)</text>
+            </g>
+
+            <!-- 6. Abyssinia -->
+            <g class="map-node" tabindex="0" role="button" aria-label="Select Abyssinia — Sanctuary for persecuted early Muslims" onclick="selectPlace('abyssinia')" onkeydown="handleMapKey(event, 'abyssinia')">
+              <circle id="node-ring-abyssinia" cx="105" cy="335" r="15" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" opacity="0" />
+              <circle cx="105" cy="335" r="7" fill="var(--tertiary)" stroke="var(--surface-elevated)" stroke-width="2" />
+              <text x="32" y="366" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Abyssinia</text>
+              <text x="32" y="380" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Eritrea &amp; N. Ethiopia refuge</text>
+            </g>
+          </svg>
+          <p class="prose" style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm); margin-bottom: 0;">
+            Schematic relationship map (not to cartographic scale). Select any marker to jump to its biographical milestone.
+          </p>
+        </div>
+
+        <!-- Right: Interactive Timeline & Detail Panel -->
+        <div class="panel-card">
+          <div class="filter-row" role="group" aria-label="Filter milestones by biographical phase">
+            <button type="button" class="btn btn-subtle is-active" data-phase="all" onclick="filterTimeline('all')">All (10)</button>
+            <button type="button" class="btn btn-subtle" data-phase="before" onclick="filterTimeline('before')">Early Life</button>
+            <button type="button" class="btn btn-subtle" data-phase="makkah" onclick="filterTimeline('makkah')">Makkah</button>
+            <button type="button" class="btn btn-subtle" data-phase="madinah" onclick="filterTimeline('madinah')">Madinah</button>
+            <button type="button" class="btn btn-subtle" data-phase="legacy" onclick="filterTimeline('legacy')">Final Year</button>
+          </div>
+
+          <div class="timeline-rail" id="timeline-rail" role="listbox" aria-label="Biographical milestones"></div>
+
+          <div class="elevated-card" id="milestone-detail-card" aria-live="polite">
+            <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+              <span id="detail-phase-badge">Phase 01</span>
+              <span id="detail-location-label">Makkah</span>
+            </div>
+            <h3 class="subhead" id="detail-title">Birth in Makkah</h3>
+            <p class="prose" id="detail-summary" style="margin-bottom: var(--space-md);"></p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="badge-emerald" id="detail-age-badge">Year 570 CE</span>
+              <button type="button" class="btn btn-subtle" id="mark-milestone-btn" onclick="toggleCurrentMilestoneMastered()">Mark Milestone Reviewed</button>
+            </div>
+          </div>
+
+          <div class="step-controls">
+            <button type="button" class="btn btn-secondary" id="prev-milestone-btn" onclick="stepMilestone(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              Previous
+            </button>
+            <span id="milestone-counter" style="font-size: 0.875rem; font-weight: 600; color: var(--on-surface-variant);">1 of 10</span>
+            <button type="button" class="btn btn-primary" id="next-milestone-btn" onclick="stepMilestone(1)">
+              Next
+              <i data-lucide="arrow-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Life Before Prophethood (570–610 CE) -->
+    <section id="early-life" class="story-section reveal" aria-labelledby="early-life-heading">
+      <div class="kicker-row">
+        <span>Phase 01 · Life Before Prophethood</span>
+        <span>570 — 610 CE</span>
+      </div>
+      <h2 id="early-life-heading" class="section-heading">Deprived of Parents, Yet Celebrated as <em>al-Ameen</em></h2>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p class="prose">
+            Muhammad (peace be upon him) was born in <strong>570 CE</strong> in the city of Makkah as an orphan—his father had already passed away before his birth. At <strong>age six</strong>, he traveled with his mother <strong>Aminah</strong> to Madinah to visit his maternal uncles. On the journey back to Makkah, Aminah passed away at <strong>al-Abwaa</strong>, leaving him without either parent before his seventh birthday.
+          </p>
+          <p class="prose">
+            His grandfather <strong>Abd al-Muttalib</strong> became his guardian, only to pass away two years later when Muhammad was <strong>eight years old</strong>. Before reaching age ten, he had lost his father, mother, and grandfather. Care then passed to his paternal uncle <strong>Abu Talib</strong>, a respected community leader in Makkah who raised him with compassion and helped him grow into a fine young man.
+          </p>
+          <p class="prose">
+            Well before prophethood, the people of Makkah recognized his integrity. He tended sheep for them, safeguarded their possessions, spoke truthfully, maintained a reserved demeanor, and exercised sound judgement. His generosity, patience, truthfulness, and sincerity earned him the title <strong>al-Ameen</strong>—<em>the trustworthy</em>.
+          </p>
+        </div>
+
+        <aside class="tonal-band" aria-label="Guardianship and early milestone check">
+          <span class="badge-terracotta" style="margin-bottom: var(--space-md);">Guardianship Lineage</span>
+          <h3 class="subhead">A Childhood Marked by Loss and Care</h3>
+          <ul class="key-fact-list">
+            <li><strong>Before Birth:</strong> Father passes away; born an orphan in Makkah (570 CE).</li>
+            <li><strong>Age 6:</strong> Mother Aminah dies at <em>al-Abwaa</em> returning from Madinah.</li>
+            <li><strong>Age 8:</strong> Grandfather <em>Abd al-Muttalib</em> passes away after brief guardianship.</li>
+            <li><strong>Age 8 onward:</strong> Paternal uncle <em>Abu Talib</em> raises and protects him into adulthood.</li>
+          </ul>
+          <details class="study-drawer">
+            <summary>Quick Concept Check: Why did Khadija choose to marry him at age 25?</summary>
+            <p class="prose" style="margin-top: var(--space-sm); margin-bottom: 0; font-size: 0.9375rem;">
+              Khadija, a successful and savvy merchant in Makkah, employed him as one of her business agents traveling to <strong>Syria</strong>. Deeply impressed by his good character, honesty, and sincerity, she took an interest in him, and they married when he was <strong>25 years old</strong>.
+            </p>
+          </details>
+        </aside>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-xl);">
+        <article class="role-card">
+          <span class="role-label">Early Work</span>
+          <h3 class="subhead">Shepherd &amp; Custodian</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            Tended sheep for the people of Makkah and safeguarded their belongings, building an unmatched reputation for reliability and sound judgement.
+          </p>
+        </article>
+        <article class="role-card">
+          <span class="role-label">Public Title</span>
+          <h3 class="subhead">al-Ameen (The Trustworthy)</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            Known across Makkah as the best of his people in character and attitude—generous, patient, truthful, and sincere long before receiving revelation.
+          </p>
+        </article>
+        <article class="role-card">
+          <span class="role-label">Partnership</span>
+          <h3 class="subhead">Merchant Agent &amp; Husband</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            Traveled to Syria on behalf of Khadija, earning her lasting admiration and becoming her husband at age 25—a bond that anchored his later prophethood.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Prophethood & The 13 Years in Makkah (610–622 CE) -->
+    <section id="makkah-period" class="story-section reveal" aria-labelledby="makkah-heading">
+      <div class="kicker-row">
+        <span>Phase 02 · Prophethood &amp; Perseverance</span>
+        <span>610 — 622 CE (13 Years)</span>
+      </div>
+      <h2 id="makkah-heading" class="section-heading">From Cave Hira to the <em>Year of Sorrow</em> and Escape</h2>
+      <p class="prose">
+        In the year <strong>610 CE</strong>, at age <strong>40</strong>, Muhammad (peace be upon him) was on a spiritual retreat in <strong>Cave Hira</strong> on the outskirts of Makkah when the angel <strong>Jibreel (Gabriel)</strong> appeared and commanded him three times to read—culminating in the opening revelation of the Qur’an.
+      </p>
+
+      <div class="scripture-quote">
+        <blockquote>
+          “Read! In the Name of your Lord Who has created (all that exists). He has created man from a clot (a piece of thick coagulated blood). Read! And your Lord is the Most Generous”
+        </blockquote>
+        <div class="scripture-cite">Qur’an — Chapter 96, Verses 1–3 · First Revelation in Cave Hira (610 CE)</div>
+      </div>
+
+      <p class="prose">
+        Trembling with fear, he hurried home to <strong>Khadija</strong>, who reassured him by pointing to his lifelong compassion—upholding kinship, helping the weak, honoring guests, giving charity, and aiding those in calamity—and became the <strong>first person to accept Islam</strong>. She brought him to her Christian cousin <strong>Waraqah ibn Nawfal</strong>, who confirmed that this was the same angel sent to <strong>Musa (Moses)</strong> and warned that Makkah’s people would deny and persecute him.
+      </p>
+
+      <!-- Interactive 4-Stage Makkah Progression -->
+      <div class="tonal-band" style="margin-top: var(--space-lg);">
+        <div class="kicker-row">
+          <span>Interactive Progression</span>
+          <span>Explore the 13 Years in Makkah</span>
+        </div>
+        <div class="stage-pill-row" role="tablist" aria-label="Stages of the Makkah period">
+          <button type="button" class="btn btn-subtle is-active" role="tab" aria-selected="true" id="makkah-tab-0" onclick="selectMakkahStage(0)">1. Secret &amp; Open Call</button>
+          <button type="button" class="btn btn-subtle" role="tab" aria-selected="false" id="makkah-tab-1" onclick="selectMakkahStage(1)">2. Refuge in Abyssinia</button>
+          <button type="button" class="btn btn-subtle" role="tab" aria-selected="false" id="makkah-tab-2" onclick="selectMakkahStage(2)">3. Year of Sorrow (619)</button>
+          <button type="button" class="btn btn-subtle" role="tab" aria-selected="false" id="makkah-tab-3" onclick="selectMakkahStage(3)">4. The Hijrah Plot</button>
+        </div>
+
+        <div class="makkah-stage-grid" id="makkah-stage-panel" aria-live="polite">
+          <div>
+            <span class="badge-emerald" id="makkah-stage-badge">Stage 1 of 4</span>
+            <h3 class="subhead" id="makkah-stage-title" style="margin-top: var(--space-sm);"></h3>
+            <p class="prose" id="makkah-stage-body"></p>
+            <div id="makkah-stage-quote"></div>
+          </div>
+          <div class="panel-card">
+            <span class="role-label">Key Takeaways</span>
+            <ul class="key-fact-list" id="makkah-stage-facts" style="margin-top: var(--space-sm);"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The 10 Years in Madinah -->
+    <section id="madinah-period" class="story-section reveal" aria-labelledby="madinah-heading">
+      <div class="kicker-row">
+        <span>Phase 03 · Building Community &amp; Returning in Mercy</span>
+        <span>1 — 10 AH (10 Years)</span>
+      </div>
+      <h2 id="madinah-heading" class="section-heading">Brotherhood in Madinah and a Bloodless <em>Return to Makkah</em></h2>
+      <p class="prose">
+        The migration from Makkah to Madinah—the <strong>Hijrah</strong>—was so transformative that it marks the <strong>beginning of the Islamic calendar</strong>. Men, women, and children came out of their homes proclaiming <em>“Allahu Akbar”</em> (God is Great) in joy as the Prophet arrived.
+      </p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="panel-card">
+          <span class="role-label">Sacred Architecture</span>
+          <h3 class="subhead">First Mosque at Quba &amp; New Qiblah</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            Upon arrival, he built Islam’s first mosque at <strong>Quba</strong> on Madinah’s outskirts and a second mosque inside the city. Soon after, the direction of prayer shifted from <strong>Jerusalem</strong> to <strong>Makkah</strong>, home of the <strong>Holy Ka’ba</strong>.
+          </p>
+        </article>
+        <article class="panel-card">
+          <span class="role-label">Civic Foundations</span>
+          <h3 class="subhead">Muhajiroon, Ansar &amp; Treaties</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            He united the Makkan migrants (<strong>Muhajiroon</strong>) and Madinah residents (<strong>Ansar</strong>) in a strong bond of brotherhood, and established treaties with the <strong>Jews</strong> and local tribes living in Madinah.
+          </p>
+        </article>
+        <article class="panel-card">
+          <span class="role-label">Trials &amp; Growth</span>
+          <h3 class="subhead">Enduring Major Battles</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            As thousands across Arabia embraced Islam, enemies did not sit idly by. The community weathered the <strong>Battle of Badr</strong>, the <strong>Battle of Uhud</strong>, and the siege of the <strong>Battle of the Trenches</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Conquest of Makkah Interactive Mercy Contrast -->
+      <div class="tonal-band" style="margin-top: var(--space-xl);">
+        <div class="kicker-row">
+          <span>Eight Years After Hijrah</span>
+          <span>The Conquest of Makkah</span>
+        </div>
+        <h3 class="subhead">Expectation of Revenge vs. Prophetic Forgiveness</h3>
+        <p class="prose">
+          After eight years in Madinah, the exiled Muslims returned to Makkah. Toggle between what Makkah’s citizens feared and how Muhammad (peace be upon him) actually entered the city and addressed the Quraysh at the Ka’ba.
+        </p>
+
+        <div class="contrast-split">
+          <div class="contrast-box">
+            <span class="role-label">What Makkah Expected</span>
+            <h4 class="subhead" style="margin-top: var(--space-xs);">Fear of Retaliation</h4>
+            <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+              For years, the citizens of Makkah had persecuted, tortured, and plotted to kill the Prophet and his Companions. Many expected slaughter—viewing it as natural for the oppressed to exact revenge upon their oppressors.
+            </p>
+          </div>
+          <div class="contrast-box is-mercy">
+            <span class="role-label" style="color: var(--on-tertiary-container);">What the Prophet Did</span>
+            <h4 class="subhead" style="margin-top: var(--space-xs);">Clearing the Ka’ba &amp; Full Pardon</h4>
+            <p class="prose" style="margin-bottom: var(--space-sm); font-size: 0.95rem;">
+              He entered with no intention of harming anyone, removed all false idols from the <strong>Ka’ba</strong>, and asked: <em>“O Quraish, what do you think that I am about to do with you?”</em> They answered: <em>“All good… You are a noble brother and the son of a noble brother.”</em>
+            </p>
+            <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+              He forgave them all in the words of Prophet <strong>Yusuf (Joseph)</strong>: <em>“No blame will there be upon you today. Go, you are the free ones.”</em> Most of Arabia subsequently accepted Islam.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Farewell Pilgrimage, Final Sermon & Legacy -->
+    <section id="final-sermon" class="story-section reveal" aria-labelledby="sermon-heading">
+      <div class="kicker-row">
+        <span>Phase 04 · 10th &amp; 11th Year After Hijrah</span>
+        <span>Plains of Arafah · Age 63</span>
+      </div>
+      <h2 id="sermon-heading" class="section-heading">The Final Sermon and a <em>Perfected Legacy</em></h2>
+      <p class="prose">
+        In the <strong>10th year after Hijrah</strong>, Prophet Muhammad (peace be upon him) performed <strong>Hajj</strong> and gathered the believers on the <strong>plains of Arafah</strong>, east of Makkah, to deliver his Final Sermon—anchoring Muslim ethics, social justice, and equality for all future generations.
+      </p>
+
+      <div class="sermon-grid">
+        <div class="sermon-nav" role="tablist" aria-label="Six principles of the Final Sermon">
+          <button type="button" class="sermon-btn is-active" role="tab" aria-selected="true" id="sermon-tab-0" onclick="selectSermonPillar(0)">
+            <span>01 · Sanctity of Life &amp; Property</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="sermon-btn" role="tab" aria-selected="false" id="sermon-tab-1" onclick="selectSermonPillar(1)">
+            <span>02 · Abolition of Usury (Interest)</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="sermon-btn" role="tab" aria-selected="false" id="sermon-tab-2" onclick="selectSermonPillar(2)">
+            <span>03 · Vigilance in Small Things</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="sermon-btn" role="tab" aria-selected="false" id="sermon-tab-3" onclick="selectSermonPillar(3)">
+            <span>04 · Rights &amp; Kindness to Women</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="sermon-btn" role="tab" aria-selected="false" id="sermon-tab-4" onclick="selectSermonPillar(4)">
+            <span>05 · Universal Human Equality</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="sermon-btn" role="tab" aria-selected="false" id="sermon-tab-5" onclick="selectSermonPillar(5)">
+            <span>06 · Quran, Sunnah &amp; Finality</span>
+            <i data-lucide="chevron-right" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+          </button>
+        </div>
+
+        <div class="panel-card" id="sermon-detail-panel" aria-live="polite">
+          <span class="badge-terracotta" id="sermon-pillar-tag">Principle 01</span>
+          <h3 class="subhead" id="sermon-pillar-title" style="margin-top: var(--space-sm);"></h3>
+          <div class="scripture-quote" style="margin-block: var(--space-md);">
+            <blockquote id="sermon-pillar-quote" style="font-size: 1.15rem;"></blockquote>
+            <div class="scripture-cite">From the Final Sermon at Arafah — 10 AH</div>
+          </div>
+          <p class="prose" id="sermon-pillar-takeaway" style="margin-bottom: 0;"></p>
+        </div>
+      </div>
+
+      <div class="scripture-quote" style="margin-top: var(--space-xl); background: var(--tertiary-container); border-left-color: var(--tertiary);">
+        <blockquote>
+          “This day I have perfected your religion for you, and completed My favour upon you, and have chosen Islam as religion for you”
+        </blockquote>
+        <div class="scripture-cite" style="color: var(--on-tertiary-container);">Qur’an — Chapter 5, Verse 3 · Revealed at the Farewell Pilgrimage</div>
+      </div>
+
+      <p class="prose">
+        With his life mission fulfilled, Prophet Muhammad (peace be upon him) passed away at <strong>age 63</strong> in the <strong>11th year of the Islamic calendar</strong>. His Companions and successive generations carried his example and message to the four corners of the globe, preserving Islam to this day.
+      </p>
+    </section>
+
+    <!-- Section 6: Interactive Mastery Lab (Flashcards, Quiz & Sequence Challenge) -->
+    <section id="mastery-lab" class="story-section reveal" aria-labelledby="lab-heading">
+      <div class="kicker-row">
+        <span>Active Recall &amp; Review</span>
+        <span>Module 02 · Progress Saved Automatically</span>
+      </div>
+      <h2 id="lab-heading" class="section-heading">Master Chapter 4 Through <em>Recall and Testing</em></h2>
+      <p class="prose">
+        Switch between three review tools—concept flashcards, a 10-question diagnostic quiz with grounded explanations, and a chronological sequence builder. Your progress persists across sessions.
+      </p>
+
+      <div class="tonal-band">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg);">
+          <div class="lab-mode-bar" style="margin-bottom: 0;" role="tablist" aria-label="Review mode">
+            <button type="button" class="btn btn-subtle is-active" id="mode-btn-flashcards" role="tab" aria-selected="true" onclick="switchLabMode('flashcards')">Flashcards (10)</button>
+            <button type="button" class="btn btn-subtle" id="mode-btn-quiz" role="tab" aria-selected="false" onclick="switchLabMode('quiz')">Chapter Quiz (10)</button>
+            <button type="button" class="btn btn-subtle" id="mode-btn-sequence" role="tab" aria-selected="false" onclick="switchLabMode('sequence')">Timeline Ordering</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">
+              <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              Export Study Sheet
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              Reset Progress
+            </button>
+          </div>
+        </div>
+        <p id="lab-status-msg" role="status" aria-live="polite" style="font-size: 0.875rem; color: var(--tertiary); font-weight: 600; margin: 0 0 var(--space-md) 0; min-height: 1.25rem;"></p>
+
+        <!-- Mode 1: Flashcards -->
+        <div id="lab-panel-flashcards">
+          <div class="flashcard-stage">
+            <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Flip flashcard to reveal answer" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="role-label" id="fc-category">Key Term</span>
+                <span class="badge-emerald" id="fc-status-pill">Unreviewed</span>
+              </div>
+              <div class="flashcard-prompt" id="fc-text">Loading card…</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--on-surface-variant);">
+                <span id="fc-hint">Click card or press Space/Enter to reveal answer</span>
+                <span id="fc-counter">Card 1 of 10</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">Previous Card</button>
+              <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Next Card</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-subtle" onclick="rateFlashcard('review')">Needs Review</button>
+              <button type="button" class="btn btn-emerald" onclick="rateFlashcard('mastered')">
+                <i data-lucide="check" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+                Mark Mastered
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: 10-Question Diagnostic Quiz -->
+        <div id="lab-panel-quiz" style="display: none;">
+          <div class="panel-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <span class="role-label" id="quiz-progress-label">Question 1 of 10</span>
+              <span class="badge-emerald" id="quiz-score-pill">Score: 0 / 10</span>
+            </div>
+            <h3 class="subhead" id="quiz-question-text"></h3>
+            <div class="quiz-options" id="quiz-options-list"></div>
+            <div id="quiz-feedback-area" aria-live="polite"></div>
+            <div class="step-controls">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous Question</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 3: Chronological Ordering Challenge -->
+        <div id="lab-panel-sequence" style="display: none;">
+          <div class="panel-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div>
+                <span class="role-label">Chronology Exercise</span>
+                <h3 class="subhead" style="margin-top: var(--space-xs);">Arrange Seven Pivotal Events from Earliest to Latest</h3>
+              </div>
+              <button type="button" class="btn btn-subtle" onclick="shuffleSequence()">Shuffle Order</button>
+            </div>
+            <div class="sequence-list" id="sequence-list"></div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="checkSequenceOrder()">Verify Sequence</button>
+              <span id="sequence-feedback" aria-live="polite" style="font-weight: 600; font-size: 0.95rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Grounded in <em>Chapter 4: Story of Prophet Muhammad</em> (Masjid ar-Rahmah | Mosque of Mercy guide).</span>
+      <span>Built for interactive biographical mastery and review.</span>
+    
+      <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=Introduction%20to%20Islam%20%C2%B7%20Chapter%204%3A%20The%20Story%20of%20Prophet%20Muhammad%20(%EF%B7%BA)">Report a content or citation typo</a></div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const milestones = [
+      {
+        id: `m1`,
+        phase: `before`,
+        phaseLabel: `Phase 01 · Before Prophethood`,
+        year: `570 CE`,
+        age: `Birth`,
+        place: `makkah`,
+        placeLabel: `Makkah`,
+        title: `Born an Orphan in Makkah`,
+        summary: `Muhammad (peace be upon him) was born in 570 CE in Makkah. His father passed away before his birth, beginning a childhood marked by early loss yet guided by resilient care.`
+      },
+      {
+        id: `m2`,
+        phase: `before`,
+        phaseLabel: `Phase 01 · Before Prophethood`,
+        year: `c. 576 CE`,
+        age: `Age 6`,
+        place: `abwaa`,
+        placeLabel: `al-Abwaa`,
+        title: `Loss of Aminah & Abd al-Muttalib`,
+        summary: `At age six he traveled with his mother Aminah to Madinah; on the return trip she passed away at al-Abwaa. His grandfather Abd al-Muttalib cared for him until passing away when Muhammad was eight, after which uncle Abu Talib raised him.`
+      },
+      {
+        id: `m3`,
+        phase: `before`,
+        phaseLabel: `Phase 01 · Before Prophethood`,
+        year: `c. 595 CE`,
+        age: `Age 25`,
+        place: `syria`,
+        placeLabel: `Syria & Makkah`,
+        title: `Titled al-Ameen & Marriage to Khadija`,
+        summary: `Known for tending sheep, safeguarding trusts, and speaking truth, Makkans named him al-Ameen (the trustworthy). Employed by Khadija to trade in Syria, his honesty led to their marriage when he was 25.`
+      },
+      {
+        id: `m4`,
+        phase: `makkah`,
+        phaseLabel: `Phase 02 · Makkah Period`,
+        year: `610 CE`,
+        age: `Age 40`,
+        place: `makkah`,
+        placeLabel: `Cave Hira, Makkah`,
+        title: `First Revelation in Cave Hira`,
+        summary: `Angel Jibreel appeared during a retreat in Cave Hira and revealed Qur'an 96:1–3 ("Read! In the Name of your Lord..."). Khadija comforted him and became the first Muslim; Waraqah ibn Nawfal affirmed his prophethood.`
+      },
+      {
+        id: `m5`,
+        phase: `makkah`,
+        phaseLabel: `Phase 02 · Makkah Period`,
+        year: `c. 615 CE`,
+        age: `Makkah Years`,
+        place: `abyssinia`,
+        placeLabel: `Abyssinia`,
+        title: `Persecution & Migration to Abyssinia`,
+        summary: `After calling close Quraysh relatives secretly and then larger crowds publicly to monotheism, early Muslims faced torture and killing. The Prophet directed some Muslims to seek safety under the King of Abyssinia.`
+      },
+      {
+        id: `m6`,
+        phase: `makkah`,
+        phaseLabel: `Phase 02 · Makkah Period`,
+        year: `619 CE`,
+        age: `Age ~49`,
+        place: `makkah`,
+        placeLabel: `Makkah`,
+        title: `The Year of Sorrow`,
+        summary: `Both his protective uncle Abu Talib and his beloved wife Khadija passed away in 619 CE. Without Abu Talib's communal protection, Quraysh persecution against the Prophet and Muslims intensified.`
+      },
+      {
+        id: `m7`,
+        phase: `makkah`,
+        phaseLabel: `Phase 02 · Makkah to Madinah`,
+        year: `622 CE / 1 AH`,
+        age: `End of 13 yrs`,
+        place: `madinah`,
+        placeLabel: `Makkah to Madinah`,
+        title: `The Hijrah & Foiled Murder Plot`,
+        summary: `Informed by Jibreel of a Quraysh assassination plot, he slept at Abu Bakr's house while Ali slept in his bed. Escaping safely to Madinah, the Hijrah marks the beginning of the Islamic calendar.`
+      },
+      {
+        id: `m8`,
+        phase: `madinah`,
+        phaseLabel: `Phase 03 · Madinah Period`,
+        year: `1–5 AH`,
+        age: `Madinah Years`,
+        place: `madinah`,
+        placeLabel: `Quba & Madinah`,
+        title: `First Mosque, Brotherhood & Battles`,
+        summary: `Welcomed with "Allahu Akbar," he built Islam's first mosque at Quba, united Muhajiroon and Ansar, signed treaties with Jews and tribes, shifted the Qiblah toward Makkah, and endured Badr, Uhud, and the Trenches.`
+      },
+      {
+        id: `m9`,
+        phase: `madinah`,
+        phaseLabel: `Phase 03 · Madinah Period`,
+        year: `8 AH`,
+        age: `8 yrs after Hijrah`,
+        place: `makkah`,
+        placeLabel: `Makkah`,
+        title: `Conquest of Makkah & Universal Pardon`,
+        summary: `Returning after eight years without seeking vengeance, he removed idols from the Ka'ba and forgave the Quraysh with Prophet Yusuf's words: "No blame will there be upon you today. Go, you are the free ones."`
+      },
+      {
+        id: `m10`,
+        phase: `legacy`,
+        phaseLabel: `Phase 04 · Final Sermon & Passing`,
+        year: `10–11 AH`,
+        age: `Age 63`,
+        place: `arafah`,
+        placeLabel: `Plains of Arafah`,
+        title: `Farewell Pilgrimage & Passing at 63`,
+        summary: `In 10 AH he delivered his Final Sermon on equality, justice, rights of women, and leaving the Quran and Sunnah, as Qur'an 5:3 was revealed. He passed away at age 63 in 11 AH, his mission fulfilled.`
+      }
+    ];
+
+    const makkahStages = [
+      {
+        badge: `Stage 1 of 4 · Early Call`,
+        title: `Calling to Monotheism: From Secret Circle to Public Makkah`,
+        body: `For 13 years in Makkah, the Prophet called people to worship Allah alone without any partner. He began quietly among close relatives within his clan, Quraysh, before addressing larger public gatherings. Early believers endured severe persecution—some were tortured and others killed.`,
+        quoteHtml: ``,
+        facts: [
+          `Core message: worshiping Allah alone (monotheism).`,
+          `Began secretly with close Quraysh relatives before expanding publicly.`,
+          `Jibreel continued revealing verses of the Quran throughout these 13 years.`
+        ]
+      },
+      {
+        badge: `Stage 2 of 4 · Sanctuary`,
+        title: `Seeking Safety in Abyssinia`,
+        body: `As persecution from Makkan opponents—including members of Quraysh—escalated into torture and murder, Muhammad (peace be upon him) commanded a group of vulnerable Muslims to migrate across the Red Sea to Abyssinia (modern-day Eritrea and northern Ethiopia), where the King granted them safe refuge.`,
+        quoteHtml: ``,
+        facts: [
+          `Destination: Abyssinia (modern Eritrea and northern half of Ethiopia).`,
+          `The King of Abyssinia sheltered the migrant Muslims from harm.`,
+          `Demonstrated strategic protection of the early community.`
+        ]
+      },
+      {
+        badge: `Stage 3 of 4 · 619 CE`,
+        title: `The Year of Sorrow: Losing Abu Talib and Khadija`,
+        body: `In 619 CE, two pillars of the Prophet's life passed away in the same year: his uncle Abu Talib, whose standing as a respected Makkan leader had shielded him from Quraysh attacks, and his beloved wife Khadija, his closest confidante and the first believer. With his protector gone, persecution intensified sharply.`,
+        quoteHtml: ``,
+        facts: [
+          `619 CE became known as the Year of Sorrow.`,
+          `Abu Talib had raised him from age 8 and defended him in Makkah.`,
+          `Khadija had comforted him after Cave Hira and stood by him from the very first day.`
+        ]
+      },
+      {
+        badge: `Stage 4 of 4 · Turning Point`,
+        title: `Outsmarting the Quraysh Murder Plot (Hijrah)`,
+        body: `Once most Companions migrated to Madinah, only the Prophet, Abu Bakr, and Ali remained. Quraysh plotted to assassinate him before he could leave. Warned by Jibreel, the Prophet slept at Abu Bakr's house while Ali slept in his bed, allowing him and Abu Bakr to depart safely before Ali followed.`,
+        quoteHtml: `<div class="scripture-quote" style="margin-block: var(--space-md) 0;"><blockquote>“And (remember) when the disbelievers plotted against you (O Muhammad) to imprison you, or to kill you, or to get you out (from your home, i.e. Makkah); they were plotting and Allah too was plotting; and Allah is the Best of those who plot”</blockquote><div class="scripture-cite">Qur’an — Chapter 8, Verse 30</div></div>`,
+        facts: [
+          `Only the Prophet, his close friend Abu Bakr, and cousin Ali remained in Makkah.`,
+          `Ali risked his life sleeping in the Prophet's bed to foil the night ambush.`,
+          `The Hijrah to Madinah marks Year 1 of the Islamic calendar.`
+        ]
+      }
+    ];
+
+    const sermonPillars = [
+      {
+        tag: `Principle 01 · Social Trust`,
+        title: `Sanctity of Life, Property, and Entrusted Goods`,
+        quote: `“O People, just as you regard this month, this day, this city as sacred, so regard the life and property of every Muslim as a sacred trust. Return the goods entrusted to you to their rightful owners. Hurt no one so that no one may hurt you.”`,
+        takeaway: `Every believer's life and property carry the same inviolability as the sacred pilgrimage itself, grounded in accountability before Allah.`
+      },
+      {
+        tag: `Principle 02 · Economic Justice`,
+        title: `Complete Abolition of Usury (Interest)`,
+        quote: `“Allah has forbidden you to take usury (interest), therefore all interest obligation shall henceforth be waived. Your capital, however, is yours to keep. You will neither inflict nor suffer any inequity.”`,
+        takeaway: `To set an immediate example, the Prophet first waived all interest owed to his own uncle, Abbas ibn 'Abd'al Muttalib.`
+      },
+      {
+        tag: `Principle 03 · Moral Vigilance`,
+        title: `Beware of Minor Compromises`,
+        quote: `“Beware of Satan, for the safety of your religion. He has lost all hope that he will ever be able to lead you astray in big things, so beware of following him in small things.”`,
+        takeaway: `Spiritual integrity erodes not only through major sins, but through tolerating small ethical compromises.`
+      },
+      {
+        tag: `Principle 04 · Family Ethics`,
+        title: `Mutual Rights and Kindness Between Spouses`,
+        quote: `“Do treat your women well and be kind to them for they are your partners and committed helpers. If they abide by your right then to them belongs the right to be fed and clothed in kindness.”`,
+        takeaway: `Marriage is framed as a sacred trust with mutual rights, dignity, provision, and faithfulness.`
+      },
+      {
+        tag: `Principle 05 · Human Dignity`,
+        title: `Universal Equality Beyond Race or Lineage`,
+        quote: `“All mankind is from Adam and Eve, an Arab has no superiority over a non-Arab nor a non-Arab has any superiority over an Arab; also a white has no superiority over black nor a black has any superiority over white except by piety and good action.”`,
+        takeaway: `Ethnic and racial hierarchy are explicitly rejected; only piety and righteous deeds distinguish human beings.`
+      },
+      {
+        tag: `Principle 06 · Enduring Guidance`,
+        title: `Finality of Prophethood, Qur’an & Sunnah`,
+        quote: `“O People, no Prophet or Messenger will come after me and no new faith will be born… I leave behind me two things, the Quran and my example, the Sunnah and if you follow these you will never go astray.”`,
+        takeaway: `Paired with the five daily prayers, Ramadan fasting, Zakat, and Hajj, the Qur'an and Sunnah anchor Muslim life across all generations.`
+      }
+    ];
+
+    const flashcardsData = [
+      {
+        category: `Early Character`,
+        front: `What did the title “al-Ameen” mean, and when did Muhammad receive it?`,
+        back: `“The trustworthy.” The people of Makkah gave him this title well before prophethood because he safeguarded possessions, spoke the truth, tended sheep reliably, and showed sound judgement.`
+      },
+      {
+        category: `Childhood Lineage`,
+        front: `Trace his three losses before age 10 and who raised him afterward.`,
+        back: `His father died before his birth; his mother Aminah died at al-Abwaa when he was 6; his grandfather Abd al-Muttalib died when he was 8. His paternal uncle Abu Talib then raised him.`
+      },
+      {
+        category: `Early Adulthood`,
+        front: `How did Muhammad (peace be upon him) meet and marry Khadija?`,
+        back: `Khadija, a savvy merchant in Makkah, employed him as an agent to conduct business in Syria. Impressed by his honesty and character, they married when he was 25 years old.`
+      },
+      {
+        category: `First Revelation`,
+        front: `When, where, and at what age did revelation begin?`,
+        back: `In 610 CE, at age 40, in Cave Hira on the outskirts of Makkah, when Angel Jibreel appeared and revealed Qur'an 96:1–3 (“Read! In the Name of your Lord…”).`
+      },
+      {
+        category: `First Confirmations`,
+        front: `Who was the first person to accept Islam, and who explained the angel's visit?`,
+        back: `Khadija became the first Muslim after comforting him. Her Christian cousin Waraqah ibn Nawfal explained that Jibreel was the same angel sent to Musa (Moses) and warned of future persecution.`
+      },
+      {
+        category: `Makkah Period`,
+        front: `What made 619 CE “the Year of Sorrow”?`,
+        back: `In 619 CE, both his protective uncle Abu Talib and his beloved wife Khadija passed away, leaving him without his chief tribal defender and intensifying Quraysh persecution.`
+      },
+      {
+        category: `Refuge`,
+        front: `Where did the Prophet send some persecuted Makkan Muslims for safety?`,
+        back: `Abyssinia (modern-day Eritrea and the northern half of Ethiopia), where the King allowed the migrant Muslims to stay safely.`
+      },
+      {
+        category: `Turning Point`,
+        front: `Who were the Muhajiroon and the Ansar, and what marks Year 1 of the Islamic calendar?`,
+        back: `The Hijrah (migration from Makkah to Madinah) marks the start of the Islamic calendar. Muhajiroon were the Makkan migrants; Ansar were the welcoming residents of Madinah.`
+      },
+      {
+        category: `Conquest of Makkah`,
+        front: `Whose words did the Prophet echo when forgiving the Quraysh in 8 AH?`,
+        back: `He echoed Prophet Yusuf (Joseph) to his brothers: “No blame will there be upon you today. Go, you are the free ones,” after removing the idols from the Ka'ba.`
+      },
+      {
+        category: `Final Legacy`,
+        front: `What two things did the Prophet leave behind in his Final Sermon, and when did he pass away?`,
+        back: `He left behind the Qur'an and his example (the Sunnah), after Qur'an 5:3 was revealed. He passed away at age 63 in the 11th year of the Islamic calendar.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        question: `In what year and city was Prophet Muhammad (peace be upon him) born?`,
+        options: [`570 CE in Makkah`, `610 CE in Makkah`, `570 CE in Madinah`, `622 CE in al-Abwaa`],
+        correct: 0,
+        explanation: `He was born in 570 CE (Gregorian calendar) in Makkah as an orphan, since his father passed away before his birth.`
+      },
+      {
+        question: `Where did his mother Aminah pass away when he was six years old?`,
+        options: [`In Syria`, `At al-Abwaa`, `At Quba`, `At Cave Hira`],
+        correct: 1,
+        explanation: `Returning from a visit to his maternal uncles in Madinah, Aminah passed away at al-Abwaa before his seventh birthday.`
+      },
+      {
+        question: `Who became his guardian after his grandfather Abd al-Muttalib passed away when he was eight?`,
+        options: [`Abu Bakr`, `Waraqah ibn Nawfal`, `His uncle Abu Talib`, `Abbas ibn 'Abd'al Muttalib`],
+        correct: 2,
+        explanation: `His paternal uncle Abu Talib, a respected community leader in Makkah, raised him with care and compassion.`
+      },
+      {
+        question: `At what age did he marry Khadija after serving as her business agent in Syria?`,
+        options: [`20 years old`, `25 years old`, `35 years old`, `40 years old`],
+        correct: 1,
+        explanation: `Khadija was impressed by his honesty and sincerity as her agent in Syria, and they married when he was 25.`
+      },
+      {
+        question: `Which Qur'anic chapter and verses were revealed first in Cave Hira in 610 CE?`,
+        options: [`Chapter 5, Verse 3`, `Chapter 8, Verse 30`, `Chapter 96, Verses 1–3`, `Chapter 1, Verses 1–7`],
+        correct: 2,
+        explanation: `Angel Jibreel pressed him three times and revealed Qur'an Chapter 96, Verses 1–3 (“Read! In the Name of your Lord Who has created…”).`
+      },
+      {
+        question: `Who informed Muhammad (peace be upon him) that the angel in Cave Hira was the same angel sent to Musa (Moses)?`,
+        options: [`Abu Talib`, `Waraqah ibn Nawfal`, `The King of Abyssinia`, `Ali`],
+        correct: 1,
+        explanation: `Khadija took him to her Christian cousin Waraqah ibn Nawfal, who confirmed his prophethood and cautioned him to be patient under persecution.`
+      },
+      {
+        question: `During the night of the Hijrah escape, who slept in the Prophet's bed to mislead the Quraysh?`,
+        options: [`Abu Bakr`, `His cousin Ali`, `A resident of Quba`, `An Ansar companion`],
+        correct: 1,
+        explanation: `The Prophet stayed at Abu Bakr's house while his cousin Ali slept in his bed, foiling the Quraysh assassination ambush.`
+      },
+      {
+        question: `Where did the Prophet build the very first mosque in the history of Islam?`,
+        options: [`At Arafah`, `At Quba on the outskirts of Madinah`, `Inside the Ka'ba`, `In Abyssinia`],
+        correct: 1,
+        explanation: `Upon arriving in Madinah, he built Islam's first mosque at Quba and a second mosque inside Madinah.`
+      },
+      {
+        question: `How many years after migrating to Madinah did the Conquest of Makkah take place?`,
+        options: [`3 years`, `5 years`, `8 years`, `10 years`],
+        correct: 2,
+        explanation: `After living in Madinah for 8 years, the Muslims returned to Makkah peacefully, clearing the Ka'ba of idols and forgiving its residents.`
+      },
+      {
+        question: `In his Final Sermon on the plains of Arafah (10 AH), what did the Prophet state distinguishes one human being from another?`,
+        options: [`Tribal lineage`, `Wealth and capital`, `Piety and good action`, `Place of birth`],
+        correct: 2,
+        explanation: `He declared all mankind is from Adam and Eve, and no Arab, non-Arab, white, or black has superiority over another except by piety and good action.`
+      }
+    ];
+
+    const correctSequenceData = [
+      { id: `seq1`, order: 1, label: `Born an orphan in Makkah (570 CE)` },
+      { id: `seq2`, order: 2, label: `Business agent to Syria & marriage to Khadija at age 25` },
+      { id: `seq3`, order: 3, label: `First revelation in Cave Hira at age 40 (610 CE)` },
+      { id: `seq4`, order: 4, label: `Year of Sorrow: deaths of Abu Talib and Khadija (619 CE)` },
+      { id: `seq5`, order: 5, label: `The Hijrah: migration from Makkah to Madinah (1 AH)` },
+      { id: `seq6`, order: 6, label: `Conquest of Makkah & pardoning of the Quraysh (8 AH)` },
+      { id: `seq7`, order: 7, label: `Farewell Pilgrimage & Final Sermon at Arafah (10 AH)` }
+    ];
+
+    let appState = {
+      selectedMilestoneId: `m1`,
+      activePhaseFilter: `all`,
+      masteredMilestones: [],
+      makkahStageIdx: 0,
+      sermonPillarIdx: 0,
+      labMode: `flashcards`,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      flashcardRatings: {},
+      quizIndex: 0,
+      quizAnswers: {},
+      sequenceOrderIds: [`seq4`, `seq1`, `seq6`, `seq2`, `seq7`, `seq3`, `seq5`],
+      sequenceSolved: false
+    };
+
+    function getApi() {
+      return window.notebookAppApi || null;
+    }
+
+    async function persistState() {
+      const api = getApi();
+      if (api && typeof api.setAppState === `function`) {
+        try {
+          await api.setAppState(appState);
+        } catch (err) {
+          // Non-fatal in preview environments
+        }
+      }
+      updateMasteryMeter();
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById(`lab-status-msg`);
+      if (el) {
+        el.textContent = msg;
+      }
+    }
+
+    function updateMasteryMeter() {
+      const mCount = appState.masteredMilestones.length;
+      const fcMastered = Object.values(appState.flashcardRatings).filter(function(v) { return v === `mastered`; }).length;
+      let qScore = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        if (appState.quizAnswers[i] === quizQuestions[i].correct) qScore++;
+      }
+
+      const label = document.getElementById(`mastery-summary-label`);
+      if (label) {
+        label.textContent = `${mCount} of 10 Milestones · ${fcMastered}/10 Flashcards · Quiz ${qScore}/10`;
+      }
+
+      const totalPoints = mCount + fcMastered + qScore + (appState.sequenceSolved ? 5 : 0);
+      const maxPoints = 35;
+      const pct = Math.min(100, Math.round((totalPoints / maxPoints) * 100));
+
+      const fill = document.getElementById(`mastery-progress-fill`);
+      const bar = document.getElementById(`mastery-progress-bar`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    /* Map & Timeline Explorer */
+    function getFilteredMilestones() {
+      if (appState.activePhaseFilter === `all`) return milestones;
+      return milestones.filter(function(m) { return m.phase === appState.activePhaseFilter; });
+    }
+
+    function highlightMapPlace(placeKey) {
+      const places = [`syria`, `madinah`, `abwaa`, `makkah`, `arafah`, `abyssinia`];
+      places.forEach(function(p) {
+        const ring = document.getElementById(`node-ring-${p}`);
+        if (ring) {
+          ring.setAttribute(`opacity`, p === placeKey ? `1` : `0`);
+        }
+      });
+      const placeNames = {
+        syria: `Syria`,
+        madinah: `Madinah & Quba`,
+        abwaa: `al-Abwaa`,
+        makkah: `Makkah & Cave Hira`,
+        arafah: `Plains of Arafah`,
+        abyssinia: `Abyssinia`
+      };
+      const labelEl = document.getElementById(`map-active-place`);
+      if (labelEl) labelEl.textContent = placeNames[placeKey] || `Makkah`;
+    }
+
+    function renderTimeline() {
+      const rail = document.getElementById(`timeline-rail`);
+      if (!rail) return;
+
+      const list = getFilteredMilestones();
+      if (!list.some(function(m) { return m.id === appState.selectedMilestoneId; }) && list.length > 0) {
+        appState.selectedMilestoneId = list[0].id;
+      }
+
+      rail.innerHTML = list.map(function(m) {
+        const isSel = m.id === appState.selectedMilestoneId;
+        const isDone = appState.masteredMilestones.indexOf(m.id) !== -1;
+        return `<button type="button" role="option" aria-selected="${isSel ? `true` : `false`}" class="timeline-item${isSel ? ` is-selected` : ``}" onclick="selectMilestone('${m.id}')">
+          <span class="timeline-item-year">${m.year}</span>
+          <span class="timeline-item-title">${m.title}</span>
+          <span style="font-size: 0.75rem; font-weight: 700; color: ${isDone ? `var(--tertiary)` : `var(--on-surface-variant)`};">${isDone ? `Reviewed` : `Open`}</span>
+        </button>`;
+      }).join(``);
+
+      const currentIdx = list.findIndex(function(m) { return m.id === appState.selectedMilestoneId; });
+      const active = list[currentIdx] || milestones[0];
+      if (!active) return;
+
+      const phaseEl = document.getElementById(`detail-phase-badge`);
+      const locEl = document.getElementById(`detail-location-label`);
+      const titleEl = document.getElementById(`detail-title`);
+      const sumEl = document.getElementById(`detail-summary`);
+      const ageEl = document.getElementById(`detail-age-badge`);
+      const counterEl = document.getElementById(`milestone-counter`);
+      const markBtn = document.getElementById(`mark-milestone-btn`);
+      const prevBtn = document.getElementById(`prev-milestone-btn`);
+      const nextBtn = document.getElementById(`next-milestone-btn`);
+
+      if (phaseEl) phaseEl.textContent = active.phaseLabel;
+      if (locEl) locEl.textContent = active.placeLabel;
+      if (titleEl) titleEl.textContent = active.title;
+      if (sumEl) sumEl.textContent = active.summary;
+      if (ageEl) ageEl.textContent = `${active.year} · ${active.age}`;
+      if (counterEl) counterEl.textContent = `${currentIdx + 1} of ${list.length}`;
+
+      const isMastered = appState.masteredMilestones.indexOf(active.id) !== -1;
+      if (markBtn) {
+        markBtn.textContent = isMastered ? `Reviewed (Undo)` : `Mark Milestone Reviewed`;
+        markBtn.classList.toggle(`is-active`, isMastered);
+      }
+
+      if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+      if (nextBtn) nextBtn.disabled = currentIdx >= list.length - 1;
+
+      highlightMapPlace(active.place);
+    }
+
+    function filterTimeline(phase) {
+      appState.activePhaseFilter = phase;
+      const buttons = document.querySelectorAll(`.filter-row .btn-subtle`);
+      buttons.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.phase === phase);
+      });
+      renderTimeline();
+      persistState();
+    }
+
+    function selectMilestone(id) {
+      appState.selectedMilestoneId = id;
+      renderTimeline();
+      persistState();
+    }
+
+    function stepMilestone(delta) {
+      const list = getFilteredMilestones();
+      const idx = list.findIndex(function(m) { return m.id === appState.selectedMilestoneId; });
+      const next = idx + delta;
+      if (next >= 0 && next < list.length) {
+        appState.selectedMilestoneId = list[next].id;
+        renderTimeline();
+        persistState();
+      }
+    }
+
+    function selectPlace(placeKey) {
+      appState.activePhaseFilter = `all`;
+      const buttons = document.querySelectorAll(`.filter-row .btn-subtle`);
+      buttons.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.phase === `all`);
+      });
+      const match = milestones.find(function(m) { return m.place === placeKey; });
+      if (match) {
+        appState.selectedMilestoneId = match.id;
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function handleMapKey(evt, placeKey) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectPlace(placeKey);
+      }
+    }
+
+    function toggleCurrentMilestoneMastered() {
+      const id = appState.selectedMilestoneId;
+      const idx = appState.masteredMilestones.indexOf(id);
+      if (idx === -1) {
+        appState.masteredMilestones.push(id);
+      } else {
+        appState.masteredMilestones.splice(idx, 1);
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function jumpToPhase(phase, anchorId) {
+      filterTimeline(phase);
+      const target = document.getElementById(anchorId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    /* Makkah 4-Stage Stepper */
+    function selectMakkahStage(idx) {
+      appState.makkahStageIdx = idx;
+      for (let i = 0; i < makkahStages.length; i++) {
+        const tab = document.getElementById(`makkah-tab-${i}`);
+        if (tab) {
+          tab.classList.toggle(`is-active`, i === idx);
+          tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        }
+      }
+      const stage = makkahStages[idx];
+      if (!stage) return;
+
+      const badge = document.getElementById(`makkah-stage-badge`);
+      const title = document.getElementById(`makkah-stage-title`);
+      const body = document.getElementById(`makkah-stage-body`);
+      const quote = document.getElementById(`makkah-stage-quote`);
+      const facts = document.getElementById(`makkah-stage-facts`);
+
+      if (badge) badge.textContent = stage.badge;
+      if (title) title.textContent = stage.title;
+      if (body) body.textContent = stage.body;
+      if (quote) quote.innerHTML = stage.quoteHtml;
+      if (facts) {
+        facts.innerHTML = stage.facts.map(function(f) { return `<li>${f}</li>`; }).join(``);
+      }
+      persistState();
+    }
+
+    /* Final Sermon Pillar Selector */
+    function selectSermonPillar(idx) {
+      appState.sermonPillarIdx = idx;
+      for (let i = 0; i < sermonPillars.length; i++) {
+        const tab = document.getElementById(`sermon-tab-${i}`);
+        if (tab) {
+          tab.classList.toggle(`is-active`, i === idx);
+          tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        }
+      }
+      const pillar = sermonPillars[idx];
+      if (!pillar) return;
+
+      const tag = document.getElementById(`sermon-pillar-tag`);
+      const title = document.getElementById(`sermon-pillar-title`);
+      const quote = document.getElementById(`sermon-pillar-quote`);
+      const takeaway = document.getElementById(`sermon-pillar-takeaway`);
+
+      if (tag) tag.textContent = pillar.tag;
+      if (title) title.textContent = pillar.title;
+      if (quote) quote.textContent = pillar.quote;
+      if (takeaway) takeaway.textContent = pillar.takeaway;
+      persistState();
+    }
+
+    /* Mastery Lab Modes */
+    function switchLabMode(mode) {
+      appState.labMode = mode;
+      const modes = [`flashcards`, `quiz`, `sequence`];
+      modes.forEach(function(m) {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        const panel = document.getElementById(`lab-panel-${m}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, m === mode);
+          btn.setAttribute(`aria-selected`, m === mode ? `true` : `false`);
+        }
+        if (panel) {
+          panel.style.display = m === mode ? `block` : `none`;
+        }
+      });
+      persistState();
+    }
+
+    /* Flashcards */
+    function renderFlashcard() {
+      const idx = appState.flashcardIndex;
+      const card = flashcardsData[idx];
+      if (!card) return;
+
+      const box = document.getElementById(`flashcard-box`);
+      const cat = document.getElementById(`fc-category`);
+      const pill = document.getElementById(`fc-status-pill`);
+      const text = document.getElementById(`fc-text`);
+      const hint = document.getElementById(`fc-hint`);
+      const counter = document.getElementById(`fc-counter`);
+
+      if (box) box.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+      if (cat) cat.textContent = appState.flashcardFlipped ? `${card.category} · Answer` : `${card.category} · Question`;
+      if (text) text.textContent = appState.flashcardFlipped ? card.back : card.front;
+      if (hint) hint.textContent = appState.flashcardFlipped ? `Click card to return to question` : `Click card or press Space/Enter to reveal answer`;
+      if (counter) counter.textContent = `Card ${idx + 1} of ${flashcardsData.length}`;
+
+      const rating = appState.flashcardRatings[idx];
+      if (pill) {
+        if (rating === `mastered`) {
+          pill.textContent = `Mastered`;
+        } else if (rating === `review`) {
+          pill.textContent = `Needs Review`;
+        } else {
+          pill.textContent = `Unreviewed`;
+        }
+      }
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+    }
+
+    function handleFlashcardKey(evt) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % flashcardsData.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function rateFlashcard(rating) {
+      appState.flashcardRatings[appState.flashcardIndex] = rating;
+      renderFlashcard();
+      persistState();
+      showStatus(rating === `mastered` ? `Card marked mastered.` : `Card flagged for review.`);
+    }
+
+    /* Diagnostic Quiz */
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const q = quizQuestions[idx];
+      if (!q) return;
+
+      const prog = document.getElementById(`quiz-progress-label`);
+      const scoreEl = document.getElementById(`quiz-score-pill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optList = document.getElementById(`quiz-options-list`);
+      const fbArea = document.getElementById(`quiz-feedback-area`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      let score = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        if (appState.quizAnswers[i] === quizQuestions[i].correct) score++;
+      }
+
+      if (prog) prog.textContent = `Question ${idx + 1} of ${quizQuestions.length}`;
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${quizQuestions.length}`;
+      if (qText) qText.textContent = q.question;
+
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = chosen !== undefined && chosen !== null;
+
+      if (optList) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optList.innerHTML = q.options.map(function(opt, optIdx) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${optIdx})">
+            <strong style="min-width: 1.5rem;">${letters[optIdx]}.</strong>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbArea) {
+        if (hasAnswered) {
+          const isRight = chosen === q.correct;
+          fbArea.innerHTML = `<div class="feedback-banner ${isRight ? `is-positive` : `is-negative`}">
+            <strong>${isRight ? `Correct.` : `Review Note:`}</strong> ${q.explanation}
+          </div>`;
+        } else {
+          fbArea.innerHTML = ``;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= quizQuestions.length - 1;
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < quizQuestions.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    /* Chronological Ordering Challenge */
+    function renderSequence(showValidation) {
+      const listEl = document.getElementById(`sequence-list`);
+      if (!listEl) return;
+
+      const ids = appState.sequenceOrderIds;
+      listEl.innerHTML = ids.map(function(id, idx) {
+        const item = correctSequenceData.find(function(x) { return x.id === id; });
+        if (!item) return ``;
+        let cls = `sequence-row`;
+        if (showValidation) {
+          cls += item.order === idx + 1 ? ` is-right` : ` is-wrong`;
+        }
+        return `<div class="${cls}">
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <span style="font-weight: 700; color: var(--secondary); min-width: 1.5rem;">${idx + 1}.</span>
+            <span style="font-weight: 500;">${item.label}</span>
+          </div>
+          <div class="sequence-actions">
+            <button type="button" class="btn btn-subtle" aria-label="Move item up" ${idx === 0 ? `disabled` : ``} onclick="moveSequenceItem(${idx}, -1)">Up</button>
+            <button type="button" class="btn btn-subtle" aria-label="Move item down" ${idx === ids.length - 1 ? `disabled` : ``} onclick="moveSequenceItem(${idx}, 1)">Down</button>
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    function moveSequenceItem(idx, delta) {
+      const target = idx + delta;
+      const arr = appState.sequenceOrderIds;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = tmp;
+      const fb = document.getElementById(`sequence-feedback`);
+      if (fb) fb.textContent = ``;
+      renderSequence(false);
+      persistState();
+    }
+
+    function shuffleSequence() {
+      appState.sequenceOrderIds = [`seq5`, `seq2`, `seq7`, `seq1`, `seq4`, `seq6`, `seq3`];
+      appState.sequenceSolved = false;
+      const fb = document.getElementById(`sequence-feedback`);
+      if (fb) fb.textContent = ``;
+      renderSequence(false);
+      persistState();
+    }
+
+    function checkSequenceOrder() {
+      let correctCount = 0;
+      appState.sequenceOrderIds.forEach(function(id, idx) {
+        const item = correctSequenceData.find(function(x) { return x.id === id; });
+        if (item && item.order === idx + 1) correctCount++;
+      });
+      renderSequence(true);
+      const fb = document.getElementById(`sequence-feedback`);
+      if (correctCount === correctSequenceData.length) {
+        appState.sequenceSolved = true;
+        if (fb) {
+          fb.style.color = `var(--tertiary)`;
+          fb.textContent = `All 7 events are in exact historical order.`;
+        }
+      } else {
+        appState.sequenceSolved = false;
+        if (fb) {
+          fb.style.color = `var(--primary)`;
+          fb.textContent = `${correctCount} of 7 positions match. Adjust the highlighted rows and check again.`;
+        }
+      }
+      persistState();
+    }
+
+    /* Export & Two-Step Inline Reset */
+    function exportStudyNotes() {
+      let qScore = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        if (appState.quizAnswers[i] === quizQuestions[i].correct) qScore++;
+      }
+      const fcMastered = Object.values(appState.flashcardRatings).filter(function(v) { return v === `mastered`; }).length;
+      const lines = [
+        `CHAPTER 4: THE STORY OF PROPHET MUHAMMAD — STUDY SUMMARY`,
+        `=======================================================`,
+        `Reviewed Milestones: ${appState.masteredMilestones.length} / 10`,
+        `Mastered Flashcards: ${fcMastered} / 10`,
+        `Diagnostic Quiz Score: ${qScore} / 10`,
+        `Timeline Sequence Solved: ${appState.sequenceSolved ? `Yes` : `In Progress`}`,
+        ``,
+        `KEY TIMELINE & FACTS:`,
+        ...milestones.map(function(m) {
+          return `- [${m.year} | ${m.placeLabel}] ${m.title}: ${m.summary}`;
+        }),
+        ``,
+        `FINAL SERMON PRINCIPLES:`,
+        ...sermonPillars.map(function(p) {
+          return `- ${p.title}: ${p.takeaway}`;
+        })
+      ];
+      const content = lines.join(`\n`);
+      const api = getApi();
+      if (api && typeof api.triggerFileDownload === `function`) {
+        api.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter4-prophet-muhammad-study-notes.txt`
+        });
+        showStatus(`Study sheet exported.`);
+      } else {
+        showStatus(`Study summary prepared (${lines.length} lines).`);
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        showStatus(`Click the reset button once more to clear your saved quiz and card progress.`);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i> Reset Progress`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState = {
+        selectedMilestoneId: `m1`,
+        activePhaseFilter: `all`,
+        masteredMilestones: [],
+        makkahStageIdx: 0,
+        sermonPillarIdx: 0,
+        labMode: `flashcards`,
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        flashcardRatings: {},
+        quizIndex: 0,
+        quizAnswers: {},
+        sequenceOrderIds: [`seq4`, `seq1`, `seq6`, `seq2`, `seq7`, `seq3`, `seq5`],
+        sequenceSolved: false
+      };
+      renderAll();
+      persistState();
+      showStatus(`All review progress has been reset.`);
+    }
+
+    function renderAll() {
+      filterTimeline(appState.activePhaseFilter || `all`);
+      selectMakkahStage(appState.makkahStageIdx || 0);
+      selectSermonPillar(appState.sermonPillarIdx || 0);
+      switchLabMode(appState.labMode || `flashcards`);
+      renderFlashcard();
+      renderQuiz();
+      renderSequence(false);
+      updateMasteryMeter();
+    }
+
+    function setupScrollReveal() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        reveals.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      const api = getApi();
+      if (api && typeof api.getAppState === `function`) {
+        try {
+          const saved = await api.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderAll();
+      setupScrollReveal();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (api && typeof api.notifyAppReady === `function`) {
+        api.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
