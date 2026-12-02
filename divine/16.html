@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Transforming Hearts: The Call to Dialogue and Virtue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #3d5939;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography Helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .label-muted {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Title Block & Vertical Hanko Seal */
+    .title-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    /* Study Index Navigation Strip */
+    .study-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      align-items: center;
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Washi Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: var(--rule-linen);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Specimen / Interactive Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .specimen-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .specimen-btn:hover {
+      background: var(--surface-container);
+    }
+    .specimen-btn.is-selected {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      border-left: var(--rule-moss-left);
+    }
+
+    .specimen-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .specimen-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .detail-stage {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Pull Quote / Primary Text Block */
+    .quote-plate {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quote-plate blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Container-query card wrapper */
+    .card-wrapper { container-type: inline-size; }
+    .lens-grid {
+      display: grid;
+      gap: var(--space-md);
+      grid-template-columns: 1fr;
+    }
+    @container (min-width: 560px) {
+      .lens-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Interactive Tabs/Segments inside a single module (not page-level nav) */
+    .segmented-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      min-height: 280px;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tables */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    /* Scenario & Quiz Option Buttons */
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.is-correct {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      border-left: 4px solid var(--secondary);
+    }
+    .choice-btn.is-wrong {
+      background: var(--surface-container-low);
+      border-color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .choice-btn.is-selected {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 2px;
+    }
+
+    /* Feedback Panels */
+    .feedback-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-warn {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Checklist Rows */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-row:hover {
+      background: var(--surface-container);
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .kiln-input,
+    .kiln-textarea,
+    .kiln-select {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    .kiln-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .kiln-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Tags & Status */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    .tag-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .status-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Footer */
+    .study-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .title-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for The Divine Reality Chapter 16: Transforming Hearts: The Call to Dialogue &amp; Virtue (Dawah &amp; Character) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/divine/16.html">
+  <meta property="og:title" content="The Divine Reality Ch. 16: Transforming Hearts: The Call to Dialogue &amp; Virtue | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for The Divine Reality Chapter 16: Transforming Hearts: The Call to Dialogue &amp; Virtue (Dawah &amp; Character) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/divine/16.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Divine Reality Chapter 16 — Transforming Hearts: The Call to Dialogue & Virtue","description":"Interactive study companion for The Divine Reality Chapter 16: Transforming Hearts: The Call to Dialogue & Virtue (Dawah & Character) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.","url":"https://muslimsinvite.com/divine/16.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced Islamic philosophy and Dawah study","author":{"@type":"Person","name":"Hamza Andreas Tzortzis"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_divine-16';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'divine-reality-ch-16.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=divine">&#8592; All 16 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Divine Reality (Ch. 16)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="15.html" title="Previous Chapter">&#8592; Ch. 15</a>
+    
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header class="title-header">
+      <div>
+        <div class="label">Chapter 16 Study Monograph · Conclusion &amp; Afterword</div>
+        <h1 class="display" style="margin-top: var(--space-xs);">Transforming Hearts: The Call to Dialogue and Virtue</h1>
+        <p class="subhead-moss">An interactive guide to emotional freedom, diagnosing the ego, separating drama from reality, and practicing gentle, virtuous speech.</p>
+      </div>
+      <div class="seal-stamp" aria-label="Chapter 16 Archive Seal">CH · XVI</div>
+    </header>
+
+    <!-- STUDY INDEX & MASTERY OVERVIEW -->
+    <section aria-label="Study Overview and Navigation" style="display: grid; gap: var(--space-md);">
+      <nav class="study-nav" aria-label="Chapter Sections">
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-heart')">01 · Heart &amp; Wonder</button>
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-drama')">02 · Drama vs. Reality</button>
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-dialogue')">03 · Ethics of Dialogue</button>
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-scenarios')">04 · Scenario Lab</button>
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-practice')">05 · Practical Application</button>
+        <button type="button" class="nav-jump" onclick="jumpToSection('sec-quiz')">06 · Mastery Assessment</button>
+      </nav>
+
+      <div class="metrics-grid">
+        <div class="washi-card">
+          <span class="label-muted">Wonder Specimens Explored</span>
+          <span class="value" id="stat-specimens">0 / 4</span>
+          <span class="note">Cosmic, moral &amp; earthly signs</span>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="label-muted">Scenarios Analyzed</span>
+          <span class="value" id="stat-scenarios">0 / 4</span>
+          <span class="note">Applied dialogue ethics</span>
+        </div>
+        <div class="washi-card">
+          <span class="label-muted">Practice Commitments</span>
+          <span class="value" id="stat-habits">0 / 5</span>
+          <span class="note">Daily heart &amp; speech habits</span>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="label-muted">Mastery Assessment</span>
+          <span class="value" id="stat-quiz">Not Started</span>
+          <span class="note" id="stat-quiz-note">10 diagnostic questions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EMOTIONAL FREEDOM, WONDER, AND DIAGNOSIS -->
+    <section id="sec-heart" class="chapter-section">
+      <div class="section-header">
+        <span class="label">01 · Conclusion — Transforming Our Hearts</span>
+        <h2 class="section-title">Why We Give a Standing Ovation—And What Silences It</h2>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">The chapter opens with a portrait of <strong>emotional freedom</strong>: not merely living in a country that grants civil liberties and human rights, but expressing genuine awe without fear of external judgment. During a secondary-school concert where the author played classical guitar in the school band, a young artist reached a breathtaking emotional climax. The author's father stood up completely alone and gave her a sustained standing ovation, praising her flair and aptitude regardless of the silent crowd around him.</p>
+          <p class="prose">That same compulsion moves all of us when we witness extraordinary sporting feats, acts of courage, or inspiring speeches—something touches the soul and demands due praise. Yet we inhabit an astonishing universe of conscious minds, moral intuition, fine-tuned laws, and staggering biodiversity, and still many feel no urge to stand and praise the Creator.</p>
+        </div>
+
+        <div class="quote-plate">
+          <span class="label">Spiritual Diagnosis</span>
+          <blockquote>“O mankind, what has deceived you concerning your Lord, the Generous?”</blockquote>
+          <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">When awe toward the Creator disappears, the chapter identifies a spiritual disease of the heart requiring spiritual medicine: the <strong>disease is the ego</strong>, and the <strong>medicine is Islam</strong>—internalising and submitting to the testimony that there is no deity worthy of worship except God (Allah), and Muhammad is His final servant and messenger.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 1A: SPECIMENS OF WONDER -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 class="subhead">Interactive Explorer: The Four Domains of Cosmic &amp; Human Wonder</h3>
+          <span class="label-muted">Select each domain to inspect the chapter's evidence</span>
+        </div>
+
+        <div class="card-grid" id="wonder-grid">
+          <button type="button" class="specimen-btn is-selected" data-wonder="0" onclick="selectWonder(0)">
+            <span class="specimen-meta">Domain I · Moral &amp; Rational Soul</span>
+            <span class="specimen-title">Conscience, Reason &amp; Immaterial Mind</span>
+          </button>
+          <button type="button" class="specimen-btn" data-wonder="1" onclick="selectWonder(1)">
+            <span class="specimen-meta">Domain II · Cosmic Architecture</span>
+            <span class="specimen-title">Fine-Tuned Laws &amp; Sentient Life</span>
+          </button>
+          <button type="button" class="specimen-btn" data-wonder="2" onclick="selectWonder(2)">
+            <span class="specimen-meta">Domain III · Living Earth</span>
+            <span class="specimen-title">6,000+ Languages &amp; 8M+ Species</span>
+          </button>
+          <button type="button" class="specimen-btn" data-wonder="3" onclick="selectWonder(3)">
+            <span class="specimen-meta">Domain IV · Energy &amp; Choice</span>
+            <span class="specimen-title">The Split Atom &amp; United Hearts</span>
+          </button>
+        </div>
+
+        <div class="detail-stage" id="wonder-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MODULE 1B: EGO VS HEALED HEART TOGGLE -->
+      <div class="card-wrapper" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead">Heart State Contrast: The Ego vs. The Healing Heart</h3>
+            <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">Compare how an ego-driven posture and a submitted, grateful heart respond to the same reality.</p>
+          </div>
+          <div class="segmented-bar" role="group" aria-label="Heart State Toggle">
+            <button type="button" class="btn btn-secondary is-active" id="btn-heart-ego" onclick="setHeartState('ego')">State A · Spiritual Disease (Ego)</button>
+            <button type="button" class="btn btn-secondary" id="btn-heart-healed" onclick="setHeartState('healed')">State B · Spiritual Medicine (Submission)</button>
+          </div>
+        </div>
+
+        <div class="washi-card" id="heart-state-panel" style="padding: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DRAMA VS. REALITY -->
+    <section id="sec-drama" class="chapter-section">
+      <div class="section-header">
+        <span class="label">02 · Afterword — Separating Baggage from Truth</span>
+        <h2 class="section-title">Drama vs. Reality: Breaking the Circle of Repeated Mistakes</h2>
+      </div>
+
+      <p class="prose">Before engaging in any meaningful dialogue, the chapter exposes a subtle psychological trap: we carry two spheres in life—our <strong>drama</strong> and our <strong>reality</strong>—and mistakenly treat them as identical. <em>Drama</em> is made of negative past experiences, limited intellects, ideas, and perspectives. <em>Reality</em> is simply what is, free of distortion. When we superimpose our drama onto reality, we cannot connect deeply with others, and life turns into “one giant circle, repeating the same mistakes in different ways” because we build our future out of the wounds of our past.</p>
+
+      <div class="split-grid">
+        <!-- SVG Interactive Cycle Diagram -->
+        <div class="diagram-frame">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label" id="cycle-diagram-label">Mode: Superimposing Drama (Closed Circle)</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary is-active" id="btn-mode-drama" onclick="setLensMode('drama')">Drama Loop</button>
+              <button type="button" class="btn btn-secondary" id="btn-mode-reality" onclick="setLensMode('reality')">Reality Lens</button>
+            </div>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 520 270" role="img" aria-label="Diagram comparing the Drama Loop and the Reality Lens">
+            <!-- Background Reference Grid -->
+            <line x1="20" y1="240" x2="500" y2="240" style="stroke: var(--outline-variant); stroke-width: 1;" />
+            <!-- Left Circle: Drama Loop -->
+            <g id="svg-drama-group" style="transition: opacity 220ms ease;">
+              <circle cx="150" cy="128" r="78" fill="none" style="stroke: var(--tertiary); stroke-width: 2; stroke-dasharray: 6 4;" />
+              <path d="M 218 92 L 228 104 L 213 108" fill="none" style="stroke: var(--tertiary); stroke-width: 2;" />
+              <text x="150" y="34" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--tertiary); letter-spacing: 0.1em;">PAST NEGATIVE EXPERIENCES</text>
+              <text x="150" y="114" text-anchor="middle" style="font-family: var(--font-headline); font-size: 16px; font-weight: 600; fill: var(--on-surface);">The Drama Loop</text>
+              <text x="150" y="136" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; fill: var(--on-surface-variant);">Skewed perspective</text>
+              <text x="150" y="153" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; fill: var(--on-surface-variant);">Blocks human connection</text>
+              <text x="150" y="226" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--tertiary); letter-spacing: 0.08em;">FUTURE BUILT FROM THE PAST</text>
+            </g>
+
+            <!-- Divider -->
+            <line x1="265" y1="30" x2="265" y2="225" style="stroke: var(--outline-variant); stroke-width: 1;" />
+
+            <!-- Right Vector: Reality Lens -->
+            <g id="svg-reality-group" style="transition: opacity 220ms ease;">
+              <line x1="295" y1="150" x2="475" y2="95" style="stroke: var(--secondary); stroke-width: 2.5;" />
+              <path d="M 463 91 L 478 94 L 469 107" fill="none" style="stroke: var(--secondary); stroke-width: 2.5;" />
+              <circle cx="305" cy="147" r="5" style="fill: var(--secondary);" />
+              <circle cx="478" cy="94" r="5" style="fill: var(--secondary);" />
+              <text x="390" y="34" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--secondary); letter-spacing: 0.1em;">PAST ≠ FUTURE</text>
+              <text x="390" y="64" text-anchor="middle" style="font-family: var(--font-headline); font-size: 16px; font-weight: 600; fill: var(--on-surface);">Sincere Dialogue</text>
+              <text x="390" y="176" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; fill: var(--on-surface);">Reality seen without distortion</text>
+              <text x="390" y="194" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; fill: var(--on-surface-variant);">Open mind &amp; genuine connection</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive Perspective Translator -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="field-group">
+            <label for="drama-context-select" class="field-label">Select a Dialogue Friction Point</label>
+            <select id="drama-context-select" class="kiln-select" onchange="updateDramaContext(this.value)">
+              <option value="religion">1. Past Painful Encounters with Religion or Believers</option>
+              <option value="internet">2. The Unforgiving Internet &amp; Misinformation Abyss</option>
+              <option value="disagreement">3. Facing Deep Intellectual or Worldview Disagreement</option>
+            </select>
+          </div>
+
+          <div class="washi-card washi-card--cinnabar" id="drama-lens-output" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="quote-plate" style="border-left: var(--rule-moss-left);">
+            <span class="label">Core Liberating Principle</span>
+            <blockquote>“We have to realise that the past does not equal the future.”</blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ETHICS OF DIALOGUE & VIRTUOUS SPEECH -->
+    <section id="sec-dialogue" class="chapter-section">
+      <div class="section-header">
+        <span class="label">03 · Don't Hate, Debate — Frameworks for Constructive Dialogue</span>
+        <h2 class="section-title">Wisdom, Mildness, and the Metaphor of the Two Trees</h2>
+      </div>
+
+      <p class="prose">Using a playful colloquialism, the author calls the Internet <strong>“phat”</strong>—meaning both <em>excellent</em> and phonetically <em>big or large</em>. It offers remarkable access to learning, yet it is also an unforgiving abyss of lies, misinformation, and public mockery where mistakes remain visible to everyone. Rather than retreating into a monologue, the author insists on dialogue—inviting atheists, sceptics, agnostics, Muslims, secularists, and humanists into an open conversation governed by clear ethical boundaries, because <strong>in the context of contrasting views, truth prevails</strong>.</p>
+
+      <!-- 3 ETHICAL PORTAL RULES -->
+      <div class="metrics-grid">
+        <div class="washi-card">
+          <span class="label">Boundary 01</span>
+          <h3 class="subhead">No Expletives</h3>
+          <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">Profanity is excluded from dialogue unless accurately quoting someone to make a valid analytical point.</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="label">Boundary 02</span>
+          <h3 class="subhead">No Personal Attacks</h3>
+          <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">Engage arguments, ideas, and evidence—never attack the dignity or character of the interlocutor.</p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="label">Boundary 03</span>
+          <h3 class="subhead">No Degrading Speech</h3>
+          <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">Aside from these ethical guardrails, “anything goes”—preserving rigor without humiliation.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FOUR PILLARS OF QUR'ANIC & PROPHETIC ADVICE -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 class="subhead">The Four Pillars of Virtuous Dialogue</h3>
+          <span class="label-muted">Explore each textual source and classical commentary</span>
+        </div>
+
+        <div class="card-grid">
+          <button type="button" class="specimen-btn is-selected" data-pillar="0" onclick="selectPillar(0)">
+            <span class="specimen-meta">Pillar I · Moses &amp; Pharaoh</span>
+            <span class="specimen-title">Speak Mildly Even to Power</span>
+          </button>
+          <button type="button" class="specimen-btn" data-pillar="1" onclick="selectPillar(1)">
+            <span class="specimen-meta">Pillar II · Wisdom &amp; Gentleness</span>
+            <span class="specimen-title">Argue in a Way That Is Better</span>
+          </button>
+          <button type="button" class="specimen-btn" data-pillar="2" onclick="selectPillar(2)">
+            <span class="specimen-meta">Pillar III · Firm Roots vs. Uprooted</span>
+            <span class="specimen-title">Good Word vs. Bad Word</span>
+          </button>
+          <button type="button" class="specimen-btn" data-pillar="3" onclick="selectPillar(3)">
+            <span class="specimen-meta">Pillar IV · Arabic Linguistic Depth</span>
+            <span class="specimen-title">Repel Anything with Beauty</span>
+          </button>
+        </div>
+
+        <div class="split-grid">
+          <div class="detail-stage" id="pillar-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Interactive Good Tree vs Bad Tree SVG Illustration -->
+          <div class="diagram-frame">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="label" id="tree-caption-label">Parable: The Good Word (Firm Tree)</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary is-active" id="btn-tree-good" onclick="setTreeState('good')">Good Tree</button>
+                <button type="button" class="btn btn-secondary" id="btn-tree-bad" onclick="setTreeState('bad')">Bad Tree</button>
+              </div>
+            </div>
+
+            <svg class="diagram-svg" viewBox="0 0 420 250" role="img" aria-label="Metaphor comparing the Good Word as a rooted fruitful tree and the Bad Word as an uprooted unstable tree">
+              <!-- Ground Horizon -->
+              <line x1="20" y1="175" x2="400" y2="175" style="stroke: var(--outline); stroke-width: 1.5;" />
+
+              <!-- Good Tree Group -->
+              <g id="svg-good-tree">
+                <!-- Deep Fixed Roots -->
+                <path d="M 210 175 L 210 218 M 210 185 L 178 214 M 210 188 L 242 216 M 210 202 L 194 232 M 210 202 L 226 232" fill="none" style="stroke: var(--secondary); stroke-width: 2;" />
+                <!-- Firm Trunk & High Branches -->
+                <path d="M 210 175 L 210 85 M 210 120 L 160 80 M 210 112 L 260 72 M 210 92 L 185 52 M 210 92 L 238 48" fill="none" style="stroke: var(--on-surface); stroke-width: 2.5;" />
+                <!-- Canopy & Perpetual Fruit -->
+                <circle cx="160" cy="72" r="22" fill="none" style="stroke: var(--secondary); stroke-width: 1.5;" />
+                <circle cx="260" cy="68" r="24" fill="none" style="stroke: var(--secondary); stroke-width: 1.5;" />
+                <circle cx="210" cy="48" r="28" fill="none" style="stroke: var(--secondary); stroke-width: 1.5;" />
+                <circle cx="152" cy="76" r="4" style="fill: var(--tertiary);" />
+                <circle cx="204" cy="40" r="4" style="fill: var(--tertiary);" />
+                <circle cx="222" cy="54" r="4" style="fill: var(--tertiary);" />
+                <circle cx="265" cy="72" r="4" style="fill: var(--tertiary);" />
+                <text x="210" y="16" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--secondary); letter-spacing: 0.1em;">BRANCHES HIGH · PERPETUAL FRUIT</text>
+                <text x="210" y="244" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--secondary); letter-spacing: 0.1em;">ROOT FIRMLY FIXED IN REALITY</text>
+              </g>
+
+              <!-- Bad Tree Group (hidden initially via opacity/display) -->
+              <g id="svg-bad-tree" style="display: none;">
+                <!-- Uprooted tilted trunk above ground -->
+                <path d="M 155 150 L 258 102 M 208 125 L 230 92 M 235 112 L 270 115" fill="none" style="stroke: var(--tertiary); stroke-width: 2.5;" />
+                <!-- Exposed shallow roots severed from soil -->
+                <path d="M 155 150 L 132 142 M 155 150 L 138 162 M 155 150 L 146 132" fill="none" style="stroke: var(--tertiary); stroke-width: 1.8;" />
+                <text x="210" y="64" text-anchor="middle" style="font-family: var(--font-headline); font-size: 16px; font-weight: 600; fill: var(--tertiary);">Uprooted &amp; Unstable</text>
+                <text x="210" y="205" text-anchor="middle" style="font-family: var(--font-body); font-size: 13px; fill: var(--on-surface-variant);">Severed from the surface of the Earth—bears no lasting fruit.</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE DIALOGUE REFRAMER -->
+      <div class="washi-card" style="padding: var(--space-lg); display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 class="subhead">Dialogue Reframer: Applying Kindness Without Gruffness</h3>
+          <span class="label-muted">Select a reactive impulse to see the Chapter 16 transformation</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary is-active" data-reframe="0" onclick="selectReframe(0)">Online Ridicule</button>
+          <button type="button" class="btn btn-secondary" data-reframe="1" onclick="selectReframe(1)">Aggressive Debate</button>
+          <button type="button" class="btn btn-secondary" data-reframe="2" onclick="selectReframe(2)">Dismissing a Sceptic</button>
+        </div>
+
+        <div class="kiln-table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>Unfiltered Impulse (Drama / Ego)</th>
+                <th>Virtuous Transformation (Dialogue &amp; Beauty)</th>
+                <th>Chapter 16 Principle Applied</th>
+              </tr>
+            </thead>
+            <tbody id="reframe-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SCENARIO ANALYSIS LAB -->
+    <section id="sec-scenarios" class="chapter-section">
+      <div class="section-header">
+        <span class="label">04 · Scenario Analysis — Virtue Under Pressure</span>
+        <h2 class="section-title">Testing Character in Moments of Friction</h2>
+      </div>
+
+      <p class="prose">Analyze four realistic dilemmas drawn directly from the situations described in Chapter 16. Choose a response for each scenario to evaluate whether it feeds the <em>drama loop</em> and the <em>ego</em>, or models emotional freedom, mildness, and repelling evil with beauty.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);" id="scenario-tabs">
+        <button type="button" class="btn btn-secondary is-active" data-scen-tab="0" onclick="selectScenario(0)">Scenario 1 · Public Error</button>
+        <button type="button" class="btn btn-secondary" data-scen-tab="1" onclick="selectScenario(1)">Scenario 2 · Harsh Opponent</button>
+        <button type="button" class="btn btn-secondary" data-scen-tab="2" onclick="selectScenario(2)">Scenario 3 · Wounded Sceptic</button>
+        <button type="button" class="btn btn-secondary" data-scen-tab="3" onclick="selectScenario(3)">Scenario 4 · Standing Alone</button>
+      </div>
+
+      <div class="washi-card" style="padding: var(--space-lg); display: grid; gap: var(--space-md);" id="scenario-stage" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICAL APPLICATIONS & DIALOGUE WORKBENCH -->
+    <section id="sec-practice" class="chapter-section">
+      <div class="section-header">
+        <span class="label">05 · Practical Applications — Becoming People of Virtue &amp; Beauty</span>
+        <h2 class="section-title">Daily Habits &amp; Constructive Dialogue Workbench</h2>
+      </div>
+
+      <div class="split-grid">
+        <!-- Practical Commitments Checklist -->
+        <div style="display: grid; gap: var(--space-md);">
+          <h3 class="subhead">Five Lived Commitments from Chapter 16</h3>
+          <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">Track the practices you are actively cultivating. Your selections save automatically to your study workspace.</p>
+
+          <div class="checklist-grid" id="practice-checklist">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Dialogue Self-Audit Draft Tool -->
+        <div class="washi-card washi-card--moss" style="padding: var(--space-lg); display: grid; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead">Dialogue Response Auditor</h3>
+            <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Draft a difficult response or personal reflection below. The workbench checks your draft against the chapter's ethical boundaries and saves it to your study notes.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="reflection-topic" class="field-label">Dialogue Context or Person</label>
+            <input type="text" id="reflection-topic" class="kiln-input" placeholder="e.g., Replying to a sceptical colleague about purpose" oninput="onDraftInput()">
+          </div>
+
+          <div class="field-group">
+            <label for="reflection-draft" class="field-label">Your Drafted Words (Aim for Mildness &amp; Beauty)</label>
+            <textarea id="reflection-draft" class="kiln-textarea" placeholder="Write how you would engage without drama, harshness, or ego..." oninput="onDraftInput()"></textarea>
+          </div>
+
+          <div class="feedback-box" id="draft-audit-box" aria-live="polite">
+            <span class="label">Live Ethical Audit</span>
+            <span id="draft-audit-text" style="font-size: 0.9375rem;">Begin typing above to audit your draft against Chapter 16's principles (no personal attacks, separating past drama from present reality, and gentle speech).</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="saveReflectionNote()">Save to Study Log</button>
+            <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">Export Notes (.txt)</button>
+          </div>
+          <div class="status-line" id="draft-status" aria-live="polite"></div>
+
+          <div id="saved-notes-container" style="display: grid; gap: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MASTERY SELF-ASSESSMENT -->
+    <section id="sec-quiz" class="chapter-section">
+      <div class="section-header">
+        <span class="label">06 · Mastery Self-Assessment</span>
+        <h2 class="section-title">Comprehensive Check on Chapter 16 Concepts</h2>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <p class="prose" style="color: var(--on-surface-variant);">Ten questions covering the guitar concert parable, cosmic signs, ego vs. medicine, drama vs. reality, Internet ethics, Al-Qurtubi, Al-Zamakhshari, the Good Tree, and the Arabic nuance of repelling evil.</p>
+        <button type="button" class="btn btn-ghost" id="btn-reset-quiz" onclick="resetQuizAssessment(this)">Reset Assessment</button>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="washi-card washi-card--cinnabar" id="quiz-summary-card" style="padding: var(--space-lg); display: grid; gap: var(--space-sm);">
+        <span class="label">Assessment Summary</span>
+        <div class="value" id="quiz-final-score">0 / 10 Answered</div>
+        <p class="prose" id="quiz-final-feedback" style="color: var(--on-surface-variant);">Answer all ten questions above to receive your mastery diagnosis across the chapter's core themes.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER & WORKSPACE CONTROLS -->
+    <footer class="study-footer">
+      <div style="display: grid; gap: var(--space-xs);">
+        <span class="label">Source Grounding</span>
+        <p class="prose" style="font-size: 0.875rem; color: var(--on-surface-variant);">All concepts, metaphors, and classical commentaries (Al-Qurtubi and Al-Zamakhshari) are drawn strictly from Chapter 16 (Conclusion: Transforming Our Hearts &amp; Afterword: Don't Hate, Debate) of <em>The Divine Reality</em> by Hamza Andreas Tzortzis. Further dialogue portal referenced in source: hamzatzortzis.com/thedivinereality.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="resetAllProgress(this)">Reset All Workspace Data</button>
+      </div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Divine%20Reality%20%C2%B7%20Chapter%2016%3A%20Transforming%20Hearts%3A%20The%20Call%20to%20Dialogue%20%26%20Virtue">Report a content or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       CHAPTER 16 DATA (Backtick template literals for safety)
+       ============================================================ */
+    const WONDER_DOMAINS = [
+      {
+        id: 0,
+        kicker: `Domain I · Moral & Rational Soul`,
+        title: `Conscience, Reason & Immaterial Mind`,
+        evidence: `We hope, love, seek justice, and believe in the ultimate value of human life. We reason, infer, deduce, and discover. Each sentient being carries a unique stream of consciousness and an immaterial mind interacting with the physical world—and deep down inside, we feel the wrongness of evil and the rightness of good.`,
+        reflection: `If human beings stand and cheer for a brief flash of human skill or courage, how much more does the existence of love, moral conscience, and rational consciousness call for gratitude toward its Source?`
+      },
+      {
+        id: 1,
+        kicker: `Domain II · Cosmic Architecture`,
+        title: `Fine-Tuned Laws & Sentient Life`,
+        evidence: `We inhabit a vast universe filled with billions of stars, galaxies, and planets, governed by physical laws and a precise arrangement that—if different—would have prevented the emergence of conscious life altogether.`,
+        reflection: `Rather than treating cosmic order as background scenery, Chapter 16 invites us to overcome forgetfulness and recover our natural awe before the Generous Lord.`
+      },
+      {
+        id: 2,
+        kicker: `Domain III · Living Earth`,
+        title: `Over 6,000 Languages & Over 8 Million Species`,
+        evidence: `Our planet sustains more than 6,000 languages and over eight million species. Among its wonders are animals capable of withstanding their own body weight many times over, and seeds engineered to germinate through the heat of fire.`,
+        reflection: `Both overwhelming diversity and delicate ecological resilience testify to artistry across every scale of life.`
+      },
+      {
+        id: 3,
+        kicker: `Domain IV · Energy & Moral Choice`,
+        title: `The Split Atom & United Hearts`,
+        evidence: `Human minds can discover weapons capable of wiping out the Earth—yet also produce the ideas that prevent those weapons from firing. Splitting one of the universe's innumerable atoms releases immense energy; on a planet where hearts are united, that energy can be harnessed for peace.`,
+        reflection: `Transforming the heart is not merely private piety: united hearts determine whether human knowledge serves destruction or peace.`
+      }
+    ];
+
+    const HEART_STATES = {
+      ego: {
+        badge: `Diagnosis · Spiritual Disease`,
+        title: `The Ego-Driven Heart (Deluded & Forgetful)`,
+        summary: `We praise sporting heroes, artists, and motivational speakers freely—yet withhold the standing ovation from the Creator of the cosmos, mind, and moral law.`,
+        traits: [
+          `Self-centeredness blocks the natural impulse to thank and glorify God.`,
+          `Superficiality reduces billions of galaxies, 6,000+ languages, and 8 million+ species to background noise.`,
+          `Deception and forgetfulness numb the heart to the Generous Lord.`
+        ],
+        anchor: `“If we do not feel the urge to praise our creator and connect with Him, there is something wrong with our hearts.”`
+      },
+      healed: {
+        badge: `Remedy · Spiritual Medicine`,
+        title: `The Healing Heart (Humility & Submission)`,
+        summary: `Healing begins by taking the spiritual medicine of Islam: believing, internalising, understanding, and submitting to the implications of tawhid and prophethood.`,
+        traits: [
+          `Internalises the testimony: “There is no deity worthy of worship except God (Allah), and Muhammad is His final servant and messenger.”`,
+          `Restores emotional freedom to stand in awe and gratitude without fear of social approval.`,
+          `Opens the heart to Divine mercy, God's special love, and peaceful unity with others.`
+        ],
+        anchor: `“It is my hope that this book has helped you to start the process of healing.”`
+      }
+    };
+
+    const DRAMA_CONTEXTS = {
+      religion: {
+        title: `Past Negative Experiences with Religion or Believers`,
+        dramaView: `Superimposing Drama: “Someone religious hurt, judged, or misled me in the past, so every argument for God or Islam is tainted by that pain.”`,
+        realityView: `Engaging Reality: “My past hurt was real, but the past does not equal the future. I can evaluate ideas and engage sincere people on what is actually true today.”`
+      },
+      internet: {
+        title: `The Unforgiving Abyss of Online Discourse`,
+        dramaView: `Superimposing Drama: “Online critics mock every mistake and misrepresent my views; therefore, dialogue is pointless and everyone outside my circle is hostile.”`,
+        realityView: `Engaging Reality: “While the Internet is huge and contains misinformation, it also preserves lessons from past errors. Contrasting views sharpen truth when ethical boundaries hold.”`
+      },
+      disagreement: {
+        title: `Facing Deep Worldview Disagreement`,
+        dramaView: `Superimposing Drama: “Because we disagree fundamentally (as atheist, sceptic, agnostic, secularist, humanist, or Muslim), connection is impossible—only debate combat remains.”`,
+        realityView: `Engaging Reality: “Disagreement does not erase shared humanity. Dropping my skewed defensive script allows me to listen, clarify questions, and build genuine friendship.”`
+      }
+    };
+
+    const DIALOGUE_PILLARS = [
+      {
+        id: 0,
+        kicker: `Pillar I · Moses & Pharaoh`,
+        title: `Speak Mildly Even to an Oppressor`,
+        quote: `“And speak to him mildly; perhaps he might accept admonition.”`,
+        commentaryTitle: `Exegete Al-Qurtubi's Principle`,
+        commentary: `Al-Qurtubi explains that if Prophet Moses was commanded to speak softly and mildly to Pharaoh—a tyrant and oppressor—then it is even more appropriate for us to follow this command when speaking to ordinary people, commanding good, and forbidding evil.`
+      },
+      {
+        id: 1,
+        kicker: `Pillar II · Method of Persuasion`,
+        title: `Wisdom, Beauty & Zero Harshness`,
+        quote: `“Invite to the way of your Lord with wisdom and beautiful preaching, and argue with them in a way that is better.”`,
+        commentaryTitle: `Grammarian Al-Zamakhshari's Definition`,
+        commentary: `Al-Zamakhshari asserts that “arguing with them in a way that is better” means adopting the finest method of argumentation: kindness and gentleness, completely free of gruffness and harshness.`
+      },
+      {
+        id: 2,
+        kicker: `Pillar III · Qur'anic Parable`,
+        title: `The Good Word vs. The Bad Word`,
+        quote: `“...making a good word like a good tree, whose root is firmly fixed and its branches high in the sky? It produces its fruit all the time, by permission of its Lord.”`,
+        commentaryTitle: `Stability vs. Uprootedness`,
+        commentary: `Good words in dialogue are among the greatest Islamic virtues—rooted, elevated, and perpetually fruitful, keeping believers firm in this life and the Hereafter. Bad words resemble an uprooted tree lying on the Earth with zero stability.`
+      },
+      {
+        id: 3,
+        kicker: `Pillar IV · Transforming Enmity`,
+        title: `Repel Anything with What Is More Beautiful`,
+        quote: `“Repel evil by that deed which is better; and thereupon the one whom between you and him is enmity will become as though he were a devoted friend.”`,
+        commentaryTitle: `The Arabic Direct-Object Insight`,
+        commentary: `In the original Arabic, the verb “repel” is not followed by a direct object. Scholars note this implies we must repel anything—not just overt evil, but any friction or provocation—with what is more virtuous and more beautiful.`
+      }
+    ];
+
+    const REFRAME_DATA = [
+      {
+        impulse: `“Look at how clueless and ridiculous your old clip is—you clearly have no idea what you are talking about.”`,
+        transformed: `“I appreciate you raising that past point. I've learned a great deal from earlier mistakes—let's look closely at the evidence together without personal jabs.”`,
+        principle: `Internet Humility + Ethical Rule (No Personal Attacks / Degrading Speech)`
+      },
+      {
+        impulse: `“You're completely blind and arrogant; your worldview makes zero sense and you refuse to listen!”`,
+        transformed: `“I see where we differ here. Let me share why this reasoning matters to me, and I'd genuinely like to hear your strongest objection.”`,
+        principle: `Al-Qurtubi on Mildness + Al-Zamakhshari on Gentleness Without Gruffness`
+      },
+      {
+        impulse: `“Every sceptic is just bitter about religion; there is no point trying to connect with you.”`,
+        transformed: `“Whatever painful experiences you may have encountered before, let's set past baggage aside and examine these questions openly on their own merits.”`,
+        principle: `Separating Drama from Reality (“The past does not equal the future”)`
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        id: 0,
+        title: `Scenario 1 · The Unforgiving Internet Thread`,
+        context: `You share an explanation of a nuanced philosophical point online. A commenter digs up a flawed remark you made years ago to mock you publicly and dismiss everything you wrote.`,
+        choices: [
+          {
+            key: `A`,
+            text: `Fire back with sarcasm, exposing their own ignorance and using harsh labels so onlookers see you won.`,
+            verdict: `violates`,
+            feedback: `This violates the chapter's ethical boundaries (personal attacks/degrading speech) and resembles the "bad tree"—uprooted, reactive, and bearing no lasting fruit.`
+          },
+          {
+            key: `B`,
+            text: `Acknowledge openly that you have grown by learning from past errors, decline to trade insults, and calmly redirect to the substance of the topic.`,
+            verdict: `exemplifies`,
+            feedback: `Exemplifies Chapter 16! The author explicitly notes that the Internet preserves all mistakes, yet learning from failures in the context of contrasting views helps truth prevail.`
+          },
+          {
+            key: `C`,
+            text: `Delete the thread and vow never to speak with people who hold opposing views again.`,
+            verdict: `misses`,
+            feedback: `Avoids cruelty, yet turns a potential dialogue into silence—letting past drama dictate future engagement.`
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: `Scenario 2 · Facing an Arrogant, Gruff Interlocutor`,
+        context: `During a discussion on faith and morality, your conversation partner speaks gruffly, interrupts you, and adopts an air of superiority.`,
+        choices: [
+          {
+            key: `A`,
+            text: `Match their volume and harshness—after all, you have truth on your side, so bluntness is justified.`,
+            verdict: `violates`,
+            feedback: `Violates Al-Qurtubi and Al-Zamakhshari! If Prophet Moses was commanded to speak mildly even to Pharaoh, an oppressor, truth never excuses gruffness or harshness.`
+          },
+          {
+            key: `B`,
+            text: `Maintain steady mildness, wisdom, and kindness—responding to their sharp tone with a calmer, more virtuous answer.`,
+            verdict: `exemplifies`,
+            feedback: `Exemplifies both Al-Qurtubi's mildness and the Arabic insight on “repelling” without a direct object: responding to anything with what is more virtuous and more beautiful can turn enmity into friendship.`
+          },
+          {
+            key: `C`,
+            text: `Condescendingly tell them they have a spiritual disease of the ego and walk away.`,
+            verdict: `misses`,
+            feedback: `Turning self-diagnosis into a weapon against someone else degrades the listener and blocks genuine human connection.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `Scenario 3 · The Wounded Sceptic`,
+        context: `A friend says, “I had terrible experiences with religious people growing up, so I refuse to even consider any argument for God or Islam.”`,
+        choices: [
+          {
+            key: `A`,
+            text: `Listen empathetically, validate their past pain, and gently invite them to separate past negative experiences (“drama”) from evaluating what is true today (“reality”).`,
+            verdict: `exemplifies`,
+            feedback: `Directly applies the chapter's Drama vs. Reality framework: helping someone see that the past does not equal the future opens the door to sincere connection.`
+          },
+          {
+            key: `B`,
+            text: `Dismiss their feelings as irrational bias and immediately lecture them with dense logical proofs.`,
+            verdict: `misses`,
+            feedback: `Ignoring the emotional “drama” sphere prevents real connection; Chapter 16 stresses empathy and open-minded dialogue before persuasion can land.`
+          },
+          {
+            key: `C`,
+            text: `Agree that religion always causes harm so they won't feel uncomfortable.`,
+            verdict: `violates`,
+            feedback: `Sacrifices truth and honest dialogue; the chapter advocates sincere engagement where contrasting ideas can be weighed openly.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `Scenario 4 · Standing Alone in a Cynical Room`,
+        context: `You witness an extraordinary moment of moral courage—or reflect deeply on the wonder of human consciousness—while everyone around you remains indifferent or cynical.`,
+        choices: [
+          {
+            key: `A`,
+            text: `Suppress your awe and stay seated so nobody thinks you are naïve or overly emotional.`,
+            verdict: `misses`,
+            feedback: `Surrendering to social pressure is the opposite of the "emotional freedom" modeled by the author's father at the concert.`
+          },
+          {
+            key: `B`,
+            text: `Give due praise freely and allow that awe to humble your ego, reminding yourself of the ultimate Source of all beauty and consciousness.`,
+            verdict: `exemplifies`,
+            feedback: `Exemplifies both the opening standing-ovation parable and the chapter's conclusion: letting soul-stirring wonder heal the ego and awaken gratitude toward God.`
+          },
+          {
+            key: `C`,
+            text: `Scold everyone in the room harshly for being cold and ungrateful.`,
+            verdict: `violates`,
+            feedback: `Replaces emotional freedom and beauty with gruffness, contradicting Al-Zamakhshari's call to kindness and gentleness.`
+          }
+        ]
+      }
+    ];
+
+    const PRACTICE_HABITS = [
+      {
+        id: `habit_awe`,
+        title: `Give a Conscious “Standing Ovation”`,
+        detail: `Pause daily to reflect on consciousness, moral intuition, language, or nature—resisting forgetfulness and ego.`
+      },
+      {
+        id: `habit_drama`,
+        title: `Audit Drama vs. Reality Before Reacting`,
+        detail: `Ask: “Am I reacting to what actually is, or superimposing past negative experiences onto the present?”`
+      },
+      {
+        id: `habit_rules`,
+        title: `Enforce the Three Dialogue Boundaries`,
+        detail: `Zero expletives (unless accurately quoting), zero personal attacks, and zero degrading speech in any conversation.`
+      },
+      {
+        id: `habit_mild`,
+        title: `Practice Al-Qurtubi's Mildness`,
+        detail: `Remember Moses before Pharaoh—soften your tone especially when someone seems hostile or difficult.`
+      },
+      {
+        id: `habit_beauty`,
+        title: `Repel Anything with Virtue & Beauty`,
+        detail: `Respond to provocation, error, or enmity with a deed and word visibly more beautiful than what provoked it.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 0,
+        domain: `Heart & Freedom`,
+        prompt: `What does the author mean when he opens the chapter by saying, “My father is a free man”?`,
+        options: [
+          `He holds high political office and diplomatic immunity.`,
+          `He is emotionally free—expressing genuine appreciation without fear of external judgment or social pressure.`,
+          `He avoids all commitments and extracurricular responsibilities.`,
+          `He debates strangers aggressively whenever he disagrees.`
+        ],
+        correct: 1,
+        explanation: `The author specifies he does not mean civil liberties or human rights, but emotional freedom—illustrated by his father standing alone to give a school concert performer an ovation.`
+      },
+      {
+        id: 1,
+        domain: `Cosmic Wonder`,
+        prompt: `Which pair of global figures does Chapter 16 cite to highlight the richness of life on Earth?`,
+        options: [
+          `Over 6,000 languages and over 8 million species.`,
+          `Over 600 languages and over 800,000 species.`,
+          `Over 12,000 galaxies and 100,000 oceans.`,
+          `Over 2,000 minerals and 5 million stars.`
+        ],
+        correct: 0,
+        explanation: `The chapter highlights that we live on a planet with over 6,000 languages and over eight million species, alongside fire-germinating seeds and immense atomic energy.`
+      },
+      {
+        id: 2,
+        domain: `Spiritual Diagnosis`,
+        prompt: `In the chapter's spiritual diagnosis, what is the “disease” of the heart that prevents us from praising God, and what is its “medicine”?`,
+        options: [
+          `Disease: lack of scientific knowledge; Medicine: academic debate.`,
+          `Disease: the ego; Medicine: Islam (internalising and submitting to God and His final messenger).`,
+          `Disease: emotional expression; Medicine: stoic detachment.`,
+          `Disease: the Internet; Medicine: avoiding all dialogue.`
+        ],
+        correct: 1,
+        explanation: `Chapter 16 explicitly states: “This disease is the ego; the medicine is Islam,” calling readers to believe, internalise, understand, and submit to the shahadah.`
+      },
+      {
+        id: 3,
+        domain: `Dialogue & Humility`,
+        prompt: `Why does the author playfully describe the Internet as “phat”?`,
+        options: [
+          `Because it is exclusively a platform for entertainment.`,
+          `It means both “excellent” (for learning) and phonetically “big or large” (an abyss of misinformation and mockery).`,
+          `Because only large institutions can publish authentic truths online.`,
+          `To argue that books should never have online companion portals.`
+        ],
+        correct: 1,
+        explanation: `The wordplay captures both slang “excellent” and phonetic “big/large”—a valuable learning source that is also vast, unforgiving, and full of misrepresentations.`
+      },
+      {
+        id: 4,
+        domain: `Ethical Rules`,
+        prompt: `Which three things are strictly prohibited by the ethical rules of the author's online dialogue portal?`,
+        options: [
+          `Asking hard questions, holding atheist views, and citing science.`,
+          `Expletives (unless quoting to make a valid point), personal attacks, and degrading speech.`,
+          `Disagreeing with the author, asking for clarification, and quoting history.`,
+          `Long replies, philosophical questions, and comparative theology.`
+        ],
+        correct: 1,
+        explanation: `The portal welcomes readers of all backgrounds (atheist, sceptic, agnostic, Muslim, secular, humanist) with three rules: no expletives (unless quoting for a valid point), no personal attacks, and no degrading speech.`
+      },
+      {
+        id: 5,
+        domain: `Drama vs. Reality`,
+        prompt: `How does Chapter 16 define “drama” in contrast to “reality”?`,
+        options: [
+          `Drama is theatrical art; reality is physical science.`,
+          `Drama consists of our negative past experiences, limited intellects, and perspectives; reality is what is without skewed distortion.`,
+          `Drama is public debate; reality is private meditation.`,
+          `Drama is future ambition; reality is ancient history.`
+        ],
+        correct: 1,
+        explanation: `Superimposing our drama (negative past experiences and limited perspectives) onto reality blocks deep human connection and makes life repeat in a circle.`
+      },
+      {
+        id: 6,
+        domain: `Drama vs. Reality`,
+        prompt: `What core realization breaks the cycle of repeating the same mistakes in different ways?`,
+        options: [
+          `“Arguments always convince everyone.”`,
+          `“The past does not equal the future.”`,
+          `“Avoid all people with differing opinions.”`,
+          `“Only perfect books can resolve doubts.”`
+        ],
+        correct: 1,
+        explanation: `We repeat mistakes when we build our future out of negative past experiences; realising “the past does not equal the future” frees us to judge fairly and connect sincerely.`
+      },
+      {
+        id: 7,
+        domain: `Virtuous Speech`,
+        prompt: `What lesson does the exegete Al-Qurtubi draw from God commanding Prophet Moses to speak mildly to Pharaoh?`,
+        options: [
+          `Mildness applies only when speaking to political rulers.`,
+          `If Moses was told to speak mildly even to an oppressor like Pharaoh, it is even more appropriate for us to speak mildly to others.`,
+          `Commanding good requires harsh urgency rather than softness.`,
+          `Pharaoh accepted Moses solely because of rhetorical complexity.`
+        ],
+        correct: 1,
+        explanation: `Al-Qurtubi reasons from the greater to the lesser: if Moses spoke softly to the tyrant Pharaoh, we must certainly speak mildly when engaging others.`
+      },
+      {
+        id: 8,
+        domain: `Virtuous Speech`,
+        prompt: `How does the grammarian Al-Zamakhshari interpret “argue with them in a way that is better”?`,
+        options: [
+          `Using technical vocabulary to outsmart opponents.`,
+          `Using the best method of argumentation: kindness and gentleness without gruffness and harshness.`,
+          `Speaking briefly and ending discussions quickly.`,
+          `Conceding every point to avoid disagreement.`
+        ],
+        correct: 1,
+        explanation: `Al-Zamakhshari defines “a way that is better” as engaging through kindness and gentleness, free from gruffness and harshness.`
+      },
+      {
+        id: 9,
+        domain: `Virtuous Speech`,
+        prompt: `What is the significance of the Qur'anic verb “repel” lacking a direct object in “Repel evil by that deed which is better”?`,
+        options: [
+          `It means believers should never respond to criticism.`,
+          `It implies we must repel anything—every provocation or situation—with what is more virtuous and more beautiful, transforming enmity into devoted friendship.`,
+          `It restricts virtuous responses strictly to close family members.`,
+          `It refers exclusively to physical self-defense.`
+        ],
+        correct: 1,
+        explanation: `Scholars explain that omitting the direct object in Arabic widens the principle: respond to anything with what is more virtuous and more beautiful, becoming people of virtue and beauty.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    let appState = {
+      selectedWonder: 0,
+      exploredWonders: [0],
+      heartState: `ego`,
+      lensMode: `drama`,
+      dramaContext: `religion`,
+      selectedPillar: 0,
+      treeState: `good`,
+      selectedReframe: 0,
+      currentScenario: 0,
+      scenarioAnswers: {},
+      checkedHabits: [],
+      reflectionNotes: [],
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silently avoid crashing UI if host shim rejects transiently
+      }
+    }
+
+    function updateOverviewStats() {
+      const elSpec = document.getElementById(`stat-specimens`);
+      const elScen = document.getElementById(`stat-scenarios`);
+      const elHab = document.getElementById(`stat-habits`);
+      const elQuiz = document.getElementById(`stat-quiz`);
+      const elQuizNote = document.getElementById(`stat-quiz-note`);
+
+      if (elSpec) elSpec.textContent = `${appState.exploredWonders.length} / ${WONDER_DOMAINS.length}`;
+      if (elScen) elScen.textContent = `${Object.keys(appState.scenarioAnswers).length} / ${SCENARIOS.length}`;
+      if (elHab) elHab.textContent = `${appState.checkedHabits.length} / ${PRACTICE_HABITS.length}`;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      for (const qId of Object.keys(appState.quizAnswers)) {
+        const qIndex = Number(qId);
+        if (QUIZ_QUESTIONS[qIndex] && appState.quizAnswers[qId] === QUIZ_QUESTIONS[qIndex].correct) {
+          correctCount++;
+        }
+      }
+      if (elQuiz) {
+        elQuiz.textContent = answeredCount === 0 ? `Not Started` : `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      }
+      if (elQuizNote) {
+        elQuizNote.textContent = answeredCount === 0
+          ? `10 diagnostic questions`
+          : `${answeredCount} of ${QUIZ_QUESTIONS.length} answered`;
+      }
+    }
+
+    /* ============================================================
+       NAVIGATION HELPER
+       ============================================================ */
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    /* ============================================================
+       SECTION 1: WONDER SPECIMENS & HEART STATE
+       ============================================================ */
+    function renderWonderDetail() {
+      const container = document.getElementById(`wonder-detail`);
+      if (!container) return;
+      const item = WONDER_DOMAINS[appState.selectedWonder] || WONDER_DOMAINS[0];
+
+      container.innerHTML = `
+        <span class="label">${item.kicker}</span>
+        <h4 class="subhead">${item.title}</h4>
+        <p class="prose">${item.evidence}</p>
+        <p class="prose" style="color: var(--secondary); font-weight: 500;">${item.reflection}</p>
+      `;
+
+      const btns = document.querySelectorAll(`[data-wonder]`);
+      btns.forEach((btn) => {
+        const idx = Number(btn.getAttribute(`data-wonder`));
+        if (idx === appState.selectedWonder) {
+          btn.classList.add(`is-selected`);
+        } else {
+          btn.classList.remove(`is-selected`);
+        }
+      });
+    }
+
+    function selectWonder(index) {
+      appState.selectedWonder = index;
+      if (!appState.exploredWonders.includes(index)) {
+        appState.exploredWonders.push(index);
+      }
+      renderWonderDetail();
+      updateOverviewStats();
+      persistState();
+    }
+
+    function renderHeartState() {
+      const panel = document.getElementById(`heart-state-panel`);
+      const btnEgo = document.getElementById(`btn-heart-ego`);
+      const btnHealed = document.getElementById(`btn-heart-healed`);
+      if (!panel) return;
+
+      const data = HEART_STATES[appState.heartState] || HEART_STATES.ego;
+      const isEgo = appState.heartState === `ego`;
+
+      if (btnEgo) btnEgo.classList.toggle(`is-active`, isEgo);
+      if (btnHealed) btnHealed.classList.toggle(`is-active`, !isEgo);
+
+      panel.className = isEgo ? `washi-card washi-card--cinnabar` : `washi-card washi-card--moss`;
+      const listHtml = data.traits.map((t) => `<li style="margin-bottom: var(--space-xs);">${t}</li>`).join(``);
+
+      panel.innerHTML = `
+        <span class="label">${data.badge}</span>
+        <h4 class="subhead" style="margin-top: var(--space-xs);">${data.title}</h4>
+        <p class="prose">${data.summary}</p>
+        <ul style="margin: var(--space-sm) 0; padding-left: var(--space-lg); color: var(--on-surface-variant);">
+          ${listHtml}
+        </ul>
+        <p class="prose" style="font-family: var(--font-headline); font-weight: 600; color: var(--on-surface);">${data.anchor}</p>
+      `;
+    }
+
+    function setHeartState(mode) {
+      appState.heartState = mode === `healed` ? `healed` : `ego`;
+      renderHeartState();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 2: DRAMA VS. REALITY
+       ============================================================ */
+    function renderDramaSection() {
+      const isDrama = appState.lensMode === `drama`;
+      const dramaGroup = document.getElementById(`svg-drama-group`);
+      const realityGroup = document.getElementById(`svg-reality-group`);
+      const labelEl = document.getElementById(`cycle-diagram-label`);
+      const btnDrama = document.getElementById(`btn-mode-drama`);
+      const btnReality = document.getElementById(`btn-mode-reality`);
+      const selectEl = document.getElementById(`drama-context-select`);
+      const outputEl = document.getElementById(`drama-lens-output`);
+
+      if (dramaGroup) dramaGroup.style.opacity = isDrama ? `1` : `0.32`;
+      if (realityGroup) realityGroup.style.opacity = isDrama ? `0.32` : `1`;
+      if (btnDrama) btnDrama.classList.toggle(`is-active`, isDrama);
+      if (btnReality) btnReality.classList.toggle(`is-active`, !isDrama);
+      if (labelEl) {
+        labelEl.textContent = isDrama
+          ? `Mode: Superimposing Drama (Closed Circle)`
+          : `Mode: Engaging Reality (Open Path)`;
+      }
+      if (selectEl) selectEl.value = appState.dramaContext;
+
+      if (outputEl) {
+        const ctx = DRAMA_CONTEXTS[appState.dramaContext] || DRAMA_CONTEXTS.religion;
+        outputEl.className = isDrama ? `washi-card washi-card--cinnabar` : `washi-card washi-card--moss`;
+        outputEl.innerHTML = `
+          <span class="label">${ctx.title}</span>
+          <p class="prose" style="font-weight: 500; color: var(--on-surface);">${isDrama ? ctx.dramaView : ctx.realityView}</p>
+          <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">${isDrama ? `Switch to Reality Lens above to see how separating past wounds changes the outcome.` : `By dropping skewed projections, you create space for genuine human connection.`}</p>
+        `;
+      }
+    }
+
+    function setLensMode(mode) {
+      appState.lensMode = mode === `reality` ? `reality` : `drama`;
+      renderDramaSection();
+      persistState();
+    }
+
+    function updateDramaContext(val) {
+      appState.dramaContext = DRAMA_CONTEXTS[val] ? val : `religion`;
+      renderDramaSection();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 3: FOUR PILLARS, TREE PARABLE, REFRAMER
+       ============================================================ */
+    function renderPillarDetail() {
+      const container = document.getElementById(`pillar-detail`);
+      if (!container) return;
+      const p = DIALOGUE_PILLARS[appState.selectedPillar] || DIALOGUE_PILLARS[0];
+
+      container.innerHTML = `
+        <span class="label">${p.kicker}</span>
+        <h4 class="subhead">${p.title}</h4>
+        <blockquote style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.125rem; color: var(--on-surface);">${p.quote}</blockquote>
+        <span class="label-muted" style="margin-top: var(--space-xs);">${p.commentaryTitle}</span>
+        <p class="prose">${p.commentary}</p>
+      `;
+
+      document.querySelectorAll(`[data-pillar]`).forEach((btn) => {
+        const idx = Number(btn.getAttribute(`data-pillar`));
+        btn.classList.toggle(`is-selected`, idx === appState.selectedPillar);
+      });
+    }
+
+    function selectPillar(index) {
+      appState.selectedPillar = index;
+      if (index === 2) {
+        renderTreeParable();
+      }
+      renderPillarDetail();
+      persistState();
+    }
+
+    function renderTreeParable() {
+      const isGood = appState.treeState === `good`;
+      const goodSvg = document.getElementById(`svg-good-tree`);
+      const badSvg = document.getElementById(`svg-bad-tree`);
+      const labelEl = document.getElementById(`tree-caption-label`);
+      const btnGood = document.getElementById(`btn-tree-good`);
+      const btnBad = document.getElementById(`btn-tree-bad`);
+
+      if (goodSvg) goodSvg.style.display = isGood ? `block` : `none`;
+      if (badSvg) badSvg.style.display = isGood ? `none` : `block`;
+      if (btnGood) btnGood.classList.toggle(`is-active`, isGood);
+      if (btnBad) btnBad.classList.toggle(`is-active`, !isGood);
+      if (labelEl) {
+        labelEl.textContent = isGood
+          ? `Parable: The Good Word (Firm Tree)`
+          : `Parable: The Bad Word (Uprooted Tree)`;
+      }
+    }
+
+    function setTreeState(state) {
+      appState.treeState = state === `bad` ? `bad` : `good`;
+      renderTreeParable();
+      persistState();
+    }
+
+    function renderReframer() {
+      const tbody = document.getElementById(`reframe-table-body`);
+      if (!tbody) return;
+      const item = REFRAME_DATA[appState.selectedReframe] || REFRAME_DATA[0];
+
+      tbody.innerHTML = `
+        <tr>
+          <td style="color: var(--error);">${item.impulse}</td>
+          <td style="color: var(--secondary); font-weight: 500;">${item.transformed}</td>
+          <td><span class="tag">${item.principle}</span></td>
+        </tr>
+      `;
+
+      document.querySelectorAll(`[data-reframe]`).forEach((btn) => {
+        const idx = Number(btn.getAttribute(`data-reframe`));
+        btn.classList.toggle(`is-active`, idx === appState.selectedReframe);
+      });
+    }
+
+    function selectReframe(index) {
+      appState.selectedReframe = index;
+      renderReframer();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 4: SCENARIO ANALYSIS LAB
+       ============================================================ */
+    function renderScenarioStage() {
+      const stage = document.getElementById(`scenario-stage`);
+      if (!stage) return;
+
+      const scen = SCENARIOS[appState.currentScenario] || SCENARIOS[0];
+      const chosenIdx = appState.scenarioAnswers[scen.id];
+      const hasChosen = typeof chosenIdx === `number`;
+
+      document.querySelectorAll(`[data-scen-tab]`).forEach((btn) => {
+        const idx = Number(btn.getAttribute(`data-scen-tab`));
+        btn.classList.toggle(`is-active`, idx === appState.currentScenario);
+      });
+
+      const choicesHtml = scen.choices.map((ch, idx) => {
+        let extraClass = ``;
+        if (hasChosen && chosenIdx === idx) {
+          extraClass = ch.verdict === `exemplifies` ? `is-correct` : `is-wrong`;
+        }
+        return `
+          <button type="button" class="choice-btn ${extraClass}" onclick="answerScenario(${scen.id}, ${idx})">
+            <span class="choice-key">${ch.key}</span>
+            <span>${ch.text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasChosen && scen.choices[chosenIdx]) {
+        const chosen = scen.choices[chosenIdx];
+        const isBest = chosen.verdict === `exemplifies`;
+        const tagText = isBest
+          ? `Virtuous &amp; Grounded Response`
+          : (chosen.verdict === `violates` ? `Violates Dialogue Ethics` : `Missed Opportunity`);
+        feedbackHtml = `
+          <div class="feedback-box ${isBest ? `` : `is-warn`}">
+            <span class="label">${tagText}</span>
+            <p class="prose">${chosen.feedback}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <span class="label">Dilemma ${scen.id + 1} of ${SCENARIOS.length}</span>
+        <h3 class="subhead">${scen.title}</h3>
+        <p class="prose">${scen.context}</p>
+        <div class="choice-list">${choicesHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function selectScenario(index) {
+      appState.currentScenario = index;
+      renderScenarioStage();
+      persistState();
+    }
+
+    function answerScenario(scenId, choiceIndex) {
+      appState.scenarioAnswers[scenId] = choiceIndex;
+      renderScenarioStage();
+      updateOverviewStats();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 5: PRACTICE HABITS & DIALOGUE WORKBENCH
+       ============================================================ */
+    function renderPracticeChecklist() {
+      const container = document.getElementById(`practice-checklist`);
+      if (!container) return;
+
+      container.innerHTML = PRACTICE_HABITS.map((h) => {
+        const isChecked = appState.checkedHabits.includes(h.id);
+        return `
+          <label class="check-row" for="chk-${h.id}">
+            <input type="checkbox" id="chk-${h.id}" ${isChecked ? `checked` : ``} onchange="toggleHabit('${h.id}')">
+            <div>
+              <div style="font-weight: 600; color: var(--on-surface);">${h.title}</div>
+              <div style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${h.detail}</div>
+            </div>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleHabit(habitId) {
+      const idx = appState.checkedHabits.indexOf(habitId);
+      if (idx === -1) {
+        appState.checkedHabits.push(habitId);
+      } else {
+        appState.checkedHabits.splice(idx, 1);
+      }
+      updateOverviewStats();
+      persistState();
+    }
+
+    function onDraftInput() {
+      const draftEl = document.getElementById(`reflection-draft`);
+      const auditEl = document.getElementById(`draft-audit-text`);
+      const auditBox = document.getElementById(`draft-audit-box`);
+      if (!draftEl || !auditEl || !auditBox) return;
+
+      const text = draftEl.value.trim();
+      if (!text) {
+        auditBox.className = `feedback-box`;
+        auditEl.textContent = `Begin typing above to audit your draft against Chapter 16's principles (no personal attacks, separating past drama from present reality, and gentle speech).`;
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      const harshTriggers = [`stupid`, `idiot`, `moron`, `shut up`, `fool`, `ignorant`, `pathetic`, `trash`, `hate`];
+      const foundHarsh = harshTriggers.filter((w) => lower.includes(w));
+
+      if (foundHarsh.length > 0) {
+        auditBox.className = `feedback-box is-warn`;
+        auditEl.textContent = `Warning: Harsh or degrading phrasing detected (${foundHarsh.join(`, `)}). Remember Al-Zamakhshari's standard—kindness and gentleness without gruffness or personal attacks.`;
+      } else if (text.length < 30) {
+        auditBox.className = `feedback-box`;
+        auditEl.textContent = `Draft is brief. Consider adding an acknowledgment of the other person's perspective or separating past drama from present reality.`;
+      } else {
+        auditBox.className = `feedback-box`;
+        auditEl.textContent = `Clean ethical tone: free of obvious personal attacks or degrading speech. Ask yourself one final question—does this response repel friction with something visibly more virtuous and beautiful?`;
+      }
+    }
+
+    function renderSavedNotes() {
+      const container = document.getElementById(`saved-notes-container`);
+      if (!container) return;
+
+      if (appState.reflectionNotes.length === 0) {
+        container.innerHTML = `<p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">No saved reflections yet. Draft a thoughtful response above and click “Save to Study Log”.</p>`;
+        return;
+      }
+
+      container.innerHTML = appState.reflectionNotes.map((note, idx) => `
+        <div class="washi-card" style="background: var(--background); padding: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <span class="label">${note.topic}</span>
+            <button type="button" class="btn btn-ghost" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="deleteReflectionNote(${idx})">Remove</button>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">${note.body}</p>
+        </div>
+      `).join(``);
+    }
+
+    function saveReflectionNote() {
+      const topicEl = document.getElementById(`reflection-topic`);
+      const draftEl = document.getElementById(`reflection-draft`);
+      const statusEl = document.getElementById(`draft-status`);
+      if (!topicEl || !draftEl || !statusEl) return;
+
+      const topic = topicEl.value.trim() || `General Dialogue Practice`;
+      const body = draftEl.value.trim();
+
+      if (body.length < 10) {
+        statusEl.textContent = `Please write at least 10 characters before saving to your study log.`;
+        return;
+      }
+
+      appState.reflectionNotes.unshift({ topic, body });
+      if (appState.reflectionNotes.length > 8) {
+        appState.reflectionNotes = appState.reflectionNotes.slice(0, 8);
+      }
+      topicEl.value = ``;
+      draftEl.value = ``;
+      onDraftInput();
+      renderSavedNotes();
+      statusEl.textContent = `Reflection saved to study log.`;
+      persistState();
+    }
+
+    function deleteReflectionNote(idx) {
+      appState.reflectionNotes.splice(idx, 1);
+      renderSavedNotes();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const statusEl = document.getElementById(`draft-status`);
+      const lines = [
+        `CHAPTER 16 STUDY LOG: TRANSFORMING HEARTS — DIALOGUE & VIRTUE`,
+        `==============================================================`,
+        ``,
+        `1. Wonder Domains Explored: ${appState.exploredWonders.length} / ${WONDER_DOMAINS.length}`,
+        `2. Scenarios Analyzed: ${Object.keys(appState.scenarioAnswers).length} / ${SCENARIOS.length}`,
+        `3. Daily Practice Commitments Checked (${appState.checkedHabits.length} / ${PRACTICE_HABITS.length}):`
+      ];
+
+      PRACTICE_HABITS.forEach((h) => {
+        const mark = appState.checkedHabits.includes(h.id) ? `[x]` : `[ ]`;
+        lines.push(`   ${mark} ${h.title}`);
+      });
+
+      lines.push(``);
+      lines.push(`4. Saved Dialogue Reflections:`);
+      if (appState.reflectionNotes.length === 0) {
+        lines.push(`   (None recorded yet)`);
+      } else {
+        appState.reflectionNotes.forEach((n, i) => {
+          lines.push(`   ${i + 1}. ${n.topic}`);
+          lines.push(`      ${n.body}`);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter16-study-notes.txt`
+        });
+        if (statusEl) statusEl.textContent = `Study log exported as chapter16-study-notes.txt.`;
+      } else if (statusEl) {
+        statusEl.textContent = `Export is available inside the notebook host environment.`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 6: MASTERY SELF-ASSESSMENT
+       ============================================================ */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const selected = appState.quizAnswers[q.id];
+        const hasAnswered = typeof selected === `number`;
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = ``;
+          if (hasAnswered) {
+            if (oIdx === q.correct) {
+              cls = `is-correct`;
+            } else if (oIdx === selected) {
+              cls = `is-wrong`;
+            }
+          }
+          const letter = String.fromCharCode(65 + oIdx);
+          return `
+            <button type="button" class="choice-btn ${cls}" onclick="answerQuiz(${q.id}, ${oIdx})">
+              <span class="choice-key">${letter}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (hasAnswered) {
+          const isRight = selected === q.correct;
+          fbHtml = `
+            <div class="feedback-box ${isRight ? `` : `is-warn`}">
+              <span class="label">${isRight ? `Correct` : `Review Concept`}</span>
+              <p class="prose" style="font-size: 0.9375rem;">${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="washi-card" style="padding: var(--space-lg); display: grid; gap: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="label">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+              <span class="tag">${q.domain}</span>
+            </div>
+            <h3 class="subhead">${q.prompt}</h3>
+            <div class="choice-list">${optionsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join(``);
+
+      renderQuizSummary();
+    }
+
+    function renderQuizSummary() {
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const fbEl = document.getElementById(`quiz-final-feedback`);
+      if (!scoreEl || !fbEl) return;
+
+      const answered = Object.keys(appState.quizAnswers).length;
+      let correct = 0;
+      for (const qId of Object.keys(appState.quizAnswers)) {
+        const q = QUIZ_QUESTIONS[Number(qId)];
+        if (q && appState.quizAnswers[qId] === q.correct) {
+          correct++;
+        }
+      }
+
+      if (answered === 0) {
+        scoreEl.textContent = `0 / ${QUIZ_QUESTIONS.length} Answered`;
+        fbEl.textContent = `Answer all ten questions above to receive your mastery diagnosis across the chapter's core themes.`;
+      } else if (answered < QUIZ_QUESTIONS.length) {
+        scoreEl.textContent = `${correct} Correct (${answered} / ${QUIZ_QUESTIONS.length} Answered)`;
+        fbEl.textContent = `Keep going—${QUIZ_QUESTIONS.length - answered} question(s) remaining to complete the full assessment.`;
+      } else {
+        scoreEl.textContent = `${correct} / ${QUIZ_QUESTIONS.length} Mastered`;
+        if (correct >= 9) {
+          fbEl.textContent = `Thorough mastery. You have grasped the arc from emotional freedom and ego healing to separating drama from reality and repelling friction with beauty.`;
+        } else if (correct >= 6) {
+          fbEl.textContent = `Solid foundation. Review any flagged questions above—especially the classical insights from Al-Qurtubi, Al-Zamakhshari, and the Arabic grammatical nuance of repelling evil.`;
+        } else {
+          fbEl.textContent = `Developing understanding. Revisit Sections 01–03 above to reinforce the key metaphors and textual commentaries, then reset to try again.`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, optionIndex) {
+      appState.quizAnswers[qId] = optionIndex;
+      renderQuiz();
+      updateOverviewStats();
+      persistState();
+    }
+
+    function resetQuizAssessment(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset Quiz`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Assessment`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateOverviewStats();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Reset Everything`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Workspace Data`;
+      }
+      appState = {
+        selectedWonder: 0,
+        exploredWonders: [0],
+        heartState: `ego`,
+        lensMode: `drama`,
+        dramaContext: `religion`,
+        selectedPillar: 0,
+        treeState: `good`,
+        selectedReframe: 0,
+        currentScenario: 0,
+        scenarioAnswers: {},
+        checkedHabits: [],
+        reflectionNotes: [],
+        quizAnswers: {}
+      };
+      renderAll();
+      persistState();
+    }
+
+    /* ============================================================
+       INITIALIZATION & STATE RESTORATION
+       ============================================================ */
+    function renderAll() {
+      renderWonderDetail();
+      renderHeartState();
+      renderDramaSection();
+      renderPillarDetail();
+      renderTreeParable();
+      renderReframer();
+      renderScenarioStage();
+      renderPracticeChecklist();
+      renderSavedNotes();
+      renderQuiz();
+      updateOverviewStats();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              exploredWonders: Array.isArray(saved.exploredWonders) && saved.exploredWonders.length > 0 ? saved.exploredWonders : [0],
+              scenarioAnswers: saved.scenarioAnswers && typeof saved.scenarioAnswers === `object` ? saved.scenarioAnswers : {},
+              checkedHabits: Array.isArray(saved.checkedHabits) ? saved.checkedHabits : [],
+              reflectionNotes: Array.isArray(saved.reflectionNotes) ? saved.reflectionNotes : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Safe no-op outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

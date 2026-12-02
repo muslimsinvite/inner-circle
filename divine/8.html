@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Divine Precision: The Designed Universe — Chapter 8 Interactive Study Observatory</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic tokens */
+      --positive: #52d19c;
+      --on-positive: #071b13;
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --warning: #dfaa5b;
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.65rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+
+    .title em, .section-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      max-width: 28ch;
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .telemetry-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .telemetry-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .telemetry-bar-track {
+      height: 4px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .telemetry-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      width: 0%;
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+
+    /* Chapter Jump Rail */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary[aria-pressed="true"], .btn-secondary.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Editorial Pull Quote */
+    .quote-block {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+
+    /* Analogy Explorer (Section 1) */
+    .split-explorer {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .selector-item {
+      width: 100%;
+      text-align: left;
+      justify-content: space-between;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      letter-spacing: normal;
+      text-transform: none;
+      font-weight: 500;
+    }
+
+    .selector-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .selector-item.is-active {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .selector-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Fine-Tuning Simulator (Section 2) */
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .force-control-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .force-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .force-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .force-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .tick-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .cosmos-canvas-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+    }
+
+    .leslie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .leslie-chip {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Cosmic Order Explorer (Section 3) */
+    .solar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .safeguard-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.88;
+    }
+
+    /* Competing Hypotheses Matrix (Section 4) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .likelihood-lab {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .evidence-toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .evidence-check {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .evidence-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hypothesis-meter-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .hypothesis-meter-row:last-child {
+      border-bottom: none;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .meter-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+
+    /* Objections Dialectic Grid (Section 5) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .objection-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: start;
+    }
+
+    .objection-card.is-mastered {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+
+    .objection-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rebuttal-drawer {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rebuttal-drawer[hidden] {
+      display: none;
+    }
+
+    /* Knowledge Check (Section 6) */
+    .quiz-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      letter-spacing: normal;
+      text-transform: none;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .quiz-option.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback[hidden] {
+      display: none;
+    }
+
+    /* SVG token styling */
+    .svg-bg { fill: var(--background); }
+    .svg-grid-line { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .svg-orbit { stroke: var(--outline); stroke-width: 1.25; fill: none; }
+    .svg-habitable { fill: var(--positive-tint); stroke: var(--positive); stroke-width: 1; stroke-dasharray: 4 4; }
+    .svg-sun { fill: var(--primary); }
+    .svg-earth { fill: var(--tertiary); }
+    .svg-moon { fill: var(--on-surface); }
+    .svg-jupiter { fill: var(--data-4); }
+    .svg-shield { stroke: var(--data-4); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .svg-asteroid { fill: var(--on-surface-variant); }
+    .svg-label { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .svg-label-bright { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 600; }
+
+    /* Footer */
+    .chapter-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    @container (min-width: 440px) {
+      .objection-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .objection-header-row {
+        display: grid;
+        gap: var(--space-xs);
+      }
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 860px) {
+      .split-explorer,
+      .simulator-grid,
+      .solar-layout,
+      .likelihood-lab {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .telemetry-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+<!-- mi-seo-start -->
+  <meta name="description" content="Interactive study companion for The Divine Reality Chapter 8: Divine Precision: The Designed Universe (Fine-Tuning &amp; Design) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <link rel="canonical" href="https://muslimsinvite.com/divine/8.html">
+  <meta property="og:title" content="The Divine Reality Ch. 8: Divine Precision: The Designed Universe | Muslims Invite">
+  <meta property="og:description" content="Interactive study companion for The Divine Reality Chapter 8: Divine Precision: The Designed Universe (Fine-Tuning &amp; Design) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/divine/8.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Divine Reality Chapter 8 — Divine Precision: The Designed Universe","description":"Interactive study companion for The Divine Reality Chapter 8: Divine Precision: The Designed Universe (Fine-Tuning & Design) — rational proofs, philosophical frameworks, and mastery checks, free on Muslims Invite.","url":"https://muslimsinvite.com/divine/8.html","inLanguage":["en"],"isAccessibleForFree":true,"educationalUse":"Self-paced Islamic philosophy and Dawah study","author":{"@type":"Person","name":"Hamza Andreas Tzortzis"},"isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}}</script>
+  <link rel="stylesheet" href="/quran-editorial.css">
+  <script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add('in-iframe');}var t=localStorage.getItem('mi_vault_theme_v1');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-mi-theme','dark');}}catch(e){}function syncStandaloneCharts(){try{if(!window.Chart||!window.Chart.instances)return;var cs=getComputedStyle(document.documentElement);var cText=(cs.getPropertyValue('--on-surface')||'#231F20').trim();var cMuted=(cs.getPropertyValue('--on-surface-variant')||cText).trim();var cGrid=(cs.getPropertyValue('--outline-variant')||'#DFCEB4').trim();var pal=[(cs.getPropertyValue('--data-1')||'#754D19').trim(),(cs.getPropertyValue('--data-2')||'#182642').trim(),(cs.getPropertyValue('--data-3')||'#335439').trim(),(cs.getPropertyValue('--data-4')||'#5C4B72').trim(),(cs.getPropertyValue('--data-5')||'#6A4D3B').trim()];var insts=Array.isArray(window.Chart.instances)?window.Chart.instances:Object.values(window.Chart.instances);insts.forEach(function(ch){if(!ch||!ch.options)return;if(ch.options.scales){Object.keys(ch.options.scales).forEach(function(k){var sc=ch.options.scales[k];if(sc&&sc.ticks)sc.ticks.color=cText;if(sc&&sc.grid&&sc.grid.display!==false)sc.grid.color=cGrid;if(sc&&sc.title)sc.title.color=cMuted;});}if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=cText;}if(ch.data&&Array.isArray(ch.data.datasets)){ch.data.datasets.forEach(function(ds,di){if(Array.isArray(ds.backgroundColor)){ds.backgroundColor=ds.backgroundColor.map(function(_,i){return pal[i%pal.length];});}else if(typeof ds.backgroundColor==='string'){ds.backgroundColor=pal[di%pal.length];}});}ch.update('none');});}catch(e){}}window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='mi-theme'){var nt=e.data.theme==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',nt);document.documentElement.setAttribute('data-mi-theme',nt);requestAnimationFrame(syncStandaloneCharts);}});window.miToggleStandaloneTheme=function(){var cur=document.documentElement.getAttribute('data-mi-theme')==='dark'?'dark':'light';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);document.documentElement.setAttribute('data-mi-theme',next);try{localStorage.setItem('mi_vault_theme_v1',next);}catch(e){}requestAnimationFrame(syncStandaloneCharts);};if(window.self===window.top&&!window.notebookAppApi){var sk='mi_vault_state_divine-8';window.notebookAppApi={getAppState:function(){try{var r=localStorage.getItem(sk);return Promise.resolve(r?JSON.parse(r):null);}catch(e){return Promise.resolve(null);}},setAppState:function(s){try{localStorage.setItem(sk,JSON.stringify(s));}catch(e){}return Promise.resolve();},triggerFileDownload:function(o){try{var c=Array.isArray(o.content)?o.content.join('\n'):String(o.content||'');var b=new Blob([c],{type:o.contentType||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'divine-reality-ch-8.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1000);}catch(e){}},notifyAppReady:function(){}};}})();</script>
+<!-- mi-seo-end -->
+</head>
+<body>
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Chapter navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=divine">&#8592; All 16 Chapters</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; The Divine Reality (Ch. 8)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="7.html" title="Previous Chapter">&#8592; Ch. 7</a>
+    <a class="mi-sb-btn" href="9.html" title="Next Chapter">Ch. 9 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">Observatory Monograph · Chapter 08 · Teleology &amp; Cosmic Architecture</div>
+      <div>
+        <h1 class="title">Divine Precision: The <em>Designed</em> Universe</h1>
+        <div class="deck-brass">Physical Laws · Celestial Harmony · Competing Explanations · Philosophical Rebuttals</div>
+      </div>
+      <p class="hero-lede">
+        From the calibration of four fundamental forces to the gravitational shield of Jupiter and the coding architecture inside living cells, this interactive study observatory unpacks why cosmic order resists blind chance, necessity, and speculative multiverses—pointing instead to purposeful design.
+      </p>
+
+      <div class="telemetry-bar" aria-label="Chapter mastery telemetry">
+        <div class="telemetry-tile">
+          <span class="mono-label">Forces Calibrated</span>
+          <span class="telemetry-value" id="stat-forces">0 / 4</span>
+          <div class="telemetry-bar-track"><div class="telemetry-bar-fill" id="bar-forces"></div></div>
+        </div>
+        <div class="telemetry-tile">
+          <span class="mono-label">Safeguards Inspected</span>
+          <span class="telemetry-value" id="stat-safeguards">0 / 5</span>
+          <div class="telemetry-bar-track"><div class="telemetry-bar-fill" id="bar-safeguards"></div></div>
+        </div>
+        <div class="telemetry-tile">
+          <span class="mono-label">Objections Mastered</span>
+          <span class="telemetry-value" id="stat-objections">0 / 8</span>
+          <div class="telemetry-bar-track"><div class="telemetry-bar-fill" id="bar-objections"></div></div>
+        </div>
+        <div class="telemetry-tile">
+          <span class="mono-label">Knowledge Check</span>
+          <span class="telemetry-value" id="stat-quiz">0 / 7</span>
+          <div class="telemetry-bar-track"><div class="telemetry-bar-fill" id="bar-quiz"></div></div>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Chapter sections">
+        <div class="nav-links">
+          <a class="nav-pill" href="#intuition">1. Teleology &amp; Meezaan</a>
+          <a class="nav-pill" href="#laws">2. Physical Laws Lab</a>
+          <a class="nav-pill" href="#order">3. Cosmic &amp; Bio Order</a>
+          <a class="nav-pill" href="#hypotheses">4. Hypotheses &amp; Likelihood</a>
+          <a class="nav-pill" href="#objections">5. 8 Objections Lab</a>
+          <a class="nav-pill" href="#quiz">6. Knowledge Check</a>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn-ghost" id="btn-export-notes" onclick="exportStudyNotes()">Export Summary</button>
+          <button type="button" class="btn-ghost" id="btn-reset-progress" onclick="handleResetClick(this)">Reset Progress</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: TELEOLOGICAL INTUITION & ISLAMIC BASIS -->
+    <section id="intuition" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">01 · Teleological Reasoning &amp; The Islamic Foundation</span>
+        <h2 class="section-heading">Purposeful arrangement evokes <em>intention</em>—never blind accident</h2>
+        <p class="muted">
+          Every rational observer distinguishes random physical residue from deliberate order. Chapter 8 grounds this universal intuition in both everyday thought experiments and classical Islamic scholarship centered on the Qur’anic concept of <strong>al-meezaan</strong>—cosmic balance, precision, and harmony.
+        </p>
+      </div>
+
+      <div class="split-explorer">
+        <div class="selector-list" role="tablist" aria-label="Teleological analogies and classical precedents">
+          <button type="button" class="selector-item is-active" data-analogy="toast" onclick="selectAnalogy('toast')">
+            <span class="selector-meta">Everyday Intuition</span>
+            The Chocolate-Spread Toast
+          </button>
+          <button type="button" class="selector-item" data-analogy="nasa" onclick="selectAnalogy('nasa')">
+            <span class="selector-meta">Thought Experiment</span>
+            NASA Mission 2070: Greenhouse Planet
+          </button>
+          <button type="button" class="selector-item" data-analogy="meezaan" onclick="selectAnalogy('meezaan')">
+            <span class="selector-meta">Qur’anic Foundation</span>
+            Al-Meezaan: Celestial Calculation
+          </button>
+          <button type="button" class="selector-item" data-analogy="hanifa" onclick="selectAnalogy('hanifa')">
+            <span class="selector-meta">Classical Debate</span>
+            Abu Hanifa’s Euphrates Boat
+          </button>
+          <button type="button" class="selector-item" data-analogy="ghazali" onclick="selectAnalogy('ghazali')">
+            <span class="selector-meta">Biological &amp; Cosmic Awe</span>
+            Al-Ghazali on Plants, Animals &amp; Sky
+          </button>
+          <button type="button" class="selector-item" data-analogy="art" onclick="selectAnalogy('art')">
+            <span class="selector-meta">Pattern Recognition</span>
+            Bruce Lee Portrait &amp; Garden Flowers
+          </button>
+        </div>
+
+        <div class="panel" id="analogy-detail-panel" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="badge badge-brass" id="analogy-category">Everyday Intuition</span>
+            <span class="mono-label" id="analogy-index">Case 1 of 6</span>
+          </div>
+          <h3 class="subhead" id="analogy-title" style="margin-bottom: var(--space-sm);">The Chocolate-Spread Toast</h3>
+          <div class="prose-stack">
+            <p id="analogy-scenario"></p>
+            <div class="quote-block" id="analogy-quote-wrap">
+              <p class="quote-text" id="analogy-quote"></p>
+              <span class="mono-label" id="analogy-source"></span>
+            </div>
+            <div class="observation-well">
+              <span class="coord-label" style="display: block; margin-bottom: var(--space-xs);">Teleological Inference</span>
+              <p id="analogy-inference" style="font-size: 0.95rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PHYSICAL LAWS SIMULATOR -->
+    <section id="laws" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">02 · Cosmic Fine-Tuning of Physical Constants</span>
+        <h2 class="section-heading">Four fundamental laws stand on a <em>razor’s edge</em></h2>
+        <p class="muted">
+          If the laws of physics did not exist—or if their strengths were altered even slightly—complex conscious life could not emerge. Adjust each force below from its calibrated baseline to observe how stellar fusion, atomic structure, and carbon chemistry collapse.
+        </p>
+      </div>
+
+      <div class="simulator-grid">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="mono-label">Force Calibration Controls</span>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn-secondary" onclick="setForcePreset('calibrated')">Calibrate All</button>
+              <button type="button" class="btn-ghost" onclick="setForcePreset('collapse')">Test Instability</button>
+            </div>
+          </div>
+
+          <div class="force-control-card">
+            <div class="force-control-header">
+              <label class="force-label" for="slider-gravity">1. Law of Gravity</label>
+              <span class="force-readout" id="val-gravity">Calibrated (1.0×)</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="slider-gravity" min="0" max="2" step="1" value="1" oninput="updateForce('gravity', this.value)">
+              <div class="tick-labels"><span>Absent</span><span>Calibrated</span><span>Crushing</span></div>
+            </div>
+          </div>
+
+          <div class="force-control-card">
+            <div class="force-control-header">
+              <label class="force-label" for="slider-em">2. Electromagnetic Force</label>
+              <span class="force-readout" id="val-em">Calibrated (One-Force)</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="slider-em" min="0" max="2" step="1" value="1" oninput="updateForce('em', this.value)">
+              <div class="tick-labels"><span>Too Weak</span><span>Calibrated</span><span>Too Strong</span></div>
+            </div>
+          </div>
+
+          <div class="force-control-card">
+            <div class="force-control-header">
+              <label class="force-label" for="slider-strong">3. Strong Nuclear Force</label>
+              <span class="force-readout" id="val-strong">Calibrated</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="slider-strong" min="0" max="2" step="1" value="1" oninput="updateForce('strong', this.value)">
+              <div class="tick-labels"><span>Weaker</span><span>Calibrated</span><span>Stronger</span></div>
+            </div>
+          </div>
+
+          <div class="force-control-card">
+            <div class="force-control-header">
+              <label class="force-label" for="slider-weak">4. Weak Nuclear Force</label>
+              <span class="force-readout" id="val-weak">Calibrated</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="slider-weak" min="0" max="2" step="1" value="1" oninput="updateForce('weak', this.value)">
+              <div class="tick-labels"><span>Weaker</span><span>Calibrated</span><span>Stronger</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cosmos-canvas-well" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="coord-label">Observatory Simulation Output</span>
+            <span class="badge badge-positive" id="sim-status-badge">Life-Permitting Universe</span>
+          </div>
+
+          <svg id="physics-svg" class="svg-stage" viewBox="0 0 600 260" role="img" aria-label="Dynamic visualization of stellar, atomic, and nuclear stability under current physical force settings">
+            <rect class="svg-bg" x="0" y="0" width="600" height="260" rx="4"></rect>
+            <line class="svg-grid-line" x1="200" y1="20" x2="200" y2="240"></line>
+            <line class="svg-grid-line" x1="400" y1="20" x2="400" y2="240"></line>
+
+            <!-- Zone 1: Star / Energy Source -->
+            <g id="viz-star-group">
+              <text class="svg-label" x="100" y="34" text-anchor="middle">STELLAR FUSION</text>
+              <circle id="viz-star-halo" cx="100" cy="128" r="54" class="svg-habitable"></circle>
+              <circle id="viz-star-core" cx="100" cy="128" r="28" class="svg-sun"></circle>
+              <text id="viz-star-caption" class="svg-label-bright" x="100" y="220" text-anchor="middle">Steady Burning</text>
+            </g>
+
+            <!-- Zone 2: Atomic Orbit & Chemical Bonding -->
+            <g id="viz-atom-group">
+              <text class="svg-label" x="300" y="34" text-anchor="middle">ATOMIC BONDING</text>
+              <ellipse id="viz-orbit-1" cx="300" cy="128" rx="52" ry="22" transform="rotate(-25 300 128)" class="svg-orbit"></ellipse>
+              <ellipse id="viz-orbit-2" cx="300" cy="128" rx="52" ry="22" transform="rotate(25 300 128)" class="svg-orbit"></ellipse>
+              <circle id="viz-nucleus" cx="300" cy="128" r="10" class="svg-sun"></circle>
+              <circle id="viz-electron-1" cx="346" cy="108" r="4" class="svg-earth"></circle>
+              <circle id="viz-electron-2" cx="254" cy="148" r="4" class="svg-earth"></circle>
+              <text id="viz-atom-caption" class="svg-label-bright" x="300" y="220" text-anchor="middle">Intact Atoms &amp; Carbon</text>
+            </g>
+
+            <!-- Zone 3: Nuclear Stability -->
+            <g id="viz-nuclear-group">
+              <text class="svg-label" x="500" y="34" text-anchor="middle">NUCLEAR INTEGRITY</text>
+              <circle id="viz-proton-1" cx="490" cy="120" r="10" class="svg-jupiter"></circle>
+              <circle id="viz-proton-2" cx="510" cy="120" r="10" class="svg-jupiter"></circle>
+              <circle id="viz-neutron-1" cx="492" cy="138" r="10" class="svg-moon"></circle>
+              <circle id="viz-neutron-2" cx="508" cy="138" r="10" class="svg-moon"></circle>
+              <text id="viz-nuclear-caption" class="svg-label-bright" x="500" y="220" text-anchor="middle">Balanced Nuclei</text>
+            </g>
+          </svg>
+
+          <div id="sim-consequence-box" style="display: grid; gap: var(--space-sm);">
+            <h3 class="subhead" id="sim-headline">All four physical constants are precisely balanced</h3>
+            <p id="sim-description" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Gravity aggregates matter into energy-producing stars; the electromagnetic force anchors electrons and chemical bonds; the strong force holds repelling protons in nuclei without collapsing the universe into a giant black hole; and the weak force fuels stellar fusion and element formation.
+            </p>
+          </div>
+
+          <div style="border-top: var(--hairline); padding-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="mono-label">Prof. John Leslie: The Electromagnetic “One-Force Strength” Paradox</span>
+              <span class="mono-label" style="color: var(--primary);" id="leslie-score">4 / 4 Satisfied</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              In <em>Infinite Minds</em>, Prof. John Leslie asks how a single electromagnetic force strength simultaneously fulfills multiple distinct physical requirements:
+            </p>
+            <div class="leslie-grid" id="leslie-grid">
+              <div class="leslie-chip"><span>Steady stellar burning</span><span class="badge badge-positive" id="leslie-1">Active</span></div>
+              <div class="leslie-chip"><span>Carbon synthesis in stars</span><span class="badge badge-positive" id="leslie-2">Active</span></div>
+              <div class="leslie-chip"><span>Leptons don’t replace quarks</span><span class="badge badge-positive" id="leslie-3">Active</span></div>
+              <div class="leslie-chip"><span>Proton stability &amp; chemistry</span><span class="badge badge-positive" id="leslie-4">Active</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COSMIC ORDER & BIOLOGICAL DESIGN -->
+    <section id="order" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">03 · Solar System Architecture &amp; Cellular Complexity</span>
+        <h2 class="section-heading">Celestial placement and <em>biological</em> coding reinforce one another</h2>
+        <p class="muted">
+          Beyond abstract physical constants, our planetary neighborhood exhibits a nested set of protective arrangements—and inside every living cell sits a vast information-coding system discovered since the 1950s.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md);">
+        <div class="quote-block">
+          <p class="quote-text">“We are in the position of a little child entering a huge library filled with books in many languages… The child dimly suspects a mysterious order in the arrangement of the books.”</p>
+          <span class="mono-label">Albert Einstein — on the mysterious cosmic order</span>
+        </div>
+        <div class="quote-block">
+          <p class="quote-text">“We live on a planet that is all but perfect for our kind of life: not too warm and not too cold… what are the odds that a planet picked at random would have these complaisant properties?”</p>
+          <span class="mono-label">Richard Dawkins — acknowledging Earth’s “complaisant properties”</span>
+        </div>
+      </div>
+
+      <div class="solar-layout">
+        <div class="cosmos-canvas-well">
+          <div class="safeguard-tabs" role="group" aria-label="Select cosmic or biological safeguard">
+            <button type="button" class="btn-secondary is-active" data-safeguard="habitable" onclick="selectSafeguard('habitable')">1. Habitable Zone</button>
+            <button type="button" class="btn-secondary" data-safeguard="jupiter" onclick="selectSafeguard('jupiter')">2. Jupiter Shield</button>
+            <button type="button" class="btn-secondary" data-safeguard="tides" onclick="selectSafeguard('tides')">3. Lunar Tides</button>
+            <button type="button" class="btn-secondary" data-safeguard="tilt" onclick="selectSafeguard('tilt')">4. Axial Tilt</button>
+            <button type="button" class="btn-secondary" data-safeguard="cellular" onclick="selectSafeguard('cellular')">5. Cellular DNA Info</button>
+          </div>
+
+          <svg id="solar-svg" class="svg-stage" viewBox="0 0 600 300" role="img" aria-label="Interactive schematic of Solar System safeguards: Sun, Habitable Zone, Earth, Moon, and Jupiter's asteroid shield">
+            <rect class="svg-bg" x="0" y="0" width="600" height="300" rx="4"></rect>
+
+            <!-- Habitable Zone band -->
+            <path class="svg-habitable" d="M 185 20 A 210 210 0 0 1 185 280 L 255 280 A 260 260 0 0 0 255 20 Z" onclick="selectSafeguard('habitable')"></path>
+            <text class="svg-label" x="220" y="34" text-anchor="middle">HABITABLE ZONE</text>
+
+            <!-- Sun -->
+            <circle cx="55" cy="150" r="36" class="svg-sun"></circle>
+            <text class="svg-label-bright" x="55" y="206" text-anchor="middle">SUN</text>
+
+            <!-- Earth Orbit & Earth -->
+            <path class="svg-orbit" d="M 220 25 A 220 220 0 0 1 220 275"></path>
+            <g class="svg-node" onclick="selectSafeguard('tilt')">
+              <circle id="solar-earth" cx="225" cy="150" r="16" class="svg-earth"></circle>
+              <line id="solar-earth-axis" x1="217" y1="126" x2="233" y2="174" stroke="var(--on-surface)" stroke-width="2"></line>
+              <text class="svg-label-bright" x="225" y="192" text-anchor="middle">EARTH (23.5°)</text>
+            </g>
+
+            <!-- Moon & Recession path -->
+            <g class="svg-node" onclick="selectSafeguard('tides')">
+              <circle cx="225" cy="150" r="36" class="svg-grid-line"></circle>
+              <circle id="solar-moon" cx="256" cy="128" r="7" class="svg-moon"></circle>
+              <text class="svg-label" x="274" y="122">MOON</text>
+            </g>
+
+            <!-- Asteroid Belt & incoming threats -->
+            <circle class="svg-asteroid" cx="350" cy="70" r="3"></circle>
+            <circle class="svg-asteroid" cx="368" cy="125" r="4"></circle>
+            <circle class="svg-asteroid" cx="355" cy="215" r="3"></circle>
+            <path id="asteroid-deflect-path" class="svg-shield" d="M 550 75 Q 450 110 435 142"></path>
+            <circle class="svg-asteroid" cx="550" cy="75" r="4"></circle>
+            <text class="svg-label" x="515" y="64" text-anchor="middle">COMETS / ASTEROIDS</text>
+
+            <!-- Jupiter Shield -->
+            <g class="svg-node" onclick="selectSafeguard('jupiter')">
+              <circle class="svg-orbit" cx="435" cy="150" r="44"></circle>
+              <circle id="solar-jupiter" cx="435" cy="150" r="24" class="svg-jupiter"></circle>
+              <text class="svg-label-bright" x="435" y="212" text-anchor="middle">JUPITER SHIELD</text>
+            </g>
+
+            <!-- Cellular info inset indicator -->
+            <g class="svg-node" onclick="selectSafeguard('cellular')">
+              <rect x="468" y="228" width="118" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"></rect>
+              <text class="svg-label-bright" x="527" y="250" text-anchor="middle">CELLULAR CODE</text>
+              <text class="svg-label" x="527" y="268" text-anchor="middle">1950s Discovery</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" id="safeguard-detail-panel" aria-live="polite" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge" id="safeguard-badge">Planetary Position</span>
+            <button type="button" class="btn-secondary" id="btn-disrupt-safeguard" aria-pressed="false" onclick="toggleSafeguardDisruption()">Simulate Disruption</button>
+          </div>
+          <h3 class="subhead" id="safeguard-title">Earth in the Habitable Zone</h3>
+          <p id="safeguard-calibrated" style="font-size: 0.95rem;"></p>
+          <div class="observation-well" id="safeguard-disruption-box" style="border-left: 2px solid var(--tertiary);">
+            <span class="coord-label" id="safeguard-well-label" style="display: block; margin-bottom: var(--space-xs);">Precision Requirement</span>
+            <p id="safeguard-well-text" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: var(--hairline); padding-top: var(--space-sm);">
+            <span class="mono-label" id="safeguard-expert">Authority: Planetary Astronomy</span>
+            <span class="badge badge-positive" id="safeguard-visited-tag">Inspected</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMPETING EXPLANATIONS & LIKELIHOOD PRINCIPLE -->
+    <section id="hypotheses" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">04 · Evaluating Competing Hypotheses</span>
+        <h2 class="section-heading">Why chance, necessity, and the multiverse fail the <em>Likelihood Principle</em></h2>
+        <p class="muted">
+          Given the data of fine-tuning, four explanatory candidates compete: blind chance, physical necessity, a multiverse, or purposeful design. Under the Likelihood Principle—illustrated by a DNA paternity test—data that is improbable under one hypothesis counts as evidence for the hypothesis under which it is far more likely.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hypothesis</th>
+              <th>Core Claim</th>
+              <th>Critical Failure in Chapter 8</th>
+              <th>Key Authority / Analogy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Blind Chance</strong></td>
+              <td>Constants and solar architecture arose via accidental, haphazard causes without intention.</td>
+              <td>Counter-discourse that destroys everyday reasoning; creates intellectual double standards (courts, finance, cookie-jar crumbs).</td>
+              <td>Bruce Lee ink spill; Cookie-jar crumbs; Paternity test (John X vs. Paul Y)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Physical Necessity</strong></td>
+              <td>The universe’s cosmic order and laws had to be this way and could not have been otherwise.</td>
+              <td>Logically false—other universes with non-life-permitting laws are possible—and carries zero empirical evidence.</td>
+              <td>Physicist Paul Davies; Toast could have been buttered or untoasted</td>
+            </tr>
+            <tr>
+              <td><strong>3. The Multiverse</strong></td>
+              <td>Countless universes exist with varying laws, making one life-permitting universe probable.</td>
+              <td>Superfluous multiplication of entities; zero evidence; untestable in principle; universe-generating laws still require fine-tuning.</td>
+              <td>Prof. Richard Swinburne; Prof. Anthony Flew; Dr. Luke A. Barnes</td>
+            </tr>
+            <tr>
+              <td><strong>4. Purposeful Design</strong></td>
+              <td>An intelligent cosmic designer established physical laws and celestial order for conscious life.</td>
+              <td>Stands as the coherent inference to the best explanation, uniting physical, celestial, and biological evidence.</td>
+              <td>Al-Meezaan; Einstein’s Library; Inference to the Best Explanation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="likelihood-lab">
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="coord-label">Interactive Epistemic Probability Model</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">Likelihood Principle Evaluator</h3>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Toggle observed evidence from Chapter 8 to inspect how rational acceptability shifts across hypotheses (modeled conceptually after the chapter’s epistemic likelihood framework).
+              </p>
+            </div>
+            <div class="evidence-toggle-list">
+              <label class="evidence-check">
+                <input type="checkbox" checked id="ev-constants" onchange="updateLikelihoodModel()">
+                <span><strong>Four Fundamental Laws Calibrated</strong><br><span class="muted" style="font-size: 0.85rem;">Leslie’s electromagnetic one-force paradox &amp; nuclear balance</span></span>
+              </label>
+              <label class="evidence-check">
+                <input type="checkbox" checked id="ev-solar" onchange="updateLikelihoodModel()">
+                <span><strong>Stacked Solar Safeguards</strong><br><span class="muted" style="font-size: 0.85rem;">Habitable zone, Jupiter shield (Martin), lunar recession &amp; tilt</span></span>
+              </label>
+              <label class="evidence-check" >
+                <input type="checkbox" checked id="ev-dna" onchange="updateLikelihoodModel()">
+                <span><strong>Cellular Information Coding</strong><br><span class="muted" style="font-size: 0.85rem;">Vast genetic information discovered in cells since the 1950s</span></span>
+              </label>
+              <label class="evidence-check">
+                <input type="checkbox" checked id="ev-untestable" onchange="updateLikelihoodModel()">
+                <span><strong>Zero Multiverse Observation</strong><br><span class="muted" style="font-size: 0.85rem;">Metaspace generators remain empirically untestable (Barnes)</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="mono-label">Epistemic Fit Score (Conceptual)</span>
+              <span class="badge badge-brass" id="likelihood-winner">Best Explanation: Design</span>
+            </div>
+
+            <div class="hypothesis-meter-row">
+              <div class="meter-head"><span>Purposeful Design</span><span class="mono-label" id="score-design">94%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="bar-design" style="width: 94%; background: var(--data-1);"></div></div>
+            </div>
+            <div class="hypothesis-meter-row">
+              <div class="meter-head"><span>Multiverse Speculation</span><span class="mono-label" id="score-multiverse">22%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="bar-multiverse" style="width: 22%; background: var(--data-2);"></div></div>
+            </div>
+            <div class="hypothesis-meter-row">
+              <div class="meter-head"><span>Physical Necessity</span><span class="mono-label" id="score-necessity">12%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="bar-necessity" style="width: 12%; background: var(--data-4);"></div></div>
+            </div>
+            <div class="hypothesis-meter-row">
+              <div class="meter-head"><span>Blind Chance</span><span class="mono-label" id="score-chance">4%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="bar-chance" style="width: 4%; background: var(--data-context);"></div></div>
+            </div>
+
+            <p id="likelihood-note" style="font-size: 0.875rem; color: var(--on-surface-variant); border-top: var(--hairline); padding-top: var(--space-sm);">
+              Just as Paul Y’s DNA match and John X’s non-match jointly confirm the mother’s hypothesis in the paternity test, calibrated constants and untestable multiverses shift epistemic weight toward purposeful pre-planning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 8 PHILOSOPHICAL OBJECTIONS & REBUTTALS -->
+    <section id="objections" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">05 · Dialectic Laboratory — Counter-Arguments &amp; Rebuttals</span>
+        <h2 class="section-heading">Eight objections raised against design—and how each <em>unravels</em></h2>
+        <p class="muted">
+          Test your philosophical reflexes before opening each rebuttal. Click <strong>Reveal Rebuttal</strong> to study Chapter 8’s response and mark the objection as mastered in your observatory log.
+        </p>
+      </div>
+
+      <div class="card-grid" id="objections-grid"></div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE KNOWLEDGE CHECK -->
+    <section id="quiz" class="chapter-section reveal">
+      <div class="section-header">
+        <span class="coord-label">06 · Mastery Assessment</span>
+        <h2 class="section-heading">Knowledge check: test your grasp of <em>Chapter 8</em></h2>
+        <p class="muted">
+          Answer all seven questions grounded in the chapter’s physics, analogies, and philosophical rebuttals. Your responses and score save automatically.
+        </p>
+      </div>
+
+      <div class="quiz-container" id="quiz-container"></div>
+
+      <div class="panel-low" id="quiz-summary-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="coord-label">Assessment Status</span>
+          <h3 class="subhead" id="quiz-summary-title" style="margin-top: var(--space-xs);">0 of 7 questions answered</h3>
+          <p class="muted" id="quiz-summary-text" style="font-size: 0.9375rem;">Complete each question above to record your Chapter 8 mastery score.</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="resetQuizOnly(this)">Clear Quiz Answers</button>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <div>
+        <strong>Source Credit:</strong> Grounded in Chapter 8, <em>“Divine Precision: The Designed Universe”</em> (Qur’anic references, Al-Ghazali, Abu Hanifa, Prof. John Leslie, Albert Einstein, Richard Dawkins, Prof. Peter Ward, Dr. Rebecca Martin, Paul Davies, Prof. Richard Swinburne, Prof. Anthony Flew, Dr. Luke A. Barnes).
+      </div>
+      <div class="mono-label" id="save-status-indicator">State synced</div>
+    
+  <div class="mi-report-wrap"><a class="mi-report-link" href="/?report=The%20Divine%20Reality%20%C2%B7%20Chapter%208%3A%20Divine%20Precision%3A%20The%20Designed%20Universe">Report a content or citation typo</a></div>
+</footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA CATALOGUES (Backtick template literals for safe apostrophe handling)
+       ========================================================================= */
+
+    var ANALOGIES = {
+      toast: {
+        category: `Everyday Intuition`,
+        index: `Case 1 of 6`,
+        title: `The Chocolate-Spread Toast`,
+        scenario: `You walk into your kitchen and find two slices of toast covered in your favorite chocolate spread arranged neatly into the words “I love you.” No rational observer assumes the bread toasted itself and the chocolate spread spilled into readable English by blind chance.`,
+        quote: `“Every rational human being on this planet will deny that it happened without any intention or cause; blind chance does not suffice as an explanation.”`,
+        source: `Chapter 8 · Opening Analogy`,
+        inference: `If three words written in chocolate spread demand an intentional author, a cosmos governed by life-permitting physical laws and intricate celestial architecture demands a purposeful designer on an incomparably higher order.`
+      },
+      nasa: {
+        category: `Thought Experiment`,
+        index: `Case 2 of 6`,
+        title: `NASA Mission 2070: Greenhouse Planet`,
+        scenario: `As a NASA astronaut in 2070 landing on a barren rocky exoplanet, you discover a vast greenhouse dome teeming with vegetation, water, balanced oxygen levels, and sentient beings. When an ambassador jokes that “it happened by chance,” everyone laughs.`,
+        quote: `“If a small ecological structure on a rocky planet evokes the conclusion that it must have been designed, then imagine what we should conclude about the whole universe.”`,
+        source: `Chapter 8 · Exoplanet Ecological Analogy`,
+        inference: `Earth is a calibrated life-support ecosystem suspended among billions of galaxies. Recognizing design in a small biosphere compels the same rational inference for the entire life-permitting universe.`
+      },
+      meezaan: {
+        category: `Qur’anic Foundation`,
+        index: `Case 3 of 6`,
+        title: `Al-Meezaan: Celestial Calculation & Balance`,
+        scenario: `Islamic scripture repeatedly draws attention to the precision of the sun, moon, stars, alternation of night and day, vegetation, and animals as rational signs (“for a people who reason”) reflecting Divine calculation.`,
+        quote: `“The sun and the moon [move] by precise calculation. And the stars and trees prostrate. And the heaven He raised and imposed the meezaan.”`,
+        source: `Qur’an — cited in Chapter 8 (The Islamic Basis)`,
+        inference: `The Arabic term meezan signifies balance, measure, and Divine precision—directly echoing modern physics’ discovery that cosmic laws and planetary arrangements are fine-tuned for human flourishing.`
+      },
+      hanifa: {
+        category: `Classical Debate`,
+        index: `Case 4 of 6`,
+        title: `Abu Hanifa’s Euphrates Boat`,
+        scenario: `When debating an atheist, the classical scholar Abu Hanifa asked what they would think of a ship in the Euphrates River that sails to shore, loads cargo, returns, anchors, and unloads entirely without a captain or crew.`,
+        quote: `“If it is impossible with respect to a ship, how is it possible for this whole world, with all its vastness, to move by itself?”`,
+        source: `Abu Hanifa — Classical Islamic Debate`,
+        inference: `Orderly, goal-directed motion requires intelligence and governance. Denying this at cosmic scale while insisting on it at human scale creates an untenable epistemic double standard.`
+      },
+      ghazali: {
+        category: `Biological & Cosmic Awe`,
+        index: `Case 5 of 6`,
+        title: `Al-Ghazali on Plants, Animals & Sky`,
+        scenario: `Classical Islamic theology connected astronomy and biology into a unified teleological argument—seeing both the settled order of the heavens and the intricate craftsmanship of living organisms as unmistakable evidence of a Maker.`,
+        quote: `“How can even the lowest mind, if he reflects at all the marvels of this earth and sky, the brilliant fashioning of plants and animals, remain blind to the fact that this wonderful world with its settled order must have a maker to design, determine and direct it?”`,
+        source: `Al-Ghazali — cited in Chapter 8`,
+        inference: `Biological design (“brilliant fashioning of plants and animals”) and cosmic physics converge on one conclusion: settled order presupposes a determining intelligence.`
+      },
+      art: {
+        category: `Pattern Recognition`,
+        index: `Case 6 of 6`,
+        title: `Bruce Lee Portrait & Garden Flowers`,
+        scenario: `Seeing an intricate portrait of Bruce Lee, no one believes ink accidentally fell onto canvas to form his likeness; seeing a garden bed spelling “I love you,” everyone infers a gardener rather than unguided sprouting.`,
+        quote: `“Postulating purposeful ‘pre-planning’ and intelligence behind the cosmos is a more coherent and rational explanation than the alternatives.”`,
+        source: `Chapter 8 · Pattern & Design Inference`,
+        inference: `Our background knowledge of how complex, specified patterns arise strongly favors intelligent pre-planning over random physical accidents.`
+      }
+    };
+
+    var SAFEGUARDS = {
+      habitable: {
+        badge: `Planetary Position`,
+        title: `Earth in the Habitable Zone`,
+        calibrated: `Earth orbits within the Sun’s habitable zone—the narrow region where solar heating maintains liquid oceans that neither freeze solid nor boil away.`,
+        disrupted: `DISRUPTION: Moving Earth slightly closer to the Sun boils away oceans and makes the surface too hot for life; moving slightly farther freezes the planet solid, halting complex life.`,
+        wellLabelCalibrated: `Precision Requirement`,
+        wellLabelDisrupted: `Catastrophic Failure Mode`,
+        authority: `Authority: Planetary Habitability Criteria`
+      },
+      jupiter: {
+        badge: `Gravitational Shield`,
+        title: `Jupiter’s Protective Orbit`,
+        calibrated: `Jupiter acts as a cosmic vacuum and shield, sweeping up and deflecting asteroids and comets. NASA Sagan Fellow Dr. Rebecca Martin found that only a tiny fraction of observed planetary systems have a giant planet in the right place to form an appropriately sized asteroid belt.`,
+        disrupted: `DISRUPTION: Without Jupiter in its exact outer position, Prof. Peter Ward notes there is a strong likelihood animal life would not exist on Earth today due to relentless asteroid and comet impacts.`,
+        wellLabelCalibrated: `Why Our System Is Special`,
+        wellLabelDisrupted: `Without the Gas Giant Shield`,
+        authority: `Authorities: Prof. Peter Ward & Dr. Rebecca Martin (NASA)`
+      },
+      tides: {
+        badge: `Angular Momentum`,
+        title: `Lunar Recession & Tidal Balance`,
+        calibrated: `After its formation, the Moon was much closer to Earth before receding due to angular momentum. Its present distance drives moderate ocean tides without overheating Earth’s crust.`,
+        disrupted: `DISRUPTION: Had the Moon stayed near Earth, Prof. Ward explains that colossal ocean and land tides would have flexed Earth’s crust, producing frictional heating severe enough to melt the rocky surface.`,
+        wellLabelCalibrated: `Lunar Recession Effect`,
+        wellLabelDisrupted: `Crust-Melting Tidal Heating`,
+        authority: `Authority: Prof. Peter Ward (Geological Sciences)`
+      },
+      tilt: {
+        badge: `Climate Stability`,
+        title: `Stabilizing Earth’s Spin Axis`,
+        calibrated: `While Earth precesses like a spinning top over tens of thousands of years, the Moon’s gravitational pull has held Earth’s axial tilt angle steady relative to its orbit for hundreds of millions of years, ensuring long-term temperature stability.`,
+        disrupted: `DISRUPTION: If the Moon were smaller or differently positioned relative to the Sun and Jupiter, Earth’s climate would swing violently and dynamically—allowing at most tiny organisms, never complex life.`,
+        wellLabelCalibrated: `Long-Term Thermal Anchor`,
+        wellLabelDisrupted: `Runaway Climate Volatility`,
+        authority: `Authority: Prof. Peter Ward`
+      },
+      cellular: {
+        badge: `Biological Design`,
+        title: `Cellular Information-Coding Systems`,
+        calibrated: `A century ago, scientists viewed cells as simple “blobs of protoplasm.” Since the 1950s, molecular biology uncovered a vast information-coding system inside every cell—widening rather than closing the mystery of how life emerged, alongside the universal requirement of energy and non-hydrogen complexity.`,
+        disrupted: `DISRUPTION: Without an energy source (stars) or structural complexity beyond hydrogen (nucleosynthesis & carbon chemistry), no form of stable, conscious biological life—carbon-based or otherwise—could ever emerge.`,
+        wellLabelCalibrated: `The Expanding Information Gap`,
+        wellLabelDisrupted: `Baseline Requirements for Any Life`,
+        authority: `Chapter 8 · Cellular Coding & Complexity`
+      }
+    };
+
+    var OBJECTIONS = [
+      {
+        id: `who-designed`,
+        num: `01`,
+        claim: `“Who designed the designer?”`,
+        prompt: `Raised by Richard Dawkins in The God Delusion: if the universe needs a designer, doesn’t the designer also need a designer?`,
+        flawTag: `Infinite Regress & Philosophy of Science`,
+        rebuttal: `First, in the philosophy of science, the best explanation for a phenomenon does not itself require a further explanation before being accepted—just as archaeologists digging up car and bus parts in Hyde Park 5,000 years from now validly infer an unidentified civilization without knowing who built that civilization. Second, demanding an explanation for every explanation creates an infinite regress that destroys the foundations of science itself.`
+      },
+      {
+        id: `more-complex`,
+        num: `02`,
+        claim: `“The designer must be more complex than the universe”`,
+        prompt: `Argues that postulating God violates explanatory simplicity because God must be physically complex to answer prayers and sustain the cosmos.`,
+        flawTag: `Category Error: Ability ≠ Physical Parts`,
+        rebuttal: `This misrepresents Islamic theology, in which God is uniquely One and non-composite (“Say, He is God the One, God the eternal…”), a concept Prof. Anthony Flew noted is simple enough for adherents of all three monotheistic faiths. Moreover, complex ability does not require complex physical makeup: a simple straight razor performs more tasks than a complex electric shaver, and humans are far more complex than cars yet still designed them.`
+      },
+      {
+        id: `god-of-gaps`,
+        num: `03`,
+        claim: `“It’s just a ‘God of the gaps’ argument”`,
+        prompt: `Assumes design merely fills temporary ignorance and that future scientific progress will eventually explain fine-tuning naturalistically.`,
+        flawTag: `Inference to Best Explanation ≠ Ignorance`,
+        rebuttal: `Four fatal flaws weaken this cliché: (1) It concedes design is currently the best explanation while placing blind faith in future science. (2) Science often widens gaps—discovering vast DNA information-coding systems in cells since the 1950s deepened the origin-of-life mystery. (3) Science explains physical mechanisms, not metaphysical origins, consciousness, or fine-tuning itself. (4) Design is an inference to the best explanation from positive data, not an argument from ignorance.`
+      },
+      {
+        id: `no-likelihood`,
+        num: `04`,
+        claim: `“We have only one universe—no probability exists”`,
+        prompt: `Claims probability requires a frequency distribution across many observable universes, making fine-tuning probabilities meaningless.`,
+        flawTag: `Epistemic vs. Mathematical Probability`,
+        rebuttal: `The objection confuses mathematical frequency with epistemic probability—the rational acceptability of a hypothesis (H) given available evidence (E). A detective investigating a murder with no alibi, matching fingerprints, and DNA on the knife infers guilt via epistemic probability, without needing multiple parallel universes to repeat the crime.`
+      },
+      {
+        id: `uninhabitable`,
+        num: `05`,
+        claim: `“Most of the universe is uninhabitable—bad design!”`,
+        prompt: `Questions why a cosmic designer would create vast empty stretches of space if the universe was meant for human habitation.`,
+        flawTag: `Straw-Man Purpose Assumption`,
+        rebuttal: `This assumes the entire cosmos was designed exclusively for universal human habitation. Islamic theology explicitly states the opposite: Earth is tiny compared to the cosmos and is temporary. Every corner of the universe is not meant to harbor life forever—so the universe’s vast scale and localized habitation fit its purpose coherently.`
+      },
+      {
+        id: `anthropic`,
+        num: `06`,
+        claim: `“Weak Anthropic Principle: we wouldn’t be here otherwise”`,
+        prompt: `Argues we shouldn’t be surprised by fine-tuning because if the universe weren’t life-permitting, we wouldn’t exist to observe it.`,
+        flawTag: `The 1625 Firing-Squad Fallacy`,
+        rebuttal: `Like surviving a 1625 firing squad of 100 expert archers who never miss—aiming at your heart from 10 yards—you shouldn’t be surprised that you can notice you’re alive, because dead people notice nothing. What demands explanation is the staggering improbability that all 100 missed. The anthropic principle addresses the first point and misses the second.`
+      },
+      {
+        id: `anthropocentric`,
+        num: `07`,
+        claim: `“You’re assuming human life is special”`,
+        prompt: `Charges that fine-tuning is anthropocentric—one could claim any random particle configuration was “fine-tuned” for those particles.`,
+        flawTag: `Non-Random Complexity Requires Explanation`,
+        rebuttal: `Two replies resolve this: (1) Even without humans, a universe containing stars, planets, and intricate chemical synthesis still demands explanation compared to a chaotic, empty soup of random particles. (2) Conscious human life represents extraordinary complexity built atop fine-tuned laws, which rational inquiry rightly seeks to explain.`
+      },
+      {
+        id: `other-life`,
+        num: `08`,
+        claim: `“Non-carbon life could exist under different laws”`,
+        prompt: `Suggests altering physics wouldn’t rule out intelligent life—only carbon-based biology like ours.`,
+        flawTag: `Energy & Complexity Remain Universal`,
+        rebuttal: `The fine-tuning argument does not depend on carbon specifically. It rests on two minimal assumptions for any conscious life: (1) an energy source (impossible without gravity to form stars) and (2) structural complexity (impossible if altered strong nuclear force leaves nothing beyond hydrogen atoms).`
+      }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. What does the Qur’anic term “al-meezaan” signify in Chapter 8’s discussion of the cosmos?`,
+        options: [
+          `That the universe exists out of blind physical necessity`,
+          `Balance, measure, and Divine precision across celestial and terrestrial phenomena`,
+          `That every corner of the universe is permanently habitable`,
+          `That mathematical probability distributions require multiple universes`
+        ],
+        correct: 1,
+        explanation: `Meezaan means balance and Divine precision—expressing how the sun, moon, stars, and Earth operate by calibrated calculation and harmony.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. What paradox does Prof. John Leslie highlight regarding the electromagnetic force in Infinite Minds?`,
+        options: [
+          `It is stronger than the strong nuclear force at subatomic scales`,
+          `It fluctuates randomly across different galaxies`,
+          `A single “one-force strength” simultaneously satisfies multiple distinct requirements—from steady star burning to carbon synthesis and proton stability`,
+          `It replaces gravity inside planetary habitable zones`
+        ],
+        correct: 2,
+        explanation: `Leslie asks how one single force strength can satisfy so many unrelated requirements—stars burning steadily, carbon synthesis, quark/lepton stability, and chemical bonding—pointing toward precise calibration.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. According to Prof. Peter Ward, what would have happened if Earth’s Moon had not receded after formation?`,
+        options: [
+          `Jupiter’s gravity would have ejected Earth from the solar system`,
+          `Enormous ocean and land tides would have flexed Earth’s crust and generated frictional heating sufficient to melt the rocky surface`,
+          `Earth’s axial tilt would have stopped all seasonal weather forever`,
+          `Carbon synthesis inside the Sun would have halted`
+        ],
+        correct: 1,
+        explanation: `Ward explains that a persistently close Moon would cause extreme tidal flexing and frictional heating capable of melting Earth’s rocky surface.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Why does Dr. Luke A. Barnes argue the multiverse hypothesis fails scientifically?`,
+        options: [
+          `Because experimental testing is essential to science, yet a multiverse and its universe-generating metaspace remain untestable beyond observation`,
+          `Because quantum mechanics forbids multiple universes logically`,
+          `Because Anthony Flew proved no other laws of nature are conceivable`,
+          `Because the multiverse requires carbon-based life in every universe`
+        ],
+        correct: 0,
+        explanation: `Barnes emphasizes that even an optimistic universe-generating theory leaves initial metaspace conditions and universe spawning permanently beyond empirical observation.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. How does Chapter 8 answer the objection that “we only have one universe, so fine-tuning probability cannot be computed”?`,
+        options: [
+          `By claiming mathematical distributions do exist inside black holes`,
+          `By clarifying that fine-tuning uses epistemic probability (rational acceptability of H given evidence E, like DNA at a crime scene), not mathematical frequency`,
+          `By accepting the Weak Anthropic Principle as sufficient`,
+          `By citing Paul Davies’ proof of physical necessity`
+        ],
+        correct: 1,
+        explanation: `Epistemic probability evaluates how strongly evidence supports a hypothesis—just as a detective uses fingerprints, DNA, and lack of alibi without needing repeated universes.`
+      },
+      {
+        id: `q6`,
+        prompt: `6. Why does Chapter 8 compare a straight razor to an electric shaver when replying to “the designer must be more complex”?`,
+        options: [
+          `To show that physical tools evolve by blind chance over time`,
+          `To demonstrate that complex abilities (like cutting, carving, or sustaining a universe) do not require a complex physical makeup of many parts`,
+          `To argue that God has mechanical parts analogous to human artifacts`,
+          `To illustrate the Hyde Park archaeological analogy`
+        ],
+        correct: 1,
+        explanation: `A simple straight razor lacks the electric shaver’s many parts yet performs even more tasks—showing that complex capability does not imply physical complexity.`
+      },
+      {
+        id: `q7`,
+        prompt: `7. In the 1625 time-machine story with 100 expert archers missing your heart, what flaw in the Weak Anthropic Principle does it expose?`,
+        options: [
+          `It proves that survival is mathematically guaranteed if you time-travel`,
+          `It confuses “not being surprised you are alive to notice” with “not needing an explanation for the extreme improbability of all 100 archers missing”`,
+          `It shows non-carbon life forms could survive arrows`,
+          `It proves the multiverse explains why the archers missed`
+        ],
+        correct: 1,
+        explanation: `Of course you must be alive to observe your survival—but that tautology never explains the staggering improbability of the conditions that spared your life.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ========================================================================= */
+
+    var appState = {
+      activeAnalogy: `toast`,
+      forces: { gravity: 1, em: 1, strong: 1, weak: 1 },
+      testedForces: [],
+      activeSafeguard: `habitable`,
+      disruptedSafeguard: false,
+      inspectedSafeguards: [`habitable`],
+      revealedObjections: [],
+      masteredObjections: [],
+      quizAnswers: {}
+    };
+
+    var syncTimer = null;
+
+    async function persistState() {
+      var statusEl = document.getElementById(`save-status-indicator`);
+      if (statusEl) statusEl.textContent = `Saving…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (statusEl) statusEl.textContent = `Progress synced`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Local session active`;
+      }
+    }
+
+    function updateTelemetry() {
+      var forcesCount = appState.testedForces.length;
+      var safeguardsCount = appState.inspectedSafeguards.length;
+      var objectionsCount = appState.masteredObjections.length;
+      var quizAnsweredCount = Object.keys(appState.quizAnswers).length;
+
+      var elF = document.getElementById(`stat-forces`);
+      var elS = document.getElementById(`stat-safeguards`);
+      var elO = document.getElementById(`stat-objections`);
+      var elQ = document.getElementById(`stat-quiz`);
+
+      if (elF) elF.textContent = forcesCount + ` / 4`;
+      if (elS) elS.textContent = safeguardsCount + ` / 5`;
+      if (elO) elO.textContent = objectionsCount + ` / 8`;
+      if (elQ) elQ.textContent = quizAnsweredCount + ` / 7`;
+
+      var bF = document.getElementById(`bar-forces`);
+      var bS = document.getElementById(`bar-safeguards`);
+      var bO = document.getElementById(`bar-objections`);
+      var bQ = document.getElementById(`bar-quiz`);
+
+      if (bF) bF.style.width = ((forcesCount / 4) * 100) + `%`;
+      if (bS) bS.style.width = ((safeguardsCount / 5) * 100) + `%`;
+      if (bO) bO.style.width = ((objectionsCount / 8) * 100) + `%`;
+      if (bQ) bQ.style.width = ((quizAnsweredCount / 7) * 100) + `%`;
+    }
+
+    /* =========================================================================
+       SECTION 1: ANALOGY EXPLORER
+       ========================================================================= */
+
+    function selectAnalogy(key) {
+      if (!ANALOGIES[key]) return;
+      appState.activeAnalogy = key;
+      renderAnalogy();
+      persistState();
+    }
+
+    function renderAnalogy() {
+      var data = ANALOGIES[appState.activeAnalogy] || ANALOGIES.toast;
+      var buttons = document.querySelectorAll(`[data-analogy]`);
+      buttons.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.analogy === appState.activeAnalogy);
+      });
+
+      var cat = document.getElementById(`analogy-category`);
+      var idx = document.getElementById(`analogy-index`);
+      var tit = document.getElementById(`analogy-title`);
+      var scn = document.getElementById(`analogy-scenario`);
+      var quo = document.getElementById(`analogy-quote`);
+      var src = document.getElementById(`analogy-source`);
+      var inf = document.getElementById(`analogy-inference`);
+
+      if (cat) cat.textContent = data.category;
+      if (idx) idx.textContent = data.index;
+      if (tit) tit.textContent = data.title;
+      if (scn) scn.textContent = data.scenario;
+      if (quo) quo.textContent = data.quote;
+      if (src) src.textContent = data.source;
+      if (inf) inf.textContent = data.inference;
+    }
+
+    /* =========================================================================
+       SECTION 2: PHYSICAL LAWS SIMULATOR
+       ========================================================================= */
+
+    function updateForce(forceName, rawVal) {
+      var val = parseInt(rawVal, 10);
+      if (isNaN(val)) val = 1;
+      appState.forces[forceName] = val;
+      if (appState.testedForces.indexOf(forceName) === -1) {
+        appState.testedForces.push(forceName);
+      }
+      renderPhysicsSim();
+      updateTelemetry();
+      persistState();
+    }
+
+    function setForcePreset(preset) {
+      if (preset === `calibrated`) {
+        appState.forces = { gravity: 1, em: 1, strong: 1, weak: 1 };
+      } else {
+        appState.forces = { gravity: 0, em: 2, strong: 2, weak: 0 };
+        appState.testedForces = [`gravity`, `em`, `strong`, `weak`];
+      }
+      var sg = document.getElementById(`slider-gravity`);
+      var se = document.getElementById(`slider-em`);
+      var ss = document.getElementById(`slider-strong`);
+      var sw = document.getElementById(`slider-weak`);
+      if (sg) sg.value = appState.forces.gravity;
+      if (se) se.value = appState.forces.em;
+      if (ss) ss.value = appState.forces.strong;
+      if (sw) sw.value = appState.forces.weak;
+
+      renderPhysicsSim();
+      updateTelemetry();
+      persistState();
+    }
+
+    function renderPhysicsSim() {
+      var f = appState.forces;
+      var labelsG = [`Absent (0×)`, `Calibrated (1.0×)`, `Extreme (>10×)`];
+      var labelsEM = [`Weakened`, `Calibrated (One-Force)`, `Over-Strong`];
+      var labelsN = [`Weakened`, `Calibrated`, `Strengthened`];
+
+      var vg = document.getElementById(`val-gravity`);
+      var ve = document.getElementById(`val-em`);
+      var vs = document.getElementById(`val-strong`);
+      var vw = document.getElementById(`val-weak`);
+
+      if (vg) vg.textContent = labelsG[f.gravity];
+      if (ve) ve.textContent = labelsEM[f.em];
+      if (vs) vs.textContent = labelsN[f.strong];
+      if (vw) vw.textContent = labelsN[f.weak];
+
+      var allCalibrated = (f.gravity === 1 && f.em === 1 && f.strong === 1 && f.weak === 1);
+      var badge = document.getElementById(`sim-status-badge`);
+      var headline = document.getElementById(`sim-headline`);
+      var desc = document.getElementById(`sim-description`);
+
+      var starCore = document.getElementById(`viz-star-core`);
+      var starHalo = document.getElementById(`viz-star-halo`);
+      var starCap = document.getElementById(`viz-star-caption`);
+      var atomCap = document.getElementById(`viz-atom-caption`);
+      var e1 = document.getElementById(`viz-electron-1`);
+      var e2 = document.getElementById(`viz-electron-2`);
+      var nucCap = document.getElementById(`viz-nuclear-caption`);
+      var p1 = document.getElementById(`viz-proton-1`);
+      var p2 = document.getElementById(`viz-proton-2`);
+
+      /* Stellar visual */
+      if (f.gravity === 0 || f.weak !== 1) {
+        if (starCore) starCore.setAttribute(`r`, `6`);
+        if (starHalo) starHalo.setAttribute(`r`, `10`);
+        if (starCap) starCap.textContent = f.gravity === 0 ? `No Stars (Vacuum)` : `Fusion Failure`;
+      } else if (f.gravity === 2 || f.strong === 2) {
+        if (starCore) starCore.setAttribute(`r`, `42`);
+        if (starHalo) starHalo.setAttribute(`r`, `60`);
+        if (starCap) starCap.textContent = f.strong === 2 ? `Black Hole Collapse` : `Crushing Gravity`;
+      } else {
+        if (starCore) starCore.setAttribute(`r`, `28`);
+        if (starHalo) starHalo.setAttribute(`r`, `54`);
+        if (starCap) starCap.textContent = `Steady Burning`;
+      }
+
+      /* Atomic / EM visual */
+      if (f.em !== 1) {
+        if (e1) { e1.setAttribute(`cx`, `375`); e1.setAttribute(`cy`, `72`); }
+        if (e2) { e2.setAttribute(`cx`, `225`); e2.setAttribute(`cy`, `184`); }
+        if (atomCap) atomCap.textContent = f.em === 0 ? `No Electron Orbits` : `Chemistry Blocked`;
+      } else {
+        if (e1) { e1.setAttribute(`cx`, `346`); e1.setAttribute(`cy`, `108`); }
+        if (e2) { e2.setAttribute(`cx`, `254`); e2.setAttribute(`cy`, `148`); }
+        if (atomCap) atomCap.textContent = `Intact Atoms & Carbon`;
+      }
+
+      /* Nuclear visual */
+      if (f.strong === 0) {
+        if (p1) p1.setAttribute(`cx`, `462`);
+        if (p2) p2.setAttribute(`cx`, `538`);
+        if (nucCap) nucCap.textContent = `Nuclei Fly Apart`;
+      } else if (f.strong === 2) {
+        if (p1) p1.setAttribute(`cx`, `498`);
+        if (p2) p2.setAttribute(`cx`, `502`);
+        if (nucCap) nucCap.textContent = `Giant Black Hole`;
+      } else {
+        if (p1) p1.setAttribute(`cx`, `490`);
+        if (p2) p2.setAttribute(`cx`, `510`);
+        if (nucCap) nucCap.textContent = `Balanced Nuclei`;
+      }
+
+      /* Leslie 4 EM indicators */
+      var emOk = (f.em === 1);
+      var lScore = document.getElementById(`leslie-score`);
+      if (lScore) lScore.textContent = emOk ? `4 / 4 Satisfied` : `0 / 4 Satisfied`;
+      for (var i = 1; i <= 4; i++) {
+        var chip = document.getElementById(`leslie-` + i);
+        if (chip) {
+          chip.textContent = emOk ? `Active` : `Failed`;
+          chip.className = emOk ? `badge badge-positive` : `badge badge-error`;
+        }
+      }
+
+      /* Narrative summary */
+      var failures = [];
+      if (f.gravity === 0) failures.push(`Without gravity, matter never aggregates—leaving a dark, empty vacuum with no stars or sustainable energy for life.`);
+      if (f.gravity === 2) failures.push(`Excessive gravity disrupts stable stellar and planetary formation required for enduring habitats.`);
+      if (f.em !== 1) failures.push(`Altering the electromagnetic force destroys atomic electron orbits, chemical bonding, steady stellar burning, and carbon synthesis (violating all four of Leslie’s conditions).`);
+      if (f.strong === 0) failures.push(`If the strong nuclear force weakens, positively charged protons repel and nuclei fly apart—leaving no complex atoms beyond hydrogen.`);
+      if (f.strong === 2) failures.push(`If the strong nuclear force is strengthened, Chapter 8 notes the universe would most likely collapse into a giant black hole.`);
+      if (f.weak !== 1) failures.push(`Even slightly changing the weak nuclear force prevents nuclear fusion and star formation, extinguishing element synthesis and sunlight.`);
+
+      if (allCalibrated) {
+        if (badge) { badge.textContent = `Life-Permitting Universe`; badge.className = `badge badge-positive`; }
+        if (headline) headline.textContent = `All four physical constants are precisely balanced`;
+        if (desc) desc.textContent = `Gravity aggregates matter into energy-producing stars; the electromagnetic force anchors electrons and chemical bonds; the strong force holds repelling protons in nuclei without collapsing the cosmos; and the weak force fuels nuclear fusion and element creation.`;
+      } else {
+        if (badge) { badge.textContent = `Sterile / Collapsed Cosmos`; badge.className = `badge badge-error`; }
+        if (headline) headline.textContent = `Complex conscious life is impossible under this configuration`;
+        if (desc) desc.textContent = failures.join(` `);
+      }
+    }
+
+    /* =========================================================================
+       SECTION 3: SOLAR & BIOLOGICAL SAFEGUARDS
+       ========================================================================= */
+
+    function selectSafeguard(key) {
+      if (!SAFEGUARDS[key]) return;
+      appState.activeSafeguard = key;
+      appState.disruptedSafeguard = false;
+      if (appState.inspectedSafeguards.indexOf(key) === -1) {
+        appState.inspectedSafeguards.push(key);
+      }
+      renderSafeguard();
+      updateTelemetry();
+      persistState();
+    }
+
+    function toggleSafeguardDisruption() {
+      appState.disruptedSafeguard = !appState.disruptedSafeguard;
+      renderSafeguard();
+      persistState();
+    }
+
+    function renderSafeguard() {
+      var key = appState.activeSafeguard;
+      var data = SAFEGUARDS[key] || SAFEGUARDS.habitable;
+      var disrupted = appState.disruptedSafeguard;
+
+      var btns = document.querySelectorAll(`[data-safeguard]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.dataset.safeguard === key);
+      });
+
+      var badge = document.getElementById(`safeguard-badge`);
+      var title = document.getElementById(`safeguard-title`);
+      var cal = document.getElementById(`safeguard-calibrated`);
+      var box = document.getElementById(`safeguard-disruption-box`);
+      var wLabel = document.getElementById(`safeguard-well-label`);
+      var wText = document.getElementById(`safeguard-well-text`);
+      var auth = document.getElementById(`safeguard-expert`);
+      var toggleBtn = document.getElementById(`btn-disrupt-safeguard`);
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (cal) cal.textContent = data.calibrated;
+      if (auth) auth.textContent = data.authority;
+
+      if (toggleBtn) {
+        toggleBtn.setAttribute(`aria-pressed`, disrupted ? `true` : `false`);
+        toggleBtn.textContent = disrupted ? `Restore Calibration` : `Simulate Disruption`;
+      }
+
+      if (disrupted) {
+        if (wLabel) { wLabel.textContent = data.wellLabelDisrupted; wLabel.style.color = `var(--error)`; }
+        if (wText) wText.textContent = data.disrupted;
+        if (box) box.style.borderLeftColor = `var(--error)`;
+      } else {
+        if (wLabel) { wLabel.textContent = data.wellLabelCalibrated; wLabel.style.color = `var(--tertiary)`; }
+        if (wText) wText.textContent = `Click “Simulate Disruption” above to test what Chapter 8 predicts if this safeguard fails or shifts.`;
+        if (box) box.style.borderLeftColor = `var(--tertiary)`;
+      }
+
+      /* Visual feedback on Solar SVG */
+      var earth = document.getElementById(`solar-earth`);
+      var axis = document.getElementById(`solar-earth-axis`);
+      var moon = document.getElementById(`solar-moon`);
+      var jup = document.getElementById(`solar-jupiter`);
+      var shieldPath = document.getElementById(`asteroid-deflect-path`);
+
+      if (earth) earth.setAttribute(`cx`, (key === `habitable` && disrupted) ? `142` : `225`);
+      if (axis) {
+        if (key === `tilt` && disrupted) {
+          axis.setAttribute(`x1`, `198`); axis.setAttribute(`y1`, `135`);
+          axis.setAttribute(`x2`, `252`); axis.setAttribute(`y2`, `165`);
+        } else {
+          axis.setAttribute(`x1`, `217`); axis.setAttribute(`y1`, `126`);
+          axis.setAttribute(`x2`, `233`); axis.setAttribute(`y2`, `174`);
+        }
+      }
+      if (moon) {
+        moon.setAttribute(`cx`, (key === `tides` && disrupted) ? `243` : `256`);
+        moon.setAttribute(`cy`, (key === `tides` && disrupted) ? `140` : `128`);
+      }
+      if (jup) jup.setAttribute(`opacity`, (key === `jupiter` && disrupted) ? `0.2` : `1`);
+      if (shieldPath) {
+        shieldPath.setAttribute(`d`, (key === `jupiter` && disrupted) ? `M 550 75 L 245 145` : `M 550 75 Q 450 110 435 142`);
+      }
+    }
+
+    /* =========================================================================
+       SECTION 4: LIKELIHOOD PRINCIPLE EVALUATOR
+       ========================================================================= */
+
+    function updateLikelihoodModel() {
+      var c = document.getElementById(`ev-constants`);
+      var s = document.getElementById(`ev-solar`);
+      var d = document.getElementById(`ev-dna`);
+      var u = document.getElementById(`ev-untestable`);
+
+      var design = 20;
+      var multi = 40;
+      var nec = 35;
+      var chance = 20;
+
+      if (c && c.checked) { design += 24; multi -= 4; nec -= 10; chance -= 6; }
+      if (s && s.checked) { design += 22; multi -= 2; nec -= 8; chance -= 5; }
+      if (d && d.checked) { design += 18; multi -= 4; nec -= 5; chance -= 4; }
+      if (u && u.checked) { design += 10; multi -= 12; }
+
+      design = Math.max(5, Math.min(96, design));
+      multi = Math.max(4, Math.min(75, multi));
+      nec = Math.max(4, Math.min(75, nec));
+      chance = Math.max(2, Math.min(60, chance));
+
+      var setMeter = function (idBar, idText, val) {
+        var b = document.getElementById(idBar);
+        var t = document.getElementById(idText);
+        if (b) b.style.width = val + `%`;
+        if (t) t.textContent = val + `%`;
+      };
+
+      setMeter(`bar-design`, `score-design`, design);
+      setMeter(`bar-multiverse`, `score-multiverse`, multi);
+      setMeter(`bar-necessity`, `score-necessity`, nec);
+      setMeter(`bar-chance`, `score-chance`, chance);
+
+      var win = document.getElementById(`likelihood-winner`);
+      if (win) {
+        win.textContent = design >= multi ? `Best Explanation: Design` : `Evidence Incomplete`;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 5: 8 OBJECTIONS DIALECTIC LAB
+       ========================================================================= */
+
+    function renderObjections() {
+      var grid = document.getElementById(`objections-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = OBJECTIONS.map(function (obj) {
+        var isRevealed = appState.revealedObjections.indexOf(obj.id) !== -1;
+        var isMastered = appState.masteredObjections.indexOf(obj.id) !== -1;
+        return `
+          <div class="card-wrapper">
+            <article class="objection-card ${isMastered ? `is-mastered` : ``}">
+              <div class="objection-header-row">
+                <span class="coord-label">Objection ${obj.num}</span>
+                ${isMastered ? `<span class="badge badge-positive">Mastered</span>` : `<span class="badge">${obj.flawTag}</span>`}
+              </div>
+              <h3 class="subhead">${obj.claim}</h3>
+              <p class="muted" style="font-size: 0.9375rem;">${obj.prompt}</p>
+              <div class="objection-actions">
+                <button type="button" class="btn-secondary" onclick="toggleObjectionReveal('${obj.id}')">
+                  ${isRevealed ? `Hide Rebuttal` : `Reveal Rebuttal`}
+                </button>
+                <button type="button" class="${isMastered ? `btn-primary` : `btn-ghost`}" onclick="toggleObjectionMastered('${obj.id}')">
+                  ${isMastered ? `Mastered` : `Mark Mastered`}
+                </button>
+              </div>
+              <div class="rebuttal-drawer" ${isRevealed ? `` : `hidden`}>
+                <span class="deck-brass">Chapter 8 Rebuttal</span>
+                <p style="font-size: 0.92rem;">${obj.rebuttal}</p>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function toggleObjectionReveal(id) {
+      var idx = appState.revealedObjections.indexOf(id);
+      if (idx === -1) {
+        appState.revealedObjections.push(id);
+      } else {
+        appState.revealedObjections.splice(idx, 1);
+      }
+      renderObjections();
+      persistState();
+    }
+
+    function toggleObjectionMastered(id) {
+      var idx = appState.masteredObjections.indexOf(id);
+      if (idx === -1) {
+        appState.masteredObjections.push(id);
+        if (appState.revealedObjections.indexOf(id) === -1) {
+          appState.revealedObjections.push(id);
+        }
+      } else {
+        appState.masteredObjections.splice(idx, 1);
+      }
+      renderObjections();
+      updateTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 6: KNOWLEDGE CHECK QUIZ
+       ========================================================================= */
+
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      var correctCount = 0;
+      var answeredCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (q) {
+        var userChoice = appState.quizAnswers[q.id];
+        var hasAnswered = (typeof userChoice === `number`);
+        if (hasAnswered) {
+          answeredCount++;
+          if (userChoice === q.correct) correctCount++;
+        }
+
+        var optionsHtml = q.options.map(function (opt, idx) {
+          var cls = `quiz-option`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === userChoice) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+        }).join(``);
+
+        var isRight = (userChoice === q.correct);
+        return `
+          <div class="quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="mono-label">Question ${q.id.replace(`q`, ``)} of ${QUIZ_QUESTIONS.length}</span>
+              ${hasAnswered ? `<span class="badge ${isRight ? `badge-positive` : `badge-error`}">${isRight ? `Correct` : `Review`}</span>` : ``}
+            </div>
+            <h3 class="subhead">${q.prompt}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-feedback" ${hasAnswered ? `` : `hidden`}>
+              <span class="${isRight ? `badge badge-positive` : `badge badge-error`}" style="width: fit-content;">
+                ${isRight ? `Accurate Analysis` : `Incorrect — Chapter 8 Principle`}
+              </span>
+              <p style="font-size: 0.9375rem;">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      var sumTitle = document.getElementById(`quiz-summary-title`);
+      var sumText = document.getElementById(`quiz-summary-text`);
+      if (sumTitle) sumTitle.textContent = answeredCount + ` of ` + QUIZ_QUESTIONS.length + ` questions answered (` + correctCount + ` correct)`;
+      if (sumText) {
+        if (answeredCount === 0) sumText.textContent = `Complete each question above to record your Chapter 8 mastery score.`;
+        else if (answeredCount < QUIZ_QUESTIONS.length) sumText.textContent = `Keep going—` + (QUIZ_QUESTIONS.length - answeredCount) + ` question(s) remaining.`;
+        else sumText.textContent = correctCount >= 6 ? `Mastery achieved. You have a thorough command of Chapter 8’s fine-tuning evidence and rebuttals.` : `Assessment complete. Review the missed principles above or reset to retake.`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateTelemetry();
+      persistState();
+    }
+
+    function resetQuizOnly(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Quiz Answers`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       RESET & EXPORT UTILITIES
+       ========================================================================= */
+
+    function handleResetClick(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Progress`;
+      }
+      appState = {
+        activeAnalogy: `toast`,
+        forces: { gravity: 1, em: 1, strong: 1, weak: 1 },
+        testedForces: [],
+        activeSafeguard: `habitable`,
+        disruptedSafeguard: false,
+        inspectedSafeguards: [`habitable`],
+        revealedObjections: [],
+        masteredObjections: [],
+        quizAnswers: {}
+      };
+      setForcePreset(`calibrated`);
+      renderAnalogy();
+      renderSafeguard();
+      renderObjections();
+      renderQuiz();
+      updateTelemetry();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      var correct = 0;
+      Object.keys(appState.quizAnswers).forEach(function (qid) {
+        var q = QUIZ_QUESTIONS.find(function (item) { return item.id === qid; });
+        if (q && appState.quizAnswers[qid] === q.correct) correct++;
+      });
+
+      var lines = [
+        `CHAPTER 8 STUDY SUMMARY — DIVINE PRECISION: THE DESIGNED UNIVERSE`,
+        `================================================================`,
+        `Forces Tested: ` + appState.testedForces.length + ` / 4`,
+        `Safeguards Inspected: ` + appState.inspectedSafeguards.length + ` / 5`,
+        `Objections Mastered: ` + appState.masteredObjections.length + ` / 8`,
+        `Knowledge Check Score: ` + correct + ` / ` + QUIZ_QUESTIONS.length,
+        ``,
+        `KEY REBUTTALS:`,
+        ...OBJECTIONS.map(function (o) { return `- ` + o.claim + `: ` + o.rebuttal; })
+      ];
+      var content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `chapter-8-divine-precision-summary.txt`
+        });
+      }
+      var statusEl = document.getElementById(`save-status-indicator`);
+      if (statusEl) statusEl.textContent = `Summary exported`;
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL & INITIALIZATION
+       ========================================================================= */
+
+    function initScrollReveals() {
+      var nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function (n) { n.classList.add(`is-visible`); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { obs.observe(n); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeAnalogy && ANALOGIES[saved.activeAnalogy]) appState.activeAnalogy = saved.activeAnalogy;
+            if (saved.forces) appState.forces = Object.assign({ gravity: 1, em: 1, strong: 1, weak: 1 }, saved.forces);
+            if (Array.isArray(saved.testedForces)) appState.testedForces = saved.testedForces;
+            if (saved.activeSafeguard && SAFEGUARDS[saved.activeSafeguard]) appState.activeSafeguard = saved.activeSafeguard;
+            if (typeof saved.disruptedSafeguard === `boolean`) appState.disruptedSafeguard = saved.disruptedSafeguard;
+            if (Array.isArray(saved.inspectedSafeguards) && saved.inspectedSafeguards.length) appState.inspectedSafeguards = saved.inspectedSafeguards;
+            if (Array.isArray(saved.revealedObjections)) appState.revealedObjections = saved.revealedObjections;
+            if (Array.isArray(saved.masteredObjections)) appState.masteredObjections = saved.masteredObjections;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* Proceed gracefully with defaults */
+      }
+
+      var sg = document.getElementById(`slider-gravity`);
+      var se = document.getElementById(`slider-em`);
+      var ss = document.getElementById(`slider-strong`);
+      var sw = document.getElementById(`slider-weak`);
+      if (sg) sg.value = appState.forces.gravity;
+      if (se) se.value = appState.forces.em;
+      if (ss) ss.value = appState.forces.strong;
+      if (sw) sw.value = appState.forces.weak;
+
+      renderAnalogy();
+      renderPhysicsSim();
+      renderSafeguard();
+      updateLikelihoodModel();
+      renderObjections();
+      renderQuiz();
+      updateTelemetry();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
