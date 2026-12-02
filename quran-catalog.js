@@ -103,7 +103,7 @@ window.QURAN_SURAHS = [
   [90,"Al-Balad","البلد","The City",20,"Meccan","Surah Al-Balad builds its case with tight rhetorical economy: four verses establish the reality of struggle, six expose…"],
   [91,"Ash-Shams","الشمس","The Sun",15,"Meccan","Surah Ash-Shams opens with the longest uninterrupted sequence of oaths in the Quran—eleven cosmic and psychological…"],
   [92,"Al-Layl","الليل","The Night",21,"Meccan","Contrasting night and day to show two diverging paths—generosity and God-consciousness leading to ease, versus stinginess leading to hardship."],
-  [93,"Ad-Duhaa","الضحى","The Morning Hours",11,"Meccan","Revealed after a period of silence in prophetic revelation, Chapter 93 heals spiritual anxiety in eleven tightly…"],
+  [93,"Ad-Duha","الضحى","The Morning Hours",11,"Meccan","Revealed after a period of silence in prophetic revelation, Chapter 93 heals spiritual anxiety in eleven tightly…"],
   [94,"Ash-Sharh","الشرح","The Relief",8,"Meccan","Revealed in early Mecca at a moment of profound personal and prophetic strain, Chapter 94 of the Quran maps a complete…"],
   [95,"At-Tin","التين","The Fig",8,"Meccan","Swearing by the fig, olive, Sinai, and Makkah that humanity was created in the best of stature yet tested by faith."],
   [96,"Al-'Alaq","العلق","The Clot",19,"Meccan","An interactive study and mastery guide to the nineteen verses of Chapter 96—tracing the dawn of revelation (Iqra’), human…"],
