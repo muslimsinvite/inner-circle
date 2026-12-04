@@ -127,6 +127,86 @@ window.VAULT_CATALOG = [
     file: "guides/invite-12.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DayEkBZTEgp/"
   },
+  {
+    id: "invite-13",
+    number: "13",
+    track: "invite",
+    title: "The “Islamic Terrorism” Oxymoron",
+    subtitle: "How loaded linguistic framing creates a six-second soundbite trap—and the four-step conversational playbook to condemn violence unmistakably while…",
+    tags: ["Quran 2:190", "Aisha (RA)", "Live Simulator"],
+    file: "guides/invite-13.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Da0OimiziOc/"
+  },
+  {
+    id: "invite-14",
+    number: "14",
+    track: "invite",
+    title: "The “Islamic Colonization” Fallacy",
+    subtitle: "Separating medieval political borders from 1,400 years of voluntary conversion, minority survival, and ethical commerce.",
+    tags: ["Quran 2:256", "Quran 10:99", "Preservation", "30s Pitch Drill"],
+    file: "guides/invite-14.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Da2u5_QzYW_/"
+  },
+  {
+    id: "invite-15",
+    number: "15",
+    track: "invite",
+    title: 'The "Jewish Wedding Analogy" Fallacy',
+    subtitle: "Why redefining “know” as “announce”—or splitting Jesus into two minds—cannot rescue omniscience in Mark 13:32, and how pure monotheism restores clarity…",
+    tags: ["Quran 7:187", "Mark 13:32", "Quran 31:34", "Live Simulator"],
+    file: "guides/invite-15.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Da8bWhtTaUN/"
+  },
+  {
+    id: "invite-16",
+    number: "16",
+    track: "invite",
+    title: "The “Good Person Test” & Blood Sacrifice Fallacy",
+    subtitle: "How to neutralize high-pressure evangelical street scripts, expose the courtroom injustice of Penal Substitutionary Atonement, and present the liberating…",
+    tags: ["Quran 2:37", "Quran 6:164", "Aisha (RA)", "Live Simulator"],
+    file: "guides/invite-16.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Da-qtWfTe_0/"
+  },
+  {
+    id: "invite-17",
+    number: "17",
+    track: "invite",
+    title: 'The "Trojan Horse" Conspiracy',
+    subtitle: "How to calmly expose demographic fear-mongering and prove from Islamic jurisprudence that a Muslim's visa or citizenship is not an “infiltration pass”—it…",
+    tags: ["Quran 12:55", "Sharia", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/invite-17.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Da_DdwqT2al/"
+  },
+  {
+    id: "invite-18",
+    number: "18",
+    track: "invite",
+    title: 'The "Dead vs. Alive" Polemic',
+    subtitle: "How a viral stage-theatric punchline — and the inflated \"84 wars\" claim — collapses under Islamic monotheism, Biblical precedent, and historical scrutiny.",
+    tags: ["Quran 25:58", "Genesis 5:24", "Quran 3:144", "Moses Parallel"],
+    file: "guides/invite-18.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DbD7i-oTPCL/"
+  },
+  {
+    id: "invite-19",
+    number: "19",
+    track: "invite",
+    title: "Defending Sahih al-Bukhari 304",
+    subtitle: "A rapid-retrieval training dossier for defending Muslim women against livestream ambushes that weaponize Sahih al-Bukhari (304) through cropped…",
+    tags: ["Quran 2:282", "Quran 3:195", "Aisha (RA)", "Live Simulator"],
+    file: "guides/invite-19.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DbGxqLxTjMN/"
+  },
+  {
+    id: "invite-20",
+    number: "20",
+    track: "invite",
+    title: "The \"Why Don't Men Cover Their Faces Too?\" Fallacy",
+    subtitle: "Exposing the secular talk-show Equality-as-Sameness trap and mastering the four-step Islamic Equity (‘Adl) defense across classrooms, workplaces, and…",
+    tags: ["Quran 3:36", "Aisha (RA)", "Live Simulator"],
+    file: "guides/invite-20.enc",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DbQr092zWqQ/"
+  },
 
   // ---------- @MUSLIMS.REFUTE GUIDES ----------
   {
@@ -248,5 +328,85 @@ window.VAULT_CATALOG = [
     tags: ["Quran 49:13", "Jizya & Dhimmi", "30s Pitch Drill", "Live Simulator"],
     file: "guides/refute-12.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De4hY5FPWws/"
+  },
+  {
+    id: "refute-13",
+    number: "13",
+    track: "refute",
+    title: 'The Loaded Question & "No True Scotsman" Trap',
+    subtitle: "A study and rehearsal workspace for the “Condemn First, Sever Second” verbal shield, Socratic consistency checks, primary source receipts, and…",
+    tags: ["Quran 5:32", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/refute-13.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/De7S66XP_vz/"
+  },
+  {
+    id: "refute-14",
+    number: "14",
+    track: "refute",
+    title: "The “Islamic Colonization” Projection",
+    subtitle: "How to dismantle the “57 countries” buzzword, expose false moral equivalence, and neutralize the Egypt, North Africa, Spain, and language-erasure…",
+    tags: ["Quran 2:256", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/refute-14.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/De9xxcDvzno/"
+  },
+  {
+    id: "refute-15",
+    number: "15",
+    track: "refute",
+    title: "Mark 13:32 Excuses & The Two Natures Escape Hatch",
+    subtitle: "How to dismantle Mark 13:32 pop-apologetics and professional seminary pivots in real-life conversation using two surgical checks: the Angels Dilemma and…",
+    tags: ["Quran 7:187", "Mark 13:32", "Paul vs. Muhammad", "Trinity"],
+    file: "guides/refute-15.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfDPERFzrNT/"
+  },
+  {
+    id: "refute-16",
+    number: "16",
+    track: "refute",
+    title: 'The "Good Person Test" Funnel',
+    subtitle: "How to neutralize the blood-sacrifice pitch, expose the $100,000 courtroom fine bait-and-switch, and answer Hebrews 9:22 using biblical primary texts and…",
+    tags: ["Quran 6:164", "Luke 7:48", "Crucifixion", "30s Pitch Drill"],
+    file: "guides/refute-16.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNxMbpTP-B/"
+  },
+  {
+    id: "refute-17",
+    number: "17",
+    track: "refute",
+    title: 'The "Infiltrate, Populate, Dominate" Script',
+    subtitle: "When media pundits turn ordinary family life into military threat language, anger plays into the frame.",
+    tags: ["Quran 5:1", "Hijab & Modesty", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/refute-17.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNyGjuzPP3/"
+  },
+  {
+    id: "refute-18",
+    number: "18",
+    track: "refute",
+    title: 'The "Muhammad Is Dead, Jesus Is Alive!" Slogan',
+    subtitle: "Expose the \"84 wars in 12 years\" historical fraud, deploy the Elijah & Enoch Socratic checkmate, and master the Resurrection & Caravan follow-up branches.",
+    tags: ["Quran 4:157", "Genesis 5:24", "Quran 5:3", "30s Pitch Drill"],
+    file: "guides/refute-18.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNzTcat4Ii/"
+  },
+  {
+    id: "refute-19",
+    number: "19",
+    track: "refute",
+    title: "The Sunnah.com Screenshot Ambush",
+    subtitle: "A tactical training simulator for dismantling selective Hadith screenshotting, refuting the Quran 2:282 “half-brain” claim, and answering the “Majority…",
+    tags: ["Quran 2:282", "Aisha (RA)", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/refute-19.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNz-5yS-4G/"
+  },
+  {
+    id: "refute-20",
+    number: "20",
+    track: "refute",
+    title: "The Identicality Trap & Whole-System Equity Balance",
+    subtitle: "Dismantling the “Why don’t Muslim men cover too?” argument—and mastering the Whole-System Islamic Equity Balance in real-life dialogue.",
+    tags: ["Hijab & Modesty", "30s Pitch Drill", "Live Simulator"],
+    file: "guides/refute-20.enc",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DfN1CdASKfT/"
   }
 ];
