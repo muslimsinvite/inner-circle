@@ -1,7 +1,6 @@
-const CACHE_NAME = 'muslims-invite-pwa-v21';
+const CACHE_NAME = 'muslims-invite-pwa-v22';
 const CORE_ASSETS = [
   '/',
-  '/index.html',
   '/404.html',
   '/manifest.json',
   '/logo-muslims-invite.png',
@@ -14,14 +13,7 @@ const CORE_ASSETS = [
   '/seerah-catalog.js',
   '/divine-catalog.js',
   '/stories-catalog.js',
-  '/intro-catalog.js',
-  '/vendor/lucide.min.js',
-  '/vendor/chart.umd.min.js',
-  '/vendor/leaflet.min.js',
-  '/vendor/leaflet.min.css',
-  '/vendor/d3.min.js',
-  '/vendor/topojson-client.min.js',
-  '/vendor/scrollama.min.js'
+  '/intro-catalog.js'
 ];
 
 // Strip volatile cache-busting query params (?v=...) so cached HTML never bloats and always matches offline
@@ -85,7 +77,7 @@ self.addEventListener('fetch', function(event) {
         return caches.match(cacheKey, { ignoreSearch: true }).then(function(hit) {
           if (hit) return hit;
           if (event.request.mode === 'navigate') {
-            return caches.match('/index.html').then(function(shell) {
+            return caches.match('/').then(function(shell) {
               return shell || caches.match('/404.html');
             });
           }

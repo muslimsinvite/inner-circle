@@ -14,7 +14,7 @@ window.VAULT_CATALOG = [
     title: 'The "600 Years Later" Fallacy',
     subtitle: "Shifting from horizontal human hearsay to vertical divine revelation (Wahy) using Quran 3:44.",
     file: "guides/invite-01.enc",
-    reelUrl: "https://www.instagram.com/reel/DaTCYwczu6B/"
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DaTCYwczu6B/"
   },
   {
     id: "invite-02",
@@ -23,7 +23,7 @@ window.VAULT_CATALOG = [
     title: 'The "Blind Faith" Fallacy',
     subtitle: "Refuting circular reasoning with three objective Quranic falsification tests (4:82, 2:23, 15:9).",
     file: "guides/invite-02.enc",
-    reelUrl: "https://www.instagram.com/reel/DaVdZrMT2fL/"
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DaVdZrMT2fL/"
   },
   {
     id: "invite-03",
@@ -32,7 +32,7 @@ window.VAULT_CATALOG = [
     title: 'The "False Prophet" Troll',
     subtitle: "Reversing the Matthew 7:15 bait-and-switch using Jesus' own Fruit Test (vv. 16–20) & Al-Amin.",
     file: "guides/invite-03.enc",
-    reelUrl: "https://www.instagram.com/reel/DaX3SP7z1DR/"
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DaX3SP7z1DR/"
   },
   {
     id: "invite-04",
@@ -120,7 +120,7 @@ window.VAULT_CATALOG = [
     number: "13",
     track: "invite",
     title: 'The "Islamic Terrorism" Oxymoron',
-    subtitle: "How loaded linguistic framing creates a six-second soundbite trap—and the four-step conversational playbook to condemn violence unmistakably while…",
+    subtitle: "How loaded linguistic framing sets a six-second soundbite trap—and the four-step conversational playbook to condemn violence unmistakably while dismantling guilt-by-association.",
     file: "guides/invite-13.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da0OimiziOc/"
   },
@@ -138,7 +138,7 @@ window.VAULT_CATALOG = [
     number: "15",
     track: "invite",
     title: 'The "Jewish Wedding Analogy" Fallacy',
-    subtitle: "Why redefining “know” as “announce”—or splitting Jesus into two minds—cannot rescue omniscience in Mark 13:32, and how pure monotheism restores clarity…",
+    subtitle: "Why redefining “know” as “announce”—or splitting Jesus into two minds—cannot rescue omniscience in Mark 13:32, and how pure Islamic monotheism restores clarity.",
     file: "guides/invite-15.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da8bWhtTaUN/"
   },
@@ -147,7 +147,7 @@ window.VAULT_CATALOG = [
     number: "16",
     track: "invite",
     title: 'The "Good Person Test" & Blood Sacrifice Fallacy',
-    subtitle: "How to neutralize high-pressure evangelical street scripts, expose the courtroom injustice of Penal Substitutionary Atonement, and present the liberating…",
+    subtitle: "How to neutralize high-pressure evangelical street scripts, expose the courtroom injustice of Penal Substitutionary Atonement, and present Islam's direct forgiveness.",
     file: "guides/invite-16.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da-qtWfTe_0/"
   },
@@ -156,7 +156,7 @@ window.VAULT_CATALOG = [
     number: "17",
     track: "invite",
     title: 'The "Trojan Horse" Conspiracy',
-    subtitle: "How to calmly expose demographic fear-mongering and prove from Islamic jurisprudence that a Muslim's visa or citizenship is not an “infiltration pass”—it…",
+    subtitle: "How to calmly expose demographic fear-mongering and prove from Islamic jurisprudence that a Muslim's visa or citizenship is a binding covenant—never an “infiltration pass.”",
     file: "guides/invite-17.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da_DdwqT2al/"
   },
@@ -174,7 +174,7 @@ window.VAULT_CATALOG = [
     number: "19",
     track: "invite",
     title: "Defending Sahih al-Bukhari 304",
-    subtitle: "A rapid-retrieval training dossier for defending Muslim women against livestream ambushes that weaponize Sahih al-Bukhari (304) through cropped…",
+    subtitle: "A rapid-retrieval training dossier for defending Muslim women against livestream ambushes that weaponize Sahih al-Bukhari (304) through cropped, decontextualized screenshots.",
     file: "guides/invite-19.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbGxqLxTjMN/"
   },
@@ -183,7 +183,7 @@ window.VAULT_CATALOG = [
     number: "20",
     track: "invite",
     title: "The \"Why Don't Men Cover Their Faces Too?\" Fallacy",
-    subtitle: "Exposing the secular talk-show Equality-as-Sameness trap and mastering the four-step Islamic Equity (‘Adl) defense across classrooms, workplaces, and…",
+    subtitle: "Exposing the secular talk-show Equality-as-Sameness trap and mastering the four-step Islamic Equity (‘Adl) defense across classrooms, workplaces, and live debates.",
     file: "guides/invite-20.enc",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbQr092zWqQ/"
   },
@@ -198,25 +198,25 @@ window.VAULT_CATALOG = [
     title: "The 600-Year Timeline Trap",
     subtitle: "Exposing the Shame Heuristic, Moses & Genesis parallels, and Galatians 1:11–12 in live dialogue.",
     file: "guides/refute-01.enc",
-    reelUrl: "https://www.instagram.com/reel/DeHDI_RvB9r/"
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DeHDI_RvB9r/"
   },
   {
     id: "refute-02",
     number: "02",
     track: "refute",
     title: "The Circular Reasoning Trap",
-    subtitle: "Masterclass #02 field guide & branching simulator using Quran 2:170, 4:82, 2:23, and 2:111.",
+    subtitle: "Branching dialogue trainer dismantling circular reasoning claims using Quran 2:170, 4:82, 2:23, and 2:111.",
     file: "guides/refute-02.enc",
-    reelUrl: "https://www.instagram.com/reel/DeIGaxlzb12/"
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DeIGaxlzb12/"
   },
   {
     id: "refute-03",
     number: "03",
     track: "refute",
     title: 'The "False Prophet" Meme & Fruit Test',
-    subtitle: "Field Guide #03 with Matthew 12:26 checkmate, Galatians 5:22–23 audit, and branching roleplay.",
+    subtitle: "Tactical breakdown & branching roleplay featuring the Matthew 12:26 checkmate and Galatians 5:22–23 Fruit Test audit.",
     file: "guides/refute-03.enc",
-    reelUrl: "https://www.instagram.com/reel/DePK3QZSMA0/"
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DePK3QZSMA0/"
   },
   {
     id: "refute-04",
@@ -304,7 +304,7 @@ window.VAULT_CATALOG = [
     number: "13",
     track: "refute",
     title: 'The Loaded Question & "No True Scotsman" Trap',
-    subtitle: "A study and rehearsal workspace for the “Condemn First, Sever Second” verbal shield, Socratic consistency checks, primary source receipts, and…",
+    subtitle: "Rehearsal workspace for the “Condemn First, Sever Second” verbal shield, Socratic consistency checks, primary source receipts, and live ambush drills.",
     file: "guides/refute-13.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De7S66XP_vz/"
   },
@@ -313,7 +313,7 @@ window.VAULT_CATALOG = [
     number: "14",
     track: "refute",
     title: 'The "Islamic Colonization" Projection',
-    subtitle: "How to dismantle the “57 countries” buzzword, expose false moral equivalence, and neutralize the Egypt, North Africa, Spain, and language-erasure…",
+    subtitle: "How to dismantle the “57 countries” buzzword, expose false moral equivalence, and neutralize Egypt, North Africa, Spain, and language-erasure follow-ups.",
     file: "guides/refute-14.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De9xxcDvzno/"
   },
@@ -322,7 +322,7 @@ window.VAULT_CATALOG = [
     number: "15",
     track: "refute",
     title: "Mark 13:32 Excuses & The Two Natures Escape Hatch",
-    subtitle: "How to dismantle Mark 13:32 pop-apologetics and professional seminary pivots in real-life conversation using two surgical checks: the Angels Dilemma and…",
+    subtitle: "How to dismantle Mark 13:32 pop-apologetics and seminary pivots in live conversation using two surgical checks: the Angels Dilemma and the Personhood Trap.",
     file: "guides/refute-15.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfDPERFzrNT/"
   },
@@ -331,7 +331,7 @@ window.VAULT_CATALOG = [
     number: "16",
     track: "refute",
     title: 'The "Good Person Test" Funnel',
-    subtitle: "How to neutralize the blood-sacrifice pitch, expose the $100,000 courtroom fine bait-and-switch, and answer Hebrews 9:22 using biblical primary texts and…",
+    subtitle: "How to neutralize the blood-sacrifice pitch, expose the $100,000 courtroom fine bait-and-switch, and answer Hebrews 9:22 using primary biblical and Quranic texts.",
     file: "guides/refute-16.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNxMbpTP-B/"
   },
@@ -340,7 +340,7 @@ window.VAULT_CATALOG = [
     number: "17",
     track: "refute",
     title: 'The "Infiltrate, Populate, Dominate" Script',
-    subtitle: "When media pundits turn ordinary family life into military threat language, anger plays into the frame.",
+    subtitle: "How to disarm demographic conspiracy scripts calmly—dismantling “infiltration” rhetoric with Socratic clarity, Islamic covenant law (Al-‘Ahd), and composure.",
     file: "guides/refute-17.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNyGjuzPP3/"
   },
@@ -358,7 +358,7 @@ window.VAULT_CATALOG = [
     number: "19",
     track: "refute",
     title: "The Sunnah.com Screenshot Ambush",
-    subtitle: "A tactical training simulator for dismantling selective Hadith screenshotting, refuting the Quran 2:282 “half-brain” claim, and answering the “Majority…",
+    subtitle: "A tactical simulator for dismantling selective Hadith screenshotting, refuting the Quran 2:282 “half-brain” claim, and answering the “Majority of Hellfire” follow-up.",
     file: "guides/refute-19.enc",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNz-5yS-4G/"
   },
