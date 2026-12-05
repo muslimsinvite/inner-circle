@@ -331,11 +331,12 @@
     .pill-gold:hover { background: var(--gold-hover); }
 
     .pill-install {
-      background: var(--chip-active-bg);
-      color: var(--chip-active-ink);
+      background: var(--surface-variant);
+      color: var(--ink);
+      border-color: var(--border);
       font-weight: 600;
     }
-    .pill-install:hover { filter: brightness(0.96); }
+    .pill-install:hover { background: var(--surface-hover); border-color: var(--border-strong); }
 
     .icon-circle-btn {
       width: 38px; height: 38px; border-radius: 50%; border: 1px solid transparent;
@@ -1297,6 +1298,10 @@
       #btn-free-sample { width: 100%; }
       #btn-sample-card-reel, .sample-actions > button:last-child { flex: 1 1 auto; }
     }
+    @media (max-width: 420px) {
+      .capsule-input { font-size: 0.88rem; }
+      #trial-modal-bmac-cta { font-size: 0.82rem; padding: 0 0.85rem; }
+    }
     @media (max-width: 390px) {
       .brand-link { gap: 0.34rem; }
       .brand-logo-img { height: 20px; }
@@ -1395,7 +1400,8 @@
           <span>Join Inner Circle</span>
         </a>
         <button type="button" class="pill-btn pill-outline" id="nav-lock-btn" onclick="lockVault()" aria-label="Lock Inner Circle Vault" title="Lock Inner Circle Vault" style="display:none;">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg class="icon-sm" id="nav-lock-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg class="icon-sm" id="nav-lock-icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
           <span class="hide-xs">Lock</span>
         </button>
       </div>
@@ -1485,7 +1491,7 @@
           <form id="unlock-form" class="unlock-capsule-wrap" autocomplete="off" onsubmit="handleUnlock(event)">
             <div class="unlock-capsule">
               <svg class="icon" style="color:var(--ink-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-              <input id="vault-pass" class="capsule-input" type="password" placeholder="Enter Inner Circle or Trial passcode..." aria-label="Inner Circle or Trial passcode" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+              <input id="vault-pass" class="capsule-input" type="password" placeholder="Enter Member or Trial passcode..." aria-label="Member or Trial passcode" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" required>
               <button type="button" class="eye-toggle-btn" id="pass-eye-btn" onclick="togglePassVisibility()" aria-label="Show or hide passcode" title="Show passcode">
                 <svg class="icon-sm" id="eye-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg class="icon-sm" id="eye-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
@@ -2924,8 +2930,18 @@
       lastFocusedBeforeModal = null;
     }
 
+    const ALL_MODAL_IDS = ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal'];
+
+    function getOpenModal() {
+      for (let i = 0; i < ALL_MODAL_IDS.length; i++) {
+        const el = document.getElementById(ALL_MODAL_IDS[i]);
+        if (el && el.style.display === 'flex') return el;
+      }
+      return null;
+    }
+
     function closeAllModals() {
-      ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal'].forEach(closeModal);
+      ALL_MODAL_IDS.forEach(closeModal);
     }
 
     function getTrialUnlockedGuides() {
@@ -4465,27 +4481,60 @@
     };
 
     window.addEventListener('message', function(e) {
-      if (e && e.data && e.data.type === 'mi-scroll-progress' && readerIsOpen) {
+      if (!e || !e.data || !readerIsOpen) return;
+      if (e.data.type === 'mi-scroll-progress') {
         const fill = document.getElementById('reader-progress-fill');
         if (fill) {
           const pct = Math.min(1, Math.max(0, Number(e.data.pct) || 0));
           fill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         }
+      } else if (e.data.type === 'mi-open-other-trial' && vaultMode === 'trial') {
+        const targetId = typeof e.data.guideId === 'string' ? e.data.guideId : '';
+        const target = getTrialUnlockedGuides().find(function(g) { return g.id === targetId; });
+        if (target) {
+          activeTrack = target.track;
+          closeReader();
+          launchGuide(target.id);
+        }
+      } else if (e.data.type === 'mi-close-reader' && vaultMode === 'trial') {
+        closeReader();
       }
     });
 
     window.addEventListener('keydown', function(e) {
+      const openModalEl = getOpenModal();
+      if (e.key === 'Tab' && openModalEl) {
+        const focusables = Array.from(openModalEl.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function(el) { return el.offsetParent !== null; });
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !openModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !openModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
       if (e.key === 'Escape') {
-        const anyModalOpen = ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal'].some(function(id) {
-          const el = document.getElementById(id);
-          return el && el.style.display === 'flex';
-        });
-        if (anyModalOpen) {
+        if (openModalEl) {
           closeAllModals();
         } else if (readerIsOpen) {
           closeReader();
         }
         return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && !openModalEl && !readerIsOpen) {
+        const active = document.activeElement;
+        if (active && active.matches && active.matches('.notebook-card[tabindex="0"], tr.clickable-row[tabindex="0"]')) {
+          e.preventDefault();
+          active.click();
+          return;
+        }
       }
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !readerIsOpen) {
         const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
@@ -4632,7 +4681,7 @@
           const bookmarked = bmList.indexOf(num) !== -1;
 
           return (
-            '<tr class="' + (live ? 'clickable-row' : '') + '" ' + (live ? 'onclick="launchSurah(' + num + ')"' : '') + '>' +
+            '<tr class="' + (live ? 'clickable-row' : '') + '" ' + (live ? 'tabindex="0" role="button" onclick="launchSurah(' + num + ')"' : '') + '>' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '" style="' + (live ? '' : 'background:var(--surface-variant); color:var(--ink-muted);') + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -4676,7 +4725,7 @@
 
         const tintCls = 'tint-' + (idx % 4);
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchSurah(' + num + ')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchSurah(' + num + ')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -4854,7 +4903,7 @@
           const bookmarked = bmList.indexOf(num) !== -1;
 
           return (
-            '<tr class="clickable-row" onclick="launchRiyadBook(' + num + ')">' +
+            '<tr class="clickable-row" tabindex="0" role="button" onclick="launchRiyadBook(' + num + ')">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -4895,7 +4944,7 @@
         const tintCls = 'tint-' + (idx % 4);
 
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchRiyadBook(' + num + ')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchRiyadBook(' + num + ')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -5073,7 +5122,7 @@
           const bookmarked = bmList.indexOf(num) !== -1;
 
           return (
-            '<tr class="clickable-row" onclick="launchSeerahChapter(' + num + ')">' +
+            '<tr class="clickable-row" tabindex="0" role="button" onclick="launchSeerahChapter(' + num + ')">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -5114,7 +5163,7 @@
         const tintCls = 'tint-' + (idx % 4);
 
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchSeerahChapter(' + num + ')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchSeerahChapter(' + num + ')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -5292,7 +5341,7 @@
           const bookmarked = bmList.indexOf(num) !== -1;
 
           return (
-            '<tr class="clickable-row" onclick="launchDivineChapter(' + num + ')">' +
+            '<tr class="clickable-row" tabindex="0" role="button" onclick="launchDivineChapter(' + num + ')">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -5333,7 +5382,7 @@
         const tintCls = 'tint-' + (idx % 4);
 
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchDivineChapter(' + num + ')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchDivineChapter(' + num + ')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -5480,7 +5529,7 @@
           const numPrefix = col === 'prophets' ? 'Prophet ' + num : 'Story ' + num;
 
           return (
-            '<tr class="clickable-row" onclick="launchStory(\'' + id + '\')">' +
+            '<tr class="clickable-row" tabindex="0" role="button" onclick="launchStory(\'' + id + '\')">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -5524,7 +5573,7 @@
           : 'Quran Stories &middot; #' + String(num).padStart(2, '0');
 
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchStory(\'' + id + '\')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchStory(\'' + id + '\')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -5810,7 +5859,7 @@
           const bookmarked = bmList.indexOf(num) !== -1;
 
           return (
-            '<tr class="clickable-row" onclick="launchIntroChapter(' + num + ')">' +
+            '<tr class="clickable-row" tabindex="0" role="button" onclick="launchIntroChapter(' + num + ')">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
@@ -5851,7 +5900,7 @@
         const tintCls = 'tint-' + (idx % 4);
 
         return (
-          '<article class="notebook-card ' + tintCls + '" onclick="launchIntroChapter(' + num + ')">' +
+          '<article class="notebook-card ' + tintCls + '" tabindex="0" role="button" onclick="launchIntroChapter(' + num + ')">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
@@ -6377,9 +6426,18 @@
       const trialCount = getTrialUnlockedGuides().length || 2;
       const lockedTotal = Math.max(0, total - trialCount);
 
+      const lockBtnIconLock = document.getElementById('nav-lock-icon-lock');
+      const lockBtnIconExit = document.getElementById('nav-lock-icon-exit');
+
       if (vaultMode === 'trial') {
         if (joinBtn) joinBtn.style.display = 'inline-flex';
-        if (lockBtn) lockBtn.style.display = 'inline-flex';
+        if (lockBtn) {
+          lockBtn.style.display = 'inline-flex';
+          lockBtn.setAttribute('aria-label', 'Exit Trial Pass');
+          lockBtn.setAttribute('title', 'Exit Trial Pass');
+        }
+        if (lockBtnIconLock) lockBtnIconLock.style.display = 'none';
+        if (lockBtnIconExit) lockBtnIconExit.style.display = 'inline-block';
         if (lockBtnLabel) lockBtnLabel.textContent = 'Exit Trial';
         if (trialBanner) trialBanner.hidden = false;
         if (trialBottomBanner) trialBottomBanner.hidden = false;
@@ -6397,7 +6455,13 @@
         if (hubSub) hubSub.textContent = 'Preview Playbook #01 unlocked on both Muslims Invite and Muslims Refute, and explore all ' + total + ' playbooks inside the Inner Circle Vault.';
       } else {
         if (joinBtn) joinBtn.style.display = 'none';
-        if (lockBtn) lockBtn.style.display = 'inline-flex';
+        if (lockBtn) {
+          lockBtn.style.display = 'inline-flex';
+          lockBtn.setAttribute('aria-label', 'Lock Inner Circle Vault');
+          lockBtn.setAttribute('title', 'Lock Inner Circle Vault');
+        }
+        if (lockBtnIconLock) lockBtnIconLock.style.display = 'inline-block';
+        if (lockBtnIconExit) lockBtnIconExit.style.display = 'none';
         if (lockBtnLabel) lockBtnLabel.textContent = 'Lock';
         if (trialBanner) trialBanner.hidden = true;
         if (trialBottomBanner) trialBottomBanner.hidden = true;
@@ -6638,7 +6702,7 @@
           const rowAction = isTrialLocked ? ('openTrialUpgradeModal(\'' + g.id + '\')') : ('launchGuide(\'' + g.id + '\')');
 
           return (
-            '<tr class="clickable-row' + (isTrialLocked ? ' is-trial-locked-row' : '') + '" onclick="' + rowAction + '">' +
+            '<tr class="clickable-row' + (isTrialLocked ? ' is-trial-locked-row' : '') + '" tabindex="0" role="button" onclick="' + rowAction + '">' +
               '<td>' +
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + paddedNum + '</span>' +
@@ -6689,7 +6753,7 @@
         const cardAction = isTrialLocked ? ('openTrialUpgradeModal(\'' + g.id + '\')') : ('launchGuide(\'' + g.id + '\')');
 
         return (
-          '<article class="notebook-card ' + cardCls + '" onclick="' + cardAction + '">' +
+          '<article class="notebook-card ' + cardCls + '" tabindex="0" role="button" onclick="' + cardAction + '">' +
             '<div>' +
               '<div class="nb-card-top">' +
                 '<span class="nb-icon-circle">' + paddedNum + '</span>' +
@@ -6719,6 +6783,50 @@
       stage.innerHTML = '<div class="notebook-grid' + (animateStage ? ' mi-stage-in' : '') + '">' + cards + '</div>';
     }
 
+    function buildTrialEndCtaHtml(guide) {
+      const catalog = getCatalog();
+      const total = catalog.length || 40;
+      const lockedTotal = Math.max(0, total - (getTrialUnlockedGuides().length || 2));
+      const other = getTrialUnlockedGuides().find(function(g) { return g.id !== guide.id; });
+      const otherTrackLabel = other ? (other.track === 'refute' ? 'Muslims Refute' : 'Muslims Invite') : '';
+      const otherBtnHtml = other
+        ? '<button type="button" class="mi-te-btn mi-te-btn-tonal" onclick="window.parent.postMessage({type:\'mi-open-other-trial\',guideId:\'' + other.id + '\'},\'*\')">Try Unlocked #' + other.number + ' (' + otherTrackLabel + ') &rarr;</button>'
+        : '';
+      return (
+        '<style>' +
+        '#mi-trial-end-cta{max-width:780px;margin:3rem auto 2.5rem;padding:1.75rem 1.85rem;border-radius:20px;background:#FAF5EC;border:1.5px solid #DFCEB4;color:#231F20;font-family:\'Plus Jakarta Sans\',-apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 12px 32px rgba(35,31,32,.07);}' +
+        'html[data-theme="dark"] #mi-trial-end-cta,body.mi-dark #mi-trial-end-cta{background:#202D4F;border-color:#3A4D7A;color:#F5EFE6;box-shadow:0 14px 36px rgba(6,11,24,.45);}' +
+        '.mi-te-pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.24rem .72rem;border-radius:999px;background:#EFE4D5;color:#6E4B19;border:1px solid #DFCEB4;margin-bottom:.7rem;}' +
+        'html[data-theme="dark"] .mi-te-pill,body.mi-dark .mi-te-pill{background:#2B3C66;color:#F0C165;border-color:#42568A;}' +
+        '#mi-trial-end-cta h3{font-family:\'Cormorant Garamond\',Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1.15;margin:0 0 .5rem;color:inherit;}' +
+        '#mi-trial-end-cta p{font-size:.93rem;line-height:1.58;margin:0 0 1.2rem;color:#463E36;}' +
+        'html[data-theme="dark"] #mi-trial-end-cta p,body.mi-dark #mi-trial-end-cta p{color:#D4D9E6;}' +
+        '#mi-trial-end-cta code{font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:700;font-size:.84em;padding:.08rem .42rem;border-radius:6px;background:#EFE4D5;color:#231F20;border:1px solid #C5B08F;white-space:nowrap;}' +
+        'html[data-theme="dark"] #mi-trial-end-cta code,body.mi-dark #mi-trial-end-cta code{background:#27365C;color:#F5EFE6;border-color:#4C5E8C;}' +
+        '.mi-te-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;}' +
+        '.mi-te-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.55rem 1.15rem;border-radius:999px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:.85rem;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform 140ms ease,filter 140ms ease;}' +
+        '.mi-te-btn:hover{transform:translateY(-1px);filter:brightness(1.04);}' +
+        '.mi-te-btn-primary{background:#182642;color:#FAF5EC;}' +
+        'html[data-theme="dark"] .mi-te-btn-primary,body.mi-dark .mi-te-btn-primary{background:#F0C165;color:#142038;}' +
+        '.mi-te-btn-tonal{background:#EFE4D5;color:#231F20;border-color:#DFCEB4;}' +
+        'html[data-theme="dark"] .mi-te-btn-tonal,body.mi-dark .mi-te-btn-tonal{background:#2A3B63;color:#F5EFE6;border-color:#44588A;}' +
+        '.mi-te-btn-outline{background:transparent;color:#463E36;border-color:#C5B08F;}' +
+        'html[data-theme="dark"] .mi-te-btn-outline,body.mi-dark .mi-te-btn-outline{color:#D4D9E6;border-color:#4C5E8C;}' +
+        '@media(max-width:560px){#mi-trial-end-cta{margin:2rem 1rem 2rem;padding:1.35rem 1.2rem;}.mi-te-actions{flex-direction:column;align-items:stretch;}.mi-te-btn{width:100%;}}' +
+        '</style>' +
+        '<section id="mi-trial-end-cta" aria-label="Trial Pass Next Steps">' +
+          '<span class="mi-te-pill">Trial Pass Active &middot; 2 of ' + total + ' Playbooks Unlocked</span>' +
+          '<h3>Finished Playbook #' + guide.number + '? Keep Your Momentum.</h3>' +
+          '<p>' + (other ? ('Test Playbook #' + other.number + ' on the <strong>' + otherTrackLabel + '</strong> track next&mdash;or ') : '') + 'upgrade to the Inner Circle to unlock all <strong>' + total + ' interactive Dawah playbooks</strong>, every weekly drop, and private live debate breakdowns inside <code>#real-life-scenarios</code> on Discord.</p>' +
+          '<div class="mi-te-actions">' +
+            '<a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="mi-te-btn mi-te-btn-primary">Unlock All ' + total + ' + #real-life-scenarios</a>' +
+            otherBtnHtml +
+            '<button type="button" class="mi-te-btn mi-te-btn-outline" onclick="window.parent.postMessage({type:\'mi-close-reader\'},\'*\')">Browse All ' + lockedTotal + ' Locked Titles</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
     async function launchGuide(guideId, btnEl) {
       const guide = getCatalog().find(function(g) { return g.id === guideId; });
       if (!guide) return;
@@ -6739,6 +6847,10 @@
             rawHtml = await res.text();
             publicHtmlCache[samplePath] = rawHtml;
           }
+          const trialEndHtml = buildTrialEndCtaHtml(guide);
+          const trialDocHtml = /<\/body>/i.test(rawHtml)
+            ? rawHtml.replace(/<\/body>/i, trialEndHtml + '</body>')
+            : (rawHtml + trialEndHtml);
           const reelBtn = document.getElementById('btn-sample-reel');
           if (reelBtn && guide.reelUrl) {
             reelBtn.setAttribute('href', guide.reelUrl);
@@ -6748,7 +6860,7 @@
           const tCount = getTrialUnlockedGuides().length || 2;
           const fullTitle = '#' + guide.number + ' \u00B7 ' + guide.title;
           openInReader(
-            rawHtml,
+            trialDocHtml,
             guide.id,
             fullTitle + ' (Trial Pass)',
             fullTitle,
