@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v25';
+const CACHE_NAME = 'muslims-invite-pwa-v26';
 const CORE_ASSETS = [
   '/',
   '/404.html',
