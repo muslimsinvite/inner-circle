@@ -193,6 +193,8 @@ window.VAULT_CATALOG = [
     id: "refute-01",
     number: "01",
     track: "refute",
+    isFreeSample: true,
+    sampleFile: "guides/sample-refute-01.html",
     title: "The 600-Year Timeline Trap",
     subtitle: "Exposing the Shame Heuristic, Moses & Genesis parallels, and Galatians 1:11–12 in live dialogue.",
     file: "guides/refute-01.enc",

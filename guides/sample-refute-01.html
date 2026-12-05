@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The 600-Year Timeline Trap — Interactive Field Guide &amp; Dialogue Trainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eaf1f4;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fbeae9;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --secondary-btn-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --positive-tint: #e8f3ee;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Page layout */
+    .dossier-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .dossier-shell * { min-width: 0; }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Navigation / Reading Progress Strip */
+    .quick-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .mastery-status-pill {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    /* Crisp White Figure Card */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-tint);
+    }
+
+    /* Tags & chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    /* Hero Timeline Anchor */
+    .timeline-card {
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      margin-right: var(--space-xs);
+    }
+    .timeline-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .timeline-svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+    .timeline-node-group {
+      cursor: pointer;
+    }
+    .timeline-node-group:focus-visible {
+      outline: none;
+    }
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .timeline-detail-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .timeline-detail-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-detail-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .timeline-metric-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      min-width: 150px;
+    }
+    .timeline-metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .timeline-metric-lbl {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Section 01: Psychology & Fallacies */
+    .anatomy-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .fallacy-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .fallacy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .fallacy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .fallacy-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      gap: var(--space-xs);
+    }
+    .mode-switch-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.7rem;
+      border: none;
+      background: transparent;
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-switch-btn.active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 0 1px 2px var(--outline-variant);
+    }
+    .fallacy-body {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    .shame-meter-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .trigger-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .trigger-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .trigger-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    /* Section 02: Socratic 3-Step Flow */
+    .socratic-workspace {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .socratic-rail {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .socratic-step-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .socratic-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .socratic-step-btn.active {
+      border-color: var(--secondary);
+      background: var(--secondary-tint);
+    }
+    .socratic-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .socratic-step-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .socratic-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .socratic-question-callout {
+      border-left: 3px solid var(--primary-container);
+      padding-left: var(--space-md);
+    }
+    .socratic-question-text {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .listener-sim-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .listener-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .socratic-followup {
+      background: var(--positive-tint);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .socratic-stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Section 03: 30-Second Elevator Response */
+    .elevator-card {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .elevator-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .elevator-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timer-readout {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .timer-track {
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width 100ms linear;
+    }
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .beat-tile {
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .beat-tile.active-beat {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+    }
+    .beat-quote {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 04: Pocket Receipts */
+    .receipts-controls {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .receipts-grid {
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .receipt-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+    .receipt-card.is-bookmarked {
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 0 var(--primary-container);
+    }
+    .receipt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .receipt-ref {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .receipt-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 2.5px solid var(--secondary);
+      margin: 0;
+    }
+    .receipt-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .saved-pocket-strip {
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Section 05: Branching Counter-Punches */
+    .branches-layout {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .branch-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .branch-node-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .branch-node-btn:hover {
+      background: var(--surface-container);
+    }
+    .branch-node-btn.active {
+      border-color: var(--secondary);
+      background: var(--secondary-tint);
+    }
+    .branch-claim {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .branch-response-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .branch-pivot-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .branch-script {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary-container);
+      margin: 0;
+    }
+
+    /* Section 06: Scenario Trainer */
+    .trainer-shell {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .trainer-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .dialogue-feed {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .turn-bubble {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .turn-opponent {
+      background: var(--surface-container);
+      border-left: 3px solid var(--data-4);
+    }
+    .turn-user {
+      background: var(--secondary-tint);
+      border-left: 3px solid var(--secondary);
+    }
+    .turn-speaker {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--secondary-btn-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+    .debrief-card {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .debrief-strong {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+    .debrief-weak {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .debrief-neutral {
+      background: var(--tertiary-tint);
+      border-color: var(--tertiary);
+    }
+    .trainer-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .score-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .score-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .score-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .notes-field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .notes-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--secondary-btn-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-pending {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .anatomy-layout,
+      .socratic-workspace,
+      .branches-layout,
+      .trainer-grid {
+        grid-template-columns: 1fr;
+      }
+      .beats-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-detail-panel {
+        grid-template-columns: 1fr;
+      }
+      .timeline-metric-box {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dossier-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .trainer-shell,
+      .elevator-card {
+        padding: var(--space-md);
+      }
+      .mastery-status-pill {
+        margin-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="dossier-shell">
+
+  <!-- HERO & TIMELINE ANCHOR -->
+  <header class="reveal-section" id="sec-overview">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">FIELD DOSSIER · 01</span>
+        <span class="dossier-meta">EPISTEMOLOGY &amp; DIALOGUE · PAUL VS. MUHAMMAD</span>
+      </div>
+      <span class="dossier-meta">INTERACTIVE MASTERY GUIDE</span>
+    </div>
+
+    <h1 class="hero-title">The 600-Year Timeline Trap</h1>
+    <p class="standfirst">
+      Why the “Paul was closer to Jesus” argument collapses under its own standard—and how to dismantle it calmly in real-life conversations without lecturing.
+    </p>
+
+    <nav class="quick-jump-nav" aria-label="Section index">
+      <a class="jump-link" href="#sec-anatomy"><span class="index-num">01</span> Psychology</a>
+      <a class="jump-link" href="#sec-socratic"><span class="index-num">02</span> Socratic Flow</a>
+      <a class="jump-link" href="#sec-elevator"><span class="index-num">03</span> 30s Response</a>
+      <a class="jump-link" href="#sec-receipts"><span class="index-num">04</span> Pocket Receipts</a>
+      <a class="jump-link" href="#sec-branches"><span class="index-num">05</span> Counter-Punches</a>
+      <a class="jump-link" href="#sec-trainer"><span class="index-num">06</span> Live Trainer</a>
+      <div class="mastery-status-pill" id="global-mastery-pill">
+        <span>Readiness:</span>
+        <strong id="global-mastery-count">0 / 6 steps practiced</strong>
+      </div>
+    </nav>
+
+    <!-- Anchor Graphic: Interactive Scriptural Timeline & Epistemic Gap Explorer -->
+    <div class="figure-card timeline-card">
+      <div class="timeline-header">
+        <div>
+          <span class="index-num">EXHIBIT A · PROPHETIC INTERVALS</span>
+          <h2 class="section-title" style="font-size: 1.35rem; margin-top: var(--space-xs);">
+            Does time distance disqualify revelation?
+          </h2>
+        </div>
+        <div class="timeline-legend">
+          <span><span class="legend-dot" style="background: var(--data-1);"></span>Direct Revelation Claim</span>
+          <span><span class="legend-dot" style="background: var(--data-2);"></span>Silent / Waiting Interval</span>
+          <span><span class="legend-dot" style="background: var(--data-4);"></span>Private Vision Claim</span>
+        </div>
+      </div>
+
+      <div class="timeline-svg-wrap">
+        <svg class="timeline-svg" viewBox="0 0 880 185" role="img" aria-label="Interactive timeline comparing prophetic intervals from Adam and Moses through Malachi, Jesus, Paul, and Muhammad">
+          <!-- Baseline axis -->
+          <line x1="40" y1="95" x2="840" y2="95" stroke="var(--data-context)" stroke-width="2" />
+
+          <!-- Interval arc: Adam/Abraham -> Moses -->
+          <path d="M 85 95 Q 170 30 255 95" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="170" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">CENTURIES / MILLENNIA GAP</text>
+
+          <!-- Interval arc: Malachi -> Jesus -->
+          <path d="M 355 95 Q 435 30 515 95" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="435" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">~400 YRS SILENCE</text>
+
+          <!-- Interval arc: Jesus -> Muhammad -->
+          <path d="M 515 95 Q 660 22 805 95" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+          <text x="660" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">~600 YRS · DIRECT REVELATION (QURAN 3:44)</text>
+
+          <!-- Node 1: Adam / Noah / Abraham -->
+          <g class="timeline-node-group" onclick="selectTimelineEra('genesis')" tabindex="0" role="button" aria-label="Select Genesis Patriarchs era">
+            <circle cx="85" cy="95" r="8" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="2.5" />
+            <text x="85" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Patriarchs</text>
+            <text x="85" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Adam to Abraham</text>
+          </g>
+
+          <!-- Node 2: Moses (Interactive) -->
+          <g class="timeline-node-group" id="tl-node-moses" onclick="selectTimelineEra('moses')" tabindex="0" role="button" aria-label="Inspect Moses and Genesis gap">
+            <circle cx="255" cy="95" r="11" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2.5" />
+            <text x="255" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Moses</text>
+            <text x="255" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">Wrote Genesis</text>
+          </g>
+
+          <!-- Node 3: Malachi -> 400 yrs silence (Interactive) -->
+          <g class="timeline-node-group" id="tl-node-malachi" onclick="selectTimelineEra('malachi')" tabindex="0" role="button" aria-label="Inspect 400-year gap after Malachi">
+            <circle cx="355" cy="95" r="10" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2.5" />
+            <text x="355" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Malachi</text>
+            <text x="355" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">Last OT Prophet</text>
+          </g>
+
+          <!-- Node 4: Jesus (Aramaic) -->
+          <g class="timeline-node-group" id="tl-node-jesus" onclick="selectTimelineEra('jesus')" tabindex="0" role="button" aria-label="Inspect Jesus and language context">
+            <circle cx="515" cy="95" r="11" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2.5" />
+            <text x="515" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Jesus</text>
+            <text x="515" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">Preached Aramaic</text>
+          </g>
+
+          <!-- Node 5: Paul (Greek / Vision) -->
+          <g class="timeline-node-group" id="tl-node-paul" onclick="selectTimelineEra('paul')" tabindex="0" role="button" aria-label="Inspect Paul and Damascus vision">
+            <circle cx="585" cy="95" r="10" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="2.5" />
+            <text x="595" y="158" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Paul (NT Greek)</text>
+            <text x="595" y="173" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">Galatians 1:11–12</text>
+          </g>
+
+          <!-- Node 6: Prophet Muhammad (Arabic) -->
+          <g class="timeline-node-group" id="tl-node-muhammad" onclick="selectTimelineEra('muhammad')" tabindex="0" role="button" aria-label="Inspect Prophet Muhammad and Quranic revelation">
+            <circle cx="805" cy="95" r="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="790" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Muhammad (ﷺ)</text>
+            <text x="790" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">Arabic Revelation</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="timeline-controls" role="group" aria-label="Select timeline node">
+        <button type="button" class="btn btn-secondary btn-tab-active" id="tl-btn-moses" onclick="selectTimelineEra('moses')">1. Moses &amp; Genesis</button>
+        <button type="button" class="btn btn-secondary" id="tl-btn-malachi" onclick="selectTimelineEra('malachi')">2. The 400-Year Silence</button>
+        <button type="button" class="btn btn-secondary" id="tl-btn-jesus" onclick="selectTimelineEra('jesus')">3. Jesus: Aramaic vs. Greek</button>
+        <button type="button" class="btn btn-secondary" id="tl-btn-paul" onclick="selectTimelineEra('paul')">4. Paul’s Damascus Claim</button>
+        <button type="button" class="btn btn-secondary" id="tl-btn-muhammad" onclick="selectTimelineEra('muhammad')">5. Quranic Epistemology</button>
+      </div>
+
+      <div class="timeline-detail-panel" id="timeline-detail-panel" aria-live="polite">
+        <div>
+          <div class="timeline-detail-meta" id="tl-detail-meta">EPISTEMIC PARALLEL · OLD TESTAMENT</div>
+          <h3 class="timeline-detail-title" id="tl-detail-title">Moses wrote Genesis centuries after Abraham</h3>
+          <p class="prose" style="margin-top: 0;" id="tl-detail-body">
+            Moses never met Adam, Noah, or Abraham. Christians do not dismiss Genesis as hearsay across centuries because they accept that God revealed prior history directly to Moses. That exact principle resolves the 600-year question.
+          </p>
+        </div>
+        <div class="timeline-metric-box">
+          <div class="timeline-metric-val" id="tl-detail-stat">Centuries+</div>
+          <div class="timeline-metric-lbl" id="tl-detail-stat-lbl">Gap to Genesis events</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 01: PSYCHOLOGY & FALLACIES -->
+  <section class="reveal-section" id="sec-anatomy">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">01 · ANATOMY OF THE TRAP</span>
+        <span class="dossier-meta">CONVERSATIONAL PSYCHOLOGY &amp; LOGIC</span>
+      </div>
+      <span class="dossier-meta">RECOGNIZING THE SHAME HEURISTIC</span>
+    </div>
+
+    <h2 class="section-title">Why the argument feels persuasive—and where it breaks</h2>
+    <p class="standfirst">
+      When a friend, coworker, or street preacher raises the 600-year gap, they are rarely making a neutral historical point; they are activating a psychological shortcut.
+    </p>
+
+    <div class="anatomy-layout">
+      <!-- Left: Fallacy Decoder Cards -->
+      <div class="fallacy-stack">
+        <article class="fallacy-card">
+          <div class="fallacy-head">
+            <div>
+              <span class="index-num">FALLACY 01</span>
+              <h3 class="fallacy-title">The Chronological Fallacy</h3>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Toggle Chronological Fallacy view">
+              <button type="button" class="mode-switch-btn active" id="f1-btn-claim" onclick="setFallacyView(1, 'claim')">The Trap</button>
+              <button type="button" class="mode-switch-btn" id="f1-btn-rebut" onclick="setFallacyView(1, 'rebut')">The Reversal</button>
+            </div>
+          </div>
+          <p class="fallacy-body" id="f1-body">
+            Assumes that being closer in time automatically equals possessing spiritual truth—implying a 1st-century writer must be more reliable than a 7th-century Messenger.
+          </p>
+        </article>
+
+        <article class="fallacy-card">
+          <div class="fallacy-head">
+            <div>
+              <span class="index-num">FALLACY 02</span>
+              <h3 class="fallacy-title">The Historian Fallacy</h3>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Toggle Historian Fallacy view">
+              <button type="button" class="mode-switch-btn active" id="f2-btn-claim" onclick="setFallacyView(2, 'claim')">The Trap</button>
+              <button type="button" class="mode-switch-btn" id="f2-btn-rebut" onclick="setFallacyView(2, 'rebut')">The Reversal</button>
+            </div>
+          </div>
+          <p class="fallacy-body" id="f2-body">
+            Reduces Prophet Muhammad (ﷺ) to a 7th-century academic researcher sifting through old archives, rather than a Messenger receiving direct revelation from the Eternal Creator who witnessed every event.
+          </p>
+        </article>
+      </div>
+
+      <!-- Right: Shame Heuristic Decoder -->
+      <aside class="shame-meter-box" aria-label="Shame Heuristic Breakdown">
+        <div>
+          <span class="tag">PSYCHOLOGICAL MECHANISM</span>
+          <h3 class="fallacy-title" style="margin-top: var(--space-xs);">The Shame Heuristic</h3>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0;">
+            By pairing big numbers and foreign-language contrasts, the speaker tries to trigger embarrassment—making Islam feel late, peripheral, and disconnected from Jesus.
+          </p>
+        </div>
+
+        <div class="trigger-row">
+          <div class="trigger-row-top">
+            <span>NUMERIC PRESSURE</span>
+            <span>TARGET: LATE ARRIVAL</span>
+          </div>
+          <div class="trigger-quote">“Muhammad came 600 years later…”</div>
+          <span class="prose-muted" style="font-size: 0.875rem;">
+            Counter-frame: Moses wrote about Adam millennia later; 400 years separated Malachi and Jesus.
+          </span>
+        </div>
+
+        <div class="trigger-row">
+          <div class="trigger-row-top">
+            <span>LINGUISTIC PRESSURE</span>
+            <span>TARGET: CULTURAL DISTANCE</span>
+          </div>
+          <div class="trigger-quote">“Arabic vs. Aramaic…”</div>
+          <span class="prose-muted" style="font-size: 0.875rem;">
+            Counter-frame: Jesus preached in Aramaic, yet the entire New Testament survives in Ancient Greek.
+          </span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 02: 3-STEP SOCRATIC INQUIRY FLOW -->
+  <section class="reveal-section" id="sec-socratic">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">02 · THE SOCRATIC ENTRY</span>
+        <span class="dossier-meta">SEQUENCED INQUIRY · ASK FIRST</span>
+      </div>
+      <span class="dossier-meta">NEVER OPEN WITH A 2-MINUTE LECTURE</span>
+    </div>
+
+    <h2 class="section-title">Three questions in order—let them dissolve the trap</h2>
+    <p class="standfirst">
+      When someone asks, “Why should I trust Muhammad 600 years later over Paul who was right there?”, lecturing raises their guard. Ask these three questions in sequence instead.
+    </p>
+
+    <div class="socratic-workspace">
+      <!-- Step Selector Rail -->
+      <div class="socratic-rail" role="tablist" aria-label="Socratic Inquiry Steps">
+        <button type="button" class="socratic-step-btn active" id="soc-tab-1" onclick="selectSocraticStep(1)">
+          <div class="socratic-step-top">
+            <span class="index-num">QUESTION 01</span>
+            <span class="tag tag-slate" id="soc-badge-1">Active</span>
+          </div>
+          <span class="socratic-step-label">The New Testament Language Check</span>
+        </button>
+
+        <button type="button" class="socratic-step-btn" id="soc-tab-2" onclick="selectSocraticStep(2)">
+          <div class="socratic-step-top">
+            <span class="index-num">QUESTION 02</span>
+            <span class="tag tag-slate" id="soc-badge-2">Next</span>
+          </div>
+          <span class="socratic-step-label">Moses &amp; the Genesis Timeline</span>
+        </button>
+
+        <button type="button" class="socratic-step-btn" id="soc-tab-3" onclick="selectSocraticStep(3)">
+          <div class="socratic-step-top">
+            <span class="index-num">QUESTION 03</span>
+            <span class="tag tag-slate" id="soc-badge-3">Climax</span>
+          </div>
+          <span class="socratic-step-label">The Eyewitness Double Standard</span>
+        </button>
+      </div>
+
+      <!-- Active Step Stage -->
+      <div class="socratic-stage" id="socratic-stage" aria-live="polite">
+        <div class="socratic-question-callout">
+          <span class="index-num" id="soc-stage-index">STEP 01 OF 03 · ASK THIS FIRST</span>
+          <p class="socratic-question-text" id="soc-stage-question">
+            “Before we talk about timelines, what language do you believe the New Testament was originally written in?”
+          </p>
+        </div>
+
+        <div class="listener-sim-box">
+          <span class="field-label">Simulate their answer to see your exact follow-up:</span>
+          <div class="listener-options" id="soc-listener-options"></div>
+        </div>
+
+        <div class="socratic-followup" id="soc-followup-box" style="display: none;">
+          <span class="index-num" style="color: var(--positive);" id="soc-followup-tag">YOUR FOLLOW-UP PIVOT</span>
+          <p style="margin: 0; font-weight: 500;" id="soc-followup-text"></p>
+        </div>
+
+        <div class="socratic-stage-footer">
+          <button type="button" class="btn btn-secondary" id="soc-practice-btn" onclick="toggleSocraticPracticed()">
+            Mark Step Practiced
+          </button>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="soc-prev-btn" onclick="stepSocratic(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" id="soc-next-btn" onclick="stepSocratic(1)">Next Question</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: 30-SECOND ELEVATOR RESPONSE -->
+  <section class="reveal-section" id="sec-elevator">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">03 · 30-SECOND RESPONSE</span>
+        <span class="dossier-meta">WATER-COOLER &amp; LUNCH-TABLE FRAMEWORK</span>
+      </div>
+      <span class="dossier-meta">3 BEATS · ~10 SECONDS EACH</span>
+    </div>
+
+    <h2 class="section-title">When you only have half a minute</h2>
+    <p class="standfirst">
+      If there is no time for a Socratic dialogue, deliver these three calm beats to reframe the conversation around divine revelation instead of human hearsay.
+    </p>
+
+    <div class="elevator-card">
+      <div class="elevator-toolbar">
+        <div>
+          <span class="index-num">PACING DRILL</span>
+          <div class="timer-readout" id="elevator-timer-display">00.0s / 30.0s</div>
+        </div>
+        <div class="elevator-actions">
+          <button type="button" class="btn btn-primary" id="elevator-play-btn" onclick="toggleElevatorTimer()">
+            <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>Start 30s Read-Through</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetElevatorTimer()">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>Reset</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="elevator-copy-btn" onclick="copyElevatorScript()">
+            <i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>Copy Full Script</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="timer-track" aria-hidden="true">
+        <div class="timer-fill" id="elevator-timer-fill"></div>
+      </div>
+
+      <div class="beats-grid">
+        <div class="beat-tile" id="beat-tile-1">
+          <span class="index-num">BEAT 01 · 0–10 SEC · THE PREMISE TEST</span>
+          <p class="beat-quote">
+            “If coming centuries later disqualified a prophet, then we’d have to throw out the entire Book of Genesis.”
+          </p>
+        </div>
+        <div class="beat-tile" id="beat-tile-2">
+          <span class="index-num">BEAT 02 · 10–20 SEC · SHARED STANDARD</span>
+          <p class="beat-quote">
+            “Moses wrote about Adam, Noah, and Abraham hundreds of years after they died. Christians don’t call Moses a ‘hearsay historian’ because you believe God revealed the truth to him.”
+          </p>
+        </div>
+        <div class="beat-tile" id="beat-tile-3">
+          <span class="index-num">BEAT 03 · 20–30 SEC · THE PARALLEL</span>
+          <p class="beat-quote">
+            “Muslims view Prophet Muhammad the exact same way. We don’t rely on human hearsay across 600 years; we rely on the Eternal God who was there, revealing the truth of Jesus directly.”
+          </p>
+        </div>
+      </div>
+      <div class="inline-status" id="elevator-status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: POCKET RECEIPTS -->
+  <section class="reveal-section" id="sec-receipts">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">04 · POCKET RECEIPTS</span>
+        <span class="dossier-meta">PRIMARY SOURCES TO BOOKMARK</span>
+      </div>
+      <span class="dossier-meta">BIBLICAL &amp; QURANIC CITATIONS</span>
+    </div>
+
+    <h2 class="section-title">Primary citations you can pull up on the spot</h2>
+    <p class="standfirst">
+      Never argue from vague memory when you can show the exact text. Bookmark the citations below to build your personal quick-reference pocket card.
+    </p>
+
+    <div class="receipts-controls">
+      <div class="filter-group" role="group" aria-label="Filter pocket receipts">
+        <button type="button" class="btn btn-secondary btn-tab-active" id="rec-filter-all" onclick="filterReceipts('all')">All Sources (3)</button>
+        <button type="button" class="btn btn-secondary" id="rec-filter-bookmarked" onclick="filterReceipts('bookmarked')">
+          Bookmarked (<span id="rec-bookmark-count">0</span>)
+        </button>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="exportPocketNotes()">
+        <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+        <span>Export Pocket Receipts (.txt)</span>
+      </button>
+    </div>
+
+    <div class="receipts-grid" id="receipts-grid"></div>
+
+    <div class="saved-pocket-strip" id="saved-pocket-strip">
+      <div>
+        <span class="index-num">SAVED FIELD DECK</span>
+        <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem;" id="saved-pocket-summary">
+          No receipts bookmarked yet. Click “Bookmark” on any primary source above to keep it highlighted in your session.
+        </p>
+      </div>
+      <span class="inline-status" id="receipts-status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- SECTION 05: BRANCHING COUNTER-PUNCH DIALOGUE TREE -->
+  <section class="reveal-section" id="sec-branches">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">05 · COUNTER-PUNCHES</span>
+        <span class="dossier-meta">BRANCHING DIALOGUE TREE</span>
+      </div>
+      <span class="dossier-meta" id="branch-explored-meta">0 / 3 BRANCHES REVIEWED</span>
+    </div>
+
+    <h2 class="section-title">Anticipating the three follow-up pushbacks</h2>
+    <p class="standfirst">
+      Once your conversation partner sees the Moses parallel, they will usually pivot to one of three fallback arguments. Select a branch to see the exact response.
+    </p>
+
+    <div class="branches-layout">
+      <div class="branch-selector-list" role="tablist" aria-label="Counter-punch dialogue branches">
+        <button type="button" class="branch-node-btn active" id="branch-btn-A" onclick="selectBranch('A')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">BRANCH A · EYEWITNESS PROXIMITY</span>
+            <span class="tag tag-slate" id="branch-tag-A">Active</span>
+          </div>
+          <span class="branch-claim">“But Paul at least met Peter and James in Jerusalem!”</span>
+        </button>
+
+        <button type="button" class="branch-node-btn" id="branch-btn-B" onclick="selectBranch('B')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">BRANCH B · LANGUAGE DOUBLE STANDARD</span>
+            <span class="tag tag-slate" id="branch-tag-B">Unreviewed</span>
+          </div>
+          <span class="branch-claim">“Greek was the common language of the Roman Empire, so it makes sense the New Testament is in Greek!”</span>
+        </button>
+
+        <button type="button" class="branch-node-btn" id="branch-btn-C" onclick="selectBranch('C')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">BRANCH C · INTERVAL DURATION</span>
+            <span class="tag tag-slate" id="branch-tag-C">Unreviewed</span>
+          </div>
+          <span class="branch-claim">“600 years is just too long for a correction to happen.”</span>
+        </button>
+      </div>
+
+      <div class="branch-response-panel" id="branch-response-panel" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="index-num" id="branch-detail-code">BRANCH A · YOUR RESPONSE</span>
+          <span class="tag" id="branch-detail-receipt">Uses Galatians 1:12</span>
+        </div>
+
+        <div class="branch-pivot-box">
+          <span class="field-label">Logical Pivot</span>
+          <p style="margin: 0; font-size: 0.95rem;" id="branch-detail-pivot"></p>
+        </div>
+
+        <blockquote class="branch-script" id="branch-detail-script"></blockquote>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); padding-top:var(--space-sm); border-top:var(--card-border);">
+          <button type="button" class="btn btn-secondary" onclick="copyBranchScript()">
+            <i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>Copy Response</span>
+          </button>
+          <span class="inline-status" id="branch-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: SCENARIO-BASED CONVERSATIONAL TRAINER -->
+  <section class="reveal-section" id="sec-trainer">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">06 · CONVERSATIONAL TRAINER</span>
+        <span class="dossier-meta">SCENARIO-BASED PRACTICE SIMULATOR</span>
+      </div>
+      <span class="dossier-meta">SOCRATIC DISCIPLINE · EVIDENCE · COMPOSURE</span>
+    </div>
+
+    <h2 class="section-title">Practice the conversation before it happens</h2>
+    <p class="standfirst">
+      Pick a real-world setting below and navigate a multi-turn exchange. Watch how lecturing triggers defensiveness while well-sequenced questions dismantle the timeline objection.
+    </p>
+
+    <div class="trainer-shell">
+      <div class="trainer-topbar">
+        <div class="scenario-tabs" role="group" aria-label="Select practice scenario">
+          <button type="button" class="btn btn-secondary btn-tab-active" id="scen-btn-breakroom" onclick="selectScenario('breakroom')">
+            1. Office Breakroom
+          </button>
+          <button type="button" class="btn btn-secondary" id="scen-btn-campus" onclick="selectScenario('campus')">
+            2. Campus Quad
+          </button>
+          <button type="button" class="btn btn-secondary" id="scen-btn-dinner" onclick="selectScenario('dinner')">
+            3. Dinner with a Friend
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="restartCurrentScenario()">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>Replay Scenario</span>
+        </button>
+      </div>
+
+      <div class="trainer-grid">
+        <!-- Left: Live Dialogue Transcript & Choice Controls -->
+        <div class="dialogue-feed">
+          <div id="trainer-context-banner" class="aside-box" style="padding: var(--space-sm) var(--space-md);"></div>
+          <div id="trainer-transcript" class="dialogue-feed" aria-live="polite"></div>
+          <div id="trainer-debrief-container"></div>
+          <div id="trainer-choices" class="choice-list"></div>
+        </div>
+
+        <!-- Right: Mastery Scoreboard & Personal Notes -->
+        <aside class="trainer-sidebar">
+          <div class="score-panel">
+            <span class="index-num">TRAINING SCORECARD</span>
+            <div class="score-stat-row">
+              <span>Scenarios Completed</span>
+              <span class="score-val" id="score-completed">0 / 3</span>
+            </div>
+            <div class="score-stat-row">
+              <span>Optimal Socratic Picks</span>
+              <span class="score-val" id="score-optimal">0</span>
+            </div>
+            <div class="score-stat-row" style="border-bottom: none; padding-bottom: 0;">
+              <span>Saved Pocket Receipts</span>
+              <span class="score-val" id="score-bookmarks">0 / 3</span>
+            </div>
+          </div>
+
+          <div class="figure-card" style="padding: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div class="notes-field-group">
+              <label class="field-label" for="personal-field-notes">Personal Field Notes &amp; Phrasing</label>
+              <textarea id="personal-field-notes" class="notes-textarea" placeholder="Jot down your preferred wording or a question you want to remember…" oninput="handleNotesInput(this.value)"></textarea>
+            </div>
+            <span class="inline-status" id="notes-save-status" aria-live="polite"></span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <button type="button" class="btn btn-danger-outline" id="reset-all-btn" onclick="handleResetProgress(this)">
+              Reset Saved Progress
+            </button>
+            <span class="inline-status" id="reset-status" aria-live="polite"></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dossier-footer">
+    <div>
+      <strong>The 600-Year Timeline Trap · Interactive Field Guide</strong><br>
+      <span>Core references: Galatians 1:11–12, Galatians 2:11, Quran 3:44, and the Old Testament prophetic intervals (Moses to Genesis; Malachi to Jesus).</span>
+    </div>
+    <span class="dossier-meta">STAY COMPOSED · ASK FIRST</span>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+
+<script>
+  // --- DATA MODELS (backtick literals throughout) ---
+
+  const TIMELINE_ERAS = {
+    genesis: {
+      meta: `BASELINE · GENESIS PATRIARCHS`,
+      title: `Adam, Noah, and Abraham lived long before Moses`,
+      body: `Every monotheistic tradition holds that key foundational history occurred centuries or millennia before the prophet who recorded it. Nobody was an eyewitness to creation or the flood—revelation bridges the gap.`,
+      stat: `Millennia`,
+      statLbl: `Prior to Moses`
+    },
+    moses: {
+      meta: `EPISTEMIC PARALLEL · OLD TESTAMENT`,
+      title: `Moses wrote Genesis centuries after Abraham`,
+      body: `Moses never met Adam, Noah, or Abraham. Christians do not dismiss Genesis as hearsay across centuries because they accept that God revealed prior history directly to Moses. That exact principle resolves the 600-year question.`,
+      stat: `Centuries+`,
+      statLbl: `Gap to Genesis events`
+    },
+    malachi: {
+      meta: `PROPHETIC INTERVAL · INTERTESTAMENTAL`,
+      title: `Over 400 years of silence between Malachi and Jesus`,
+      body: `Between the final prophet of the Old Testament (Malachi) and the arrival of Jesus, more than four centuries passed without a prophetic correction. God reveals guidance according to divine wisdom, not human impatience.`,
+      stat: `400+ yrs`,
+      statLbl: `Malachi to Jesus`
+    },
+    jesus: {
+      meta: `LINGUISTIC REALITY · 1ST CENTURY`,
+      title: `Jesus preached in Aramaic—not Ancient Greek`,
+      body: `The New Testament manuscripts we possess were written in Ancient Greek, a language Jesus did not preach in. If translating or delivering scripture in the audience’s language is valid for Greek, mocking Arabic is a textbook double standard.`,
+      stat: `Aramaic`,
+      statLbl: `Spoken by Jesus`
+    },
+    paul: {
+      meta: `PAULINE CLAIM · GALATIANS 1:11–12`,
+      title: `Paul’s gospel came from a private vision, not eyewitnesses`,
+      body: `Paul explicitly insists under oath that he did not receive his message from any human or the original disciples—he attributes it to a private revelation on the road to Damascus, and openly disputed Cephas (Peter) in Galatians 2:11.`,
+      stat: `Private Vision`,
+      statLbl: `Claimed source`
+    },
+    muhammad: {
+      meta: `ISLAMIC EPISTEMOLOGY · QURAN 3:44`,
+      title: `Direct revelation from the Eternal Witness`,
+      body: `Islam never claims Prophet Muhammad (ﷺ) was an eyewitness or a historian digging through archives. Quran 3:44 explicitly states that the unseen history of Mary and Jesus is revealed directly by the One who witnessed everything.`,
+      stat: `~600 yrs`,
+      statLbl: `Revealed via Gabriel`
+    }
+  };
+
+  const FALLACY_COPY = {
+    1: {
+      claim: `Assumes that being closer in time automatically equals possessing spiritual truth—implying a 1st-century writer must be more reliable than a 7th-century Messenger.`,
+      rebut: `Proximity in time never guarantees accuracy. Paul himself fought face-to-face with the eyewitness Peter in Antioch (Galatians 2:11), showing 1st-century proximity did not stop major theological disputes.`
+    },
+    2: {
+      claim: `Reduces Prophet Muhammad (ﷺ) to a 7th-century academic researcher sifting through old archives, rather than a Messenger receiving direct revelation from the Eternal Creator who witnessed every event.`,
+      rebut: `Quran 3:44 openly says “you were not with them.” We do not trust human hearsay across 600 years; we trust the Eternal Creator who was present at the event and revealed it directly.`
+    }
+  };
+
+  const SOCRATIC_STEPS = {
+    1: {
+      index: `STEP 01 OF 03 · THE LANGUAGE RESET`,
+      question: `“Before we talk about timelines, what language do you believe the New Testament was originally written in?”`,
+      options: [
+        {
+          id: `greek`,
+          label: `They say: “Ancient Greek.”`,
+          tag: `EXACT FOLLOW-UP QUESTION`,
+          followup: `Ask calmly: “Did Jesus preach in Greek, or Aramaic?” When they acknowledge Aramaic, the “Arabic vs. Aramaic” shame trigger is neutralized before you even mention the Quran.`
+        },
+        {
+          id: `unsure`,
+          label: `They say: “Aramaic or Hebrew, right?”`,
+          tag: `GENTLE CLARIFICATION`,
+          followup: `Clarify warmly: “Actually, Jesus spoke Aramaic, but the entire New Testament was written in Ancient Greek for its Roman-world audience—just as the Quran was revealed in Arabic for its audience.”`
+        }
+      ]
+    },
+    2: {
+      index: `STEP 02 OF 03 · THE GENESIS TIMELINE CHECK`,
+      question: `“Did Moses live during the time of Adam, Noah, or Abraham?”`,
+      options: [
+        {
+          id: `no`,
+          label: `They say: “No, of course not.”`,
+          tag: `LOCK IN THE ACKNOWLEDGMENT`,
+          followup: `Confirm their point without rushing: “Right—Moses lived centuries after Abraham and millennia after Adam and Noah.” Now they are primed for Question 03.`
+        },
+        {
+          id: `deflect`,
+          label: `They ask: “Why does Moses matter here?”`,
+          tag: `KEEP THEM ON THE HOOK`,
+          followup: `Smile and say: “Because Moses wrote the Book of Genesis covering Adam, Noah, and Abraham without meeting any of them. That sets up the exact principle behind my next question.”`
+        }
+      ]
+    },
+    3: {
+      index: `STEP 03 OF 03 · THE EPISTEMOLOGICAL COLLAPSE`,
+      question: `“Why do you trust Moses’ account of Genesis if he wasn’t an eyewitness to any of it?”`,
+      options: [
+        {
+          id: `revelation`,
+          label: `They say: “Because God revealed it to Moses.”`,
+          tag: `THE TRAP DISSOLVES`,
+          followup: `Deliver the takeaway calmly: “Exactly. You don’t treat Moses as a hearsay historian across centuries because God witnessed Genesis and revealed it to him. Muslims hold the exact same standard for Prophet Muhammad (ﷺ) regarding Jesus.”`
+        },
+        {
+          id: `oral`,
+          label: `They say: “Maybe oral tradition passed it down.”`,
+          tag: `PRESS THE CONSISTENCY CHECK`,
+          followup: `Ask gently: “If oral tradition over millennia can preserve truth without eyewitnesses, why would 600 years automatically disqualify direct revelation from God?”`
+        }
+      ]
+    }
+  };
+
+  const RECEIPTS = [
+    {
+      id: `gal-1`,
+      ref: `Galatians 1:11–12`,
+      tag: `Paul vs. Eyewitnesses`,
+      quote: `“I want you to know, brothers and sisters, that the gospel I preached is not of human origin. I did not receive it from any man, nor was I taught it; rather, I received it by revelation from Jesus Christ.”`,
+      deploy: `Use this when someone claims Paul learned his gospel directly from the original disciples. Paul explicitly insists he got it from a private vision.`
+    },
+    {
+      id: `gal-2`,
+      ref: `Galatians 2:11`,
+      tag: `Internal Dispute`,
+      quote: `“When Cephas [Peter] came to Antioch, I opposed him to his face, because he stood condemned.”`,
+      deploy: `Shows that temporal proximity did not create harmony—Paul was in open theological conflict with Jesus’ actual eyewitness disciples.`
+    },
+    {
+      id: `qur-3-44`,
+      ref: `Quran 3:44`,
+      tag: `Islamic Epistemology`,
+      quote: `“That is from the news of the unseen which We reveal to you, [O Muhammad]. And you were not with them when they cast their pens as to which of them should be responsible for Mary…”`,
+      deploy: `Demonstrates that Islam never claimed Muhammad (ﷺ) was an eyewitness—it explicitly grounds historical knowledge in direct revelation from the All-Seeing Creator.`
+    }
+  ];
+
+  const BRANCHES = {
+    A: {
+      code: `BRANCH A · EYEWITNESS PROXIMITY`,
+      receipt: `Uses Galatians 1:12`,
+      pivot: `Expose the asymmetric standard: both Paul and Muhammad (ﷺ) claim revelation rather than eyewitness observation of Jesus’ ministry—so why accept a private vision on a desert road while dismissing revelation through Gabriel?`,
+      script: `“He met them, but read Galatians 1:12. Paul insists under oath that they taught him nothing. His entire theology came from a private vision on the road to Damascus. So here’s the question: Why is a private vision on a desert road valid for Paul, but revelation from the Archangel Gabriel invalid for Muhammad (ﷺ)?”`
+    },
+    B: {
+      code: `BRANCH B · LANGUAGE DOUBLE STANDARD`,
+      receipt: `Exposes Double Standard`,
+      pivot: `Agree with their premise about Greek serving the Roman audience—then immediately apply that identical logic to Arabic for the Arabian audience.`,
+      script: `“Exactly! Greek was the language of the Roman audience, just as Arabic was the language of the Arabian audience. But if you excuse the New Testament for being written in Greek—a language Jesus never preached in—you cannot turn around and mock the Quran for being in Arabic. That is a textbook double standard.”`
+    },
+    C: {
+      code: `BRANCH C · INTERVAL DURATION`,
+      receipt: `Malachi–Jesus Interval`,
+      pivot: `Cite the biblical precedent of over 400 years of prophetic silence between Malachi and Jesus to show that divine timing is never bound by human impatience.`,
+      script: `“Between the final Prophet of the Old Testament (Malachi) and the arrival of Jesus, there were over 400 years of complete silence. God reveals guidance according to His divine wisdom, not human impatience. The question isn’t the number of years; the question is: is the message consistent with pure monotheism?”`
+    }
+  };
+
+  const SCENARIOS = {
+    breakroom: {
+      title: `Office Breakroom`,
+      context: `Setting: A friendly coworker is pouring coffee and asks a genuine but pointed question during a 2-minute break.`,
+      turns: [
+        {
+          speaker: `Coworker`,
+          line: `“Hey, genuine question—you follow Islam, right? Why trust Muhammad 600 years after Jesus when Paul was living right there in the first century?”`,
+          choices: [
+            {
+              quality: `weak`,
+              label: `“Actually, Paul corrupted Christianity and contradicted Jesus in dozens of places—let me break down the Council of Nicaea and Trinity history…”`,
+              reaction: `“Whoa, I didn’t mean to start a whole debate. I have a meeting in two minutes.”`,
+              debriefTitle: `Defensive Lecture Triggered`,
+              debrief: `Opening with a sweeping attack or 2-minute lecture immediately raises defense mechanisms and concedes the framing. Start with a calm Socratic question instead.`
+            },
+            {
+              quality: `optimal`,
+              label: `“Good question. Quick check before timelines—do you know what language the New Testament was originally written in?”`,
+              reaction: `“Uh, Ancient Greek, right? Why?”`,
+              debriefTitle: `Strong Socratic Entry`,
+              debrief: `You stayed composed, avoided lecturing, and set up the language check. Notice how their own answer (“Ancient Greek”) prepares the field without confrontation.`
+            },
+            {
+              quality: `neutral`,
+              label: `“Well, 600 years isn’t really that long in ancient history, and Muslims have strong chains of narration.”`,
+              reaction: `“Still, 600 years is six centuries removed from eyewitnesses, though.”`,
+              debriefTitle: `Accepted the Historian Frame`,
+              debrief: `Defending the 600-year span on human-memory grounds leaves the Historian Fallacy intact. Shift the criterion from human archival distance to divine revelation.`
+            }
+          ]
+        },
+        {
+          speaker: `Coworker`,
+          line: `“Okay, Greek—yeah, because Greek was common in the Roman Empire. What does that have to do with 600 years?”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Exactly—Jesus preached in Aramaic, yet the NT is in Greek for its audience, just like the Quran is in Arabic. Now ask yourself: did Moses live during the time of Adam, Noah, or Abraham?”`,
+              reaction: `“Fair point on Greek. And no—Moses came way after Abraham and Adam.”`,
+              debriefTitle: `Double Standard Neutralized + Moses Setup`,
+              debrief: `You validated their point on Greek (Branch B) to disarm the Aramaic-vs-Arabic trigger, then smoothly pivoted to Socratic Question 02.`
+            },
+            {
+              quality: `weak`,
+              label: `“It proves the New Testament isn’t even in Jesus’ original words, so you can’t trust it.”`,
+              reaction: `“Hold on, translations and lingua francas were normal back then. You’re dodging the 600-year gap.”`,
+              debriefTitle: `Lost Focus on the Epistemic Rule`,
+              debrief: `Turning this into an attack on NT Greek invites a tangent on Roman lingua francas instead of exposing their chronological double standard.`
+            }
+          ]
+        },
+        {
+          speaker: `Coworker`,
+          line: `“Right, Moses wasn’t an eyewitness to Adam or Abraham. Why are you bringing up Moses?”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Why do you trust Moses’ account of Genesis if he came centuries later? Because God revealed it to him. Muslims view Muhammad (ﷺ) the exact same way—revelation from the Eternal God who was there.”`,
+              reaction: `“Huh… I never thought about Genesis and Moses like that. That actually makes the Islamic view make a lot more sense.”`,
+              debriefTitle: `Trap Dismantled Cleanly`,
+              debrief: `By connecting Socratic Question 03 directly to the 30-second revelation framework, you dismantled both the Chronological and Historian fallacies in under 90 seconds.`
+            },
+            {
+              quality: `neutral`,
+              label: `“Because Christians believe Genesis even though Moses wasn’t there, so you shouldn’t criticize Islam.”`,
+              reaction: `“I guess, though Moses still feels different to me.”`,
+              debriefTitle: `Right Concept, Needs Clearer Framing`,
+              debrief: `Explicitly naming *why* they trust Moses (“God revealed it to him, not hearsay”) makes the positive parallel crystal clear instead of sounding like a mere tu quoque.`
+            }
+          ]
+        }
+      ]
+    },
+    campus: {
+      title: `Campus Quad`,
+      context: `Setting: A street preacher in front of a small crowd pushes back rapidly using biblical citations.`,
+      turns: [
+        {
+          speaker: `Preacher`,
+          line: `“Muhammad came 600 years after Christ! Paul at least met Peter and James right in Jerusalem—he was an eyewitness era source!”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“He met them, yes—but have you read Galatians 1:11–12? Paul insists under oath that no man taught him his gospel; he got it from a private vision on the Damascus road.”`,
+              reaction: `“Well, Jesus appeared to Paul directly in a revelation—that’s why his gospel is authoritative!”`,
+              debriefTitle: `Precision Pocket Receipt`,
+              debrief: `Pulling Galatians 1:11–12 flips the eyewitness claim immediately. Now the preacher has to defend a private vision, which is the exact epistemic category he was mocking.`
+            },
+            {
+              quality: `weak`,
+              label: `“You’re just trying to trigger a shame heuristic with big numbers! That’s the Chronological Fallacy!”`,
+              reaction: `“Don’t give me psychology buzzwords—answer why 600 years later isn’t hearsay!”`,
+              debriefTitle: `Never Name Your Own Framework Out Loud`,
+              debrief: `Terms like “Shame Heuristic” and “Historian Fallacy” are for your mental diagnosis—naming them aloud sounds defensive to an audience.`
+            }
+          ]
+        },
+        {
+          speaker: `Preacher`,
+          line: `“Exactly—Paul received direct revelation from Christ, and he was right there with the disciples, whereas 600 years is way too long for God to wait to correct anything!”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Two things there: first, in Galatians 2:11 Paul opposed Peter to his face, so proximity didn’t mean agreement. Second, wasn’t there over 400 years of silence between Malachi and Jesus?”`,
+              reaction: `“Yes, the 400 silent years led up to the Messiah—that was God’s timing.”`,
+              debriefTitle: `Double Counter-Punch (Receipts + Branch C)`,
+              debrief: `Pairing Galatians 2:11 with the 400-year Malachi-to-Jesus precedent neutralizes both “eyewitness unity” and “600 years is too long” in two crisp sentences.`
+            },
+            {
+              quality: `neutral`,
+              label: `“Why is a vision on a road valid for Paul, while revelation from Gabriel isn’t valid for Muhammad (ﷺ)?”`,
+              reaction: `“Because Paul’s vision came right after Jesus, not 600 years later!”`,
+              debriefTitle: `Good Question, Left the 600-Yr Premise Open`,
+              debrief: `Asking the symmetry question is great, but without addressing the 400-year Malachi gap (Branch C), he falls back on the raw number “600.”`
+            }
+          ]
+        },
+        {
+          speaker: `Preacher`,
+          line: `“Sure, God waited 400 years after Malachi—but Muhammad wasn’t even an Israelite or eyewitness to Mary and Jesus!”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Just like Moses wasn’t an eyewitness to Adam or Noah—yet Genesis is revelation. Quran 3:44 explicitly states Muhammad (ﷺ) wasn’t with Mary, because the Eternal God revealed the unseen directly.”`,
+              reaction: `“God does reveal past history to prophets—I just disagree on the message itself.”`,
+              debriefTitle: `Shifted the Debate to Substance`,
+              debrief: `Notice the victory: you moved the conversation off the dishonest “600-year timeline trap” onto the actual core question—whether the message aligns with pure monotheism.`
+            },
+            {
+              quality: `weak`,
+              label: `“Well, you believe the Trinity which isn’t even in the Old Testament!”`,
+              reaction: `“Now you’re changing the subject because you can’t answer the timeline!”`,
+              debriefTitle: `Premature Topic Switch`,
+              debrief: `Close the timeline loop cleanly with Moses and Quran 3:44 before pivoting to theology, otherwise it looks like a deflection.`
+            }
+          ]
+        }
+      ]
+    },
+    dinner: {
+      title: `Dinner with a Friend`,
+      context: `Setting: A thoughtful Christian friend asks sincerely over dinner after watching an online clip.`,
+      turns: [
+        {
+          speaker: `Friend`,
+          line: `“Honestly, the one thing that trips me up about Islam is the gap. Jesus spoke Aramaic in the 1st century, and the Quran appears 600 years later in Arabic.”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“I totally get why that feels strange at first glance. Can I ask you a quick question about Moses? Did Moses live during the time of Adam, Noah, or Abraham?”`,
+              reaction: `“No, Moses lived way after Abraham—hundreds of years later, right?”`,
+              debriefTitle: `Warm Socratic Connection`,
+              debrief: `Validating why the gap *feels* strange removes all friction, and jumping straight to Moses lets your friend discover the principle inside their own scripture.`
+            },
+            {
+              quality: `weak`,
+              label: `“That’s just a double standard. Your own New Testament wasn’t even written in Aramaic!”`,
+              reaction: `“Hey, I wasn’t trying to attack you—it just feels far removed to me.”`,
+              debriefTitle: `Too Sharp for a Sincere Friend`,
+              debrief: `Saying “that’s just a double standard” right away feels combative with a friend. Let Socratic questions help them notice the Greek/Aramaic parallel gently.`
+            }
+          ]
+        },
+        {
+          speaker: `Friend`,
+          line: `“Yeah, Moses lived way after them. So how does Moses help explain the 600 years?”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Think about why you still trust Moses’ account of Genesis even though he wasn’t an eyewitness. It’s because God witnessed Creation and revealed it to him—not human hearsay.”`,
+              reaction: `“Right, I believe God inspired Moses with what happened before he was born.”`,
+              debriefTitle: `Shared Epistemic Bridge Built`,
+              debrief: `You framed it around a principle you both share: the Eternal God is never limited by centuries when revealing truth to a prophet.`
+            },
+            {
+              quality: `neutral`,
+              label: `“Also, between Malachi and Jesus there were 400 years of silence.”`,
+              reaction: `“True, I hadn’t thought about that gap either.”`,
+              debriefTitle: `Helpful, Yet Incomplete Alone`,
+              debrief: `The 400-year gap helps with timing, but connecting Moses to *direct revelation* is what actually answers *how* accurate truth crosses centuries.`
+            }
+          ]
+        },
+        {
+          speaker: `Friend`,
+          line: `“Okay, that makes sense for Moses. What about the language switch from Aramaic to Arabic, and why Paul doesn’t hold the same weight?”`,
+          choices: [
+            {
+              quality: `optimal`,
+              label: `“Two quick things: the New Testament was written in Greek—a language Jesus never preached in—so it could reach its audience, just like Arabic did. And in Galatians 1:12, Paul says his message came from a private vision, not the eyewitness disciples.”`,
+              reaction: `“Wait, Paul says he didn’t learn it from the disciples? I’ll have to re-read Galatians 1 tonight—thanks for explaining that without making it an argument.”`,
+              debriefTitle: `Graceful, Evidence-Backed Conclusion`,
+              debrief: `Warmth + Greek/Arabic symmetry + Galatians 1:12 leaves your friend genuinely curious to check their own Bible rather than defensive.`
+            },
+            {
+              quality: `weak`,
+              label: `“Because Paul fought Peter and invented a new religion in Greek!”`,
+              reaction: `“Whoa, that feels like a pretty big leap from what we were talking about.”`,
+              debriefTitle: `Overstated the Tone`,
+              debrief: `In an interpersonal dinner conversation, let Galatians 1:12 speak for itself rather than loading in sweeping accusations.`
+            }
+          ]
+        }
+      ]
+    }
+  };
+
+  // --- APPLICATION STATE ---
+  let appState = {
+    timelineEra: `moses`,
+    fallacyView: { 1: `claim`, 2: `claim` },
+    socraticStep: 1,
+    socraticSelectedOption: {},
+    socraticPracticed: [],
+    elevatorPracticed: false,
+    bookmarkedReceipts: [],
+    receiptFilter: `all`,
+    activeBranch: `A`,
+    exploredBranches: [`A`],
+    activeScenario: `breakroom`,
+    scenarioProgress: {
+      breakroom: { turn: 0, history: [], completed: false },
+      campus: { turn: 0, history: [], completed: false },
+      dinner: { turn: 0, history: [], completed: false }
+    },
+    optimalCount: 0,
+    personalNotes: ``
+  };
+
+  let timerIntervalId = null;
+  let timerElapsedMs = 0;
+  let timerRunning = false;
+
+  // --- PERSISTENCE HELPERS ---
+  async function persistState() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    } catch (err) {
+      // Non-fatal in preview environments
+    }
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === `function`) {
+      window.lucide.createIcons();
+    }
+  }
+
+  function updateGlobalMastery() {
+    const practicedSocratic = appState.socraticPracticed.length;
+    const elevatorDone = appState.elevatorPracticed ? 1 : 0;
+    const branchesDone = appState.exploredBranches.length >= 3 ? 1 : 0;
+    const scenariosDone = Object.values(appState.scenarioProgress).filter(function(s) { return s.completed; }).length;
+    const totalDone = Math.min(6, (practicedSocratic >= 3 ? 1 : 0) + elevatorDone + (appState.bookmarkedReceipts.length > 0 ? 1 : 0) + branchesDone + (scenariosDone > 0 ? 2 : 0));
+
+    const el = document.getElementById(`global-mastery-count`);
+    if (el) el.textContent = `${totalDone} / 6 areas practiced`;
+
+    const scComp = document.getElementById(`score-completed`);
+    if (scComp) scComp.textContent = `${scenariosDone} / 3`;
+
+    const scOpt = document.getElementById(`score-optimal`);
+    if (scOpt) scOpt.textContent = `${appState.optimalCount}`;
+
+    const scBook = document.getElementById(`score-bookmarks`);
+    if (scBook) scBook.textContent = `${appState.bookmarkedReceipts.length} / 3`;
+  }
+
+  // --- EXHIBIT A: TIMELINE ERA SELECTOR ---
+  function selectTimelineEra(eraKey) {
+    if (!TIMELINE_ERAS[eraKey]) return;
+    appState.timelineEra = eraKey;
+    const data = TIMELINE_ERAS[eraKey];
+
+    const meta = document.getElementById(`tl-detail-meta`);
+    const title = document.getElementById(`tl-detail-title`);
+    const body = document.getElementById(`tl-detail-body`);
+    const stat = document.getElementById(`tl-detail-stat`);
+    const statLbl = document.getElementById(`tl-detail-stat-lbl`);
+
+    if (meta) meta.textContent = data.meta;
+    if (title) title.textContent = data.title;
+    if (body) body.textContent = data.body;
+    if (stat) stat.textContent = data.stat;
+    if (statLbl) statLbl.textContent = data.statLbl;
+
+    const btnIds = [`moses`, `malachi`, `jesus`, `paul`, `muhammad`];
+    btnIds.forEach(function(key) {
+      const btn = document.getElementById(`tl-btn-${key}`);
+      if (btn) {
+        if (key === eraKey) btn.classList.add(`btn-tab-active`);
+        else btn.classList.remove(`btn-tab-active`);
+      }
+    });
+
+    persistState();
+  }
+
+  // --- SECTION 01: FALLACY TOGGLE ---
+  function setFallacyView(cardNum, mode) {
+    if (!FALLACY_COPY[cardNum] || !FALLACY_COPY[cardNum][mode]) return;
+    appState.fallacyView[cardNum] = mode;
+
+    const bodyEl = document.getElementById(`f${cardNum}-body`);
+    const claimBtn = document.getElementById(`f${cardNum}-btn-claim`);
+    const rebutBtn = document.getElementById(`f${cardNum}-btn-rebut`);
+
+    if (bodyEl) bodyEl.textContent = FALLACY_COPY[cardNum][mode];
+    if (claimBtn) claimBtn.classList.toggle(`active`, mode === `claim`);
+    if (rebutBtn) rebutBtn.classList.toggle(`active`, mode === `rebut`);
+
+    persistState();
+  }
+
+  // --- SECTION 02: SOCRATIC FLOW ---
+  function selectSocraticStep(stepNum) {
+    if (!SOCRATIC_STEPS[stepNum]) return;
+    appState.socraticStep = stepNum;
+    renderSocraticStep();
+    persistState();
+  }
+
+  function stepSocratic(delta) {
+    const next = Math.max(1, Math.min(3, appState.socraticStep + delta));
+    selectSocraticStep(next);
+  }
+
+  function selectSocraticOption(stepNum, optId) {
+    appState.socraticSelectedOption[stepNum] = optId;
+    renderSocraticStep();
+    persistState();
+  }
+
+  function toggleSocraticPracticed() {
+    const step = appState.socraticStep;
+    const idx = appState.socraticPracticed.indexOf(step);
+    if (idx === -1) {
+      appState.socraticPracticed.push(step);
+    } else {
+      appState.socraticPracticed.splice(idx, 1);
+    }
+    renderSocraticStep();
+    updateGlobalMastery();
+    persistState();
+  }
+
+  function renderSocraticStep() {
+    const step = appState.socraticStep;
+    const data = SOCRATIC_STEPS[step];
+
+    [1, 2, 3].forEach(function(n) {
+      const tab = document.getElementById(`soc-tab-${n}`);
+      const badge = document.getElementById(`soc-badge-${n}`);
+      const isPracticed = appState.socraticPracticed.indexOf(n) !== -1;
+      if (tab) tab.classList.toggle(`active`, n === step);
+      if (badge) {
+        if (isPracticed) {
+          badge.textContent = `Practiced`;
+          badge.className = `tag tag-positive`;
+        } else if (n === step) {
+          badge.textContent = `Active`;
+          badge.className = `tag tag-slate`;
+        } else {
+          badge.textContent = n === 2 ? `Next` : n === 3 ? `Climax` : `Step 01`;
+          badge.className = `tag tag-slate`;
+        }
+      }
+    });
+
+    const stageIdx = document.getElementById(`soc-stage-index`);
+    const stageQ = document.getElementById(`soc-stage-question`);
+    const optsEl = document.getElementById(`soc-listener-options`);
+    const followBox = document.getElementById(`soc-followup-box`);
+    const followTag = document.getElementById(`soc-followup-tag`);
+    const followText = document.getElementById(`soc-followup-text`);
+    const pracBtn = document.getElementById(`soc-practice-btn`);
+    const prevBtn = document.getElementById(`soc-prev-btn`);
+    const nextBtn = document.getElementById(`soc-next-btn`);
+
+    if (stageIdx) stageIdx.textContent = data.index;
+    if (stageQ) stageQ.textContent = data.question;
+
+    if (optsEl) {
+      optsEl.innerHTML = data.options.map(function(opt) {
+        const isSel = appState.socraticSelectedOption[step] === opt.id;
+        return `<button type="button" class="btn btn-secondary ${isSel ? `btn-tab-active` : ``}" onclick="selectSocraticOption(${step}, '${opt.id}')">${opt.label}</button>`;
+      }).join(``);
+    }
+
+    const chosenId = appState.socraticSelectedOption[step];
+    const chosenOpt = data.options.find(function(o) { return o.id === chosenId; });
+    if (followBox && followTag && followText) {
+      if (chosenOpt) {
+        followBox.style.display = `grid`;
+        followTag.textContent = chosenOpt.tag;
+        followText.textContent = chosenOpt.followup;
+      } else {
+        followBox.style.display = `none`;
+      }
+    }
+
+    const isCurrentPracticed = appState.socraticPracticed.indexOf(step) !== -1;
+    if (pracBtn) {
+      pracBtn.textContent = isCurrentPracticed ? `Practiced (Undo)` : `Mark Step Practiced`;
+      pracBtn.classList.toggle(`btn-tab-active`, isCurrentPracticed);
+    }
+    if (prevBtn) prevBtn.disabled = step === 1;
+    if (nextBtn) nextBtn.disabled = step === 3;
+  }
+
+  // --- SECTION 03: ELEVATOR RESPONSE TIMER & COPY ---
+  function updateElevatorDisplay() {
+    const disp = document.getElementById(`elevator-timer-display`);
+    const fill = document.getElementById(`elevator-timer-fill`);
+    const secs = Math.min(30, timerElapsedMs / 1000);
+    if (disp) disp.textContent = `${secs.toFixed(1).padStart(4, `0`)}s / 30.0s`;
+    if (fill) fill.style.width = `${Math.min(100, (secs / 30) * 100)}%`;
+
+    const beat1 = document.getElementById(`beat-tile-1`);
+    const beat2 = document.getElementById(`beat-tile-2`);
+    const beat3 = document.getElementById(`beat-tile-3`);
+    if (beat1) beat1.classList.toggle(`active-beat`, timerRunning && secs < 10);
+    if (beat2) beat2.classList.toggle(`active-beat`, timerRunning && secs >= 10 && secs < 20);
+    if (beat3) beat3.classList.toggle(`active-beat`, timerRunning && secs >= 20 && secs <= 30);
+  }
+
+  function toggleElevatorTimer() {
+    const btn = document.getElementById(`elevator-play-btn`);
+    const status = document.getElementById(`elevator-status`);
+    if (timerRunning) {
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
+      timerRunning = false;
+      if (btn) btn.innerHTML = `<i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i><span>Resume Read-Through</span>`;
+      refreshIcons();
+      updateElevatorDisplay();
+      return;
+    }
+
+    if (timerElapsedMs >= 30000) timerElapsedMs = 0;
+    timerRunning = true;
+    if (btn) btn.innerHTML = `<i data-lucide="pause" style="width:16px;height:16px;" aria-hidden="true"></i><span>Pause Timer</span>`;
+    refreshIcons();
+
+    const startTick = Date.now() - timerElapsedMs;
+    timerIntervalId = setInterval(function() {
+      timerElapsedMs = Date.now() - startTick;
+      if (timerElapsedMs >= 30000) {
+        timerElapsedMs = 30000;
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+        timerRunning = false;
+        appState.elevatorPracticed = true;
+        updateGlobalMastery();
+        persistState();
+        if (btn) btn.innerHTML = `<i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i><span>Practice Again</span>`;
+        if (status) status.textContent = `30-second drill completed and logged to your readiness progress.`;
+        refreshIcons();
+      }
+      updateElevatorDisplay();
+    }, 100);
+    updateElevatorDisplay();
+  }
+
+  function resetElevatorTimer() {
+    clearInterval(timerIntervalId);
+    timerIntervalId = null;
+    timerRunning = false;
+    timerElapsedMs = 0;
+    const btn = document.getElementById(`elevator-play-btn`);
+    const status = document.getElementById(`elevator-status`);
+    if (btn) btn.innerHTML = `<i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i><span>Start 30s Read-Through</span>`;
+    if (status) status.textContent = ``;
+    refreshIcons();
+    updateElevatorDisplay();
+  }
+
+  function copyElevatorScript() {
+    const text = `If coming centuries later disqualified a prophet, then we’d have to throw out the entire Book of Genesis. Moses wrote about Adam, Noah, and Abraham hundreds of years after they died. Christians don’t call Moses a ‘hearsay historian’ because you believe God revealed the truth to him. Muslims view Prophet Muhammad the exact same way. We don’t rely on human hearsay across 600 years; we rely on the Eternal God who was there, revealing the truth of Jesus directly.`;
+    copyTextWithFeedback(text, `elevator-status`, `30-second elevator script copied to clipboard.`);
+  }
+
+  // --- SECTION 04: POCKET RECEIPTS ---
+  function filterReceipts(mode) {
+    appState.receiptFilter = mode;
+    const allBtn = document.getElementById(`rec-filter-all`);
+    const bookBtn = document.getElementById(`rec-filter-bookmarked`);
+    if (allBtn) allBtn.classList.toggle(`btn-tab-active`, mode === `all`);
+    if (bookBtn) bookBtn.classList.toggle(`btn-tab-active`, mode === `bookmarked`);
+    renderReceipts();
+    persistState();
+  }
+
+  function toggleBookmarkReceipt(receiptId) {
+    const idx = appState.bookmarkedReceipts.indexOf(receiptId);
+    if (idx === -1) {
+      appState.bookmarkedReceipts.push(receiptId);
+    } else {
+      appState.bookmarkedReceipts.splice(idx, 1);
+    }
+    renderReceipts();
+    updateGlobalMastery();
+    persistState();
+  }
+
+  function copyReceipt(receiptId) {
+    const item = RECEIPTS.find(function(r) { return r.id === receiptId; });
+    if (!item) return;
+    const text = `${item.ref} — ${item.quote}`;
+    copyTextWithFeedback(text, `receipts-status`, `Copied ${item.ref} to clipboard.`);
+  }
+
+  function renderReceipts() {
+    const grid = document.getElementById(`receipts-grid`);
+    const countEl = document.getElementById(`rec-bookmark-count`);
+    const summaryEl = document.getElementById(`saved-pocket-summary`);
+
+    if (countEl) countEl.textContent = `${appState.bookmarkedReceipts.length}`;
+
+    const visible = appState.receiptFilter === `bookmarked`
+      ? RECEIPTS.filter(function(r) { return appState.bookmarkedReceipts.indexOf(r.id) !== -1; })
+      : RECEIPTS;
+
+    if (grid) {
+      if (visible.length === 0) {
+        grid.innerHTML = `<div class="figure-card"><p style="margin:0;">No receipts are bookmarked yet. Switch back to <strong>All Sources (3)</strong> and click <strong>Bookmark</strong> on the citations you want in your field deck.</p></div>`;
+      } else {
+        grid.innerHTML = visible.map(function(r) {
+          const isSaved = appState.bookmarkedReceipts.indexOf(r.id) !== -1;
+          return `
+            <article class="receipt-card ${isSaved ? `is-bookmarked` : ``}">
+              <div style="display:grid; gap:var(--space-md);">
+                <div class="receipt-top">
+                  <h3 class="receipt-ref">${r.ref}</h3>
+                  <span class="tag">${r.tag}</span>
+                </div>
+                <blockquote class="receipt-quote">${r.quote}</blockquote>
+                <p class="prose-muted" style="margin:0;"><strong>When to deploy:</strong> ${r.deploy}</p>
+              </div>
+              <div class="receipt-footer">
+                <button type="button" class="btn btn-secondary ${isSaved ? `btn-tab-active` : ``}" onclick="toggleBookmarkReceipt('${r.id}')" aria-pressed="${isSaved ? `true` : `false`}">
+                  <i data-lucide="bookmark" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>${isSaved ? `Bookmarked` : `Bookmark`}</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="copyReceipt('${r.id}')">
+                  <i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span>Copy Citation</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+    }
+
+    if (summaryEl) {
+      if (appState.bookmarkedReceipts.length === 0) {
+        summaryEl.textContent = `No receipts bookmarked yet. Click “Bookmark” on any primary source above to keep it highlighted in your session.`;
+      } else {
+        const names = RECEIPTS
+          .filter(function(r) { return appState.bookmarkedReceipts.indexOf(r.id) !== -1; })
+          .map(function(r) { return r.ref; });
+        summaryEl.textContent = `Bookmarked in your field deck: ${names.join(` · `)}.`;
+      }
+    }
+
+    refreshIcons();
+  }
+
+  function exportPocketNotes() {
+    const chosen = appState.bookmarkedReceipts.length > 0
+      ? RECEIPTS.filter(function(r) { return appState.bookmarkedReceipts.indexOf(r.id) !== -1; })
+      : RECEIPTS;
+
+    const lines = [
+      `THE 600-YEAR TIMELINE TRAP — POCKET RECEIPTS`,
+      `=============================================`,
+      ``
+    ];
+    chosen.forEach(function(r) {
+      lines.push(`${r.ref} [${r.tag}]`);
+      lines.push(r.quote);
+      lines.push(`Deploy: ${r.deploy}`);
+      lines.push(``);
+    });
+    if (appState.personalNotes && appState.personalNotes.trim().length > 0) {
+      lines.push(`PERSONAL FIELD NOTES`);
+      lines.push(`--------------------`);
+      lines.push(appState.personalNotes.trim());
+    }
+
+    const content = lines.join(`\n`);
+    const status = document.getElementById(`receipts-status`);
+    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+      window.notebookAppApi.triggerFileDownload({
+        content: content,
+        contentType: `text/plain`,
+        encoding: `UTF-8`,
+        filename: `pocket-receipts-600-year-trap.txt`
+      });
+      if (status) status.textContent = `Exported ${chosen.length} pocket receipt(s) as .txt.`;
+    } else {
+      copyTextWithFeedback(content, `receipts-status`, `Exported notes copied to clipboard.`);
+    }
+  }
+
+  // --- SECTION 05: BRANCHING DIALOGUE TREE ---
+  function selectBranch(key) {
+    if (!BRANCHES[key]) return;
+    appState.activeBranch = key;
+    if (appState.exploredBranches.indexOf(key) === -1) {
+      appState.exploredBranches.push(key);
+    }
+    renderBranches();
+    updateGlobalMastery();
+    persistState();
+  }
+
+  function renderBranches() {
+    const active = appState.activeBranch;
+    const data = BRANCHES[active];
+
+    [`A`, `B`, `C`].forEach(function(k) {
+      const btn = document.getElementById(`branch-btn-${k}`);
+      const tag = document.getElementById(`branch-tag-${k}`);
+      const isReviewed = appState.exploredBranches.indexOf(k) !== -1;
+      if (btn) btn.classList.toggle(`active`, k === active);
+      if (tag) {
+        if (k === active) {
+          tag.textContent = `Active`;
+          tag.className = `tag tag-slate`;
+        } else if (isReviewed) {
+          tag.textContent = `Reviewed`;
+          tag.className = `tag tag-positive`;
+        } else {
+          tag.textContent = `Unreviewed`;
+          tag.className = `tag tag-slate`;
+        }
+      }
+    });
+
+    const codeEl = document.getElementById(`branch-detail-code`);
+    const recEl = document.getElementById(`branch-detail-receipt`);
+    const pivEl = document.getElementById(`branch-detail-pivot`);
+    const scrEl = document.getElementById(`branch-detail-script`);
+    const metaEl = document.getElementById(`branch-explored-meta`);
+    const statusEl = document.getElementById(`branch-status`);
+
+    if (codeEl) codeEl.textContent = `${data.code} · YOUR RESPONSE`;
+    if (recEl) recEl.textContent = data.receipt;
+    if (pivEl) pivEl.textContent = data.pivot;
+    if (scrEl) scrEl.textContent = data.script;
+    if (metaEl) metaEl.textContent = `${appState.exploredBranches.length} / 3 BRANCHES REVIEWED`;
+    if (statusEl) statusEl.textContent = ``;
+  }
+
+  function copyBranchScript() {
+    const data = BRANCHES[appState.activeBranch];
+    if (!data) return;
+    copyTextWithFeedback(data.script, `branch-status`, `Branch ${appState.activeBranch} response copied.`);
+  }
+
+  // --- SECTION 06: SCENARIO CONVERSATIONAL TRAINER ---
+  function selectScenario(scenKey) {
+    if (!SCENARIOS[scenKey]) return;
+    appState.activeScenario = scenKey;
+    renderScenarioTrainer();
+    persistState();
+  }
+
+  function restartCurrentScenario() {
+    const key = appState.activeScenario;
+    appState.scenarioProgress[key] = { turn: 0, history: [], completed: false };
+    renderScenarioTrainer();
+    updateGlobalMastery();
+    persistState();
+  }
+
+  function chooseScenarioResponse(choiceIndex) {
+    const key = appState.activeScenario;
+    const scen = SCENARIOS[key];
+    const prog = appState.scenarioProgress[key];
+    if (!scen || !prog || prog.completed) return;
+
+    const currentTurn = scen.turns[prog.turn];
+    const choice = currentTurn.choices[choiceIndex];
+    if (!choice) return;
+
+    prog.history.push({
+      opponentLine: currentTurn.line,
+      speaker: currentTurn.speaker,
+      userLine: choice.label,
+      reaction: choice.reaction,
+      quality: choice.quality,
+      debriefTitle: choice.debriefTitle,
+      debrief: choice.debrief
+    });
+
+    if (choice.quality === `optimal`) {
+      appState.optimalCount += 1;
+    }
+
+    if (prog.turn + 1 >= scen.turns.length) {
+      prog.completed = true;
+    } else {
+      prog.turn += 1;
+    }
+
+    renderScenarioTrainer();
+    updateGlobalMastery();
+    persistState();
+  }
+
+  function renderScenarioTrainer() {
+    const key = appState.activeScenario;
+    const scen = SCENARIOS[key];
+    const prog = appState.scenarioProgress[key];
+
+    [`breakroom`, `campus`, `dinner`].forEach(function(k) {
+      const btn = document.getElementById(`scen-btn-${k}`);
+      if (btn) btn.classList.toggle(`btn-tab-active`, k === key);
+    });
+
+    const ctxEl = document.getElementById(`trainer-context-banner`);
+    const feedEl = document.getElementById(`trainer-transcript`);
+    const debriefEl = document.getElementById(`trainer-debrief-container`);
+    const choicesEl = document.getElementById(`trainer-choices`);
+
+    if (ctxEl) {
+      ctxEl.innerHTML = `<strong>${scen.title}:</strong> ${scen.context}`;
+    }
+
+    if (feedEl) {
+      let html = prog.history.map(function(entry) {
+        return `
+          <div class="turn-bubble turn-opponent">
+            <span class="turn-speaker">${entry.speaker}</span>
+            <span>${entry.opponentLine}</span>
+          </div>
+          <div class="turn-bubble turn-user">
+            <span class="turn-speaker">Your Response</span>
+            <span>${entry.userLine}</span>
+          </div>
+          <div class="turn-bubble turn-opponent">
+            <span class="turn-speaker">${entry.speaker} Reacts</span>
+            <span>${entry.reaction}</span>
+          </div>
+        `;
+      }).join(``);
+
+      if (!prog.completed) {
+        const currentTurn = scen.turns[prog.turn];
+        html += `
+          <div class="turn-bubble turn-opponent">
+            <span class="turn-speaker">${currentTurn.speaker} · Turn ${prog.turn + 1} of ${scen.turns.length}</span>
+            <span>${currentTurn.line}</span>
+          </div>
+        `;
+      }
+      feedEl.innerHTML = html;
+    }
+
+    if (debriefEl) {
+      const last = prog.history[prog.history.length - 1];
+      if (last) {
+        const cls = last.quality === `optimal` ? `debrief-strong` : last.quality === `weak` ? `debrief-weak` : `debrief-neutral`;
+        debriefEl.innerHTML = `
+          <div class="debrief-card ${cls}">
+            <span class="index-num" style="color:var(--on-surface);">TACTICAL DEBRIEF · ${last.debriefTitle}</span>
+            <p style="margin:0; font-size:0.95rem;">${last.debrief}</p>
+          </div>
+        `;
+      } else {
+        debriefEl.innerHTML = ``;
+      }
+    }
+
+    if (choicesEl) {
+      if (prog.completed) {
+        choicesEl.innerHTML = `
+          <div class="aside-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <span><strong>Scenario Complete.</strong> Review the tactical debrief above or practice another setting.</span>
+            <button type="button" class="btn btn-primary" onclick="restartCurrentScenario()">Replay This Scenario</button>
+          </div>
+        `;
+      } else {
+        const currentTurn = scen.turns[prog.turn];
+        choicesEl.innerHTML = `
+          <span class="field-label">Choose your next move:</span>
+          ${currentTurn.choices.map(function(c, i) {
+            return `<button type="button" class="choice-btn" onclick="chooseScenarioResponse(${i})"><span>${c.label}</span></button>`;
+          }).join(``)}
+        `;
+      }
+    }
+  }
+
+  function handleNotesInput(val) {
+    appState.personalNotes = val;
+    const status = document.getElementById(`notes-save-status`);
+    if (status) status.textContent = `Notes saved automatically.`;
+    persistState();
+  }
+
+  function handleResetProgress(btn) {
+    const status = document.getElementById(`reset-status`);
+    if (btn.dataset.armed !== `true`) {
+      btn.dataset.armed = `true`;
+      btn.textContent = `Click again to confirm reset`;
+      if (status) status.textContent = `This clears practiced steps, bookmarks, and simulator scores.`;
+      return;
+    }
+
+    btn.dataset.armed = `false`;
+    btn.textContent = `Reset Saved Progress`;
+    appState = {
+      timelineEra: `moses`,
+      fallacyView: { 1: `claim`, 2: `claim` },
+      socraticStep: 1,
+      socraticSelectedOption: {},
+      socraticPracticed: [],
+      elevatorPracticed: false,
+      bookmarkedReceipts: [],
+      receiptFilter: `all`,
+      activeBranch: `A`,
+      exploredBranches: [`A`],
+      activeScenario: `breakroom`,
+      scenarioProgress: {
+        breakroom: { turn: 0, history: [], completed: false },
+        campus: { turn: 0, history: [], completed: false },
+        dinner: { turn: 0, history: [], completed: false }
+      },
+      optimalCount: 0,
+      personalNotes: ``
+    };
+
+    const notesEl = document.getElementById(`personal-field-notes`);
+    if (notesEl) notesEl.value = ``;
+    if (status) status.textContent = `Progress reset to initial state.`;
+
+    hydrateUI();
+    persistState();
+  }
+
+  // --- UTILITY ---
+  function copyTextWithFeedback(text, statusElementId, msg) {
+    const status = document.getElementById(statusElementId);
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+      navigator.clipboard.writeText(text).then(function() {
+        if (status) status.textContent = msg;
+      }).catch(function() {
+        if (status) status.textContent = msg;
+      });
+    } else {
+      if (status) status.textContent = msg;
+    }
+  }
+
+  function hydrateUI() {
+    selectTimelineEra(appState.timelineEra || `moses`);
+    setFallacyView(1, (appState.fallacyView && appState.fallacyView[1]) || `claim`);
+    setFallacyView(2, (appState.fallacyView && appState.fallacyView[2]) || `claim`);
+    renderSocraticStep();
+    renderReceipts();
+    renderBranches();
+    renderScenarioTrainer();
+    updateElevatorDisplay();
+    updateGlobalMastery();
+
+    const notesEl = document.getElementById(`personal-field-notes`);
+    if (notesEl) notesEl.value = appState.personalNotes || ``;
+
+    const allBtn = document.getElementById(`rec-filter-all`);
+    const bookBtn = document.getElementById(`rec-filter-bookmarked`);
+    if (allBtn) allBtn.classList.toggle(`btn-tab-active`, appState.receiptFilter !== `bookmarked`);
+    if (bookBtn) bookBtn.classList.toggle(`btn-tab-active`, appState.receiptFilter === `bookmarked`);
+  }
+
+  function initScrollReveal() {
+    const sections = document.querySelectorAll(`.reveal-section`);
+    if (!(`IntersectionObserver` in window)) return;
+    sections.forEach(function(sec, idx) {
+      if (idx > 0) sec.classList.add(`reveal-pending`);
+    });
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove(`reveal-pending`);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0 });
+    sections.forEach(function(sec, idx) {
+      if (idx > 0) observer.observe(sec);
+    });
+  }
+
+  // --- BOOTSTRAP ---
+  document.addEventListener(`DOMContentLoaded`, async function() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          appState = Object.assign({}, appState, saved);
+          if (!appState.scenarioProgress) {
+            appState.scenarioProgress = {
+              breakroom: { turn: 0, history: [], completed: false },
+              campus: { turn: 0, history: [], completed: false },
+              dinner: { turn: 0, history: [], completed: false }
+            };
+          }
+          if (!Array.isArray(appState.bookmarkedReceipts)) appState.bookmarkedReceipts = [];
+          if (!Array.isArray(appState.socraticPracticed)) appState.socraticPracticed = [];
+          if (!Array.isArray(appState.exploredBranches)) appState.exploredBranches = [`A`];
+        }
+      }
+    } catch (err) {
+      // Fallback to default state
+    }
+
+    // Keyboard activation for SVG timeline nodes
+    document.querySelectorAll(`.timeline-node-group`).forEach(function(node) {
+      node.addEventListener(`keydown`, function(e) {
+        if (e.key === `Enter` || e.key === ` `) {
+          e.preventDefault();
+          node.click();
+        }
+      });
+    });
+
+    hydrateUI();
+    initScrollReveal();
+    refreshIcons();
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  });
+</script>
+</body>
+</html>
