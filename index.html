@@ -74,13 +74,22 @@
           var m = document.getElementById('meta-theme-color');
           if (m) m.setAttribute('content', '#182442');
         }
-        // Prevent 50ms lock-screen flash on slow mobile connections for returning Trial & Full Vault sessions
+        // Prevent 50ms lock-screen flash on slow mobile connections for returning & same-tab refreshed Vault sessions
         var qs = window.location.search || '';
         if (qs.indexOf('section=') === -1 && qs.indexOf('surah=') === -1 && qs.indexOf('book=') === -1 && qs.indexOf('chapter=') === -1 && qs.indexOf('dr=') === -1 && qs.indexOf('story=') === -1 && qs.indexOf('intro=') === -1) {
           var bootMode = '';
           if (localStorage.getItem('mi_vault_boot_hint_v1') === 'full') {
             bootMode = 'full';
           } else {
+            var rawTab = sessionStorage.getItem('mi_vault_tab_session_v1');
+            if (rawTab) {
+              var pTab = JSON.parse(rawTab);
+              if (pTab && (pTab.mode === 'full' || pTab.mode === 'trial') && typeof pTab.expiresAt === 'number' && pTab.expiresAt > Date.now()) {
+                bootMode = pTab.mode;
+              }
+            }
+          }
+          if (!bootMode) {
             var rawTrial = localStorage.getItem('mi_trial_session_v1');
             if (rawTrial) {
               var pt = JSON.parse(rawTrial);
@@ -519,11 +528,101 @@
     .hub-support-banner code,
     .hub-subtitle code,
     .modal-prose code,
-    .roadmap-bullets code {
+    .roadmap-bullets code,
+    .ic-feature-card code {
       font-family: var(--font-display); font-weight: 700; font-size: 0.82em;
       background: var(--surface-variant); color: var(--ink);
       padding: 0.08rem 0.44rem; border-radius: 6px; border: 1px solid var(--border-strong);
       letter-spacing: 0.03em; white-space: nowrap;
+    }
+    a.code-link {
+      text-decoration: none; display: inline-block;
+    }
+    a.code-link code {
+      color: var(--accent-blue);
+      border-color: var(--border-strong);
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+    a.code-link:hover code {
+      background: var(--chip-active-bg);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+    .nb-top-left {
+      display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0;
+    }
+    .nb-new-badge {
+      display: inline-flex; align-items: center; gap: 0.34rem;
+      background: var(--accent-green-soft); color: var(--accent-green);
+      font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.2rem 0.56rem; border-radius: var(--radius-pill);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .nb-new-badge .sec-live-dot {
+      width: 6px; height: 6px; margin: 0; flex-shrink: 0;
+    }
+
+    /* Inner Circle Interactive Features Overview (Immediately Below Hero CTA on Lock Screen) */
+    .ic-features-section {
+      width: 100%; max-width: 980px; margin-top: 2.35rem; text-align: left;
+      animation: miFadeUp 540ms var(--ease-kinetic) 340ms both;
+    }
+    .ic-features-head {
+      text-align: center; margin-bottom: 1.35rem;
+    }
+    .ic-features-head h2 {
+      font-family: var(--font-serif); font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      font-weight: 600; letter-spacing: -0.02em; line-height: 1.12;
+      color: var(--ink); margin: 0.5rem 0 0.4rem;
+    }
+    .ic-features-head p {
+      margin: 0 auto; max-width: 56ch; font-size: 0.92rem; color: var(--ink-secondary);
+    }
+    .ic-features-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+    }
+    .ic-feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.35rem 1.45rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
+      transition: transform 220ms var(--ease-kinetic), box-shadow 220ms var(--ease-kinetic), border-color 180ms ease;
+    }
+    .ic-feature-card:hover {
+      transform: translateY(-3px); box-shadow: var(--card-shadow-hover); border-color: var(--border-strong);
+    }
+    .ic-feature-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+    }
+    .ic-feature-icon {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: var(--chip-active-bg); color: var(--chip-active-ink);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ic-feature-tag {
+      font-family: var(--font-display); font-size: 0.69rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--ink-muted); background: var(--surface-variant);
+      padding: 0.2rem 0.62rem; border-radius: var(--radius-pill);
+    }
+    .ic-feature-card h3 {
+      font-family: var(--font-serif); font-size: 1.34rem; font-weight: 600;
+      color: var(--ink); margin: 0.15rem 0 0; line-height: 1.18;
+    }
+    .ic-feature-card p {
+      margin: 0; font-size: 0.87rem; color: var(--ink-secondary); line-height: 1.54;
+    }
+    .ic-features-cta {
+      margin-top: 1.15rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.15rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
+    }
+    .ic-features-cta p {
+      margin: 0; font-size: 0.88rem; color: var(--ink-secondary);
+    }
+    .ic-features-cta strong { color: var(--ink); }
+    @media (max-width: 720px) {
+      .ic-features-grid { grid-template-columns: 1fr; }
     }
     html[data-vault-boot="trial"] #lock-screen,
     html[data-vault-boot="full"] #lock-screen { display: none !important; }
@@ -1604,7 +1703,7 @@
               </button>
             </div>
             <label class="remember-inline">
-              <input type="checkbox" id="remember-pass" checked>
+              <input type="checkbox" id="remember-pass">
               <span>Keep vault unlocked on this device (7 days &middot; secure browser key)</span>
             </label>
           </form>
@@ -1616,14 +1715,14 @@
             <div class="velvet-rope-meta">
               <span class="velvet-rope-pill">VIP Trial Pass &middot; No Credit Card</span>
               <h2>Want to test the Dawah Vault first?</h2>
-              <p>Comment <code>TRUTH</code> on our latest Instagram Reel for an instant DM Trial Passcode unlocking Playbook #01 on both Invite &amp; Refute tracks &mdash; or grab it inside <code>#starter-notebooks</code> on our <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="velvet-rope-discord-link">Free Discord</a>.</p>
+              <p>Comment <code>TRUTH</code> on our latest Instagram Reel for an instant DM Trial Passcode unlocking Playbook #01 on both Invite &amp; Refute tracks &mdash; or grab it inside <a href="https://discord.gg/jb43vMAN53" target="_blank" rel="noopener" class="code-link" title="Open #starter-notebooks on Discord"><code>#starter-notebooks</code></a> on our <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="velvet-rope-discord-link">Free Discord</a>.</p>
             </div>
             <div class="velvet-rope-actions">
               <a href="https://www.instagram.com/muslims.invite/reel/DbQr092zWqQ/" target="_blank" rel="noopener" class="pill-btn pill-outline" id="btn-velvet-ig-reel" style="height:40px; padding:0 1.05rem;">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 <span>Get Passcode on IG</span>
               </a>
-              <button type="button" class="pill-btn pill-tonal" style="height:40px; padding:0 1.05rem;" onclick="document.getElementById('home-libraries').scrollIntoView({behavior:'smooth', block:'start'})">
+              <button type="button" class="pill-btn pill-tonal" style="height:40px; padding:0 1.05rem;" onclick="switchSection('libraries')">
                 <span>Browse 6 Free Libraries (246)</span>
               </button>
             </div>
@@ -1640,121 +1739,74 @@
             </a>
           </div>
 
-          <div class="home-libraries-grid" id="home-libraries">
-            <div class="home-quran-strip is-intro">
-              <div>
-                <span class="sample-pill">Free Beginner Course · All 5 Chapters</span>
-                <h2>Introduction to Islam — Core Foundations</h2>
-                <p>A clear, structured starting point for curious seekers and new Muslims—covering What Is Islam, the Five Pillars, the Six Pillars of Iman, the life of Prophet Muhammad (<span style="font-family:var(--font-arabic); font-size:1.1em;">ﷺ</span>), and the Hereafter.</p>
+          <!-- OVERVIEW OF INNER CIRCLE INTERACTIVE FEATURES -->
+          <section class="ic-features-section" id="inner-circle-features" aria-labelledby="ic-features-heading">
+            <div class="ic-features-head">
+              <div class="hero-kicker" style="margin-bottom:0.4rem;">
+                <span>Overview of Inner Circle Interactive Features</span>
               </div>
-              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('intro')">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                <span>Open Introduction to Islam</span>
-              </button>
+              <h2 id="ic-features-heading">Built Like Live Dawah Software &mdash; Not Static PDFs</h2>
+              <p>Every playbook combines structured persuasion frameworks, branching dialogue rehearsal, and verified primary citations in one fast workspace.</p>
             </div>
 
-            <div class="home-quran-strip">
-              <div>
-                <span class="sample-pill">Free Quran Library · All 114 Surahs</span>
-                <h2>The Noble Quran — Interactive Study Companions</h2>
-                <p>Explore word-by-word Arabic morphology, structural chapter maps, supplication vaults, and mastery quizzes — completely free for everyone.</p>
-              </div>
-              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('quran')">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Open Free Quran Library</span>
-              </button>
+            <div class="ic-features-grid">
+              <article class="ic-feature-card">
+                <div class="ic-feature-top">
+                  <span class="ic-feature-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+                  </span>
+                  <span class="ic-feature-tag">40 Playbooks &middot; Weekly Drops</span>
+                </div>
+                <h3>Dual-Track Invite &amp; Refute Playbooks</h3>
+                <p>Master <strong>20 Muslims Invite</strong> + <strong>20 Muslims Refute</strong> interactive dossiers covering viral polemics, premise-flip diagrams, and step-by-step verbal shields&mdash;with every new drop unlocked automatically.</p>
+              </article>
+
+              <article class="ic-feature-card">
+                <div class="ic-feature-top">
+                  <span class="ic-feature-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+                  </span>
+                  <span class="ic-feature-tag">Interactive Rehearsal</span>
+                </div>
+                <h3>Live Branching Sparring Simulators</h3>
+                <p>Practice street ambushes, livestream traps, and follow-up pivots word-for-word. Pick your answer, test defensive traps vs. Socratic reversals, and build calm muscle memory before real conversations.</p>
+              </article>
+
+              <article class="ic-feature-card">
+                <div class="ic-feature-top">
+                  <span class="ic-feature-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                  <span class="ic-feature-tag">Verified Receipts</span>
+                </div>
+                <h3>Primary-Source Citation Vaults</h3>
+                <p>Pull up Quranic Arabic &amp; context, graded Sahih Hadith chains, biblical Greek/Aramaic cross-references, and historical scholarship in seconds&mdash;with automatic device progress &amp; bookmarks.</p>
+              </article>
+
+              <article class="ic-feature-card">
+                <div class="ic-feature-top">
+                  <span class="ic-feature-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="ic-feature-tag">Private Discord War Room</span>
+                </div>
+                <h3>Members-Only <code>#real-life-scenarios</code> Coaching</h3>
+                <p>Bring real debates, campus questions, and comment-section ambushes into our private Inner Circle Discord channel, paired with instant multi-device vault access across phone, tablet, and desktop.</p>
+              </article>
             </div>
 
-            <div class="home-quran-strip is-riyad">
-              <div>
-                <span class="sample-pill">Hadith Library · Riyad as-Salihin (20 Books)</span>
-                <h2>Hadith — Riyad as-Salihin</h2>
-                <p>Study Imam an-Nawawi’s complete 20-book Hadith collection (Hadiths 1–1,896) with Arabic script, daily practice studios, and mastery quizzes.</p>
-              </div>
-              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('riyad')">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                <span>Open Hadith Library</span>
-              </button>
-            </div>
-
-            <div class="home-quran-strip is-stories">
-              <div>
-                <span class="sample-pill">Stories Library · 28 Prophets &amp; 19 Quran Stories</span>
-                <h2>Stories of the Prophets &amp; Stories of the Quran</h2>
-                <p>Walk chronologically through 28 prophetic biographies from Prophet Adam (AS) to Prophet Muhammad (<span style="font-family:var(--font-arabic); font-size:1.1em;">ﷺ</span>) alongside 19 timeless Qur’anic narratives.</p>
-              </div>
-              <div class="home-stories-actions">
-                <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="openStoriesCollection('all')">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M15 8h-5"/><path d="M15 12h-5"/></svg>
-                  <span>Open Stories (47)</span>
+            <div class="ic-features-cta">
+              <p><strong>Looking for our 100% free study hubs?</strong> Browse all 6 published libraries (246 free chapters) in one place anytime.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:40px; padding:0 1.15rem;">
+                  <span>Join Inner Circle</span>
+                </a>
+                <button type="button" class="pill-btn pill-tonal" style="height:40px; padding:0 1.05rem;" onclick="switchSection('libraries')">
+                  <span>Browse 6 Free Libraries (246)</span>
                 </button>
-                <button type="button" class="pill-btn pill-tonal" style="height:42px; padding:0 1.05rem;" onclick="openStoriesCollection('prophets')">
-                  <span>Prophets (28)</span>
-                </button>
-                <button type="button" class="pill-btn pill-tonal" style="height:42px; padding:0 1.05rem;" onclick="openStoriesCollection('quran')">
-                  <span>Quran (19)</span>
-                </button>
               </div>
             </div>
-
-            <div class="home-quran-strip is-seerah">
-              <div>
-                <span class="sample-pill">Prophet’s Biography · The Sealed Nectar (44 Ch.)</span>
-                <h2>Prophet&rsquo;s Biography — The Sealed Nectar</h2>
-                <p>Walk through Safi-ur-Rahman al-Mubarakpuri’s <em>Ar-Raheeq Al-Makhtum</em> with interactive historical maps, campaign timelines, and mastery quizzes.</p>
-              </div>
-              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('seerah')">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                <span>Open Prophet&rsquo;s Biography</span>
-              </button>
-            </div>
-
-            <div class="home-quran-strip is-divine">
-              <div>
-                <span class="sample-pill">Books · The Divine Reality (16 Chapters)</span>
-                <h2>Books — The Divine Reality</h2>
-                <p>Master Hamza Andreas Tzortzis’s rational proofs for God, consciousness, contingency, fine-tuning, objective morality, the Qur’an’s inimitability, and Dawah dialogue.</p>
-              </div>
-              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('divine')">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/><path d="M9 21h6"/><path d="M10 18v3"/><path d="M14 18v3"/></svg>
-                <span>Open Books Library</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="overview-section">
-            <p class="overview-heading">Overview of Inner Circle Interactive Features</p>
-            <div class="overview-grid">
-              <div class="overview-card">
-                <div class="overview-icon-box">
-                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-                </div>
-                <h3>Turn misconceptions into Interactive Playbooks</h3>
-                <p>Deconstruct common traps with context X-rays and structured 4-step conversational reversals.</p>
-              </div>
-              <div class="overview-card">
-                <div class="overview-icon-box">
-                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <h3>Practice with Live Dialogue Simulators</h3>
-                <p>Spar against real-world workplace, campus, and online pushbacks before you face them live.</p>
-              </div>
-              <div class="overview-card">
-                <div class="overview-icon-box">
-                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
-                <h3>Master 30-Second Pitch Drills</h3>
-                <p>Train calm, concise responses with built-in pace timers, cue recall mode, and custom script builders.</p>
-              </div>
-              <div class="overview-card">
-                <div class="overview-icon-box">
-                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                </div>
-                <h3>Bookmark &amp; Export Verified Receipts</h3>
-                <p>Save key chapters and playbooks, track real progress on your device, and export or back up anytime.</p>
-              </div>
-            </div>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -2449,7 +2501,119 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 8: CONSOLIDATED ROADMAP ==================== -->
+    <!-- ==================== VIEW 8: DEDICATED FREE LIBRARIES HUB ==================== -->
+    <section id="view-libraries" class="page-view" hidden>
+      <div class="hub-container">
+        <div class="hub-welcome">
+          <div class="hero-kicker" style="margin-bottom:0.85rem;">
+            <span class="sec-live-dot" aria-hidden="true"></span>
+            <span>All 6 Free Libraries &middot; 246 Interactive Chapters</span>
+          </div>
+          <h1 class="hub-title">Free Islamic Knowledge Hub</h1>
+          <p class="hub-subtitle">Explore all six published interactive libraries below&mdash;100% free, ad-free, and built for deep study across mobile and desktop.</p>
+        </div>
+
+        <div class="home-libraries-grid" id="free-libraries-grid" style="margin-top:0; max-width:none;">
+          <div class="home-quran-strip is-intro">
+            <div>
+              <span class="sample-pill">Free Beginner Course &middot; All 5 Chapters</span>
+              <h2>Introduction to Islam &mdash; Core Foundations</h2>
+              <p>A clear, structured starting point for curious seekers and new Muslims&mdash;covering What Is Islam, the Five Pillars, the Six Pillars of Iman, the life of Prophet Muhammad (<span style="font-family:var(--font-arabic); font-size:1.1em;">ﷺ</span>), and the Hereafter.</p>
+            </div>
+            <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('intro')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>Open Introduction to Islam</span>
+            </button>
+          </div>
+
+          <div class="home-quran-strip">
+            <div>
+              <span class="sample-pill">Free Quran Library &middot; All 114 Surahs</span>
+              <h2>The Noble Quran &mdash; Interactive Study Companions</h2>
+              <p>Explore word-by-word Arabic morphology, structural chapter maps, supplication vaults, and mastery quizzes &mdash; completely free for everyone.</p>
+            </div>
+            <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('quran')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Open Free Quran Library</span>
+            </button>
+          </div>
+
+          <div class="home-quran-strip is-riyad">
+            <div>
+              <span class="sample-pill">Hadith Library &middot; Riyad as-Salihin (20 Books)</span>
+              <h2>Hadith &mdash; Riyad as-Salihin</h2>
+              <p>Study Imam an-Nawawi&rsquo;s complete 20-book Hadith collection (Hadiths 1&ndash;1,896) with Arabic script, daily practice studios, and mastery quizzes.</p>
+            </div>
+            <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('riyad')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Open Hadith Library</span>
+            </button>
+          </div>
+
+          <div class="home-quran-strip is-stories">
+            <div>
+              <span class="sample-pill">Stories Library &middot; 28 Prophets &amp; 19 Quran Stories</span>
+              <h2>Stories of the Prophets &amp; Stories of the Quran</h2>
+              <p>Walk chronologically through 28 prophetic biographies from Prophet Adam (AS) to Prophet Muhammad (<span style="font-family:var(--font-arabic); font-size:1.1em;">ﷺ</span>) alongside 19 timeless Qur&rsquo;anic narratives.</p>
+            </div>
+            <div class="home-stories-actions">
+              <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="openStoriesCollection('all')">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M15 8h-5"/><path d="M15 12h-5"/></svg>
+                <span>Open Stories (47)</span>
+              </button>
+              <button type="button" class="pill-btn pill-tonal" style="height:42px; padding:0 1.05rem;" onclick="openStoriesCollection('prophets')">
+                <span>Prophets (28)</span>
+              </button>
+              <button type="button" class="pill-btn pill-tonal" style="height:42px; padding:0 1.05rem;" onclick="openStoriesCollection('quran')">
+                <span>Quran (19)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-quran-strip is-seerah">
+            <div>
+              <span class="sample-pill">Prophet&rsquo;s Biography &middot; The Sealed Nectar (44 Ch.)</span>
+              <h2>Prophet&rsquo;s Biography &mdash; The Sealed Nectar</h2>
+              <p>Walk through Safi-ur-Rahman al-Mubarakpuri&rsquo;s <em>Ar-Raheeq Al-Makhtum</em> with interactive historical maps, campaign timelines, and mastery quizzes.</p>
+            </div>
+            <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('seerah')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Open Prophet&rsquo;s Biography</span>
+            </button>
+          </div>
+
+          <div class="home-quran-strip is-divine">
+            <div>
+              <span class="sample-pill">Books &middot; The Divine Reality (16 Chapters)</span>
+              <h2>Books &mdash; The Divine Reality</h2>
+              <p>Master Hamza Andreas Tzortzis&rsquo;s rational proofs for God, consciousness, contingency, fine-tuning, objective morality, the Qur&rsquo;an&rsquo;s inimitability, and Dawah dialogue.</p>
+            </div>
+            <button type="button" class="pill-btn pill-primary" style="height:42px; padding:0 1.35rem;" onclick="switchSection('divine')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/><path d="M9 21h6"/><path d="M10 18v3"/><path d="M14 18v3"/></svg>
+              <span>Open Books Library</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="hub-support-banner">
+          <div class="hub-support-text">
+            <h3>Keep All 246 Interactive Chapters Free &amp; Ad-Free</h3>
+            <p>Every free library above is funded by our community and Inner Circle members. Support the Dawah Studio right here on-site or unlock all 40 Inner Circle playbooks.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span>Support the Dawah Efforts</span>
+            </a>
+            <button type="button" class="pill-btn pill-outline" style="height:44px; padding:0 1.15rem;" onclick="switchSection('home')">
+              <span>Back to Inner Circle Vault</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: CONSOLIDATED ROADMAP ==================== -->
     <section id="view-upcoming" class="page-view" hidden>
       <div class="hub-container" id="upcoming-stage"></div>
     </section>
@@ -2477,7 +2641,7 @@
   </footer>
 
   <!-- FLOATING SUPPORT / INNER CIRCLE TRIGGER, BACK TO TOP & TOAST -->
-  <button type="button" id="bmc-floating-fab" onclick="openBmcModal(vaultMode === 'trial' ? 'membership' : 'support')" aria-label="Support Muslims Invite or Join Inner Circle" title="Support Studio or Join Inner Circle">
+  <button type="button" id="bmc-floating-fab" onclick="openBmcModal('support')" aria-label="Support Muslims Invite or Join Inner Circle" title="Support Studio or Join Inner Circle">
     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
     <span>Support</span>
   </button>
@@ -2549,7 +2713,7 @@
         <h4>Books — The Divine Reality</h4>
         <p>All 16 chapters of <strong>Hamza Andreas Tzortzis’s</strong> <em>The Divine Reality</em> are live and free inside the Books hub with interactive argument labs covering atheism, fitrah, contingency, consciousness, fine-tuning, objective morality, the Problem of Evil, science, the Qur’an’s inimitability, and compassionate Dawah.</p>
         <h4>What’s Next on the Roadmap</h4>
-        <p>All six flagship free interactive hubs are live today! Next in production: <strong>Quran Mushaf Reading Mode (Indo-Pak &amp; Uthmani Scripts)</strong>, <strong>Hisn al-Muslim (Fortress of the Muslim)</strong>, and <strong>More Islamic Books</strong> inside the Books hub. Suggest or vote on future drops in our community Discord <code>#feedback</code> channel.</p>
+        <p>All six flagship free interactive hubs are live today! Next in production: <strong>Quran Mushaf Reading Mode (Indo-Pak &amp; Uthmani Scripts)</strong>, <strong>Hisn al-Muslim (Fortress of the Muslim)</strong>, and <strong>More Islamic Books</strong> inside the Books hub. Suggest or vote on future drops in our community Discord <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> channel.</p>
       </div>
     </div>
   </div>
@@ -2584,7 +2748,7 @@
         </button>
       </div>
       <div class="modal-prose">
-        <p>Spotted an Arabic diacritic mistake, translation typo, or UI bug? Copy the structured report below and post it in our Discord <strong>#feedback</strong> channel for fast review.</p>
+        <p>Spotted an Arabic diacritic mistake, translation typo, or UI bug? Copy the structured report below and post it in our Discord <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> channel for fast review.</p>
         <label for="report-item-input" style="display:block; font-size:0.82rem; font-weight:600; margin-bottom:0.25rem;">Chapter or Playbook</label>
         <input type="text" id="report-item-input" class="modal-field" placeholder="e.g. Chapter 2 · Surah Al-Baqarah">
         <label for="report-type-select" style="display:block; font-size:0.82rem; font-weight:600; margin-bottom:0.25rem;">Issue Type</label>
@@ -2597,7 +2761,7 @@
         <textarea id="report-notes-input" rows="3" class="modal-field" placeholder="Verse number or section and what needs fixing..."></textarea>
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.25rem;">
           <button type="button" class="pill-btn pill-primary" onclick="copyReportSummary()">Copy Report Details</button>
-          <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="pill-btn pill-outline">Open Discord</a>
+          <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="pill-btn pill-outline">Open #feedback in Discord</a>
         </div>
         <p id="report-status" style="font-size:0.84rem; color:var(--accent-green); margin:0.65rem 0 0; min-height:1.2em;"></p>
       </div>
@@ -2806,6 +2970,7 @@
     const INSTALL_DISMISSED_KEY = 'mi_install_dismissed_v1';
     const TRIAL_PASSCODE = 'TRIAL1';
     const TRIAL_SESSION_KEY = 'mi_trial_session_v1';
+    const TAB_SESSION_KEY = 'mi_vault_tab_session_v1';
     const VAULT_BOOT_HINT_KEY = 'mi_vault_boot_hint_v1';
     const SVG_LOCK = '<svg class="icon-sm" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
@@ -2814,6 +2979,7 @@
     let trialUpgradeOtherGuideId = 'refute-01';
     let activeVaultKey = null; // Non-extractable Web Crypto AES-256-GCM CryptoKey
     let activeVaultId = '';
+    let activeTabSessionId = '';
     let vaultKeyEnvelopeCache = null;
     let vaultSessionPersistent = false;
     let idleLockTimer = null;
@@ -2880,7 +3046,7 @@
         subtitle: 'Expanding the Books hub beyond The Divine Reality with new chapter-by-chapter interactive companions to timeless and modern classics.',
         items: [
           { head: 'Aqeedah, Tazkiyah & Dawah', desc: 'Curated works on rational faith proofs, purification of the heart, comparative scripture, and Prophetic wisdom.' },
-          { head: 'Community-Guided Queue', desc: 'Help choose the very next book study by submitting and upvoting titles inside <code>#feedback</code> on Discord.' }
+          { head: 'Community-Guided Queue', desc: 'Help choose the very next book study by submitting and upvoting titles inside <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> on Discord.' }
         ]
       }
     };
@@ -3184,7 +3350,7 @@
       }
     }
 
-    // Intercept normal left-clicks on Support & top-level Membership links to keep visitors on-site
+    // Intercept normal left-clicks on Support links to open our in-site Support Widget modal (Membership links go directly to BMAC with zero friction)
     document.addEventListener('click', function(e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -3193,9 +3359,6 @@
       if (href === 'https://buymeacoffee.com/muslims.invite') {
         e.preventDefault();
         openBmcModal('support');
-      } else if (href === 'https://buymeacoffee.com/muslims.invite/membership') {
-        e.preventDefault();
-        openBmcModal('membership');
       }
     });
 
@@ -3450,6 +3613,7 @@
       if (sec === 'divine' || sec === 'books' || sec === 'divine-reality') return 'divine';
       if (sec === 'stories' || sec === 'prophets' || sec === 'quran-stories' || sec === 'qasas') return 'stories';
       if (sec === 'intro' || sec === 'introduction' || sec === 'beginner' || sec === 'foundations') return 'intro';
+      if (sec === 'libraries' || sec === 'free-libraries' || sec === 'free') return 'libraries';
       if (sec === 'roadmap' || UPCOMING_SECTIONS[sec]) return 'roadmap';
       return 'home';
     }
@@ -3514,6 +3678,7 @@
       const vDivine = document.getElementById('view-divine');
       const vStories = document.getElementById('view-stories');
       const vIntro = document.getElementById('view-intro');
+      const vLibs = document.getElementById('view-libraries');
       const vRoad = document.getElementById('view-upcoming');
       vHome.classList.toggle('is-visible', targetSec === 'home');
       vHome.hidden = targetSec !== 'home';
@@ -3538,6 +3703,10 @@
       if (vIntro) {
         vIntro.classList.toggle('is-visible', targetSec === 'intro');
         vIntro.hidden = targetSec !== 'intro';
+      }
+      if (vLibs) {
+        vLibs.classList.toggle('is-visible', targetSec === 'libraries');
+        vLibs.hidden = targetSec !== 'libraries';
       }
       vRoad.classList.toggle('is-visible', targetSec === 'roadmap');
       vRoad.hidden = targetSec !== 'roadmap';
@@ -3567,6 +3736,8 @@
       } else if (targetSec === 'intro') {
         renderIntro(animateSwitch);
         initKineticReveals(vIntro);
+      } else if (targetSec === 'libraries') {
+        initKineticReveals(vLibs);
       } else if (targetSec === 'roadmap') {
         renderRoadmapSection(legacyHighlight);
       } else {
@@ -3799,11 +3970,11 @@
             '<p>Have a classical text, Seerah chapter, or modern objection you want turned into an interactive study companion next?</p>' +
             '<ul class="roadmap-bullets">' +
               '<li><strong>Vote on Upcoming Drops:</strong> Help prioritize which books and refutation topics ship first.</li>' +
-              '<li><strong>Submit Topics in Discord:</strong> Share book ideas or Dawah questions directly in <code>#feedback</code>.</li>' +
+              '<li><strong>Submit Topics in Discord:</strong> Share book ideas or Dawah questions directly in <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a>.</li>' +
             '</ul>' +
           '</div>' +
           '<div>' +
-            '<a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="pill-btn pill-tonal" style="height:38px;"><span>Suggest a Topic in Discord</span>' + SVG_EXT + '</a>' +
+            '<a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="pill-btn pill-tonal" style="height:38px;"><span>Suggest a Topic in #feedback</span>' + SVG_EXT + '</a>' +
           '</div>' +
         '</article>';
 
@@ -3811,7 +3982,7 @@
         '<div class="hub-welcome">' +
           '<div class="hero-kicker" style="margin-bottom:0.85rem;"><span>Knowledge Hub Roadmap &middot; 3 Upcoming Drops</span></div>' +
           '<h1 class="hub-title">What&rsquo;s Coming Next &amp; Live Libraries</h1>' +
-          '<p class="hub-subtitle">All six flagship libraries (246 free chapters) and ' + getCatalog().length + ' Inner Circle playbooks are live today. Here is what we are building next—help prioritize upcoming drops inside <code>#feedback</code> on Discord.</p>' +
+          '<p class="hub-subtitle">All six flagship libraries (246 free chapters) and ' + getCatalog().length + ' Inner Circle playbooks are live today. Here is what we are building next—help prioritize upcoming drops inside <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> on Discord.</p>' +
         '</div>' +
         '<h2 class="roadmap-section-label"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Coming Next &middot; In Production</span></h2>' +
         '<div class="roadmap-grid">' + cardsHtml + suggestCard + '</div>' +
@@ -6291,12 +6462,23 @@
       });
     }
 
-    async function idbSaveVaultKey(cryptoKey, vaultId, expiresAt) {
+    function createTabSessionId() {
       try {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+      } catch (e) {
+        return String(Date.now()) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    async function idbSaveVaultKey(cryptoKey, vaultId, expiresAt, recordKey) {
+      try {
+        const targetKey = recordKey || VAULT_KEY_RECORD_ID;
         const db = await openVaultKeyDb();
         await new Promise(function(resolve, reject) {
           const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
-          tx.objectStore(VAULT_IDB_STORE).put({ key: cryptoKey, vaultId: vaultId, expiresAt: expiresAt }, VAULT_KEY_RECORD_ID);
+          tx.objectStore(VAULT_IDB_STORE).put({ key: cryptoKey, vaultId: vaultId, expiresAt: expiresAt }, targetKey);
           tx.oncomplete = function() { db.close(); resolve(); };
           tx.onerror = function() { db.close(); reject(tx.error); };
         });
@@ -6306,12 +6488,13 @@
       }
     }
 
-    async function idbLoadVaultKey() {
+    async function idbLoadVaultKey(recordKey) {
       try {
+        const targetKey = recordKey || VAULT_KEY_RECORD_ID;
         const db = await openVaultKeyDb();
         return await new Promise(function(resolve) {
           const tx = db.transaction(VAULT_IDB_STORE, 'readonly');
-          const req = tx.objectStore(VAULT_IDB_STORE).get(VAULT_KEY_RECORD_ID);
+          const req = tx.objectStore(VAULT_IDB_STORE).get(targetKey);
           req.onsuccess = function() { db.close(); resolve(req.result || null); };
           req.onerror = function() { db.close(); resolve(null); };
         });
@@ -6320,17 +6503,44 @@
       }
     }
 
-    async function idbClearVaultKey() {
+    async function idbClearVaultKey(recordKey) {
       try {
+        const targetKey = recordKey || VAULT_KEY_RECORD_ID;
         const db = await openVaultKeyDb();
         await new Promise(function(resolve) {
           const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
-          tx.objectStore(VAULT_IDB_STORE).delete(VAULT_KEY_RECORD_ID);
+          tx.objectStore(VAULT_IDB_STORE).delete(targetKey);
           tx.oncomplete = function() { db.close(); resolve(); };
           tx.onerror = function() { db.close(); resolve(); };
         });
       } catch (e) {}
     }
+
+    async function idbPruneExpiredTabKeys(keepKey) {
+      try {
+        const db = await openVaultKeyDb();
+        await new Promise(function(resolve) {
+          const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
+          const store = tx.objectStore(VAULT_IDB_STORE);
+          const req = store.openCursor();
+          const now = Date.now();
+          req.onsuccess = function() {
+            const cur = req.result;
+            if (!cur) return;
+            const k = String(cur.key || '');
+            const val = cur.value;
+            if (k.indexOf('tab:') === 0 && k !== keepKey && (!val || typeof val.expiresAt !== 'number' || val.expiresAt <= now)) {
+              cur.delete();
+            }
+            cur.continue();
+          };
+          tx.oncomplete = function() { db.close(); resolve(); };
+          tx.onerror = function() { db.close(); resolve(); };
+        });
+      } catch (e) {}
+    }
+
+    let lastTabSlideAt = 0;
 
     function clearIdleLockTimer() {
       if (idleLockTimer) {
@@ -6342,6 +6552,24 @@
     function resetIdleLockTimer() {
       clearIdleLockTimer();
       if (vaultUnlocked && !vaultSessionPersistent) {
+        const now = Date.now();
+        if (now - lastTabSlideAt > 30000) {
+          lastTabSlideAt = now;
+          const nextExp = now + IDLE_LOCK_MS;
+          try {
+            const raw = sessionStorage.getItem(TAB_SESSION_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && parsed.mode === vaultMode) {
+                parsed.expiresAt = nextExp;
+                sessionStorage.setItem(TAB_SESSION_KEY, JSON.stringify(parsed));
+              }
+            }
+          } catch (e) {}
+          if (vaultMode === 'full' && activeTabSessionId && activeVaultKey && activeVaultId) {
+            idbSaveVaultKey(activeVaultKey, activeVaultId, nextExp, 'tab:' + activeTabSessionId);
+          }
+        }
         idleLockTimer = setTimeout(function() {
           if (vaultUnlocked && !vaultSessionPersistent) {
             lockVault('Vault auto-locked after 30 minutes of inactivity');
@@ -6586,15 +6814,24 @@
           sessionStorage.removeItem(LEGACY_PASS_KEY);
           localStorage.removeItem(VAULT_BOOT_HINT_KEY);
           if (remember) {
+            sessionStorage.removeItem(TAB_SESSION_KEY);
             localStorage.setItem(TRIAL_SESSION_KEY, JSON.stringify({
               mode: 'trial',
               expiresAt: Date.now() + VAULT_KEY_TTL_MS
             }));
           } else {
             localStorage.removeItem(TRIAL_SESSION_KEY);
+            sessionStorage.setItem(TAB_SESSION_KEY, JSON.stringify({
+              mode: 'trial',
+              expiresAt: Date.now() + IDLE_LOCK_MS
+            }));
           }
         } catch (err) {}
 
+        if (activeTabSessionId) {
+          await idbClearVaultKey('tab:' + activeTabSessionId);
+          activeTabSessionId = '';
+        }
         await idbClearVaultKey();
         input.value = '';
         setPassVisibility(false);
@@ -6628,11 +6865,32 @@
 
         if (remember) {
           clearIdleLockTimer();
-          await idbSaveVaultKey(vmkKey, env.vaultId, Date.now() + VAULT_KEY_TTL_MS);
-          try { localStorage.setItem(VAULT_BOOT_HINT_KEY, 'full'); } catch (e) {}
+          if (activeTabSessionId) {
+            await idbClearVaultKey('tab:' + activeTabSessionId);
+            activeTabSessionId = '';
+          }
+          await idbSaveVaultKey(vmkKey, env.vaultId, Date.now() + VAULT_KEY_TTL_MS, VAULT_KEY_RECORD_ID);
+          try {
+            sessionStorage.removeItem(TAB_SESSION_KEY);
+            localStorage.setItem(VAULT_BOOT_HINT_KEY, 'full');
+          } catch (e) {}
         } else {
-          await idbClearVaultKey();
-          try { localStorage.removeItem(VAULT_BOOT_HINT_KEY); } catch (e) {}
+          await idbClearVaultKey(VAULT_KEY_RECORD_ID);
+          if (activeTabSessionId) {
+            await idbClearVaultKey('tab:' + activeTabSessionId);
+          }
+          activeTabSessionId = createTabSessionId();
+          const tabExpiresAt = Date.now() + IDLE_LOCK_MS;
+          await idbSaveVaultKey(vmkKey, env.vaultId, tabExpiresAt, 'tab:' + activeTabSessionId);
+          try {
+            localStorage.removeItem(VAULT_BOOT_HINT_KEY);
+            sessionStorage.setItem(TAB_SESSION_KEY, JSON.stringify({
+              mode: 'full',
+              tabId: activeTabSessionId,
+              vaultId: env.vaultId,
+              expiresAt: tabExpiresAt
+            }));
+          } catch (e) {}
         }
         input.value = '';
         setPassVisibility(false);
@@ -6695,10 +6953,8 @@
 
       const lockBtnIconLock = document.getElementById('nav-lock-icon-lock');
       const lockBtnIconExit = document.getElementById('nav-lock-icon-exit');
-      const bmcFabLabel = document.querySelector('#bmc-floating-fab span');
 
       if (vaultMode === 'trial') {
-        if (bmcFabLabel) bmcFabLabel.textContent = 'Inner Circle';
         if (joinBtn) joinBtn.style.display = 'inline-flex';
         if (lockBtn) {
           lockBtn.style.display = 'inline-flex';
@@ -6723,7 +6979,6 @@
         if (btmCta) btmCta.textContent = 'Upgrade to Inner Circle (All ' + total + ')';
         if (hubSub) hubSub.textContent = 'Preview Playbook #01 unlocked on both Muslims Invite and Muslims Refute, and explore all ' + total + ' playbooks inside the Inner Circle Vault.';
       } else {
-        if (bmcFabLabel) bmcFabLabel.textContent = 'Support';
         if (joinBtn) joinBtn.style.display = 'none';
         if (lockBtn) {
           lockBtn.style.display = 'inline-flex';
@@ -6765,8 +7020,18 @@
       vaultSubFilter = 'all';
       clearIdleLockTimer();
       stopVaultHeartbeat();
-      idbClearVaultKey();
+      idbClearVaultKey(VAULT_KEY_RECORD_ID);
+      if (activeTabSessionId) {
+        idbClearVaultKey('tab:' + activeTabSessionId);
+        activeTabSessionId = '';
+      }
       try {
+        const rawTab = sessionStorage.getItem(TAB_SESSION_KEY);
+        if (rawTab) {
+          const parsedTab = JSON.parse(rawTab);
+          if (parsedTab && parsedTab.tabId) idbClearVaultKey('tab:' + parsedTab.tabId);
+        }
+        sessionStorage.removeItem(TAB_SESSION_KEY);
         localStorage.removeItem(LEGACY_PASS_KEY);
         sessionStorage.removeItem(LEGACY_PASS_KEY);
         localStorage.removeItem(TRIAL_SESSION_KEY);
@@ -6892,6 +7157,19 @@
       renderGuides(true);
     }
 
+    function isGuideInLatestBatch(guide) {
+      if (!guide) return false;
+      const catalog = getCatalog();
+      const hasExplicit = catalog.some(function(g) { return Boolean(g && g.isNew); });
+      if (hasExplicit) return Boolean(guide.isNew);
+      const trackGuides = catalog.filter(function(g) { return g && g.track === guide.track; });
+      const maxNum = trackGuides.reduce(function(acc, g) {
+        const n = parseInt(g.number, 10) || 0;
+        return n > acc ? n : acc;
+      }, 0);
+      return (parseInt(guide.number, 10) || 0) === maxNum && maxNum > 0;
+    }
+
     function renderGuides(animateStage) {
       const stage = document.getElementById('guides-stage');
       if (!stage) return;
@@ -6971,6 +7249,7 @@
           const bookmarked = bmVault.indexOf(g.id) !== -1;
           const unlocked = isGuideUnlockedInCurrentMode(g);
           const isTrialLocked = vaultMode === 'trial' && !unlocked;
+          const isNewGuide = isGuideInLatestBatch(g);
           const rowAction = isTrialLocked ? ('openTrialUpgradeModal(\'' + g.id + '\')') : ('launchGuide(\'' + g.id + '\')');
 
           return (
@@ -6979,7 +7258,7 @@
                 '<div class="list-title-cell">' +
                   '<span class="list-icon-dot ' + tintCls + '">' + paddedNum + '</span>' +
                   '<div>' +
-                    '<span class="list-title-main">' + g.title + '</span>' +
+                    '<span class="list-title-main">' + g.title + (isNewGuide ? ' <span class="nb-new-badge" style="margin-left:0.35rem; vertical-align:middle;"><span class="sec-live-dot" aria-hidden="true"></span><span>New</span></span>' : '') + '</span>' +
                     '<span class="list-title-sub">' + g.subtitle + '</span>' +
                   '</div>' +
                 '</div>' +
@@ -7021,6 +7300,7 @@
         const unlocked = isGuideUnlockedInCurrentMode(g);
         const isTrialLocked = vaultMode === 'trial' && !unlocked;
         const isTrialUnlocked = vaultMode === 'trial' && unlocked;
+        const isNewGuide = isGuideInLatestBatch(g);
         const cardCls = tintCls + (isTrialLocked ? ' is-trial-locked' : (isTrialUnlocked ? ' is-trial-unlocked' : ''));
         const cardAction = isTrialLocked ? ('openTrialUpgradeModal(\'' + g.id + '\')') : ('launchGuide(\'' + g.id + '\')');
 
@@ -7028,10 +7308,13 @@
           '<article class="notebook-card ' + cardCls + '" tabindex="0" role="button" onclick="' + cardAction + '">' +
             '<div>' +
               '<div class="nb-card-top">' +
-                '<span class="nb-icon-circle">' + paddedNum + '</span>' +
+                '<div class="nb-top-left">' +
+                  '<span class="nb-icon-circle">' + paddedNum + '</span>' +
+                  (isNewGuide ? '<span class="nb-new-badge"><span class="sec-live-dot" aria-hidden="true"></span><span>New</span></span>' : '') +
+                '</div>' +
                 '<div class="nb-top-right">' +
                   (isTrialLocked ? '<span class="trial-lock-pill">' + SVG_LOCK + '<span>Inner Circle</span></span>' : '') +
-                  (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" onclick="event.stopPropagation();"><span>Watch Reel</span>' + SVG_EXT + '</a>' : '') +
+                  (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" style="white-space:nowrap;" onclick="event.stopPropagation();"><span>' + (isTrialLocked && isNewGuide ? 'Reel' : 'Watch Reel') + '</span>' + SVG_EXT + '</a>' : '') +
                   '<button type="button" class="nb-bookmark-btn" aria-label="Bookmark ' + g.title.replace(/"/g, '&quot;') + '" aria-pressed="' + (bookmarked ? 'true' : 'false') + '" onclick="toggleBookmark(\'vault\', \'' + g.id + '\', event)">' + (bookmarked ? SVG_BM_ON : SVG_BM_OFF) + '</button>' +
                 '</div>' +
               '</div>' +
@@ -7236,50 +7519,72 @@
       window.addEventListener('resize', syncNavRailFade, { passive: true });
       syncNavRailFade();
 
-      const storedRec = await idbLoadVaultKey();
-      if (storedRec && storedRec.key && catalog.length > 0) {
-        try {
-          const validKey = storedRec.key.extractable === false &&
-            typeof storedRec.expiresAt === 'number' &&
-            storedRec.expiresAt > Date.now();
-          if (!validKey) throw new Error('EXPIRED_KEY');
-          const env = await fetchVaultKeyEnvelope(true);
-          if (storedRec.vaultId !== env.vaultId) throw new Error('ROTATED_VAULT');
-          await fetchAndDecryptGuide(catalog[0], storedRec.key);
-          activeVaultKey = storedRec.key;
-          activeVaultId = env.vaultId;
+      // Restore either 7-day device session OR same-tab refresh session (never log out on refresh!)
+      let restoredFull = false;
+      let keepTabKey = '';
+      if (catalog.length > 0) {
+        const persistentRec = await idbLoadVaultKey(VAULT_KEY_RECORD_ID);
+        if (persistentRec && persistentRec.key && typeof persistentRec.expiresAt === 'number' && persistentRec.expiresAt > Date.now()) {
+          activeVaultKey = persistentRec.key;
+          activeVaultId = persistentRec.vaultId || '';
           vaultMode = 'full';
           vaultSessionPersistent = true;
           openHub(false, 'full');
-        } catch (e) {
-          const code = e && e.message ? e.message : '';
-          if (code === 'EXPIRED_KEY' || code === 'ROTATED_VAULT' || code === 'INVALID_PASSWORD') {
-            await idbClearVaultKey();
-            try { localStorage.removeItem(VAULT_BOOT_HINT_KEY); } catch (err) {}
-            if (code === 'ROTATED_VAULT') {
-              showLockNotice('The Inner Circle passcode was updated. Please enter the latest passcode from #interactive-web-vault in Discord.', true);
+          restoredFull = true;
+          verifyActiveVaultSession(true);
+        } else {
+          if (persistentRec) {
+            await idbClearVaultKey(VAULT_KEY_RECORD_ID);
+          }
+          try { localStorage.removeItem(VAULT_BOOT_HINT_KEY); } catch (err) {}
+
+          // Check same-tab session (survives page refresh even when "Keep vault unlocked" is unchecked)
+          let tabSess = null;
+          try {
+            const rawTab = sessionStorage.getItem(TAB_SESSION_KEY);
+            if (rawTab) tabSess = JSON.parse(rawTab);
+          } catch (e) {}
+
+          if (tabSess && tabSess.mode === 'full' && tabSess.tabId && typeof tabSess.expiresAt === 'number' && tabSess.expiresAt > Date.now()) {
+            keepTabKey = 'tab:' + tabSess.tabId;
+            const tabRec = await idbLoadVaultKey(keepTabKey);
+            if (tabRec && tabRec.key && typeof tabRec.expiresAt === 'number' && tabRec.expiresAt > Date.now()) {
+              activeVaultKey = tabRec.key;
+              activeVaultId = tabRec.vaultId || tabSess.vaultId || '';
+              activeTabSessionId = tabSess.tabId;
+              vaultMode = 'full';
+              vaultSessionPersistent = false;
+              openHub(false, 'full');
+              resetIdleLockTimer();
+              restoredFull = true;
+              verifyActiveVaultSession(true);
+            } else {
+              try { sessionStorage.removeItem(TAB_SESSION_KEY); } catch (e) {}
             }
+          } else if (tabSess && tabSess.mode === 'trial' && typeof tabSess.expiresAt === 'number' && tabSess.expiresAt > Date.now()) {
+            vaultMode = 'trial';
+            vaultSessionPersistent = false;
+            openHub(false, 'trial');
+            resetIdleLockTimer();
           } else {
-            // Preserve valid 7-day key during brief offline / network hiccups
-            showToast('Offline \u2014 reconnect to verify Inner Circle session');
+            try { sessionStorage.removeItem(TAB_SESSION_KEY); } catch (e) {}
+            // Restore persistent 7-day TRIAL1 session if active
+            try {
+              const rawTrial = localStorage.getItem(TRIAL_SESSION_KEY);
+              if (rawTrial) {
+                const parsedTrial = JSON.parse(rawTrial);
+                if (parsedTrial && parsedTrial.mode === 'trial' && typeof parsedTrial.expiresAt === 'number' && parsedTrial.expiresAt > Date.now()) {
+                  vaultMode = 'trial';
+                  vaultSessionPersistent = true;
+                  openHub(false, 'trial');
+                } else {
+                  localStorage.removeItem(TRIAL_SESSION_KEY);
+                }
+              }
+            } catch (e) {}
           }
         }
-      } else if (catalog.length > 0) {
-        try { localStorage.removeItem(VAULT_BOOT_HINT_KEY); } catch (err) {}
-        // Restore persistent 7-day TRIAL1 session if active
-        try {
-          const rawTrial = localStorage.getItem(TRIAL_SESSION_KEY);
-          if (rawTrial) {
-            const parsedTrial = JSON.parse(rawTrial);
-            if (parsedTrial && parsedTrial.mode === 'trial' && typeof parsedTrial.expiresAt === 'number' && parsedTrial.expiresAt > Date.now()) {
-              vaultMode = 'trial';
-              vaultSessionPersistent = true;
-              openHub(false, 'trial');
-            } else {
-              localStorage.removeItem(TRIAL_SESSION_KEY);
-            }
-          }
-        } catch (e) {}
+        idbPruneExpiredTabKeys(keepTabKey);
       }
       document.documentElement.removeAttribute('data-vault-boot');
 
