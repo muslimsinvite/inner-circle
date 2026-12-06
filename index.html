@@ -614,6 +614,44 @@
       border-color: var(--accent-blue);
       box-shadow: 0 0 0 3px rgba(140, 98, 40, 0.16);
     }
+    .trial-lead-input-wrap.is-valid {
+      border-color: var(--accent-green);
+      background: color-mix(in srgb, var(--accent-green-soft) 55%, var(--bg));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-green) 20%, transparent);
+    }
+    .trial-lead-input-wrap.is-valid svg:first-child { color: var(--accent-green); }
+    .trial-lead-input-wrap.is-invalid {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error-bg) 55%, var(--bg));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--error) 20%, transparent);
+    }
+    .trial-lead-input-wrap.is-invalid svg:first-child { color: var(--error); }
+    .trial-lead-status-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; flex-shrink: 0; font-size: 0.82rem; font-weight: 800;
+      opacity: 0; transform: scale(0.75);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .trial-lead-input-wrap.is-valid .trial-lead-status-icon {
+      opacity: 1; transform: scale(1); color: var(--accent-green);
+    }
+    .trial-lead-input-wrap.is-invalid .trial-lead-status-icon {
+      opacity: 1; transform: scale(1); color: var(--error);
+    }
+    .trial-lead-typo {
+      margin: 0.55rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      font-size: 0.8rem; color: var(--ink-secondary);
+    }
+    .trial-lead-typo[hidden] { display: none; }
+    .trial-lead-typo-btn {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.18rem 0.62rem; border-radius: var(--radius-pill);
+      background: var(--chip-active-bg); color: var(--chip-active-ink);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; transition: filter 140ms ease;
+    }
+    .trial-lead-typo-btn:hover { filter: brightness(0.95); }
     .trial-lead-input-wrap svg { color: var(--ink-muted); flex-shrink: 0; }
     .trial-lead-input {
       width: 100%; min-width: 0; border: none; background: transparent;
@@ -622,8 +660,8 @@
     }
     .trial-lead-input::placeholder { color: var(--ink-muted); }
     .trial-lead-err {
-      margin: 0.55rem 0 0; font-size: 0.8rem; color: var(--accent-red);
-      display: none; font-weight: 500;
+      margin: 0.55rem 0 0; font-size: 0.8rem; color: var(--error);
+      display: none; font-weight: 600;
     }
     .trial-lead-foot {
       margin: 0.55rem 0 0; font-size: 0.76rem; color: var(--ink-muted);
@@ -1802,19 +1840,22 @@
             </div>
             <p class="trial-lead-prompt">Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> to activate your 7-day Trial Pass &amp; save your progress.</p>
             <div class="trial-lead-row">
-              <label class="trial-lead-input-wrap" aria-label="Instagram handle">
+              <label class="trial-lead-input-wrap" id="trial-lead-ig-wrap" aria-label="Instagram handle">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                <input id="trial-lead-ig" class="trial-lead-input" type="text" placeholder="@instagram_handle" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                <input id="trial-lead-ig" class="trial-lead-input" type="text" placeholder="@instagram_handle" maxlength="60" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
+                <span class="trial-lead-status-icon" id="trial-lead-ig-status" aria-hidden="true"></span>
               </label>
-              <label class="trial-lead-input-wrap" aria-label="Email address">
+              <label class="trial-lead-input-wrap" id="trial-lead-email-wrap" aria-label="Email address">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <input id="trial-lead-email" class="trial-lead-input" type="email" placeholder="you@example.com" autocomplete="email" required>
+                <input id="trial-lead-email" class="trial-lead-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
+                <span class="trial-lead-status-icon" id="trial-lead-email-status" aria-hidden="true"></span>
               </label>
               <button type="submit" class="pill-btn pill-primary" id="trial-lead-submit-btn" style="height:44px; padding:0 1.25rem;">
                 <span>Activate Trial</span>
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
+            <div class="trial-lead-typo" id="trial-lead-typo" hidden></div>
             <p class="trial-lead-err" id="trial-lead-err" role="alert"></p>
             <p class="trial-lead-foot">Unlocks Playbook #01 on both Invite &amp; Refute + full 40-playbook vault preview. Zero spam.</p>
           </form>
@@ -3256,7 +3297,15 @@
       if (scope === 'divine') renderDivine();
       if (scope === 'stories') renderStories();
       if (scope === 'intro') renderIntro();
-      if (scope === 'vault' && vaultUnlocked) renderGuides();
+      if (scope === 'vault' && vaultUnlocked) {
+        if (vaultMode === 'trial' && added) {
+          const bmGuide = getCatalog().find(function(g) { return g.id === id; });
+          if (bmGuide && !isGuideUnlockedInCurrentMode(bmGuide)) {
+            recordTrialLockedBookmark(bmGuide);
+          }
+        }
+        renderGuides();
+      }
     }
 
     function toggleActiveReaderBookmark() {
@@ -3466,7 +3515,28 @@
       }
     }
 
-    // Intercept normal left-clicks on Support links to open our in-site Support Widget modal (Membership links go directly to BMAC with zero friction)
+    // Capture-phase tracker: fires before stopPropagation() on card pills & catches Cmd/Ctrl/middle clicks on Upgrade CTAs
+    function handleTrialOutboundTrack(e) {
+      if (vaultMode !== 'trial') return;
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      if (e.type === 'click' && e.button !== 0) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      const href = (link.getAttribute('href') || '').trim().toLowerCase().replace(/\/+$/, '');
+      if (href === 'https://buymeacoffee.com/muslims.invite/membership') {
+        recordTrialUpgradeClick(resolveTrialUpgradeSource(link));
+        return;
+      }
+      if (link.classList.contains('nb-reel-pill') || link.id === 'btn-sample-reel') {
+        const gid = link.getAttribute('data-guide-id') || '';
+        const reelGuide = getCatalog().find(function(g) { return g.id === gid; });
+        if (reelGuide) recordTrialReelWatch(reelGuide);
+      }
+    }
+    document.addEventListener('click', handleTrialOutboundTrack, true);
+    document.addEventListener('auxclick', handleTrialOutboundTrack, true);
+
+    // Intercept Buy Me a Coffee Support links to open our in-site Support Widget modal (Membership links go directly to BMAC)
     document.addEventListener('click', function(e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -3475,21 +3545,204 @@
       if (href === 'https://buymeacoffee.com/muslims.invite') {
         e.preventDefault();
         openBmcModal('support');
-      } else if (href === 'https://buymeacoffee.com/muslims.invite/membership' && vaultMode === 'trial') {
-        sendTrialLeadEvent('upgrade_clicked', { sourceText: (link.textContent || '').trim().slice(0, 80) });
       }
     });
 
-    /* ---------- TRIAL LEAD CAPTURE & PRIVATE DISCORD WEBHOOK RELAY ---------- */
+    /* ---------- TRIAL LEAD CAPTURE, LIVE VALIDATION & SINGLE-CARD DISCORD SYNC ---------- */
+    const IG_DUMMY_BLOCKLIST = new Set([
+      'trial', 'trial1', 'hikmah2026', 'test', 'testing', 'tester', 'none', 'na', 'null', 'nil',
+      'user', 'username', 'instagram', 'insta', 'ig', 'handle', 'yourname', 'yourhandle',
+      'instagram_handle', 'admin', 'guest', 'anonymous', 'anon', 'fake', 'demo', 'sample',
+      'asdf', 'asdfg', 'qwerty', 'qwert', 'zxcv', 'abc', 'abcd', 'abcde', 'xyz', '123', '1234', '12345',
+      'muslims.invite', 'muslims.refute', 'muslims.explain', 'muslims.network', 'muslimsinvite'
+    ]);
+    const EMAIL_DOMAIN_TYPOS = {
+      'gmial.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+      'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com',
+      'gmail.con': 'gmail.com', 'gmal.com': 'gmail.com', 'gimail.com': 'gmail.com',
+      'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahho.com': 'yahoo.com',
+      'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com',
+      'outlok.com': 'outlook.com', 'outllok.com': 'outlook.com', 'outloo.com': 'outlook.com',
+      'icloud.co': 'icloud.com', 'icoud.com': 'icloud.com', 'iclod.com': 'icloud.com',
+      'protonmial.com': 'protonmail.com'
+    };
+    const DISPOSABLE_EMAIL_DOMAINS = new Set([
+      'mailinator.com', 'tempmail.com', 'temp-mail.org', 'guerrillamail.com', 'guerrillamailblock.com',
+      '10minutemail.com', 'yopmail.com', 'sharklasers.com', 'trashmail.com', 'throwawaymail.com',
+      'getnada.com', 'dispostable.com', 'maildrop.cc', 'fakeinbox.com', 'mohmal.com'
+    ]);
+
+    let trialLeadSyncChain = Promise.resolve();
+    let trialLastDedupKey = '';
+    let trialLastDedupAt = 0;
+    let trialPrefilledFromManyChat = '';
+
+    function resolveTrialUpgradeSource(link) {
+      if (!link) return 'Upgrade CTA';
+      const id = link.id || '';
+      if (id === 'trial-modal-bmac-cta') return 'Locked Playbook Modal';
+      if (id === 'trial-banner-cta') return 'Top Trial Banner';
+      if (id === 'btn-sample-unlock') return 'Reader Top Bar';
+      if (id === 'bmc-membership-checkout-btn') return 'Support Modal IC Tab';
+      if (id === 'nav-join-btn') return 'Header Join Button';
+      if (link.closest('#vault-trial-bottom-banner')) return 'Bottom Upgrade Banner';
+      return (link.textContent || 'Upgrade CTA').trim().slice(0, 45);
+    }
+
+    function normalizeIgHandle(raw) {
+      const cleaned = String(raw || '')
+        .trim()
+        .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+        .replace(/[?#].*$/, '')
+        .replace(/\/.*$/, '')
+        .replace(/^@+/, '')
+        .trim()
+        .toLowerCase();
+      return cleaned ? ('@' + cleaned) : '';
+    }
+
+    function validateIgHandle(raw) {
+      const normalized = normalizeIgHandle(raw);
+      if (!normalized) return { ok: false, normalized: '', reason: 'Enter your Instagram @handle (e.g. @yourname).' };
+      const body = normalized.slice(1);
+      if (body.length < 2) return { ok: false, normalized: normalized, reason: 'Instagram username must be at least 2 characters.' };
+      if (body.length > 30) return { ok: false, normalized: normalized, reason: 'Instagram usernames are at most 30 characters.' };
+      if (/[^a-z0-9._]/.test(body)) return { ok: false, normalized: normalized, reason: 'Only letters, numbers, dots (.), and underscores (_) are allowed.' };
+      if (body.startsWith('.') || body.endsWith('.')) return { ok: false, normalized: normalized, reason: 'Instagram usernames cannot start or end with a dot.' };
+      if (body.indexOf('..') !== -1) return { ok: false, normalized: normalized, reason: 'Instagram usernames cannot contain consecutive dots (..).' };
+      if (body === 'trial' || body === 'trial1' || body === 'hikmah2026') {
+        return { ok: false, normalized: normalized, reason: 'Enter your real Instagram username — not the passcode TRIAL1.' };
+      }
+      if (IG_DUMMY_BLOCKLIST.has(body) || /^(.)\1{3,}$/.test(body)) {
+        return { ok: false, normalized: normalized, reason: 'Please enter your real Instagram @handle so we can reach you if you need help.' };
+      }
+      return { ok: true, normalized: normalized, reason: '' };
+    }
+
+    function validateEmailInput(raw) {
+      const email = String(raw || '').trim().toLowerCase();
+      if (!email) return { ok: false, email: '', typoSuggestion: '', reason: 'Enter your email address to activate your 7-day Trial Pass.' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.indexOf('..') !== -1) {
+        return { ok: false, email: email, typoSuggestion: '', reason: 'Please enter a valid email address (e.g. name@gmail.com).' };
+      }
+      const parts = email.split('@');
+      const local = parts[0];
+      const domain = parts[1];
+      if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
+        return { ok: false, email: email, typoSuggestion: '', reason: 'Please use a permanent email address (disposable emails are not supported).' };
+      }
+      if (EMAIL_DOMAIN_TYPOS[domain]) {
+        const fixed = local + '@' + EMAIL_DOMAIN_TYPOS[domain];
+        return { ok: false, email: email, typoSuggestion: fixed, reason: 'Looks like a typo in "' + domain + '".' };
+      }
+      return { ok: true, email: email, typoSuggestion: '', reason: '' };
+    }
+
+    function applyEmailTypoFix(fixedEmail) {
+      const emailInp = document.getElementById('trial-lead-email');
+      if (emailInp) {
+        emailInp.value = fixedEmail;
+        emailInp.focus();
+      }
+      validateTrialLeadFields(false);
+    }
+
+    function setTrialFieldVisual(wrapId, statusId, state) {
+      const wrap = document.getElementById(wrapId);
+      const st = document.getElementById(statusId);
+      if (!wrap) return;
+      wrap.classList.toggle('is-valid', state === 'valid');
+      wrap.classList.toggle('is-invalid', state === 'invalid');
+      if (st) {
+        st.textContent = state === 'valid' ? '\u2713' : (state === 'invalid' ? '\u2715' : '');
+      }
+    }
+
+    function validateTrialLeadFields(forceAll) {
+      const igInp = document.getElementById('trial-lead-ig');
+      const emailInp = document.getElementById('trial-lead-email');
+      const errEl = document.getElementById('trial-lead-err');
+      const typoEl = document.getElementById('trial-lead-typo');
+      const rawIg = igInp ? igInp.value.trim() : '';
+      const rawEmail = emailInp ? emailInp.value.trim() : '';
+
+      const igRes = validateIgHandle(rawIg);
+      if (igInp && igRes.ok && /^https?:\/\/(www\.)?instagram\.com\//i.test(rawIg)) {
+        igInp.value = igRes.normalized;
+      }
+      const emRes = validateEmailInput(rawEmail);
+
+      if (rawIg || forceAll) setTrialFieldVisual('trial-lead-ig-wrap', 'trial-lead-ig-status', igRes.ok ? 'valid' : 'invalid');
+      else setTrialFieldVisual('trial-lead-ig-wrap', 'trial-lead-ig-status', 'idle');
+
+      if (rawEmail || forceAll) setTrialFieldVisual('trial-lead-email-wrap', 'trial-lead-email-status', emRes.ok ? 'valid' : 'invalid');
+      else setTrialFieldVisual('trial-lead-email-wrap', 'trial-lead-email-status', 'idle');
+
+      if (typoEl) {
+        if (emRes.typoSuggestion) {
+          const safeSug = emRes.typoSuggestion.replace(/'/g, '');
+          typoEl.innerHTML = '<span>Did you mean <strong>' + safeSug + '</strong>?</span><button type="button" class="trial-lead-typo-btn" onclick="applyEmailTypoFix(\'' + safeSug + '\')">Fix Email</button>';
+          typoEl.hidden = false;
+        } else {
+          typoEl.hidden = true;
+          typoEl.innerHTML = '';
+        }
+      }
+
+      if (errEl) {
+        let msg = '';
+        if ((rawIg || forceAll) && !igRes.ok) msg = igRes.reason;
+        else if ((rawEmail || forceAll) && !emRes.ok && !emRes.typoSuggestion) msg = emRes.reason;
+        if (msg) {
+          errEl.textContent = msg;
+          errEl.style.display = 'block';
+        } else {
+          errEl.textContent = '';
+          errEl.style.display = 'none';
+        }
+      }
+      return { igRes: igRes, emRes: emRes };
+    }
+
+    function normalizeLeadRecord(p) {
+      if (!p || typeof p.ig !== 'string' || !p.ig || typeof p.email !== 'string' || !p.email) return null;
+      const lockedMap = {};
+      if (Array.isArray(p.clickedLocked)) {
+        p.clickedLocked.forEach(function(item) {
+          if (typeof item === 'string' && item) lockedMap[item] = { count: 1, topic: '' };
+        });
+      } else if (p.clickedLocked && typeof p.clickedLocked === 'object') {
+        Object.keys(p.clickedLocked).forEach(function(k) {
+          const v = p.clickedLocked[k];
+          lockedMap[k] = (v && typeof v === 'object')
+            ? { count: Number(v.count) || 1, topic: String(v.topic || '') }
+            : { count: Number(v) || 1, topic: '' };
+        });
+      }
+      return {
+        ig: p.ig,
+        email: p.email,
+        igSource: p.igSource === 'manychat' ? 'manychat' : 'manual',
+        activatedAt: p.activatedAt || new Date().toISOString(),
+        lastActiveAt: p.lastActiveAt || p.activatedAt || new Date().toISOString(),
+        discordMessageId: typeof p.discordMessageId === 'string' ? p.discordMessageId : '',
+        openedSamples: (p.openedSamples && typeof p.openedSamples === 'object' && !Array.isArray(p.openedSamples)) ? p.openedSamples : {},
+        clickedLocked: lockedMap,
+        bookmarkedLocked: Array.isArray(p.bookmarkedLocked) ? p.bookmarkedLocked : [],
+        reelsWatched: Array.isArray(p.reelsWatched) ? p.reelsWatched : [],
+        upgradeClicks: (p.upgradeClicks && typeof p.upgradeClicks === 'object')
+          ? { count: Number(p.upgradeClicks.count) || 0, sources: Array.isArray(p.upgradeClicks.sources) ? p.upgradeClicks.sources : [] }
+          : { count: 0, sources: [] },
+        returnVisits: Number(p.returnVisits) || 0,
+        recentEvents: Array.isArray(p.recentEvents) ? p.recentEvents : []
+      };
+    }
+
     function getStoredTrialLead() {
       try {
         const raw = localStorage.getItem(TRIAL_LEAD_STORAGE_KEY);
         if (!raw) return null;
-        const p = JSON.parse(raw);
-        if (p && typeof p.ig === 'string' && p.ig && typeof p.email === 'string' && p.email) {
-          if (!Array.isArray(p.clickedLocked)) p.clickedLocked = [];
-          return p;
-        }
+        return normalizeLeadRecord(JSON.parse(raw));
       } catch (e) {}
       return null;
     }
@@ -3500,9 +3753,11 @@
       } catch (e) {}
     }
 
-    function normalizeIgHandle(raw) {
-      const cleaned = String(raw || '').trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '').trim();
-      return cleaned ? ('@' + cleaned) : '';
+    function pushLeadTimeline(lead, label) {
+      if (!Array.isArray(lead.recentEvents)) lead.recentEvents = [];
+      lead.recentEvents.push({ at: new Date().toISOString(), label: label });
+      if (lead.recentEvents.length > 8) lead.recentEvents = lead.recentEvents.slice(-8);
+      lead.lastActiveAt = new Date().toISOString();
     }
 
     function getLeadEndpointUrl() {
@@ -3511,27 +3766,128 @@
         : TRIAL_LEAD_ENDPOINT;
     }
 
-    function sendTrialLeadEvent(eventType, extra) {
+    function syncTrialLeadCard(eventType, dedupKey) {
       const endpoint = getLeadEndpointUrl();
+      if (!endpoint) return;
+      const now = Date.now();
+      const key = eventType + ':' + (dedupKey || '');
+      if (key === trialLastDedupKey && (now - trialLastDedupAt) < 2500) return;
+      trialLastDedupKey = key;
+      trialLastDedupAt = now;
+
+      // Serialize POST/PATCH calls so rapid clicks right after activation wait for discordMessageId (guarantees 1 card!)
+      trialLeadSyncChain = trialLeadSyncChain.then(async function() {
+        const latest = getStoredTrialLead();
+        if (!latest) return;
+        const payload = {
+          event: eventType,
+          igHandle: latest.ig,
+          email: latest.email,
+          messageId: latest.discordMessageId || '',
+          timestamp: new Date().toISOString(),
+          leadState: {
+            igSource: latest.igSource,
+            activatedAt: latest.activatedAt,
+            lastActiveAt: latest.lastActiveAt,
+            openedSamples: latest.openedSamples,
+            clickedLocked: latest.clickedLocked,
+            bookmarkedLocked: latest.bookmarkedLocked,
+            reelsWatched: latest.reelsWatched,
+            upgradeClicks: latest.upgradeClicks,
+            returnVisits: latest.returnVisits,
+            recentEvents: latest.recentEvents
+          }
+        };
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            keepalive: true,
+            mode: 'cors'
+          });
+          if (res && res.ok) {
+            const data = await res.json().catch(function() { return null; });
+            if (data && typeof data.messageId === 'string' && /^\d{15,22}$/.test(data.messageId)) {
+              const fresh = getStoredTrialLead();
+              if (fresh && fresh.discordMessageId !== data.messageId) {
+                fresh.discordMessageId = data.messageId;
+                saveStoredTrialLead(fresh);
+              }
+            }
+          }
+        } catch (e) {}
+      });
+    }
+
+    function recordTrialSampleOpen(guide) {
       const lead = getStoredTrialLead();
-      if (!endpoint || !lead) return;
-      const payload = Object.assign({
-        event: eventType,
-        igHandle: lead.ig,
-        email: lead.email,
-        timestamp: new Date().toISOString(),
-        clickedLocked: lead.clickedLocked || [],
-        pageUrl: window.location.href
-      }, extra || {});
-      try {
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          keepalive: true,
-          mode: 'cors'
-        }).catch(function() {});
-      } catch (e) {}
+      if (!lead || !guide) return;
+      const label = (guide.track === 'refute' ? 'Refute' : 'Invite') + ' #' + String(guide.number).padStart(2, '0');
+      lead.openedSamples[label] = (Number(lead.openedSamples[label]) || 0) + 1;
+      pushLeadTimeline(lead, 'Opened sample ' + label + ' (' + guide.title + ')');
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('playbook_opened', guide.id);
+    }
+
+    function recordTrialLockedClick(guide) {
+      const lead = getStoredTrialLead();
+      if (!lead || !guide) return;
+      const label = '#' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ') — ' + guide.title;
+      const prev = lead.clickedLocked[label];
+      lead.clickedLocked[label] = {
+        count: (prev ? (Number(prev.count) || 1) : 0) + 1,
+        topic: guide.topic || ''
+      };
+      pushLeadTimeline(lead, 'Tapped locked ' + label);
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('locked_playbook_clicked', guide.id);
+    }
+
+    function recordTrialLockedBookmark(guide) {
+      const lead = getStoredTrialLead();
+      if (!lead || !guide) return;
+      const label = '#' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ') ' + guide.title;
+      if (lead.bookmarkedLocked.indexOf(label) === -1) {
+        lead.bookmarkedLocked.push(label);
+        pushLeadTimeline(lead, 'Bookmarked locked #' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ')');
+        saveStoredTrialLead(lead);
+        syncTrialLeadCard('locked_bookmarked', guide.id);
+      }
+    }
+
+    function recordTrialReelWatch(guide) {
+      const lead = getStoredTrialLead();
+      if (!lead || !guide) return;
+      const label = '#' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ')';
+      if (lead.reelsWatched.indexOf(label) === -1) {
+        lead.reelsWatched.push(label);
+      }
+      pushLeadTimeline(lead, 'Watched Reel for ' + label);
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('reel_watched', guide.id);
+    }
+
+    function recordTrialUpgradeClick(sourceLabel) {
+      const lead = getStoredTrialLead();
+      if (!lead) return;
+      const src = String(sourceLabel || 'Upgrade CTA').trim().slice(0, 45);
+      lead.upgradeClicks.count = (Number(lead.upgradeClicks.count) || 0) + 1;
+      if (lead.upgradeClicks.sources.indexOf(src) === -1) {
+        lead.upgradeClicks.sources.push(src);
+      }
+      pushLeadTimeline(lead, 'Clicked Upgrade (' + src + ')');
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('upgrade_clicked', src + ':' + lead.upgradeClicks.count);
+    }
+
+    function recordTrialReturn() {
+      const lead = getStoredTrialLead();
+      if (!lead) return;
+      lead.returnVisits = (Number(lead.returnVisits) || 0) + 1;
+      pushLeadTimeline(lead, 'Returned to Trial Vault');
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('trial_returned', String(lead.returnVisits));
     }
 
     function openTrialLeadBar(rememberFlag) {
@@ -3544,9 +3900,14 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const preIg = params.get('ig') || params.get('instagram') || '';
-        if (preIg && igInp && !igInp.value) igInp.value = normalizeIgHandle(preIg);
+        if (preIg && igInp && !igInp.value) {
+          const norm = normalizeIgHandle(preIg);
+          igInp.value = norm;
+          trialPrefilledFromManyChat = norm;
+        }
       } catch (e) {}
       bar.hidden = false;
+      validateTrialLeadFields(false);
       try { bar.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
       setTimeout(function() {
         const emailInp = document.getElementById('trial-lead-email');
@@ -3610,43 +3971,34 @@
       e.preventDefault();
       const igInp = document.getElementById('trial-lead-ig');
       const emailInp = document.getElementById('trial-lead-email');
-      const errEl = document.getElementById('trial-lead-err');
       const submitBtn = document.getElementById('trial-lead-submit-btn');
 
-      const ig = normalizeIgHandle(igInp ? igInp.value : '');
-      const email = String(emailInp ? emailInp.value : '').trim().toLowerCase();
-
-      if (!ig || !/^@[a-zA-Z0-9._]{1,30}$/.test(ig)) {
-        if (errEl) {
-          errEl.textContent = 'Please enter a valid Instagram @handle (e.g. @yourname).';
-          errEl.style.display = 'block';
-        }
+      const checkRes = validateTrialLeadFields(true);
+      if (!checkRes.igRes.ok) {
         if (igInp) igInp.focus();
         return;
       }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        if (errEl) {
-          errEl.textContent = 'Please enter a valid email address so we can save your trial access.';
-          errEl.style.display = 'block';
-        }
+      if (!checkRes.emRes.ok) {
         if (emailInp) emailInp.focus();
         return;
       }
 
-      if (errEl) errEl.style.display = 'none';
       if (submitBtn) submitBtn.disabled = true;
 
-      const lead = {
+      const ig = checkRes.igRes.normalized;
+      const email = checkRes.emRes.email;
+      const nowIso = new Date().toISOString();
+      const lead = normalizeLeadRecord({
         ig: ig,
         email: email,
-        activatedAt: new Date().toISOString(),
-        clickedLocked: []
-      };
-      saveStoredTrialLead(lead);
-      sendTrialLeadEvent('trial_activated', {
-        rememberDevice: Boolean(pendingTrialRemember),
-        referrer: document.referrer || ''
+        igSource: (trialPrefilledFromManyChat && trialPrefilledFromManyChat === ig) ? 'manychat' : 'manual',
+        activatedAt: nowIso,
+        lastActiveAt: nowIso,
+        discordMessageId: '',
+        recentEvents: [{ at: nowIso, label: 'Activated 7-Day Trial Pass' }]
       });
+      saveStoredTrialLead(lead);
+      syncTrialLeadCard('trial_activated', ig);
 
       await completeTrialUnlock(pendingTrialRemember);
       if (submitBtn) submitBtn.disabled = false;
@@ -3684,21 +4036,9 @@
       const trialCount = trialUnlocked.length || 2;
       const guide = catalog.find(function(g) { return g.id === guideId; });
 
-      // Track locked playbook interest for hot Trial leads
+      // Track locked playbook interest on the visitor's single live Lead Card
       if (vaultMode === 'trial' && guide) {
-        const label = '#' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ') — ' + guide.title;
-        const lead = getStoredTrialLead();
-        if (lead) {
-          if (lead.clickedLocked.indexOf(label) === -1) {
-            lead.clickedLocked.push(label);
-            saveStoredTrialLead(lead);
-          }
-          sendTrialLeadEvent('locked_playbook_clicked', {
-            playbookId: guide.id,
-            playbookTitle: label,
-            playbookTopic: guide.topic || ''
-          });
-        }
+        recordTrialLockedClick(guide);
       }
 
       const kicker = document.getElementById('trial-modal-kicker');
@@ -5243,6 +5583,8 @@
         }
       } else if (e.data.type === 'mi-close-reader' && vaultMode === 'trial') {
         closeReader();
+      } else if (e.data.type === 'mi-trial-upgrade-clicked' && vaultMode === 'trial') {
+        recordTrialUpgradeClick(e.data.source || 'End of Playbook CTA');
       }
     });
 
@@ -7116,7 +7458,7 @@
           openTrialLeadBar(remember);
           return;
         }
-        sendTrialLeadEvent('trial_returned', { rememberDevice: Boolean(remember) });
+        recordTrialReturn();
         await completeTrialUnlock(remember);
         return;
       }
@@ -7556,7 +7898,7 @@
               '</td>' +
               '<td style="white-space:nowrap; text-align:right;">' +
                 '<button type="button" class="nb-bookmark-btn" style="margin-right:0.45rem; vertical-align:middle;" aria-label="Bookmark ' + g.title.replace(/"/g, '&quot;') + '" aria-pressed="' + (bookmarked ? 'true' : 'false') + '" onclick="toggleBookmark(\'vault\', \'' + g.id + '\', event)">' + (bookmarked ? SVG_BM_ON : SVG_BM_OFF) + '</button>' +
-                (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" onclick="event.stopPropagation();" style="margin-right:0.5rem;"><span>Reel</span>' + SVG_EXT + '</a>' : '') +
+                (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" data-guide-id="' + g.id + '" onclick="event.stopPropagation();" style="margin-right:0.5rem;"><span>Reel</span>' + SVG_EXT + '</a>' : '') +
                 (isTrialLocked
                   ? '<button type="button" class="pill-btn pill-outline" style="height:34px; padding:0 0.85rem; font-size:0.8rem;" onclick="event.stopPropagation(); openTrialUpgradeModal(\'' + g.id + '\')">' + SVG_LOCK + '<span>Unlock</span></button>'
                   : '<button type="button" class="pill-btn pill-primary" style="height:34px; padding:0 0.9rem; font-size:0.8rem;" onclick="event.stopPropagation(); launchGuide(\'' + g.id + '\', this)"><span>Open</span></button>') +
@@ -7598,7 +7940,7 @@
                   (isNewGuide ? '<span class="nb-new-badge"><span class="sec-live-dot" aria-hidden="true"></span><span>New</span></span>' : '') +
                 '</div>' +
                 '<div class="nb-top-right">' +
-                  (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" style="white-space:nowrap;" onclick="event.stopPropagation();"><span>Reel</span>' + SVG_EXT + '</a>' : '') +
+                  (g.reelUrl ? '<a href="' + g.reelUrl + '" target="_blank" rel="noopener" class="nb-reel-pill" data-guide-id="' + g.id + '" style="white-space:nowrap;" onclick="event.stopPropagation();"><span>Reel</span>' + SVG_EXT + '</a>' : '') +
                   '<button type="button" class="nb-bookmark-btn" aria-label="Bookmark ' + g.title.replace(/"/g, '&quot;') + '" aria-pressed="' + (bookmarked ? 'true' : 'false') + '" onclick="toggleBookmark(\'vault\', \'' + g.id + '\', event)">' + (bookmarked ? SVG_BM_ON : SVG_BM_OFF) + '</button>' +
                 '</div>' +
               '</div>' +
@@ -7660,7 +8002,7 @@
           '<h3>Finished Playbook #' + guide.number + '? Keep Your Momentum.</h3>' +
           '<p>' + (other ? ('Test Playbook #' + other.number + ' on the <strong>' + otherTrackLabel + '</strong> track next&mdash;or ') : '') + 'upgrade to the Inner Circle to unlock all <strong>' + total + ' interactive Dawah playbooks</strong>, every weekly drop, and private live debate breakdowns inside <code>#real-life-scenarios</code> on Discord.</p>' +
           '<div class="mi-te-actions">' +
-            '<a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="mi-te-btn mi-te-btn-primary">Unlock All ' + total + ' + #real-life-scenarios</a>' +
+            '<a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="mi-te-btn mi-te-btn-primary" onclick="window.parent.postMessage({type:\'mi-trial-upgrade-clicked\',source:\'End of Playbook (' + guide.id + ')\'},\'*\')">Unlock All ' + total + ' + #real-life-scenarios</a>' +
             otherBtnHtml +
             '<button type="button" class="mi-te-btn mi-te-btn-outline" onclick="window.parent.postMessage({type:\'mi-close-reader\'},\'*\')">Browse All ' + lockedTotal + ' Locked Titles</button>' +
           '</div>' +
@@ -7679,14 +8021,7 @@
         }
         const origHtml = btnEl ? btnEl.innerHTML : '';
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Opening...'; }
-        if (!trialSessionOpenedGuides[guide.id]) {
-          trialSessionOpenedGuides[guide.id] = true;
-          sendTrialLeadEvent('playbook_opened', {
-            playbookId: guide.id,
-            playbookTitle: '#' + String(guide.number).padStart(2, '0') + ' (' + guide.track + ') — ' + guide.title,
-            playbookTopic: guide.topic || ''
-          });
-        }
+        recordTrialSampleOpen(guide);
         try {
           const samplePath = guide.sampleFile;
           let rawHtml = publicHtmlCache[samplePath];
@@ -7703,6 +8038,7 @@
           const reelBtn = document.getElementById('btn-sample-reel');
           if (reelBtn && guide.reelUrl) {
             reelBtn.setAttribute('href', guide.reelUrl);
+            reelBtn.setAttribute('data-guide-id', guide.id);
             reelBtn.setAttribute('aria-label', 'Watch ' + guide.title + ' Instagram Reel');
           }
           const total = getCatalog().length || 40;
