@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://mi-trial-leads.igmuslims.workers.dev; frame-src 'self' blob: https://buymeacoffee.com https://www.buymeacoffee.com; child-src 'self' blob: https://buymeacoffee.com https://www.buymeacoffee.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://mi-trial-leads.igmuslims.workers.dev; frame-src 'self' blob: https://buymeacoffee.com https://www.buymeacoffee.com https://www.instagram.com https://instagram.com; child-src 'self' blob: https://buymeacoffee.com https://www.buymeacoffee.com https://www.instagram.com https://instagram.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Muslims Invite — Interactive Islamic Knowledge &amp; Dawah Hub</title>
   <meta name="description" content="6 free interactive Islamic libraries (246 chapters: Intro to Islam, Quran, Hadith, Stories, Seerah &amp; Books) plus 40 Inner Circle Dawah playbooks.">
   <link rel="canonical" href="https://muslimsinvite.com/">
@@ -81,6 +81,15 @@
           if (localStorage.getItem('mi_vault_boot_hint_v1') === 'full') {
             bootMode = 'full';
           } else {
+            var rawPersist = localStorage.getItem('mi_vault_persist_v2');
+            if (rawPersist) {
+              var pPer = JSON.parse(rawPersist);
+              if (pPer && pPer.jwk && typeof pPer.expiresAt === 'number' && pPer.expiresAt > Date.now()) {
+                bootMode = 'full';
+              }
+            }
+          }
+          if (!bootMode) {
             var rawTab = sessionStorage.getItem('mi_vault_tab_session_v1');
             if (rawTab) {
               var pTab = JSON.parse(rawTab);
@@ -1287,6 +1296,98 @@
       font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; margin: 0 0 0.3rem 0;
     }
     .hub-support-text p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); max-width: 58ch; }
+    .vault-bridge-line {
+      margin: 0.65rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border);
+      font-size: 0.84rem; color: var(--ink-secondary); max-width: 58ch;
+    }
+    .vault-bridge-link {
+      background: none; border: none; padding: 0; font: inherit; font-weight: 700;
+      color: var(--accent-blue); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+      display: inline-flex; align-items: center; gap: 0.2rem;
+    }
+    .vault-bridge-link:hover { color: var(--ink); }
+
+    /* ---------- FLOATING IN-SITE PICTURE-IN-PICTURE (PiP) REEL PLAYER ---------- */
+    #mi-pip-player {
+      position: fixed; right: 1.15rem; bottom: 1.15rem; z-index: 10050;
+      width: 354px; max-width: calc(100vw - 1.5rem);
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 22px 54px rgba(10, 16, 30, 0.34);
+      display: flex; flex-direction: column;
+      transition: width 180ms ease, box-shadow 180ms ease;
+    }
+    #mi-pip-player[hidden] { display: none !important; }
+    #mi-pip-player.is-compact { width: 268px; }
+    #mi-pip-player.is-minimized { width: 280px; }
+    #mi-pip-player.is-minimized .mi-pip-body { display: none; }
+    .mi-pip-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;
+      padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+      background: var(--surface-variant); border-bottom: 1px solid var(--border);
+      cursor: grab; user-select: none; touch-action: none;
+    }
+    .mi-pip-head:active { cursor: grabbing; }
+    .mi-pip-title-wrap {
+      display: flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1;
+    }
+    .mi-pip-title {
+      font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+      color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mi-pip-controls {
+      display: inline-flex; align-items: center; gap: 0.2rem; flex-shrink: 0;
+    }
+    .mi-pip-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid transparent;
+      background: transparent; color: var(--ink-secondary);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none; font-size: 0.76rem; font-weight: 700;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .mi-pip-btn:hover { background: var(--surface-hover); color: var(--ink); }
+    .mi-pip-body {
+      position: relative; width: 100%; height: min(544px, calc(100vh - 116px));
+      background: #0f141e; overflow: hidden;
+    }
+    #mi-pip-player.is-compact .mi-pip-body { height: 412px; }
+    .mi-pip-loader {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.6rem; padding: 1.25rem;
+      text-align: center; color: #F5EFE6; font-size: 0.82rem; pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .mi-pip-loader.is-ready { opacity: 0; }
+    #mi-pip-iframe {
+      position: relative; z-index: 2; width: 100%; height: 100%; border: none; display: block;
+      background: transparent;
+    }
+    #mi-pip-player.is-compact #mi-pip-iframe {
+      width: 352px; height: 542px;
+      transform: scale(0.758); transform-origin: top left;
+    }
+    .mi-pip-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.42rem 0.75rem; background: var(--surface); border-top: 1px solid var(--border);
+      font-size: 0.73rem; color: var(--ink-muted);
+    }
+    .mi-pip-foot a {
+      color: var(--accent-blue); font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .mi-pip-foot a:hover { text-decoration: underline; }
+    #mi-pip-player.is-minimized .mi-pip-foot { display: none; }
+    @media (max-width: 640px) {
+      #mi-pip-player {
+        right: 0.65rem; bottom: 0.65rem; width: calc(100vw - 1.3rem); max-width: 354px;
+      }
+      .mi-pip-body { height: min(500px, 60vh); }
+      #mi-pip-player.is-compact { width: 224px; }
+      #mi-pip-player.is-compact .mi-pip-body { height: 344px; }
+      #mi-pip-player.is-compact #mi-pip-iframe {
+        width: 352px; height: 542px;
+        transform: scale(0.633); transform-origin: top left;
+      }
+    }
 
     .site-footer {
       max-width: 1320px; width: 100%; margin: 2rem auto 0; padding: 1.5rem;
@@ -1426,7 +1527,7 @@
     }
     .mi-toast {
       position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(16px);
-      z-index: 10050; background: var(--btn-dark-bg); color: var(--btn-dark-ink);
+      z-index: 10060; background: var(--btn-dark-bg); color: var(--btn-dark-ink);
       padding: 0.6rem 1.15rem; border-radius: var(--radius-pill);
       font-family: var(--font-display); font-size: 0.85rem; font-weight: 500;
       box-shadow: 0 10px 28px rgba(0,0,0,0.22);
@@ -1844,6 +1945,7 @@
               </button>
             </div>
             <p class="trial-lead-prompt">Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> to activate your 7-day Trial Pass &amp; save your progress.</p>
+            <input type="text" id="trial-lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
             <div class="trial-lead-row">
               <label class="trial-lead-input-wrap" id="trial-lead-ig-wrap" aria-label="Instagram handle">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -1862,7 +1964,7 @@
             </div>
             <div class="trial-lead-typo" id="trial-lead-typo" aria-live="polite" hidden></div>
             <p class="trial-lead-err" id="trial-lead-err" role="alert" aria-live="polite"></p>
-            <p class="trial-lead-foot">Unlocks Playbook #01 on both Invite &amp; Refute + full 40-playbook vault preview. Zero spam.</p>
+            <p class="trial-lead-foot" id="trial-lead-foot">Unlocks 2 distinct playbooks (Invite &amp; Refute) + full 40-playbook vault preview. Zero spam.</p>
           </form>
 
           <!-- Velvet-Rope VIP Trial Prompt (Replaces Open Free Sample) -->
@@ -1870,10 +1972,10 @@
             <div class="velvet-rope-meta">
               <span class="velvet-rope-pill">VIP Trial Pass &middot; No Credit Card</span>
               <h2>Want to test the Dawah Vault first?</h2>
-              <p>Comment <code>TRUTH</code> on our latest Instagram Reel for an instant DM Trial Passcode unlocking Playbook #01 on both Invite &amp; Refute tracks &mdash; or grab it inside <a href="https://discord.gg/jb43vMAN53" target="_blank" rel="noopener" class="code-link" title="Open #starter-notebooks on Discord"><code>#starter-notebooks</code></a> on our <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="velvet-rope-discord-link">Free Discord</a>.</p>
+              <p id="velvet-rope-desc">DM <code>TRUTH</code> to <strong>@muslims.invite</strong> on Instagram (auto-copied when you tap below!) for an instant Trial Passcode unlocking 2 full playbooks &mdash; or grab it inside <a href="https://discord.gg/jb43vMAN53" target="_blank" rel="noopener" class="code-link" title="Open #starter-notebooks on Discord"><code>#starter-notebooks</code></a> on our <a href="https://discord.gg/XMEbxz9Apa" target="_blank" rel="noopener" class="velvet-rope-discord-link">Free Discord</a>.</p>
             </div>
             <div class="velvet-rope-actions">
-              <a href="https://www.instagram.com/muslims.invite/reel/DbQr092zWqQ/" target="_blank" rel="noopener" class="pill-btn pill-outline" id="btn-velvet-ig-reel" style="height:40px; padding:0 1.05rem;">
+              <a href="https://ig.me/m/muslims.invite?ref=trial_pass" target="_blank" rel="noopener" class="pill-btn pill-outline" id="btn-velvet-ig-reel" onclick="copyTruthForIgDm()" style="height:40px; padding:0 1.05rem;">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 <span>Get Passcode on IG</span>
               </a>
@@ -1979,8 +2081,8 @@
           <div id="trial-hub-banner" class="trial-hub-banner" hidden>
             <div class="trial-hub-meta">
               <span class="trial-hub-pill" id="trial-banner-pill">Trial Pass Active &middot; 2 of 40 Playbooks Unlocked</span>
-              <h2>Playbook #01 is unlocked on both Invite &amp; Refute</h2>
-              <p>Test the interactive context X-ray and live dialogue simulator on <strong>Muslims Invite #01</strong> and <strong>Muslims Refute #01</strong>, then browse all 38 remaining playbooks ready to unlock inside the Inner Circle + <code>#real-life-scenarios</code>.</p>
+              <h2 id="trial-banner-heading">2 full playbooks are unlocked across Invite &amp; Refute</h2>
+              <p id="trial-banner-desc">Test the interactive context X-ray and live dialogue simulator on both unlocked Trial playbooks, then browse all 38 remaining playbooks ready to unlock inside the Inner Circle + <code>#real-life-scenarios</code>.</p>
             </div>
             <div class="trial-hub-actions">
               <a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:40px; padding:0 1.15rem;" id="trial-banner-cta">
@@ -2159,6 +2261,7 @@
           <div class="hub-support-text">
             <h3>Keep Interactive Quran Education Free for Everyone</h3>
             <p>All 114 interactive Quran study companions are completely free for the entire Ummah and truth-seekers worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2266,6 +2369,7 @@
           <div class="hub-support-text">
             <h3>Keep Interactive Sunnah &amp; Hadith Education Free for Everyone</h3>
             <p>All 20 interactive books of Riyad as-Salihin (Hadiths 1–1,896) are completely free for the entire Ummah and truth-seekers worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2373,6 +2477,7 @@
           <div class="hub-support-text">
             <h3>Keep Interactive Seerah Education Free for Everyone</h3>
             <p>All 44 interactive chapters of <em>The Sealed Nectar (Ar-Raheeq Al-Makhtum)</em> are completely free for the entire Ummah and seekers worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2480,6 +2585,7 @@
           <div class="hub-support-text">
             <h3>Keep Rational Islamic Education Free for Everyone</h3>
             <p>All 16 interactive chapters of <em>The Divine Reality</em> study companion are completely free for the Ummah and curious seekers worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2563,6 +2669,7 @@
           <div class="hub-support-text">
             <h3>Keep Prophetic &amp; Qur’anic Storytelling Free for Everyone</h3>
             <p>All 28 chapters of <em>Stories of the Prophets</em> and all 19 narratives of <em>Stories of the Quran</em> are completely free for families, students, and seekers worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2647,6 +2754,7 @@
           <div class="hub-support-text">
             <h3>Keep Beginner Islamic Education Free for Everyone</h3>
             <p>All 5 interactive chapters of <em>Introduction to Islam</em> are completely free for curious seekers, guests, and new Muslims worldwide. Support the studio and share in the ongoing Sadaqah Jariyah.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2756,6 +2864,7 @@
           <div class="hub-support-text">
             <h3>Keep All 246 Interactive Chapters Free &amp; Ad-Free</h3>
             <p>Every free library above is funded by our community and Inner Circle members. Support the Dawah Studio right here on-site or unlock all 40 Inner Circle playbooks.</p>
+            <p class="vault-bridge-line">Struggling to answer tough questions about Islam at work or school? <button type="button" class="vault-bridge-link" onclick="switchSection('home')">Explore our Interactive Dawah Vault &rarr;</button></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
             <a href="https://buymeacoffee.com/muslims.invite" target="_blank" rel="noopener" class="pill-btn pill-primary" style="height:44px; padding:0 1.35rem;">
@@ -2811,6 +2920,41 @@
     <span>Top</span>
   </button>
   <div id="mi-toast" class="mi-toast" role="status" aria-live="polite"></div>
+
+  <!-- FLOATING IN-SITE PICTURE-IN-PICTURE (PiP) INSTAGRAM REEL PLAYER -->
+  <aside id="mi-pip-player" role="region" aria-label="Floating Reel Video Player" hidden>
+    <div class="mi-pip-head" id="mi-pip-drag-handle" title="Drag to move player">
+      <div class="mi-pip-title-wrap">
+        <svg class="icon-sm" style="color:var(--accent-blue);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span class="mi-pip-title" id="mi-pip-title">Reel Video</span>
+      </div>
+      <div class="mi-pip-controls">
+        <button type="button" class="mi-pip-btn" id="mi-pip-size-btn" onclick="togglePipSize()" aria-label="Resize floating player" title="Compact / Standard size">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+        </button>
+        <button type="button" class="mi-pip-btn" id="mi-pip-min-btn" onclick="togglePipMinimize()" aria-label="Minimize floating player" title="Minimize / Expand">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/></svg>
+        </button>
+        <a href="https://www.instagram.com/muslims.invite/" target="_blank" rel="noopener" class="mi-pip-btn" id="mi-pip-ext-link" aria-label="Open Reel on Instagram" title="Open on Instagram">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+        </a>
+        <button type="button" class="mi-pip-btn" onclick="closeReelPip()" aria-label="Close Reel player" title="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mi-pip-body">
+      <div class="mi-pip-loader" id="mi-pip-loader">
+        <span class="bmc-spinner" aria-hidden="true"></span>
+        <span>Loading Instagram Reel&hellip;</span>
+      </div>
+      <iframe id="mi-pip-iframe" title="Instagram Reel Floating Player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" onload="var l=document.getElementById('mi-pip-loader'); if(l && this.getAttribute('src')) l.classList.add('is-ready');"></iframe>
+    </div>
+    <div class="mi-pip-foot">
+      <span>Watch while reading</span>
+      <a href="https://www.instagram.com/muslims.invite/" target="_blank" rel="noopener" id="mi-pip-foot-link">Open in IG App &nearr;</a>
+    </div>
+  </aside>
 
   <!-- PWA INSTALL GUIDE MODAL -->
   <div id="install-modal" class="mi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" onclick="if(event.target===this) closeModal('install-modal')">
@@ -2889,12 +3033,12 @@
         </button>
       </div>
       <div class="modal-prose">
-        <h4>Local-First Privacy &amp; Vault Encryption</h4>
-        <p>Muslims Invite uses zero tracking cookies or behavioral ad networks. Bookmarks, mastery quizzes, theme preference, and study notes stay inside your browser&rsquo;s <code>localStorage</code> on your own device. Inner Circle passcodes are never saved in <code>localStorage</code>&mdash;unlocking uses native Web Crypto (<code>PBKDF2-SHA256</code> + <code>AES-256-GCM</code>) with a non-extractable browser key (7-day expiry) when &ldquo;Keep unlocked&rdquo; is checked, or RAM-only with a 30-minute idle lock when unchecked.</p>
-        <h4>External Platforms</h4>
-        <p>Community discussions and Inner Circle membership are hosted externally on Discord, BuyMeACoffee, and Instagram, subject to those platforms&rsquo; respective privacy policies.</p>
-        <h4>Educational Use</h4>
-        <p>All 246 interactive study companions across Introduction to Islam, Quran, Hadith, Stories, Prophet&rsquo;s Biography, and Books are free for personal study and non-commercial educational sharing. Inner Circle playbooks are licensed for individual member study. If you spot any Arabic typo or citation issue, please let us know via Report an Error.</p>
+        <h4>Our Islamic Amanah &amp; Minimal Data</h4>
+        <p>We run zero ad networks or tracking cookies. Your study progress, bookmarks, and theme stay on your own device. If you activate the 7-day Trial Pass, we treat your Instagram <code>@handle</code> and email as a sacred <em>Amanah</em> (trust)&mdash;used solely to activate your pass and offer respectful Dawah or membership guidance, never sold or spammed.</p>
+        <h4>GDPR Rights &amp; Full Control</h4>
+        <p>Under GDPR and Islamic ethics, you stay in full control of your data. Message <code>@muslims.invite</code> on Instagram or inside our Discord anytime to request access to or immediate permanent deletion of your Trial contact record.</p>
+        <h4>Vault Security &amp; Educational Terms</h4>
+        <p>Inner Circle passcodes are never stored in plain text (verified locally via <code>PBKDF2-SHA256</code> + <code>AES-256-GCM</code>). All 246 public library chapters are free for personal and non-commercial educational sharing; Inner Circle playbooks are licensed for individual member study. External platforms (Discord, Buy Me a Coffee, Instagram) follow their own privacy policies.</p>
       </div>
     </div>
   </div>
@@ -3135,6 +3279,7 @@
     // Deployed Cloudflare Worker relay (keeps Discord Webhook URL hidden in Cloudflare Secrets)
     const TRIAL_LEAD_ENDPOINT = 'https://mi-trial-leads.igmuslims.workers.dev';
     const TAB_SESSION_KEY = 'mi_vault_tab_session_v1';
+    const VAULT_PERSIST_KEY = 'mi_vault_persist_v2';
     const VAULT_BOOT_HINT_KEY = 'mi_vault_boot_hint_v1';
     const SVG_LOCK = '<svg class="icon-sm" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
     const SVG_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
@@ -3574,22 +3719,144 @@
       }
     }
 
-    // Capture-phase tracker: fires before stopPropagation() on card pills & catches Cmd/Ctrl/middle clicks on Upgrade CTAs
+    function copyTruthForIgDm() {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText('TRUTH').catch(function() {});
+        }
+      } catch (e) {}
+      showToast('"TRUTH" copied — paste & send in our IG DM!');
+    }
+
+    /* ---------- FLOATING IN-SITE PICTURE-IN-PICTURE (PiP) REEL PLAYER ---------- */
+    function extractIgReelShortcode(url) {
+      const m = String(url || '').match(/instagram\.com\/(?:[^\/\s]+\/)?(?:reel|reels|p)\/([A-Za-z0-9_-]+)/i);
+      return m ? m[1] : '';
+    }
+
+    function openReelPip(reelUrl, title) {
+      const code = extractIgReelShortcode(reelUrl);
+      const cleanUrl = String(reelUrl || '').trim();
+      if (!code) {
+        if (cleanUrl) window.open(cleanUrl, '_blank', 'noopener');
+        return false;
+      }
+      const panel = document.getElementById('mi-pip-player');
+      const iframe = document.getElementById('mi-pip-iframe');
+      const loader = document.getElementById('mi-pip-loader');
+      const titleEl = document.getElementById('mi-pip-title');
+      const extLink = document.getElementById('mi-pip-ext-link');
+      const footLink = document.getElementById('mi-pip-foot-link');
+      if (!panel || !iframe) return false;
+
+      if (titleEl) titleEl.textContent = title || 'Instagram Reel';
+      if (extLink) extLink.setAttribute('href', cleanUrl);
+      if (footLink) footLink.setAttribute('href', cleanUrl);
+      if (loader) loader.classList.remove('is-ready');
+      panel.classList.remove('is-minimized');
+      panel.classList.toggle('is-compact', window.innerWidth <= 640);
+      panel.hidden = false;
+
+      const embedUrl = 'https://www.instagram.com/reel/' + encodeURIComponent(code) + '/embed/';
+      if (iframe.getAttribute('src') !== embedUrl) {
+        iframe.setAttribute('src', embedUrl);
+      } else if (loader) {
+        loader.classList.add('is-ready');
+      }
+      return true;
+    }
+
+    function closeReelPip() {
+      const panel = document.getElementById('mi-pip-player');
+      const iframe = document.getElementById('mi-pip-iframe');
+      if (iframe) iframe.setAttribute('src', 'about:blank');
+      if (panel) {
+        panel.hidden = true;
+        panel.classList.remove('is-minimized', 'is-compact');
+        panel.style.left = '';
+        panel.style.top = '';
+        panel.style.right = '';
+        panel.style.bottom = '';
+      }
+    }
+
+    function togglePipMinimize() {
+      const panel = document.getElementById('mi-pip-player');
+      if (!panel) return;
+      panel.classList.toggle('is-minimized');
+    }
+
+    function togglePipSize() {
+      const panel = document.getElementById('mi-pip-player');
+      if (!panel) return;
+      panel.classList.remove('is-minimized');
+      panel.classList.toggle('is-compact');
+    }
+
+    (function initReelPipDrag() {
+      const panel = document.getElementById('mi-pip-player');
+      const handle = document.getElementById('mi-pip-drag-handle');
+      if (!panel || !handle) return;
+      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+      handle.addEventListener('pointerdown', function(e) {
+        if (e.target && e.target.closest && e.target.closest('button, a')) return;
+        const rect = panel.getBoundingClientRect();
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        panel.style.left = rect.left + 'px';
+        panel.style.top = rect.top + 'px';
+        panel.style.right = 'auto';
+        panel.style.bottom = 'auto';
+        try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      handle.addEventListener('pointermove', function(e) {
+        if (!dragging) return;
+        const maxX = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
+        const maxY = Math.max(8, window.innerHeight - panel.offsetHeight - 8);
+        const nx = Math.min(maxX, Math.max(8, origLeft + (e.clientX - startX)));
+        const ny = Math.min(maxY, Math.max(8, origTop + (e.clientY - startY)));
+        panel.style.left = nx + 'px';
+        panel.style.top = ny + 'px';
+      });
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      handle.addEventListener('pointerup', stopDrag);
+      handle.addEventListener('pointercancel', stopDrag);
+    })();
+
+    // Capture-phase handler: opens in-site Floating PiP Reel player + tracks 100% of Trial Upgrade & Reel clicks
     function handleTrialOutboundTrack(e) {
-      if (vaultMode !== 'trial') return;
       if (e.type === 'auxclick' && e.button !== 1) return;
       if (e.type === 'click' && e.button !== 0) return;
       const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!link) return;
       const href = (link.getAttribute('href') || '').trim().toLowerCase().replace(/\/+$/, '');
-      if (href === 'https://buymeacoffee.com/muslims.invite/membership') {
+      if (vaultMode === 'trial' && href === 'https://buymeacoffee.com/muslims.invite/membership') {
         recordTrialUpgradeClick(resolveTrialUpgradeSource(link));
         return;
       }
       if (link.classList.contains('nb-reel-pill') || link.id === 'btn-sample-reel') {
         const gid = link.getAttribute('data-guide-id') || '';
         const reelGuide = getCatalog().find(function(g) { return g.id === gid; });
-        if (reelGuide) recordTrialReelWatch(reelGuide);
+        if (vaultMode === 'trial' && reelGuide) {
+          recordTrialReelWatch(reelGuide);
+        }
+        // On normal left-click without modifiers, open floating in-site PiP player so members watch & read simultaneously
+        if (e.type === 'click' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          const rawUrl = link.getAttribute('href') || '';
+          if (extractIgReelShortcode(rawUrl)) {
+            e.preventDefault();
+            e.stopPropagation();
+            const label = reelGuide ? ('#' + String(reelGuide.number).padStart(2, '0') + ' · ' + reelGuide.title) : 'Instagram Reel';
+            openReelPip(rawUrl, label);
+          }
+        }
       }
     }
     document.addEventListener('click', handleTrialOutboundTrack, true);
@@ -3854,10 +4121,12 @@
       trialLeadSyncChain = trialLeadSyncChain.then(async function() {
         const latest = getStoredTrialLead();
         if (!latest) return;
+        const hpEl = document.getElementById('trial-lead-hp');
         const payload = {
           event: eventType,
           igHandle: latest.ig,
           email: latest.email,
+          website: hpEl ? String(hpEl.value || '') : '',
           messageId: latest.discordMessageId || '',
           timestamp: new Date().toISOString(),
           leadState: {
@@ -4095,6 +4364,14 @@
       return getCatalog().filter(function(g) { return Boolean(g.isFreeSample && g.sampleFile); });
     }
 
+    function formatTrialUnlockedLabels() {
+      const list = getTrialUnlockedGuides();
+      if (!list.length) return '2 unlocked Trial playbooks';
+      return list.map(function(g) {
+        return (g.track === 'refute' ? 'Muslims Refute' : 'Muslims Invite') + ' #' + String(g.number).padStart(2, '0');
+      }).join(' and ');
+    }
+
     function isGuideUnlockedInCurrentMode(guide) {
       if (!guide) return false;
       if (vaultMode === 'full') return true;
@@ -4130,9 +4407,10 @@
           ? ('Unlock #' + String(guide.number).padStart(2, '0') + ' \u2014 ' + guide.title)
           : ('Unlock All ' + total + ' Interactive Playbooks');
       }
+      const unlockedDesc = formatTrialUnlockedLabels();
       if (desc) {
         desc.innerHTML = guide
-          ? ('<strong>' + guide.title + '</strong> is an Inner Circle exclusive. Your free Trial Pass unlocks Playbook #01 on both Muslims Invite and Muslims Refute\u2014upgrade now to unlock all <strong>' + total + ' playbooks</strong> + <code>#real-life-scenarios</code> in Discord!')
+          ? ('<strong>' + guide.title + '</strong> is an Inner Circle exclusive. Your free Trial Pass unlocks <strong>' + unlockedDesc + '</strong>\u2014upgrade now to unlock all <strong>' + total + ' playbooks</strong> + <code>#real-life-scenarios</code> in Discord!')
           : ('You are currently browsing with your free Trial Pass (' + trialCount + ' of ' + total + ' playbooks unlocked). Upgrade to unlock all ' + total + ' playbooks + <code>#real-life-scenarios</code>!');
       }
       if (perkCount) {
@@ -4145,7 +4423,7 @@
       const otherSample = trialUnlocked.find(function(g) { return g.track === otherTrack; }) || trialUnlocked[0];
       if (otherSample && otherBtn && otherLbl) {
         trialUpgradeOtherGuideId = otherSample.id;
-        otherLbl.textContent = 'Try Unlocked #01 (' + (otherSample.track === 'refute' ? 'Refute' : 'Invite') + ')';
+        otherLbl.textContent = 'Try Unlocked #' + String(otherSample.number).padStart(2, '0') + ' (' + (otherSample.track === 'refute' ? 'Refute' : 'Invite') + ')';
         otherBtn.style.display = 'inline-flex';
       } else if (otherBtn) {
         otherBtn.style.display = 'none';
@@ -4249,21 +4527,31 @@
       const file = inputEl && inputEl.files && inputEl.files[0];
       const st = document.getElementById('backup-status');
       if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        if (st) { st.style.color = 'var(--error)'; st.textContent = 'Backup file exceeds 2 MB limit.'; }
+        inputEl.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = function() {
         try {
           const parsed = JSON.parse(String(reader.result || ''));
-          if (!parsed || parsed.app !== 'MuslimsInvite' || typeof parsed.data !== 'object' || !parsed.data) {
+          if (!parsed || parsed.app !== 'MuslimsInvite' || typeof parsed.data !== 'object' || !parsed.data || Array.isArray(parsed.data)) {
             throw new Error('Invalid Muslims Invite backup file.');
           }
           let restored = 0;
           Object.keys(parsed.data).forEach(function(k) {
-            // Strict key allowlist
-            if (k.indexOf('mi_vault_state_') === 0 || k === BOOKMARKS_STORAGE_KEY || k === THEME_STORAGE_KEY || k === VIEW_STORAGE_KEY) {
-              if (typeof parsed.data[k] === 'string') {
-                localStorage.setItem(k, parsed.data[k]);
-                restored++;
-              }
+            if (!Object.prototype.hasOwnProperty.call(parsed.data, k)) return;
+            const val = parsed.data[k];
+            if (typeof val !== 'string' || val.length > 131072) return;
+            // Strict key + value allowlist (never imports vault keys or arbitrary keys)
+            if (k === THEME_STORAGE_KEY) {
+              if (val === 'light' || val === 'dark') { localStorage.setItem(k, val); restored++; }
+            } else if (k === VIEW_STORAGE_KEY) {
+              if (val === 'grid' || val === 'list') { localStorage.setItem(k, val); restored++; }
+            } else if (k === BOOKMARKS_STORAGE_KEY || (k.indexOf('mi_vault_state_') === 0 && k.length < 80)) {
+              localStorage.setItem(k, val);
+              restored++;
             }
           });
           applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
@@ -5468,7 +5756,17 @@
       const unlockBtn = document.getElementById('btn-sample-unlock');
       if (unlockBtn) unlockBtn.style.display = isSample ? 'inline-flex' : 'none';
       const sampleReelBtn = document.getElementById('btn-sample-reel');
-      if (sampleReelBtn) sampleReelBtn.style.display = isSample ? 'inline-flex' : 'none';
+      const hasVaultReel = Boolean(readerCtx && readerCtx.scope === 'vault' && readerCtx.reelUrl);
+      if (sampleReelBtn) {
+        if (hasVaultReel) {
+          sampleReelBtn.setAttribute('href', readerCtx.reelUrl);
+          sampleReelBtn.setAttribute('data-guide-id', readerCtx.id || '');
+          sampleReelBtn.setAttribute('aria-label', 'Watch ' + (readerCtx.label || 'Playbook') + ' Reel in Floating Player');
+          sampleReelBtn.style.display = 'inline-flex';
+        } else {
+          sampleReelBtn.style.display = isSample ? 'inline-flex' : 'none';
+        }
+      }
 
       activeSurahNum = (readerCtx && readerCtx.scope === 'quran') ? surahNumOrNull : null;
       activeRiyadNum = (readerCtx && readerCtx.scope === 'riyad') ? surahNumOrNull : null;
@@ -7201,6 +7499,10 @@
     function openVaultKeyDb() {
       return new Promise(function(resolve, reject) {
         if (!window.indexedDB) return reject(new Error('IDB_UNAVAILABLE'));
+        let settled = false;
+        const guard = setTimeout(function() {
+          if (!settled) { settled = true; reject(new Error('IDB_TIMEOUT')); }
+        }, 1500);
         const req = indexedDB.open(VAULT_IDB_NAME, 1);
         req.onupgradeneeded = function() {
           const db = req.result;
@@ -7208,8 +7510,15 @@
             db.createObjectStore(VAULT_IDB_STORE);
           }
         };
-        req.onsuccess = function() { resolve(req.result); };
-        req.onerror = function() { reject(req.error || new Error('IDB_OPEN_FAILED')); };
+        req.onsuccess = function() {
+          if (!settled) { settled = true; clearTimeout(guard); resolve(req.result); }
+        };
+        req.onerror = function() {
+          if (!settled) { settled = true; clearTimeout(guard); reject(req.error || new Error('IDB_OPEN_FAILED')); }
+        };
+        req.onblocked = function() {
+          if (!settled) { settled = true; clearTimeout(guard); reject(new Error('IDB_BLOCKED')); }
+        };
       });
     }
 
@@ -7223,9 +7532,10 @@
       }
     }
 
-    async function idbSaveVaultKey(cryptoKey, vaultId, expiresAt, recordKey) {
+    async function idbSaveVaultKey(cryptoKey, vaultId, expiresAt, recordKey, fallbackJwk) {
+      const targetKey = recordKey || VAULT_KEY_RECORD_ID;
+      // Tier 1: Try native non-extractable CryptoKey in IndexedDB
       try {
-        const targetKey = recordKey || VAULT_KEY_RECORD_ID;
         const db = await openVaultKeyDb();
         await new Promise(function(resolve, reject) {
           const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
@@ -7233,10 +7543,46 @@
           tx.oncomplete = function() { db.close(); resolve(); };
           tx.onerror = function() { db.close(); reject(tx.error); };
         });
-        return true;
-      } catch (e) {
-        return false;
+        const verifyRec = await idbLoadVaultKey(targetKey);
+        if (verifyRec && verifyRec.key) return true;
+      } catch (e) {}
+
+      // Tier 2 (WebKit / iOS Safari / Private Mode DataCloneError fallback): store derived VMK JWK (never passcode) in IDB
+      if (fallbackJwk) {
+        try {
+          const db2 = await openVaultKeyDb();
+          await new Promise(function(resolve, reject) {
+            const tx2 = db2.transaction(VAULT_IDB_STORE, 'readwrite');
+            tx2.objectStore(VAULT_IDB_STORE).put({ jwk: fallbackJwk, vaultId: vaultId, expiresAt: expiresAt }, targetKey);
+            tx2.oncomplete = function() { db2.close(); resolve(); };
+            tx2.onerror = function() { db2.close(); reject(tx2.error); };
+          });
+          return true;
+        } catch (e2) {}
       }
+      return false;
+    }
+
+    async function importVaultKeyFromRecord(rec) {
+      if (!rec || typeof rec !== 'object') return null;
+      if (typeof rec.expiresAt !== 'number' || rec.expiresAt <= Date.now()) return null;
+      if (rec.key) {
+        return rec.key;
+      }
+      if (rec.jwk && window.crypto && window.crypto.subtle) {
+        try {
+          return await crypto.subtle.importKey(
+            'jwk',
+            rec.jwk,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['decrypt']
+          );
+        } catch (e) {
+          return null;
+        }
+      }
+      return null;
     }
 
     async function idbLoadVaultKey(recordKey) {
@@ -7459,7 +7805,8 @@
         ['unwrapKey']
       );
       try {
-        return await crypto.subtle.unwrapKey(
+        // Unwrap once to export derived VMK JWK (never the passcode!) for cross-browser refresh resilience, then hold only a non-extractable runtime CryptoKey
+        const rawKey = await crypto.subtle.unwrapKey(
           'raw',
           b64ToBytes(env.wrappedKey),
           kek,
@@ -7469,9 +7816,15 @@
             additionalData: enc.encode('mi-vault-key-v2:' + env.vaultId)
           },
           { name: 'AES-GCM', length: 256 },
-          false,
+          true,
           ['decrypt']
         );
+        let jwk = null;
+        try { jwk = await crypto.subtle.exportKey('jwk', rawKey); } catch (ex) {}
+        const safeKey = jwk
+          ? await crypto.subtle.importKey('jwk', jwk, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+          : rawKey;
+        return { key: safeKey, jwk: jwk };
       } catch (e) {
         throw new Error('INVALID_PASSWORD');
       }
@@ -7568,7 +7921,9 @@
 
       try {
         const env = await fetchVaultKeyEnvelope(true);
-        const vmkKey = await unwrapVaultKey(password, env);
+        const unwrapped = await unwrapVaultKey(password, env);
+        const vmkKey = unwrapped && unwrapped.key ? unwrapped.key : unwrapped;
+        const vmkJwk = unwrapped && unwrapped.jwk ? unwrapped.jwk : null;
         await fetchAndDecryptGuide(catalog[0], vmkKey);
 
         failedUnlockAttempts = 0;
@@ -7590,10 +7945,18 @@
             await idbClearVaultKey('tab:' + activeTabSessionId);
             activeTabSessionId = '';
           }
-          await idbSaveVaultKey(vmkKey, env.vaultId, Date.now() + VAULT_KEY_TTL_MS, VAULT_KEY_RECORD_ID);
+          const persistExp = Date.now() + VAULT_KEY_TTL_MS;
+          await idbSaveVaultKey(vmkKey, env.vaultId, persistExp, VAULT_KEY_RECORD_ID, vmkJwk);
           try {
             sessionStorage.removeItem(TAB_SESSION_KEY);
             localStorage.setItem(VAULT_BOOT_HINT_KEY, 'full');
+            if (vmkJwk) {
+              localStorage.setItem(VAULT_PERSIST_KEY, JSON.stringify({
+                vaultId: env.vaultId,
+                expiresAt: persistExp,
+                jwk: vmkJwk
+              }));
+            }
           } catch (e) {}
         } else {
           await idbClearVaultKey(VAULT_KEY_RECORD_ID);
@@ -7602,14 +7965,16 @@
           }
           activeTabSessionId = createTabSessionId();
           const tabExpiresAt = Date.now() + IDLE_LOCK_MS;
-          await idbSaveVaultKey(vmkKey, env.vaultId, tabExpiresAt, 'tab:' + activeTabSessionId);
+          await idbSaveVaultKey(vmkKey, env.vaultId, tabExpiresAt, 'tab:' + activeTabSessionId, vmkJwk);
           try {
             localStorage.removeItem(VAULT_BOOT_HINT_KEY);
+            localStorage.removeItem(VAULT_PERSIST_KEY);
             sessionStorage.setItem(TAB_SESSION_KEY, JSON.stringify({
               mode: 'full',
               tabId: activeTabSessionId,
               vaultId: env.vaultId,
-              expiresAt: tabExpiresAt
+              expiresAt: tabExpiresAt,
+              jwk: vmkJwk
             }));
           } catch (e) {}
         }
@@ -7688,8 +8053,13 @@
         if (trialBanner) trialBanner.hidden = false;
         if (trialBottomBanner) trialBottomBanner.hidden = false;
         if (fullSupportBanner) fullSupportBanner.hidden = true;
+        const unlockedLabels = formatTrialUnlockedLabels();
         const pill = document.getElementById('trial-banner-pill');
         if (pill) pill.textContent = 'Trial Pass Active \u00B7 ' + trialCount + ' of ' + total + ' Playbooks Unlocked';
+        const bannerHead = document.getElementById('trial-banner-heading');
+        if (bannerHead) bannerHead.textContent = unlockedLabels + ' are unlocked!';
+        const bannerDesc = document.getElementById('trial-banner-desc');
+        if (bannerDesc) bannerDesc.innerHTML = 'Test the interactive context X-ray and live dialogue simulator on <strong>' + unlockedLabels + '</strong>, then browse all ' + lockedTotal + ' remaining playbooks ready to unlock inside the Inner Circle + <code>#real-life-scenarios</code>.';
         const ctaLbl = document.getElementById('trial-banner-cta-label');
         if (ctaLbl) ctaLbl.textContent = 'Unlock All ' + total + ' Playbooks';
         const btmTitle = document.getElementById('vault-trial-bottom-title');
@@ -7698,7 +8068,7 @@
         if (btmDesc) btmDesc.textContent = 'You just previewed ' + lockedTotal + ' locked Inner Circle playbooks. Upgrade from your Trial Pass to unlock every Muslims Invite & Muslims Refute playbook, all weekly drops, and private live scenario coaching in Discord.';
         const btmCta = document.getElementById('vault-trial-bottom-cta');
         if (btmCta) btmCta.textContent = 'Upgrade to Inner Circle (All ' + total + ')';
-        if (hubSub) hubSub.textContent = 'Preview Playbook #01 unlocked on both Muslims Invite and Muslims Refute, and explore all ' + total + ' playbooks inside the Inner Circle Vault.';
+        if (hubSub) hubSub.textContent = 'Preview ' + unlockedLabels + ' unlocked now, and explore all ' + total + ' playbooks inside the Inner Circle Vault.';
       } else {
         if (joinBtn) joinBtn.style.display = 'none';
         if (lockBtn) {
@@ -7758,6 +8128,7 @@
         sessionStorage.removeItem(LEGACY_PASS_KEY);
         localStorage.removeItem(TRIAL_SESSION_KEY);
         localStorage.removeItem(VAULT_BOOT_HINT_KEY);
+        localStorage.removeItem(VAULT_PERSIST_KEY);
       } catch (e) {}
       document.documentElement.removeAttribute('data-vault-boot');
       for (const k in decryptedCache) delete decryptedCache[k];
@@ -8154,7 +8525,7 @@
             fullTitle,
             'Trial Pass (' + tCount + '/' + total + ')',
             null,
-            { scope: 'vault', id: guide.id, label: fullTitle },
+            { scope: 'vault', id: guide.id, label: fullTitle, reelUrl: guide.reelUrl || '' },
             true
           );
         } catch (err) {
@@ -8177,7 +8548,8 @@
         openInReader(rawHtml, guide.id, fullTitle, fullTitle, 'AES-256-GCM Session', null, {
           scope: 'vault',
           id: guide.id,
-          label: fullTitle
+          label: fullTitle,
+          reelUrl: guide.reelUrl || ''
         }, false);
       } catch (err) {
         if (err && err.message === 'VAULT_LOCKED') {
@@ -8252,13 +8624,26 @@
       window.addEventListener('resize', syncNavRailFade, { passive: true });
       syncNavRailFade();
 
-      // Restore either 7-day device session OR same-tab refresh session (never log out on refresh!)
+      // Restore either 7-day device session OR same-tab refresh session across IDB + Safari/iOS/WebView fallback (never log out on refresh!)
       let restoredFull = false;
       let keepTabKey = '';
       if (catalog.length > 0) {
-        const persistentRec = await idbLoadVaultKey(VAULT_KEY_RECORD_ID);
-        if (persistentRec && persistentRec.key && typeof persistentRec.expiresAt === 'number' && persistentRec.expiresAt > Date.now()) {
-          activeVaultKey = persistentRec.key;
+        let persistentRec = await idbLoadVaultKey(VAULT_KEY_RECORD_ID);
+        let persistentKey = await importVaultKeyFromRecord(persistentRec);
+        if (!persistentKey) {
+          try {
+            const rawPersist = localStorage.getItem(VAULT_PERSIST_KEY);
+            if (rawPersist) {
+              const pObj = JSON.parse(rawPersist);
+              const k2 = await importVaultKeyFromRecord(pObj);
+              if (k2) { persistentRec = pObj; persistentKey = k2; }
+              else { localStorage.removeItem(VAULT_PERSIST_KEY); }
+            }
+          } catch (e) {}
+        }
+
+        if (persistentKey && persistentRec) {
+          activeVaultKey = persistentKey;
           activeVaultId = persistentRec.vaultId || '';
           vaultMode = 'full';
           vaultSessionPersistent = true;
@@ -8269,9 +8654,12 @@
           if (persistentRec) {
             await idbClearVaultKey(VAULT_KEY_RECORD_ID);
           }
-          try { localStorage.removeItem(VAULT_BOOT_HINT_KEY); } catch (err) {}
+          try {
+            localStorage.removeItem(VAULT_BOOT_HINT_KEY);
+            localStorage.removeItem(VAULT_PERSIST_KEY);
+          } catch (err) {}
 
-          // Check same-tab session (survives page refresh even when "Keep vault unlocked" is unchecked)
+          // Check same-tab session (survives page refresh even when "Keep vault unlocked" is unchecked or IDB is blocked)
           let tabSess = null;
           try {
             const rawTab = sessionStorage.getItem(TAB_SESSION_KEY);
@@ -8281,9 +8669,13 @@
           if (tabSess && tabSess.mode === 'full' && tabSess.tabId && typeof tabSess.expiresAt === 'number' && tabSess.expiresAt > Date.now()) {
             keepTabKey = 'tab:' + tabSess.tabId;
             const tabRec = await idbLoadVaultKey(keepTabKey);
-            if (tabRec && tabRec.key && typeof tabRec.expiresAt === 'number' && tabRec.expiresAt > Date.now()) {
-              activeVaultKey = tabRec.key;
-              activeVaultId = tabRec.vaultId || tabSess.vaultId || '';
+            let tabKey = await importVaultKeyFromRecord(tabRec);
+            if (!tabKey && tabSess.jwk) {
+              tabKey = await importVaultKeyFromRecord(tabSess);
+            }
+            if (tabKey) {
+              activeVaultKey = tabKey;
+              activeVaultId = (tabRec && tabRec.vaultId) || tabSess.vaultId || '';
               activeTabSessionId = tabSess.tabId;
               vaultMode = 'full';
               vaultSessionPersistent = false;
