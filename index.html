@@ -2765,6 +2765,9 @@
             <button type="button" class="pill-btn pill-outline" style="height:44px; padding:0 1.15rem;" onclick="switchSection('home')">
               <span>Back to Inner Circle Vault</span>
             </button>
+            <a href="/library.html" class="pill-btn pill-tonal" style="height:44px; padding:0 1.15rem;">
+              <span>Full 246-Chapter Directory</span>
+            </a>
           </div>
         </section>
       </div>
@@ -2788,6 +2791,7 @@
       <button type="button" class="footer-link-btn" onclick="openBackupModal()">Backup Progress</button>
       <button type="button" class="footer-link-btn" onclick="openReportModal()">Report an Error</button>
       <button type="button" class="footer-link-btn" onclick="openPrivacyModal()">Privacy &amp; Terms</button>
+      <a href="/library.html">All 246 Chapters</a>
       <a href="https://instagram.com/muslims.network" target="_blank" rel="noopener" title="Muslims Network — Parent Page">@muslims.network</a>
       <a href="https://instagram.com/muslims.invite" target="_blank" rel="noopener">@muslims.invite</a>
       <a href="https://instagram.com/muslims.refute" target="_blank" rel="noopener">@muslims.refute</a>
@@ -5615,28 +5619,28 @@
       let shareTitle = 'Muslims Invite';
       if (activeSurahNum !== null) {
         const surah = getSurahs().find(function(s) { return s[0] === activeSurahNum; });
-        shareUrl = 'https://muslimsinvite.com/?section=quran&surah=' + activeSurahNum;
+        shareUrl = 'https://muslimsinvite.com/quran/' + activeSurahNum + '.html';
         shareTitle = surah ? ('Surah ' + surah[1] + ' (' + surah[3] + ') — Interactive Study') : 'Muslims Invite Quran';
       } else if (activeRiyadNum !== null) {
         const book = getRiyadBooks().find(function(b) { return b[0] === activeRiyadNum; });
-        shareUrl = 'https://muslimsinvite.com/?section=hadith&book=' + activeRiyadNum;
+        shareUrl = 'https://muslimsinvite.com/riyad/' + activeRiyadNum + '.html';
         shareTitle = book ? ('Riyad as-Salihin Book ' + book[0] + ': ' + book[1] + ' — Interactive Study') : 'Muslims Invite — Riyad as-Salihin';
       } else if (activeSeerahNum !== null) {
         const ch = getSeerahChapters().find(function(c) { return c[0] === activeSeerahNum; });
-        shareUrl = 'https://muslimsinvite.com/?section=biography&chapter=' + activeSeerahNum;
+        shareUrl = 'https://muslimsinvite.com/seerah/' + activeSeerahNum + '.html';
         shareTitle = ch ? ('The Sealed Nectar Ch. ' + ch[0] + ': ' + ch[1] + ' — Interactive Seerah') : 'Muslims Invite — The Sealed Nectar';
       } else if (activeDivineNum !== null) {
         const dr = getDivineChapters().find(function(c) { return c[0] === activeDivineNum; });
-        shareUrl = 'https://muslimsinvite.com/?section=books&dr=' + activeDivineNum;
+        shareUrl = 'https://muslimsinvite.com/divine/' + activeDivineNum + '.html';
         shareTitle = dr ? ('The Divine Reality Ch. ' + dr[0] + ': ' + dr[1] + ' — Interactive Study') : 'Muslims Invite — The Divine Reality';
       } else if (activeStoryId !== null) {
         const st = findStoryById(activeStoryId);
         const colName = st && st[2] === 'prophets' ? 'Stories of the Prophets' : 'Stories of the Quran';
-        shareUrl = 'https://muslimsinvite.com/?section=stories&story=' + activeStoryId;
+        shareUrl = st ? ('https://muslimsinvite.com/stories/' + st[2] + '/' + st[1] + '.html') : 'https://muslimsinvite.com/library.html#prophets';
         shareTitle = st ? (colName + ' #' + st[1] + ': ' + st[3] + ' — Interactive Study') : 'Muslims Invite — Stories';
       } else if (activeIntroNum !== null) {
         const ic = getIntroChapters().find(function(c) { return c[0] === activeIntroNum; });
-        shareUrl = 'https://muslimsinvite.com/?section=intro&intro=' + activeIntroNum;
+        shareUrl = 'https://muslimsinvite.com/intro/' + activeIntroNum + '.html';
         shareTitle = ic ? ('Introduction to Islam Ch. ' + ic[0] + ': ' + ic[1] + ' — Interactive Course') : 'Muslims Invite — Introduction to Islam';
       } else {
         return;
@@ -8388,8 +8392,15 @@
         openReportModal(urlReport);
       }
 
-      if (params.has('source') && window.history && history.replaceState) {
-        params.delete('source');
+      let paramsMutated = false;
+      if (params.has('source')) { params.delete('source'); paramsMutated = true; }
+      ['surah', 'book', 'chapter', 'dr', 'intro', 'story'].forEach(function(k) {
+        if (params.has(k) && !String(params.get(k) || '').trim()) {
+          params.delete(k);
+          paramsMutated = true;
+        }
+      });
+      if (paramsMutated && window.history && history.replaceState) {
         const cleanQuery = params.toString();
         const cleanUrl = window.location.pathname + (cleanQuery ? '?' + cleanQuery : '') + window.location.hash;
         try { history.replaceState({ section: initialSec }, '', cleanUrl); } catch (e) {}
