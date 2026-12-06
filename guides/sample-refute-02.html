@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; object-src 'none'; base-uri 'self';">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Circular Reasoning Trap — Masterclass #02 Field Guide &amp; Debate Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong { font-weight: 600; }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Layout & Readiness Strip */
+    .hero-block {
+      margin-bottom: var(--space-xl);
+    }
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Quick Jump Nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .section-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-jump-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+
+    /* Sections */
+    .dossier-section {
+      margin-bottom: var(--space-3xl);
+    }
+    .section-grid-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Aside Callout Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Section 01: Epistemology Diagram */
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .segmented-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .segmented-btn {
+      flex: 1 1 180px;
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .segmented-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 0 0 0 1px var(--outline-variant);
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .node-clickable {
+      cursor: pointer;
+    }
+    .node-clickable:hover .node-box {
+      stroke-width: 2.2;
+    }
+    .inspector-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .inspector-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Section 02: Socratic Sequencer */
+    .socratic-trigger-card {
+      background: var(--surface-container);
+      border-left: 3px solid var(--data-4);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin-bottom: var(--space-lg);
+    }
+    .socratic-trigger-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .socratic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .socratic-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .socratic-step-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .socratic-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .socratic-step-btn.active {
+      box-shadow: 0 0 0 2px var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .socratic-step-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .socratic-step-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .socratic-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .verbatim-script {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      line-height: 1.42;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .skeptic-reply-reveal {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--positive-soft);
+      border-radius: var(--rounded);
+      border: 1px solid var(--positive);
+      display: none;
+    }
+    .skeptic-reply-reveal.visible {
+      display: block;
+    }
+
+    /* Section 03: 30-Second Elevator Trainer */
+    .elevator-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .elevator-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .timer-readout {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .timer-digits {
+      font-family: var(--font-label);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .timer-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .timer-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) linear;
+    }
+    .beat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .beat-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .beat-card.active-beat {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .beat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .beat-text {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .beat-cue {
+      display: none;
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+    .cue-mode .beat-text { display: none; }
+    .cue-mode .beat-cue { display: block; }
+
+    /* Section 04: Pocket Receipts */
+    .receipts-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .receipts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .receipt-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .receipt-card.is-bookmarked {
+      box-shadow: 0 0 0 1.5px var(--secondary);
+    }
+    .receipt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .receipt-ref {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .receipt-quote {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .receipt-translit {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+    .receipt-deploy {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section 05: Branching Counter-Argument Simulator */
+    .simulator-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .branch-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .branch-tab-btn {
+      border: none;
+      border-right: 1px solid var(--outline-variant);
+      background: transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .branch-tab-btn:last-child { border-right: none; }
+    .branch-tab-btn:hover { background: var(--surface-container-high); }
+    .branch-tab-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 3px 0 0 var(--primary-container);
+    }
+    .branch-tab-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .branch-tab-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .sim-stage {
+      padding: var(--space-lg);
+    }
+    .skeptic-bubble {
+      background: var(--surface-container);
+      border-left: 3px solid var(--data-4);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-bottom: var(--space-lg);
+    }
+    .skeptic-bubble-quote {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .tactic-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .tactic-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tactic-btn:hover {
+      background: var(--surface-container);
+    }
+    .tactic-btn.chosen-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: 0 0 0 1px var(--positive);
+    }
+    .tactic-btn.chosen-trap {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+    .tactic-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+      display: none;
+    }
+    .tactic-feedback.visible { display: block; }
+    .tactic-feedback.is-correct {
+      background: var(--positive-soft);
+      border-left: 3px solid var(--positive);
+    }
+    .tactic-feedback.is-trap {
+      background: var(--error-soft);
+      border-left: 3px solid var(--error);
+    }
+    .model-response-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .model-response-text {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+    .model-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section 06: Action Item & Field Notes */
+    .field-notes-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .input-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .notes-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+    .notes-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--positive);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container & Responsive Queries */
+    .card-wrapper { container-type: inline-size; }
+    @media (max-width: 820px) {
+      .readiness-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-grid-2col { grid-template-columns: minmax(0, 1fr); }
+      .socratic-grid { grid-template-columns: minmax(0, 1fr); }
+      .beat-grid { grid-template-columns: minmax(0, 1fr); }
+      .branch-tabs { grid-template-columns: minmax(0, 1fr); }
+      .branch-tab-btn { border-right: none; border-bottom: 1px solid var(--outline-variant); }
+      .branch-tab-btn:last-child { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+      .readiness-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- HEADER & MASTHEAD -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Masterclass 02</span>
+          <span class="dossier-meta">Conversational Field Guide &amp; Debate Simulator</span>
+        </div>
+        <span class="dossier-meta" id="header-readiness-label">Training Status: Ready</span>
+      </div>
+
+      <h1 class="display-title">The Circular Reasoning Trap: Proving Islam Is Not &ldquo;Blind Faith&rdquo;</h1>
+      <p class="standfirst">
+        Acknowledge where the critic is right about circularity—then pivot immediately to show that the Quran condemned blind faith 1,400 years before modern secularism and sets explicit falsification tests.
+      </p>
+
+      <!-- Key Metrics / Readiness Strip -->
+      <div class="readiness-grid">
+        <div class="figure-card">
+          <span class="figure-card-label">Socratic Steps</span>
+          <div class="value" id="metric-socratic">0 / 3</div>
+          <div class="note">Entry questions practiced</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">30s Pitch Drills</span>
+          <div class="value" id="metric-elevator">0</div>
+          <div class="note">Timed deliveries run</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">Pocket Receipts</span>
+          <div class="value" id="metric-receipts">0 / 4</div>
+          <div class="note">Verses bookmarked</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">Counter-Punches</span>
+          <div class="value" id="metric-branches">0 / 3</div>
+          <div class="note">Debate branches mastered</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- JUMP NAV -->
+    <nav class="section-nav" aria-label="Field guide sections">
+      <div class="section-nav-links">
+        <a href="#sec-anatomy" class="nav-jump-btn"><span class="index-num">01</span> Anatomy</a>
+        <a href="#sec-socratic" class="nav-jump-btn"><span class="index-num">02</span> Socratic Entry</a>
+        <a href="#sec-elevator" class="nav-jump-btn"><span class="index-num">03</span> 30s Pitch</a>
+        <a href="#sec-receipts" class="nav-jump-btn"><span class="index-num">04</span> Pocket Receipts</a>
+        <a href="#sec-simulator" class="nav-jump-btn"><span class="index-num">05</span> Branch Simulator</a>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+        <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+        <span>Reset Progress</span>
+      </button>
+    </nav>
+
+    <!-- SECTION 01: ANATOMY OF THE TRAP -->
+    <section id="sec-anatomy" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Psychology &amp; Epistemology</span>
+        </div>
+        <span class="dossier-meta">The Fideist Assumption</span>
+      </div>
+
+      <h2 class="section-title">Never Defend Circular Reasoning—Expose the Skeptic&rsquo;s Projection</h2>
+
+      <div class="section-grid-2col">
+        <div>
+          <p class="prose">
+            When an atheist, university professor, or secular colleague discusses religion, their default mental model is <strong>Fideism (Blind Faith)</strong>. Because many Western religious traditions ask adherents to &ldquo;just believe&rdquo; or take a leap of faith, skeptics project that exact structure onto Islam: claiming the Quran is from God simply because the Quran says so.
+          </p>
+          <p class="prose">
+            Their psychological objective is to trigger the <strong>Intellectual Superiority Bias</strong>—framing the believer as culturally conditioned (&ldquo;you only believe because your parents did&rdquo;) while positioning themselves as objective, rational freethinkers.
+          </p>
+          <div class="aside-box">
+            <h3 class="aside-box-title">
+              <i data-lucide="shield-check" width="15" height="15" aria-hidden="true"></i>
+              The Golden Rule of This Debate
+            </h3>
+            <p>
+              <strong>Never defend circular reasoning.</strong> Validate their critique immediately: agree that circularity is an intellectual failure, then shift the frame by proving that <strong>Islam explicitly condemned blind faith 1,400 years before modern secularism</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="segmented-bar" role="tablist" aria-label="Epistemological framework comparison">
+            <button type="button" class="segmented-btn" role="tab" id="tab-trap" aria-selected="true" onclick="setEpistemologyMode('trap')">
+              <i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i>
+              <span>Blind Faith Trap</span>
+            </button>
+            <button type="button" class="segmented-btn" role="tab" id="tab-verified" aria-selected="false" onclick="setEpistemologyMode('verified')">
+              <i data-lucide="check-circle-2" width="15" height="15" aria-hidden="true"></i>
+              <span>Verified Certainty</span>
+            </button>
+          </div>
+
+          <div class="svg-stage" id="epistemology-svg-container" aria-live="polite">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <div class="inspector-box" id="epistemology-inspector">
+            <div class="inspector-kicker" id="inspector-kicker">Node Breakdown · Click any node above</div>
+            <h3 class="inspector-title" id="inspector-title">The Closed Fideist Loop</h3>
+            <p class="inspector-body" id="inspector-body">
+              Claim (&ldquo;The Quran is from God&rdquo;) relies directly on the Premise (&ldquo;Because the Quran says it is from God&rdquo;). Attempting to defend this loop confirms the skeptic&rsquo;s assumption of blind faith.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THE 3-STEP SOCRATIC ENTRY -->
+    <section id="sec-socratic" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">The Socratic Entry</span>
+        </div>
+        <span class="dossier-meta">Questions to Ask First</span>
+      </div>
+
+      <h2 class="section-title">Disarm the Trap With Three Questions Before Quoting Any Miracles</h2>
+      <p class="prose">
+        Do not start listing scientific or linguistic miracles the moment someone accuses you of circular logic. Use this three-step Socratic sequence to win agreement on the rules of evidence first.
+      </p>
+
+      <div class="socratic-trigger-card">
+        <span class="tag tag-error">Incoming Skeptic Opening</span>
+        <p class="socratic-trigger-quote">&ldquo;You only believe the Quran is from God because the Quran tells you it&rsquo;s from God; that&rsquo;s circular logic.&rdquo;</p>
+      </div>
+
+      <div class="socratic-grid">
+        <div class="socratic-step-list" role="tablist" aria-label="Socratic Entry Steps">
+          <button type="button" class="socratic-step-btn active" id="soc-btn-0" onclick="selectSocraticStep(0)">
+            <span class="index-num">01</span>
+            <span>
+              <span class="socratic-step-title">Agree &amp; Expose the Assumption</span>
+              <span class="socratic-step-sub" id="soc-status-0">Validate circularity critique</span>
+            </span>
+          </button>
+          <button type="button" class="socratic-step-btn" id="soc-btn-1" onclick="selectSocraticStep(1)">
+            <span class="index-num">02</span>
+            <span>
+              <span class="socratic-step-title">Establish the Falsifiability Test</span>
+              <span class="socratic-step-sub" id="soc-status-1">Anchor to scientific standard</span>
+            </span>
+          </button>
+          <button type="button" class="socratic-step-btn" id="soc-btn-2" onclick="selectSocraticStep(2)">
+            <span class="index-num">03</span>
+            <span>
+              <span class="socratic-step-title">Deliver the Quranic Pivot</span>
+              <span class="socratic-step-sub" id="soc-status-2">Reveal open disproof challenge</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="socratic-detail-card" id="socratic-detail-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <span class="tag tag-slate" id="soc-detail-tag">Step 01 · Frame Reset</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="soc-copy-btn" onclick="copySocraticQuestion()">
+              <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+              <span>Copy Question</span>
+            </button>
+          </div>
+
+          <blockquote class="verbatim-script" id="soc-detail-quote"></blockquote>
+          <p class="prose" id="soc-detail-note" style="margin-bottom: var(--space-md);"></p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="simulateSkepticAgreement()">
+              <i data-lucide="message-square" width="16" height="16" aria-hidden="true"></i>
+              <span>Simulate Skeptic&rsquo;s &ldquo;Yes&rdquo;</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="soc-practice-btn" onclick="toggleSocraticPracticed()">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Mark Step Practiced</span>
+            </button>
+          </div>
+
+          <div class="skeptic-reply-reveal" id="soc-reply-reveal">
+            <strong style="color: var(--positive); display:block; margin-bottom: var(--space-xs);">Skeptic Locked In:</strong>
+            <span id="soc-reply-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE 30-SECOND ELEVATOR RESPONSE -->
+    <section id="sec-elevator" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">The 30-Second Elevator Response</span>
+        </div>
+        <span class="dossier-meta">Lunch Break · University Seminar</span>
+      </div>
+
+      <h2 class="section-title">Deliver the Full Case in Four Beats Under Thirty Seconds</h2>
+      <p class="prose">
+        When time is short—at a lunch break, in a university seminar, or in a hallway conversation—rehearse these four sequential beats against the 30-second countdown, then switch to <strong>Cue Recall Mode</strong> to test your memory without reading the full script.
+      </p>
+
+      <div class="elevator-card" id="elevator-card">
+        <div class="elevator-toolbar">
+          <div class="timer-readout">
+            <span class="timer-digits" id="elevator-timer-display">00:30</span>
+            <span class="dossier-meta" id="elevator-beat-indicator">Ready · 4 Beats</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="elevator-start-btn" onclick="toggleElevatorTimer()">
+              <i data-lucide="play" width="15" height="15" aria-hidden="true"></i>
+              <span>Start 30s Drill</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetElevatorTimer()">
+              <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="elevator-cue-btn" aria-pressed="false" onclick="toggleCueMode()">
+              <i data-lucide="eye-off" width="15" height="15" aria-hidden="true"></i>
+              <span>Cue Recall Mode</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="elevator-copy-btn" onclick="copyElevatorScript()">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span>Copy Script</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="timer-track" aria-hidden="true">
+          <div class="timer-fill" id="elevator-progress-fill"></div>
+        </div>
+
+        <div class="beat-grid">
+          <div class="beat-card" id="beat-0">
+            <div class="beat-header">
+              <span class="index-num">Beat 01 · 0–7s</span>
+              <span class="tag tag-slate">Agree</span>
+            </div>
+            <p class="beat-text">
+              &ldquo;Islam completely agrees that believing a book just because it says so is circular nonsense.&rdquo;
+            </p>
+            <p class="beat-cue">
+              CUE: Validate immediately — &ldquo;Circular nonsense.&rdquo; Disarm superiority bias.
+            </p>
+          </div>
+
+          <div class="beat-card" id="beat-1">
+            <div class="beat-header">
+              <span class="index-num">Beat 02 · 7–14s</span>
+              <span class="tag">Quran 2:170</span>
+            </div>
+            <p class="beat-text">
+              &ldquo;In fact, the Quran explicitly condemns people who follow their ancestors&rsquo; religion blindly without using their intellect (Quran 2:170).&rdquo;
+            </p>
+            <p class="beat-cue">
+              CUE: Pivot to 2:170 — Quran explicitly condemns ancestral blind faith without intellect.
+            </p>
+          </div>
+
+          <div class="beat-card" id="beat-2">
+            <div class="beat-header">
+              <span class="index-num">Beat 03 · 14–22s</span>
+              <span class="tag">Quran 4:82</span>
+            </div>
+            <p class="beat-text">
+              &ldquo;Unlike other scriptures, the Quran operates like a scientific hypothesis: it gives humanity falsification tests. In Surah An-Nisa (4:82), it literally challenges the world: &lsquo;Had it been from other than Allah, they would have found within it much contradiction.&rsquo;&rdquo;
+            </p>
+            <p class="beat-cue">
+              CUE: Scientific hypothesis analogy + 4:82 (&ldquo;Had it been from other than Allah... much contradiction&rdquo;).
+            </p>
+          </div>
+
+          <div class="beat-card" id="beat-3">
+            <div class="beat-header">
+              <span class="index-num">Beat 04 · 22–30s</span>
+              <span class="tag tag-positive">Verified Certainty</span>
+            </div>
+            <p class="beat-text">
+              &ldquo;We don&rsquo;t believe the Quran because of blind faith; we believe it because it withstands rigorous historical, linguistic, and internal cross-examination.&rdquo;
+            </p>
+            <p class="beat-cue">
+              CUE: Conclusion — Not blind faith; historical, linguistic &amp; internal cross-examination.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: THE POCKET RECEIPTS -->
+    <section id="sec-receipts" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">The &ldquo;Pocket Receipts&rdquo;</span>
+        </div>
+        <span class="dossier-meta">Primary Quranic Evidence</span>
+      </div>
+
+      <h2 class="section-title">Primary Sources to Save for Real-Time Cross-Examination</h2>
+      <p class="prose">
+        Keep these four verses bookmarked so you can cite exact chapter and verse numbers on the spot. Bookmark the ones you want in your personal phone cheat sheet and export them as a plain-text file anytime.
+      </p>
+
+      <div class="receipts-controls">
+        <div class="filter-group" role="group" aria-label="Filter pocket receipts">
+          <button type="button" class="btn btn-secondary btn-sm btn-toggle active" id="filter-all-btn" onclick="filterReceipts('all')">
+            All Receipts (4)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm btn-toggle" id="filter-saved-btn" onclick="filterReceipts('bookmarked')">
+            Bookmarked Only (<span id="saved-count-inline">0</span>)
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="export-receipts-btn" onclick="exportPocketReceipts()">
+          <i data-lucide="download" width="14" height="14" aria-hidden="true"></i>
+          <span>Export Phone Notes (.txt)</span>
+        </button>
+      </div>
+
+      <div class="receipts-grid" id="receipts-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE BRANCHING COUNTER-ARGUMENT SIMULATOR -->
+    <section id="sec-simulator" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Counter-Punch Simulator</span>
+        </div>
+        <span class="dossier-meta">Branching Dialogue Paths</span>
+      </div>
+
+      <h2 class="section-title">Anticipate the Counter-Punches and Choose the Winning Pivot</h2>
+      <p class="prose">
+        Select an objection branch below, test your instinct on which first move avoids the circularity trap, and study the model response grounded in falsification, historical fact, and inference to the best explanation.
+      </p>
+
+      <div class="simulator-shell">
+        <div class="branch-tabs" role="tablist" aria-label="Counter-argument branches">
+          <button type="button" class="branch-tab-btn" role="tab" id="branch-tab-A" aria-selected="true" onclick="selectBranch('A')">
+            <span class="branch-tab-label">
+              <span>Branch A</span>
+              <span id="branch-status-A">Unpracticed</span>
+            </span>
+            <span class="branch-tab-title">Uniqueness of Holy Books</span>
+          </button>
+          <button type="button" class="branch-tab-btn" role="tab" id="branch-tab-B" aria-selected="false" onclick="selectBranch('B')">
+            <span class="branch-tab-label">
+              <span>Branch B</span>
+              <span id="branch-status-B">Unpracticed</span>
+            </span>
+            <span class="branch-tab-title">Objectivity of Literary Test</span>
+          </button>
+          <button type="button" class="branch-tab-btn" role="tab" id="branch-tab-C" aria-selected="false" onclick="selectBranch('C')">
+            <span class="branch-tab-label">
+              <span>Branch C</span>
+              <span id="branch-status-C">Unpracticed</span>
+            </span>
+            <span class="branch-tab-title">Faith vs. Scientific Facts</span>
+          </button>
+        </div>
+
+        <div class="sim-stage" id="sim-stage">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: ACTION ITEM & PERSONAL FIELD NOTES -->
+    <section id="sec-action" class="dossier-section reveal-section" style="margin-bottom: var(--space-xl);">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Field Action</span>
+          <span class="dossier-meta">Member Execution Protocol</span>
+        </div>
+        <span class="dossier-meta">Ready for Real-World Dialogue</span>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="aside-box" style="margin-top:0;">
+          <h2 class="section-title" style="font-size: 1.45rem;">Action Item for Members</h2>
+          <p>
+            Next time an atheist or secular skeptic dismisses religion as &ldquo;irrational,&rdquo; <strong>do not get defensive</strong>. Start by agreeing with their hatred of blind faith. Then, pull out <strong>Quran 2:170</strong> and show them that Allah condemned blind faith over a millennium before modern skeptics did.
+          </p>
+        </div>
+
+        <div class="field-notes-card">
+          <label for="member-field-notes" class="input-label">Personal Debate Notes &amp; Local Examples (Auto-Saved)</label>
+          <textarea id="member-field-notes" class="notes-textarea" placeholder="Write down campus objections you have heard or reminders for your next conversation..." oninput="handleNotesInput(this.value)"></textarea>
+          <div class="notes-status" id="notes-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <span>Source: Conversational Field Guide (Masterclass #02) — &ldquo;The Circular Reasoning Trap&rdquo;</span>
+      <span>Primary Evidence: Quran 2:170 · 4:82 · 2:23 · 2:111</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const EPISTEMOLOGY_DATA = {
+      trap: {
+        nodes: {
+          claim: {
+            kicker: `Trap Node 01 · The Assertion`,
+            title: `Claim: "The Quran is from God"`,
+            body: `When a skeptic hears a religious truth claim, they immediately assume the believer has no external verification criteria—only an inherited cultural assertion.`
+          },
+          premise: {
+            kicker: `Trap Node 02 · The Circular Premise`,
+            title: `Premise: "Because the Quran says it is from God"`,
+            body: `Claim and premise feed each other in a closed loop. Defending this circle validates the skeptic's Fideism model and hands them the intellectual superiority frame.`
+          },
+          bias: {
+            kicker: `Psychological Objective · Bias Trigger`,
+            title: `Intellectual Superiority Bias`,
+            body: `By pinning you inside the circle, the skeptic frames you as culturally conditioned ("you believe because your parents did") while casting themselves as an objective freethinker.`
+          }
+        }
+      },
+      verified: {
+        nodes: {
+          reject: {
+            kicker: `Quranic Step 01 · Quran 2:170`,
+            title: `Explicit Condemnation of Blind Faith`,
+            body: `Islam rejects ancestral imitation ("we found our fathers doing") when people fail to use reason. You start by agreeing with the skeptic that blind faith is invalid.`
+          },
+          test: {
+            kicker: `Quranic Step 02 · Quran 4:82 & 2:23`,
+            title: `Open Falsification Criteria`,
+            body: `Like a scientific hypothesis, the Quran puts its existence on the line: find contradictions across its text (4:82) or produce a matching chapter (2:23).`
+          },
+          certainty: {
+            kicker: `Quranic Step 03 · Quran 2:111 (Burhan)`,
+            title: `Verified Certainty via Inference to Best Explanation`,
+            body: `Faith in Islam is not the opposite of reason—it is the conclusion of reason after historical, linguistic, and internal cross-examination ("Produce your proof").`
+          }
+        }
+      }
+    };
+
+    const SOCRATIC_STEPS = [
+      {
+        tag: `Step 01 · Agree & Diagnose`,
+        quote: `"I agree with you 100% that circular reasoning is invalid. Can I ask you: does your definition of 'religion' assume that all faiths demand blind belief?"`,
+        note: `Why ask this first: You immediately neutralize defensiveness. You refuse to defend circularity and invite the skeptic to state their hidden assumption out loud.`,
+        reply: `"Yes—obviously. Every religion asks you to just take a leap of faith at the end of the day." (They will almost always say yes.)`
+      },
+      {
+        tag: `Step 02 · Scientific Standard`,
+        quote: `"If a book claims to be from the Creator of the universe, shouldn't that book provide an objective, falsifiable method for humans to test whether it's real?"`,
+        note: `Why ask this second: You establish falsifiability—the bedrock of the scientific method—as the shared standard both of you accept before opening the Quran.`,
+        reply: `"Yes, if it's truly from an all-knowing Creator, it ought to withstand real scrutiny and offer falsifiable tests." (They have to say yes.)`
+      },
+      {
+        tag: `Step 03 · The Quranic Pivot`,
+        quote: `"What if I showed you that the Quran explicitly mocks blind faith, and actually challenges its worst enemies to disprove it?"`,
+        note: `Why ask this third: Now the skeptic has asked to see the evidence on their own epistemic terms—creating curiosity rather than resistance.`,
+        reply: `"Wait—where does it actually put itself up to a falsification test?" (You now hold the floor to present Quran 2:170 and 4:82.)`
+      }
+    ];
+
+    const ELEVATOR_BEATS = [
+      {
+        start: 0,
+        end: 7,
+        text: `Islam completely agrees that believing a book just because it says so is circular nonsense.`
+      },
+      {
+        start: 7,
+        end: 14,
+        text: `In fact, the Quran explicitly condemns people who follow their ancestors' religion blindly without using their intellect (Quran 2:170).`
+      },
+      {
+        start: 14,
+        end: 22,
+        text: `Unlike other scriptures, the Quran operates like a scientific hypothesis: it gives humanity falsification tests. In Surah An-Nisa (4:82), it literally challenges the world: 'Had it been from other than Allah, they would have found within it much contradiction.'`
+      },
+      {
+        start: 22,
+        end: 30,
+        text: `We don't believe the Quran because of blind faith; we believe it because it withstands rigorous historical, linguistic, and internal cross-examination.`
+      }
+    ];
+
+    const POCKET_RECEIPTS = [
+      {
+        id: `q-2-170`,
+        ref: `Quran 2:170`,
+        category: `Anti-Blind Faith`,
+        title: `Condemning Ancestral / Blind Faith`,
+        quote: `"When it is said to them, 'Follow what Allah has revealed,' they say, 'Rather, we will follow that which we found our fathers doing.' Even though their fathers understood nothing, nor were they guided?"`,
+        translit: ``,
+        deploy: `Deploy immediately after agreeing that circularity fails—proving Islam strictly forbids blind tradition.`
+      },
+      {
+        id: `q-4-82`,
+        ref: `Quran 4:82`,
+        category: `Internal Test`,
+        title: `The Internal Falsification Challenge`,
+        quote: `"Do they not reflect upon the Quran? Had it been from other than Allah, they would surely have found within it much contradiction."`,
+        translit: ``,
+        deploy: `Deploy to show the Quran demands critical reflection and sets an explicit falsification condition.`
+      },
+      {
+        id: `q-2-23`,
+        ref: `Quran 2:23`,
+        category: `External Test (Tahaddi)`,
+        title: `The Literary / External Challenge`,
+        quote: `"And if you are in doubt about what We have sent down upon Our Servant, then produce a surah the like thereof and call upon your witnesses other than Allah, if you should be truthful."`,
+        translit: ``,
+        deploy: `Deploy to show the Quran threw an open challenge to the greatest Arabic poets in history, who failed to meet it and chose war instead.`
+      },
+      {
+        id: `q-2-111`,
+        ref: `Quran 2:111`,
+        category: `Empirical Mandate`,
+        title: `The Demand for Empirical Evidence`,
+        quote: `"Say, 'Produce your proof, if you should be truthful.'"`,
+        translit: `Qul hātū burhānakum in kuntum ṣādiqīn`,
+        deploy: `Deploy to prove that demanding proof (Burhan) is an Islamic legal and theological mandate—not an enemy of faith.`
+      }
+    ];
+
+    const COUNTER_BRANCHES = {
+      A: {
+        label: `Branch A · Scripture Uniqueness`,
+        objection: `"Every holy book claims to be unique and from God. That's not proof."`,
+        prompt: `How do you respond without falling back into special pleading?`,
+        options: [
+          {
+            id: `a-trap-1`,
+            text: `Insist that Muslims have preserved the Quran better and its spiritual message feels more profound than other scriptures.`,
+            isCorrect: false,
+            feedback: `Trap Triggered: Relying on how profound a book "feels" keeps the debate subjective. The skeptic will repeat that followers of every religion feel the same way about their texts.`
+          },
+          {
+            id: `a-win`,
+            text: `Draw a sharp line between an unverified assertion and an open falsification test that puts the text's existence on the line.`,
+            isCorrect: true,
+            feedback: `Effective Pivot: You separate mere claims of uniqueness from falsifiability—asking the skeptic to name one other ancient scripture that dares critics to find a contradiction or match a chapter to disprove it.`
+          },
+          {
+            id: `a-trap-2`,
+            text: `Pivot immediately to listing scientific facts inside the Quran without addressing their point about uniqueness.`,
+            isCorrect: false,
+            feedback: `Missed Frame: Jumping straight to scientific verses ignores their logical objection and looks like you are dodging the question about circular assertions.`
+          }
+        ],
+        modelResponse: `"Claiming to be unique is an assertion. Providing an open falsification challenge is a test. Show me one other ancient religious text on Earth that says to its skeptics: 'Find a single contradiction in my 600 pages, or produce a chapter like this, and you successfully disprove me.' The Quran is the only book that puts its own existence on the line."`,
+        pivotTag: `Assertion vs. Falsification Test`,
+        receiptRef: `Quran 4:82 & 2:23`
+      },
+      B: {
+        label: `Branch B · Literary Subjectivity`,
+        objection: `"The literary challenge is subjective! Who decides if a chapter matches the Quran?"`,
+        prompt: `How do you prove the 7th-century literary challenge is an objective historical test?`,
+        options: [
+          {
+            id: `b-trap-1`,
+            text: `Argue that Arabic grammar experts today agree the Quran's rhyme and rhythm cannot be imitated.`,
+            isCorrect: false,
+            feedback: `Vulnerable Frame: A skeptic will claim modern Muslim scholars are biased judges. You need hostile witnesses from history—not friendly judges today.`
+          },
+          {
+            id: `b-trap-2`,
+            text: `Say that you have to read Arabic fluently for years to appreciate its beauty, so non-Arabic speakers cannot judge.`,
+            isCorrect: false,
+            feedback: `Trap Triggered: Telling a skeptic "you wouldn't understand unless you speak Arabic" sounds evasive and reinforces their assumption of blind faith.`
+          },
+          {
+            id: `b-win`,
+            text: `Point to the hostile 7th-century pagan Arabs—masters of Arabic poetry who spent blood and trade fighting Islam when three lines of poetry would have ended it.`,
+            isCorrect: true,
+            feedback: `Objective Historical Anchor: Using the enemy's own incentives removes subjective bias. If the greatest poets in Arabic history could have defeated Islam with a short poem instead of war, they would have.`
+          }
+        ],
+        modelResponse: `"The 7th-century pagan Arabs were the greatest masters of Arabic poetry in human history. They despised Prophet Muhammad (ﷺ), they tortured his followers, and they spent millions in trade and blood fighting him. If they could have simply written three short lines matching the Quran's literary caliber, they would have ended Islam overnight without fighting a single battle. They couldn't do it. Their failure in their own native language is an objective historical fact."`,
+        pivotTag: `Hostile Historical Witnesses`,
+        receiptRef: `Quran 2:23`
+      },
+      C: {
+        label: `Branch C · Faith vs. Science`,
+        objection: `"Religion is still about faith at the end of the day; science is about facts."`,
+        prompt: `How do you redefine "faith" in Islamic epistemology without conceding irrationality?`,
+        options: [
+          {
+            id: `c-win`,
+            text: `Define Islamic faith as the conclusion of reason—like deducing a programmer from coded software (inference to the best explanation).`,
+            isCorrect: true,
+            feedback: `Epistemic Realignment: You reject the false dichotomy between faith and reason, framing Islamic conviction as rational deduction from observable evidence.`
+          },
+          {
+            id: `c-trap-1`,
+            text: `Concede that science handles physical facts while faith handles spiritual feelings that science cannot measure.`,
+            isCorrect: false,
+            feedback: `Fatal Concession: Separating faith from facts concedes the entire debate—confirming the skeptic's view that Islam rests on unproven feeling.`
+          },
+          {
+            id: `c-trap-2`,
+            text: `Attack science by pointing out that scientific theories change every few decades anyway.`,
+            isCorrect: false,
+            feedback: `Counter-Productive: Attacking the reliability of science alienates the skeptic and ignores that Quran 2:111 and 4:82 embrace empirical proof and verification.`
+          }
+        ],
+        modelResponse: `"In Islam, faith is not the opposite of reason; it is the conclusion of reason. Just like you look at a coded piece of software and rationally deduce there must be a programmer behind it, we look at the universe and the preservation of the Quran and deduce its divine origin. That isn't blind faith; that's inference to the best explanation."`,
+        pivotTag: `Inference to the Best Explanation`,
+        receiptRef: `Quran 2:111`
+      }
+    };
+
+    let appState = {
+      epistemologyMode: `trap`,
+      epistemologyNode: `claim`,
+      socraticStep: 0,
+      socraticPracticed: [],
+      elevatorRuns: 0,
+      cueMode: false,
+      bookmarkedReceipts: [],
+      receiptFilter: `all`,
+      activeBranch: `A`,
+      branchChoices: {},
+      masteredBranches: [],
+      notes: ``
+    };
+
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    function refreshMetrics() {
+      const socCount = Array.isArray(appState.socraticPracticed) ? appState.socraticPracticed.length : 0;
+      const elevCount = typeof appState.elevatorRuns === `number` ? appState.elevatorRuns : 0;
+      const recCount = Array.isArray(appState.bookmarkedReceipts) ? appState.bookmarkedReceipts.length : 0;
+      const brCount = Array.isArray(appState.masteredBranches) ? appState.masteredBranches.length : 0;
+
+      const elSoc = document.getElementById(`metric-socratic`);
+      const elElev = document.getElementById(`metric-elevator`);
+      const elRec = document.getElementById(`metric-receipts`);
+      const elBr = document.getElementById(`metric-branches`);
+      const elSavedInline = document.getElementById(`saved-count-inline`);
+      const elHeaderStatus = document.getElementById(`header-readiness-label`);
+
+      if (elSoc) elSoc.textContent = `${socCount} / 3`;
+      if (elElev) elElev.textContent = `${elevCount}`;
+      if (elRec) elRec.textContent = `${recCount} / 4`;
+      if (elBr) elBr.textContent = `${brCount} / 3`;
+      if (elSavedInline) elSavedInline.textContent = `${recCount}`;
+
+      const totalCompleted = socCount + (elevCount > 0 ? 1 : 0) + (recCount > 0 ? 1 : 0) + brCount;
+      if (elHeaderStatus) {
+        if (totalCompleted >= 8) {
+          elHeaderStatus.textContent = `Training Status: Debate Ready`;
+        } else if (totalCompleted > 0) {
+          elHeaderStatus.textContent = `Training Status: In Progress (${totalCompleted}/8)`;
+        } else {
+          elHeaderStatus.textContent = `Training Status: Ready`;
+        }
+      }
+    }
+
+    /* SECTION 01: EPISTEMOLOGY DIAGRAM */
+    function setEpistemologyMode(mode) {
+      appState.epistemologyMode = mode === `verified` ? `verified` : `trap`;
+      appState.epistemologyNode = appState.epistemologyMode === `trap` ? `claim` : `reject`;
+      renderEpistemology();
+      persistState();
+    }
+
+    function selectEpistemologyNode(nodeKey) {
+      appState.epistemologyNode = nodeKey;
+      renderEpistemologyInspector();
+      persistState();
+    }
+
+    function renderEpistemology() {
+      const tabTrap = document.getElementById(`tab-trap`);
+      const tabVerified = document.getElementById(`tab-verified`);
+      const container = document.getElementById(`epistemology-svg-container`);
+      if (!container) return;
+
+      const isTrap = appState.epistemologyMode === `trap`;
+      if (tabTrap) tabTrap.setAttribute(`aria-selected`, isTrap ? `true` : `false`);
+      if (tabVerified) tabVerified.setAttribute(`aria-selected`, !isTrap ? `true` : `false`);
+
+      if (isTrap) {
+        container.innerHTML = `
+          <svg viewBox="0 0 560 250" role="img" aria-label="Diagram of the circular blind faith trap">
+            <defs>
+              <marker id="arrow-trap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"></path>
+              </marker>
+            </defs>
+            <path d="M 185 68 C 250 28, 310 28, 370 68" fill="none" stroke="var(--data-4)" stroke-width="2" marker-end="url(#arrow-trap)"></path>
+            <path d="M 370 112 C 310 152, 250 152, 185 112" fill="none" stroke="var(--data-4)" stroke-width="2" marker-end="url(#arrow-trap)"></path>
+            <text x="280" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">ASSERTS TRUTH OF</text>
+            <text x="280" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">PROVEN ONLY BY</text>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('claim')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('claim');}">
+              <rect class="node-box" x="24" y="54" width="160" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="104" y="82" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">CLAIM</text>
+              <text x="104" y="103" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="13" fill="var(--on-surface)">Quran is from God</text>
+            </g>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('premise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('premise');}">
+              <rect class="node-box" x="376" y="54" width="160" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="456" y="82" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">PREMISE</text>
+              <text x="456" y="103" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="13" fill="var(--on-surface)">Because it says so</text>
+            </g>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('bias')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('bias');}">
+              <rect class="node-box" x="120" y="182" width="320" height="52" rx="6" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5"></rect>
+              <text x="280" y="204" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--error)">PSYCHOLOGICAL OUTCOME</text>
+              <text x="280" y="222" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12.5" fill="var(--on-surface)">Triggers Intellectual Superiority Bias</text>
+            </g>
+          </svg>
+        `;
+      } else {
+        container.innerHTML = `
+          <svg viewBox="0 0 560 250" role="img" aria-label="Diagram of Quranic falsification and verified certainty">
+            <defs>
+              <marker id="arrow-ver" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+              </marker>
+            </defs>
+            <line x1="176" y1="88" x2="196" y2="88" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ver)"></line>
+            <line x1="358" y1="88" x2="378" y2="88" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ver)"></line>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('reject')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('reject');}">
+              <rect class="node-box" x="18" y="48" width="156" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+              <text x="96" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">01 · QURAN 2:170</text>
+              <text x="96" y="96" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12.5" fill="var(--on-surface)">Reject Blind Faith</text>
+              <text x="96" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">No ancestral imitation</text>
+            </g>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('test')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('test');}">
+              <rect class="node-box" x="200" y="48" width="156" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+              <text x="278" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">02 · 4:82 &amp; 2:23</text>
+              <text x="278" y="96" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12.5" fill="var(--on-surface)">Falsification Tests</text>
+              <text x="278" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Internal &amp; linguistic</text>
+            </g>
+
+            <g class="node-clickable" tabindex="0" role="button" onclick="selectEpistemologyNode('certainty')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEpistemologyNode('certainty');}">
+              <rect class="node-box" x="382" y="48" width="160" height="80" rx="6" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.5"></rect>
+              <text x="462" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--positive)">03 · QURAN 2:111</text>
+              <text x="462" y="96" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12.5" fill="var(--on-surface)">Verified Certainty</text>
+              <text x="462" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Burhan (Best Explanation)</text>
+            </g>
+
+            <rect x="85" y="170" width="390" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="280" y="193" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STRATEGIC OUTCOME</text>
+            <text x="280" y="212" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12.5" fill="var(--on-surface)">Burden of disproof shifts onto the skeptic&rsquo;s empirical scrutiny</text>
+          </svg>
+        `;
+      }
+
+      renderEpistemologyInspector();
+    }
+
+    function renderEpistemologyInspector() {
+      const modeGroup = EPISTEMOLOGY_DATA[appState.epistemologyMode] || EPISTEMOLOGY_DATA.trap;
+      const node = modeGroup.nodes[appState.epistemologyNode] || Object.values(modeGroup.nodes)[0];
+      const kickerEl = document.getElementById(`inspector-kicker`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const bodyEl = document.getElementById(`inspector-body`);
+      if (kickerEl) kickerEl.textContent = node.kicker;
+      if (titleEl) titleEl.textContent = node.title;
+      if (bodyEl) bodyEl.textContent = node.body;
+    }
+
+    /* SECTION 02: SOCRATIC ENTRY */
+    function selectSocraticStep(index) {
+      if (index < 0 || index >= SOCRATIC_STEPS.length) return;
+      appState.socraticStep = index;
+      const reveal = document.getElementById(`soc-reply-reveal`);
+      if (reveal) reveal.classList.remove(`visible`);
+      renderSocratic();
+      persistState();
+    }
+
+    function simulateSkepticAgreement() {
+      const step = SOCRATIC_STEPS[appState.socraticStep];
+      const reveal = document.getElementById(`soc-reply-reveal`);
+      const replyText = document.getElementById(`soc-reply-text`);
+      if (!step || !reveal || !replyText) return;
+      replyText.textContent = step.reply;
+      reveal.classList.add(`visible`);
+    }
+
+    function toggleSocraticPracticed() {
+      const idx = appState.socraticStep;
+      if (!Array.isArray(appState.socraticPracticed)) appState.socraticPracticed = [];
+      const pos = appState.socraticPracticed.indexOf(idx);
+      if (pos === -1) {
+        appState.socraticPracticed.push(idx);
+      } else {
+        appState.socraticPracticed.splice(pos, 1);
+      }
+      renderSocratic();
+      refreshMetrics();
+      persistState();
+    }
+
+    function copySocraticQuestion() {
+      const step = SOCRATIC_STEPS[appState.socraticStep];
+      const btn = document.getElementById(`soc-copy-btn`);
+      if (step) copyTextWithFeedback(step.quote, btn, `Copy Question`);
+    }
+
+    function renderSocratic() {
+      const idx = appState.socraticStep;
+      const step = SOCRATIC_STEPS[idx] || SOCRATIC_STEPS[0];
+
+      SOCRATIC_STEPS.forEach((_, i) => {
+        const btn = document.getElementById(`soc-btn-${i}`);
+        const status = document.getElementById(`soc-status-${i}`);
+        const isPracticed = Array.isArray(appState.socraticPracticed) && appState.socraticPracticed.includes(i);
+        if (btn) {
+          if (i === idx) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+        if (status) {
+          status.textContent = isPracticed ? `Practiced · Ready` : (i === 0 ? `Validate circularity critique` : i === 1 ? `Anchor to scientific standard` : `Reveal open disproof challenge`);
+          status.style.color = isPracticed ? `var(--positive)` : `var(--on-surface-variant)`;
+        }
+      });
+
+      const tagEl = document.getElementById(`soc-detail-tag`);
+      const quoteEl = document.getElementById(`soc-detail-quote`);
+      const noteEl = document.getElementById(`soc-detail-note`);
+      const practiceBtn = document.getElementById(`soc-practice-btn`);
+      const isCurrPracticed = Array.isArray(appState.socraticPracticed) && appState.socraticPracticed.includes(idx);
+
+      if (tagEl) tagEl.textContent = step.tag;
+      if (quoteEl) quoteEl.textContent = step.quote;
+      if (noteEl) noteEl.textContent = step.note;
+      if (practiceBtn) {
+        practiceBtn.className = isCurrPracticed ? `btn btn-positive` : `btn btn-secondary`;
+        const span = practiceBtn.querySelector(`span`);
+        if (span) span.textContent = isCurrPracticed ? `Step Practiced` : `Mark Step Practiced`;
+      }
+    }
+
+    /* SECTION 03: 30-SECOND ELEVATOR TRAINER */
+    function toggleElevatorTimer() {
+      const startBtn = document.getElementById(`elevator-start-btn`);
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (startBtn) {
+          const span = startBtn.querySelector(`span`);
+          if (span) span.textContent = `Resume 30s Drill`;
+        }
+        return;
+      }
+
+      if (secondsElapsed === 0) {
+        appState.elevatorRuns = (appState.elevatorRuns || 0) + 1;
+        refreshMetrics();
+        persistState();
+      } else if (secondsElapsed >= 30) {
+        secondsElapsed = 0;
+      }
+
+      if (startBtn) {
+        const span = startBtn.querySelector(`span`);
+        if (span) span.textContent = `Pause Drill`;
+      }
+
+      updateElevatorDisplay();
+      timerInterval = setInterval(() => {
+        secondsElapsed += 1;
+        if (secondsElapsed >= 30) {
+          secondsElapsed = 30;
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (startBtn) {
+            const span = startBtn.querySelector(`span`);
+            if (span) span.textContent = `Run 30s Drill Again`;
+          }
+        }
+        updateElevatorDisplay();
+      }, 1000);
+    }
+
+    function resetElevatorTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      secondsElapsed = 0;
+      const startBtn = document.getElementById(`elevator-start-btn`);
+      if (startBtn) {
+        const span = startBtn.querySelector(`span`);
+        if (span) span.textContent = `Start 30s Drill`;
+      }
+      updateElevatorDisplay();
+    }
+
+    function updateElevatorDisplay() {
+      const remaining = Math.max(0, 30 - secondsElapsed);
+      const disp = document.getElementById(`elevator-timer-display`);
+      const fill = document.getElementById(`elevator-progress-fill`);
+      const indicator = document.getElementById(`elevator-beat-indicator`);
+
+      if (disp) disp.textContent = `00:${remaining < 10 ? `0` : ``}${remaining}`;
+      if (fill) fill.style.width = `${(secondsElapsed / 30) * 100}%`;
+
+      let activeBeatIdx = -1;
+      if (secondsElapsed > 0 && secondsElapsed < 30) {
+        activeBeatIdx = ELEVATOR_BEATS.findIndex(b => secondsElapsed >= b.start && secondsElapsed < b.end);
+      } else if (secondsElapsed === 30) {
+        activeBeatIdx = 3;
+      }
+
+      ELEVATOR_BEATS.forEach((_, i) => {
+        const card = document.getElementById(`beat-${i}`);
+        if (card) {
+          if (i === activeBeatIdx) card.classList.add(`active-beat`);
+          else card.classList.remove(`active-beat`);
+        }
+      });
+
+      if (indicator) {
+        if (secondsElapsed === 0) indicator.textContent = `Ready · 4 Beats`;
+        else if (secondsElapsed >= 30) indicator.textContent = `Complete · 30s Target Met`;
+        else indicator.textContent = `Delivering Beat 0${activeBeatIdx + 1} of 04`;
+      }
+    }
+
+    function toggleCueMode() {
+      appState.cueMode = !appState.cueMode;
+      applyCueMode();
+      persistState();
+    }
+
+    function applyCueMode() {
+      const card = document.getElementById(`elevator-card`);
+      const btn = document.getElementById(`elevator-cue-btn`);
+      if (card) {
+        if (appState.cueMode) card.classList.add(`cue-mode`);
+        else card.classList.remove(`cue-mode`);
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.cueMode ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = appState.cueMode ? `Show Full Script` : `Cue Recall Mode`;
+      }
+    }
+
+    function copyElevatorScript() {
+      const fullText = ELEVATOR_BEATS.map(b => b.text).join(` `);
+      const btn = document.getElementById(`elevator-copy-btn`);
+      copyTextWithFeedback(fullText, btn, `Copy Script`);
+    }
+
+    /* SECTION 04: POCKET RECEIPTS */
+    function filterReceipts(mode) {
+      appState.receiptFilter = mode === `bookmarked` ? `bookmarked` : `all`;
+      renderReceipts();
+      persistState();
+    }
+
+    function toggleBookmarkReceipt(id) {
+      if (!Array.isArray(appState.bookmarkedReceipts)) appState.bookmarkedReceipts = [];
+      const pos = appState.bookmarkedReceipts.indexOf(id);
+      if (pos === -1) appState.bookmarkedReceipts.push(id);
+      else appState.bookmarkedReceipts.splice(pos, 1);
+      renderReceipts();
+      refreshMetrics();
+      persistState();
+    }
+
+    function copyReceipt(id, btnEl) {
+      const r = POCKET_RECEIPTS.find(item => item.id === id);
+      if (!r) return;
+      const payload = `${r.ref} (${r.title}): ${r.quote}${r.translit ? ` [${r.translit}]` : ``}`;
+      copyTextWithFeedback(payload, btnEl, `Copy Verse`);
+    }
+
+    function exportPocketReceipts() {
+      const savedIds = Array.isArray(appState.bookmarkedReceipts) ? appState.bookmarkedReceipts : [];
+      const itemsToExport = savedIds.length > 0
+        ? POCKET_RECEIPTS.filter(r => savedIds.includes(r.id))
+        : POCKET_RECEIPTS;
+
+      const lines = [
+        `MASTERCLASS #02 — POCKET RECEIPTS (THE CIRCULAR REASONING TRAP)`,
+        `================================================================`,
+        ``
+      ];
+      itemsToExport.forEach(r => {
+        lines.push(`${r.ref} — ${r.title}`);
+        lines.push(`Quote: ${r.quote}`);
+        if (r.translit) lines.push(`Arabic Transliteration: ${r.translit}`);
+        lines.push(`When to Deploy: ${r.deploy}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `masterclass-02-pocket-receipts.txt`
+        });
+      } else {
+        const btn = document.getElementById(`export-receipts-btn`);
+        copyTextWithFeedback(content, btn, `Export Phone Notes (.txt)`);
+      }
+    }
+
+    function renderReceipts() {
+      const grid = document.getElementById(`receipts-grid`);
+      const allBtn = document.getElementById(`filter-all-btn`);
+      const savedBtn = document.getElementById(`filter-saved-btn`);
+      if (!grid) return;
+
+      const isSavedOnly = appState.receiptFilter === `bookmarked`;
+      if (allBtn) allBtn.classList.toggle(`active`, !isSavedOnly);
+      if (savedBtn) savedBtn.classList.toggle(`active`, isSavedOnly);
+
+      const savedIds = Array.isArray(appState.bookmarkedReceipts) ? appState.bookmarkedReceipts : [];
+      const list = isSavedOnly ? POCKET_RECEIPTS.filter(r => savedIds.includes(r.id)) : POCKET_RECEIPTS;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="figure-card" style="grid-column: 1 / -1;">
+            <strong style="display:block; margin-bottom: var(--space-xs);">No verses bookmarked yet</strong>
+            <p class="prose" style="margin-bottom: var(--space-md);">Bookmark primary Quranic verses from the full list to assemble your quick-draw phone cheat sheet.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterReceipts('all')">Show All 4 Receipts</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const bookmarked = savedIds.includes(r.id);
+        return `
+          <article class="receipt-card ${bookmarked ? `is-bookmarked` : ``}">
+            <div>
+              <div class="receipt-top">
+                <span class="tag tag-slate">${r.category}</span>
+                <span class="dossier-meta">${bookmarked ? `Bookmarked` : `Primary Evidence`}</span>
+              </div>
+              <h3 class="receipt-ref">${r.ref} — ${r.title}</h3>
+            </div>
+            <blockquote class="receipt-quote">${r.quote}</blockquote>
+            ${r.translit ? `<p class="receipt-translit">${r.translit}</p>` : ``}
+            <p class="receipt-deploy"><strong>Deploy:</strong> ${r.deploy}</p>
+            <div class="receipt-actions">
+              <button type="button" class="btn btn-sm ${bookmarked ? `btn-positive` : `btn-secondary`}" onclick="toggleBookmarkReceipt('${r.id}')">
+                <i data-lucide="${bookmarked ? `bookmark-check` : `bookmark`}" width="14" height="14" aria-hidden="true"></i>
+                <span>${bookmarked ? `Bookmarked` : `Bookmark`}</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyReceipt('${r.id}', this)">
+                <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                <span>Copy Verse</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* SECTION 05: COUNTER-ARGUMENT SIMULATOR */
+    function selectBranch(key) {
+      if (!COUNTER_BRANCHES[key]) return;
+      appState.activeBranch = key;
+      renderSimulator();
+      persistState();
+    }
+
+    function chooseTactic(branchKey, optionId) {
+      if (!appState.branchChoices || typeof appState.branchChoices !== `object`) {
+        appState.branchChoices = {};
+      }
+      appState.branchChoices[branchKey] = optionId;
+
+      const branch = COUNTER_BRANCHES[branchKey];
+      const opt = branch ? branch.options.find(o => o.id === optionId) : null;
+      if (opt && opt.isCorrect) {
+        if (!Array.isArray(appState.masteredBranches)) appState.masteredBranches = [];
+        if (!appState.masteredBranches.includes(branchKey)) {
+          appState.masteredBranches.push(branchKey);
+        }
+      }
+      renderSimulator();
+      refreshMetrics();
+      persistState();
+    }
+
+    function toggleBranchMastered(branchKey) {
+      if (!Array.isArray(appState.masteredBranches)) appState.masteredBranches = [];
+      const pos = appState.masteredBranches.indexOf(branchKey);
+      if (pos === -1) appState.masteredBranches.push(branchKey);
+      else appState.masteredBranches.splice(pos, 1);
+      renderSimulator();
+      refreshMetrics();
+      persistState();
+    }
+
+    function copyBranchResponse(branchKey, btnEl) {
+      const b = COUNTER_BRANCHES[branchKey];
+      if (b) copyTextWithFeedback(b.modelResponse, btnEl, `Copy Model Response`);
+    }
+
+    function renderSimulator() {
+      const activeKey = appState.activeBranch || `A`;
+      const branch = COUNTER_BRANCHES[activeKey] || COUNTER_BRANCHES.A;
+      const masteredList = Array.isArray(appState.masteredBranches) ? appState.masteredBranches : [];
+
+      [`A`, `B`, `C`].forEach(k => {
+        const tab = document.getElementById(`branch-tab-${k}`);
+        const status = document.getElementById(`branch-status-${k}`);
+        const isMastered = masteredList.includes(k);
+        if (tab) tab.setAttribute(`aria-selected`, k === activeKey ? `true` : `false`);
+        if (status) {
+          status.textContent = isMastered ? `Mastered` : `Unpracticed`;
+          status.style.color = isMastered ? `var(--positive)` : `var(--on-surface-variant)`;
+        }
+      });
+
+      const stage = document.getElementById(`sim-stage`);
+      if (!stage) return;
+
+      const chosenId = appState.branchChoices ? appState.branchChoices[activeKey] : null;
+      const chosenOption = branch.options.find(o => o.id === chosenId) || null;
+      const isMastered = masteredList.includes(activeKey);
+
+      stage.innerHTML = `
+        <div class="skeptic-bubble">
+          <span class="tag tag-error">${branch.label} · Skeptic Counter-Punch</span>
+          <p class="skeptic-bubble-quote">${branch.objection}</p>
+        </div>
+
+        <p class="prose" style="font-weight: 600; margin-bottom: var(--space-sm);">${branch.prompt}</p>
+
+        <div class="tactic-options">
+          ${branch.options.map((opt, idx) => {
+            let cls = `tactic-btn`;
+            if (chosenId === opt.id) {
+              cls += opt.isCorrect ? ` chosen-correct` : ` chosen-trap`;
+            }
+            return `
+              <button type="button" class="${cls}" onclick="chooseTactic('${activeKey}', '${opt.id}')">
+                <span class="index-num">0${idx + 1}</span>
+                <span>${opt.text}</span>
+              </button>
+            `;
+          }).join(``)}
+        </div>
+
+        <div class="tactic-feedback ${chosenOption ? `visible ` + (chosenOption.isCorrect ? `is-correct` : `is-trap`) : ``}">
+          ${chosenOption ? `
+            <strong style="display:block; margin-bottom: var(--space-xs); color: ${chosenOption.isCorrect ? `var(--positive)` : `var(--error)`};">
+              ${chosenOption.isCorrect ? `Strong Tactical Move` : `Circularity / Frame Trap`}
+            </strong>
+            <span>${chosenOption.feedback}</span>
+          ` : ``}
+        </div>
+
+        <div class="model-response-panel">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <span class="tag tag-slate">Masterclass Model Response · ${branch.pivotTag}</span>
+            <span class="dossier-meta">Anchor: ${branch.receiptRef}</span>
+          </div>
+          <p class="model-response-text">${branch.modelResponse}</p>
+          <div class="model-meta-row">
+            <button type="button" class="btn btn-sm ${isMastered ? `btn-positive` : `btn-primary`}" onclick="toggleBranchMastered('${activeKey}')">
+              <i data-lucide="${isMastered ? `check-circle-2` : `shield-check`}" width="15" height="15" aria-hidden="true"></i>
+              <span>${isMastered ? `Branch Mastered` : `Mark Branch Mastered`}</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyBranchResponse('${activeKey}', this)">
+              <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+              <span>Copy Model Response</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* SECTION 06: NOTES & RESET */
+    let notesSaveTimer = null;
+    function handleNotesInput(val) {
+      appState.notes = val;
+      const statusEl = document.getElementById(`notes-status`);
+      if (statusEl) statusEl.textContent = `Saving notes…`;
+      clearTimeout(notesSaveTimer);
+      notesSaveTimer = setTimeout(async () => {
+        await persistState();
+        if (statusEl) statusEl.textContent = `Saved to your field guide workspace`;
+      }, 300);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Progress`;
+
+      appState = {
+        epistemologyMode: `trap`,
+        epistemologyNode: `claim`,
+        socraticStep: 0,
+        socraticPracticed: [],
+        elevatorRuns: 0,
+        cueMode: false,
+        bookmarkedReceipts: [],
+        receiptFilter: `all`,
+        activeBranch: `A`,
+        branchChoices: {},
+        masteredBranches: [],
+        notes: ``
+      };
+      resetElevatorTimer();
+      const notesEl = document.getElementById(`member-field-notes`);
+      if (notesEl) notesEl.value = ``;
+      const statusEl = document.getElementById(`notes-status`);
+      if (statusEl) statusEl.textContent = ``;
+
+      renderAll();
+      persistState();
+    }
+
+    /* CLIPBOARD HELPER */
+    async function copyTextWithFeedback(text, btnEl, defaultLabel) {
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand(`copy`);
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (btnEl) {
+        const span = btnEl.querySelector(`span`);
+        if (span) {
+          span.textContent = copied ? `Copied to Clipboard` : `Ready to Copy`;
+          setTimeout(() => {
+            span.textContent = defaultLabel;
+          }, 1800);
+        }
+      }
+    }
+
+    function renderAll() {
+      renderEpistemology();
+      renderSocratic();
+      applyCueMode();
+      updateElevatorDisplay();
+      renderReceipts();
+      renderSimulator();
+      refreshMetrics();
+
+      const notesEl = document.getElementById(`member-field-notes`);
+      if (notesEl && typeof appState.notes === `string`) {
+        notesEl.value = appState.notes;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
