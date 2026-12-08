@@ -679,10 +679,71 @@
     .trial-lead-foot {
       margin: 0.55rem 0 0; font-size: 0.76rem; color: var(--ink-muted);
     }
+    .trial-otp-panel {
+      margin-top: 0.25rem;
+    }
+    .trial-otp-panel[hidden] { display: none; }
+    .trial-otp-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+    }
+    .trial-otp-input-wrap {
+      flex: 1 1 200px; display: flex; align-items: center; gap: 0.5rem;
+      height: 46px; padding: 0 0.95rem;
+      background: var(--bg); border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .trial-otp-input-wrap:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(140, 98, 40, 0.16);
+    }
+    .trial-otp-input {
+      width: 100%; min-width: 0; border: none; background: transparent;
+      color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.18rem; font-weight: 700; letter-spacing: 0.28em; text-align: center;
+      outline: none;
+    }
+    .trial-otp-input::placeholder { letter-spacing: 0.22em; color: var(--ink-muted); opacity: 0.65; }
+    .trial-otp-meta {
+      margin-top: 0.65rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.45rem 0.9rem;
+      font-size: 0.78rem; color: var(--ink-muted);
+    }
+    .trial-otp-actions {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+    }
+    .trial-otp-link {
+      background: none; border: none; padding: 0; color: var(--accent-blue);
+      font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .trial-otp-link:disabled {
+      color: var(--ink-muted); text-decoration: none; cursor: default; opacity: 0.75;
+    }
+    .trial-hub-pill-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    .trial-hub-pill-row .trial-hub-pill { margin-bottom: 0; }
+    .trial-countdown-pill {
+      display: inline-flex; align-items: center; gap: 0.34rem;
+      font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.04em; padding: 0.22rem 0.68rem; border-radius: var(--radius-pill);
+      background: var(--accent-green-soft); color: var(--accent-green);
+      border: 1px solid color-mix(in srgb, var(--accent-green) 35%, transparent);
+      white-space: nowrap;
+    }
+    .trial-countdown-pill.is-urgent {
+      background: color-mix(in srgb, var(--radiant-gold) 22%, var(--surface));
+      color: var(--accent-blue);
+      border-color: var(--radiant-gold);
+    }
+    .trial-countdown-pill[hidden] { display: none; }
     @media (max-width: 680px) {
       .trial-lead-bar { padding: 1rem 1rem 1.05rem; }
       .trial-lead-row { grid-template-columns: 1fr; }
       .trial-lead-row .pill-btn { width: 100%; }
+      .trial-otp-row .pill-btn { width: 100%; }
     }
     .nb-new-badge {
       display: inline-flex; align-items: center; gap: 0.34rem;
@@ -1936,35 +1997,62 @@
 
           <div class="lock-error" id="lock-error" role="alert"></div>
 
-          <!-- Inline 1-Line Required Trial Activation Gate (Shown when entering TRIAL1) -->
+          <!-- Inline 2-Step Verified Trial Activation Gate (Shown when entering TRIAL1 or via ManyChat ?trial=1) -->
           <form id="trial-lead-bar" class="trial-lead-bar" hidden novalidate onsubmit="handleTrialLeadSubmit(event)">
             <div class="trial-lead-head">
-              <span class="trial-lead-kicker"><span class="sec-live-dot" aria-hidden="true"></span><span>TRIAL1 Verified &middot; Activate 7-Day Pass</span></span>
+              <span class="trial-lead-kicker" id="trial-lead-kicker"><span class="sec-live-dot" aria-hidden="true"></span><span>TRIAL1 Verified &middot; Step 1 of 2</span></span>
               <button type="button" class="icon-circle-btn" style="width:30px; height:30px;" onclick="closeTrialLeadBar()" aria-label="Cancel trial activation" title="Cancel">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
               </button>
             </div>
-            <p class="trial-lead-prompt">Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> to activate your 7-day Trial Pass &amp; save your progress.</p>
             <input type="text" id="trial-lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
-            <div class="trial-lead-row">
-              <label class="trial-lead-input-wrap" id="trial-lead-ig-wrap" aria-label="Instagram handle">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                <input id="trial-lead-ig" class="trial-lead-input" type="text" placeholder="@instagram_handle" maxlength="60" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
-                <span class="trial-lead-status-icon" id="trial-lead-ig-status" aria-hidden="true"></span>
-              </label>
-              <label class="trial-lead-input-wrap" id="trial-lead-email-wrap" aria-label="Email address">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <input id="trial-lead-email" class="trial-lead-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
-                <span class="trial-lead-status-icon" id="trial-lead-email-status" aria-hidden="true"></span>
-              </label>
-              <button type="submit" class="pill-btn pill-primary" id="trial-lead-submit-btn" style="height:44px; padding:0 1.25rem;">
-                <span>Activate Trial</span>
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
+
+            <!-- Step 1: IG Handle + Email -->
+            <div id="trial-step-contact">
+              <p class="trial-lead-prompt" id="trial-lead-prompt">Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> — we&rsquo;ll send a quick 6-digit code to activate your 7-day Trial Pass.</p>
+              <div class="trial-lead-row">
+                <label class="trial-lead-input-wrap" id="trial-lead-ig-wrap" aria-label="Instagram handle">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  <input id="trial-lead-ig" class="trial-lead-input" type="text" placeholder="@instagram_handle" maxlength="60" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
+                  <span class="trial-lead-status-icon" id="trial-lead-ig-status" aria-hidden="true"></span>
+                </label>
+                <label class="trial-lead-input-wrap" id="trial-lead-email-wrap" aria-label="Email address">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <input id="trial-lead-email" class="trial-lead-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" oninput="validateTrialLeadFields(false)" onblur="validateTrialLeadFields(false)" required>
+                  <span class="trial-lead-status-icon" id="trial-lead-email-status" aria-hidden="true"></span>
+                </label>
+                <button type="submit" class="pill-btn pill-primary" id="trial-lead-submit-btn" style="height:44px; padding:0 1.25rem;">
+                  <span id="trial-lead-submit-label">Send 6-Digit Code</span>
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <div class="trial-lead-typo" id="trial-lead-typo" aria-live="polite" hidden></div>
             </div>
-            <div class="trial-lead-typo" id="trial-lead-typo" aria-live="polite" hidden></div>
+
+            <!-- Step 2: 6-Digit Email OTP Verification -->
+            <div id="trial-step-otp" class="trial-otp-panel" hidden>
+              <p class="trial-lead-prompt" id="trial-otp-prompt">We emailed a 6-digit verification code to <strong id="trial-otp-masked-email">your inbox</strong>. Enter it below to unlock your 7-day Trial Pass.</p>
+              <div class="trial-otp-row">
+                <label class="trial-otp-input-wrap" aria-label="6-digit verification code">
+                  <svg class="icon-sm" style="color:var(--accent-blue); flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <input id="trial-otp-input" class="trial-otp-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" oninput="handleTrialOtpInput(this)">
+                </label>
+                <button type="submit" class="pill-btn pill-primary" id="trial-otp-verify-btn" style="height:46px; padding:0 1.35rem;">
+                  <span id="trial-otp-verify-label">Verify &amp; Unlock</span>
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+              </div>
+              <div class="trial-otp-meta">
+                <span>Check Spam/Promotions if not in Inbox &middot; expires in 10 min</span>
+                <div class="trial-otp-actions">
+                  <button type="button" class="trial-otp-link" id="trial-otp-resend-btn" onclick="resendTrialOtpCode()">Resend code</button>
+                  <button type="button" class="trial-otp-link" onclick="backToTrialContactStep()">Change email</button>
+                </div>
+              </div>
+            </div>
+
             <p class="trial-lead-err" id="trial-lead-err" role="alert" aria-live="polite"></p>
-            <p class="trial-lead-foot" id="trial-lead-foot">Unlocks 2 distinct playbooks (Invite &amp; Refute) + full 40-playbook vault preview. Zero spam.</p>
+            <p class="trial-lead-foot" id="trial-lead-foot">Unlocks 2 distinct playbooks (Invite #01 &amp; Refute #02) + full 40-playbook vault preview. 100% private, zero spam.</p>
           </form>
 
           <!-- Velvet-Rope VIP Trial Prompt (Replaces Open Free Sample) -->
@@ -2080,7 +2168,10 @@
           <!-- Dual-Mode Trial Pass Banner (Shown Only in TRIAL1 Mode) -->
           <div id="trial-hub-banner" class="trial-hub-banner" hidden>
             <div class="trial-hub-meta">
-              <span class="trial-hub-pill" id="trial-banner-pill">Trial Pass Active &middot; 2 of 40 Playbooks Unlocked</span>
+              <div class="trial-hub-pill-row">
+                <span class="trial-hub-pill" id="trial-banner-pill">Trial Pass Active &middot; 2 of 40 Playbooks Unlocked</span>
+                <span class="trial-countdown-pill" id="trial-banner-countdown" hidden></span>
+              </div>
               <h2 id="trial-banner-heading">2 full playbooks are unlocked across Invite &amp; Refute</h2>
               <p id="trial-banner-desc">Test the interactive context X-ray and live dialogue simulator on both unlocked Trial playbooks, then browse all 38 remaining playbooks ready to unlock inside the Inner Circle + <code>#real-life-scenarios</code>.</p>
             </div>
@@ -3118,6 +3209,36 @@
     </div>
   </div>
 
+  <!-- TRIAL EXPIRED MODAL (Shown after personal 7-day Trial window ends) -->
+  <div id="trial-expired-modal" class="mi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="trial-expired-title" onclick="if(event.target===this) closeModal('trial-expired-modal')">
+    <div class="install-sheet">
+      <div class="install-sheet-head">
+        <h3 id="trial-expired-title">Your 7-Day Trial Pass Has Ended</h3>
+        <button type="button" class="icon-circle-btn" onclick="closeModal('trial-expired-modal')" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-prose">
+        <span class="trial-modal-kicker" style="background:color-mix(in srgb, var(--radiant-gold) 20%, var(--surface)); color:var(--accent-blue);">7-Day Trial Completed &middot; Ready for Full Access</span>
+        <p id="trial-expired-desc" style="margin-top:0.55rem;">Alhamdulillah &mdash; we hope your 7-day Trial Pass sharpened your Dawah confidence! Upgrade to the <strong>Inner Circle</strong> to unlock all 40 interactive playbooks, weekly drops, and our private <code>#real-life-scenarios</code> Discord channel.</p>
+        <div class="trial-modal-cta-stack" style="margin-top:1rem;">
+          <a href="https://buymeacoffee.com/muslims.invite/membership" target="_blank" rel="noopener" data-bmc-direct="true" class="pill-btn pill-primary" style="height:44px; width:100%; font-weight:600;" id="trial-expired-bmac-cta">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            <span id="trial-expired-bmac-label">Unlock All 40 Playbooks (Join Inner Circle)</span>
+          </a>
+          <div class="trial-modal-sub-row">
+            <button type="button" class="pill-btn pill-outline" style="height:38px; flex:1 1 auto;" onclick="closeModal('trial-expired-modal'); var vp=document.getElementById('vault-pass'); if(vp){vp.focus();}">
+              <span>I Have a Member Passcode</span>
+            </button>
+            <button type="button" class="pill-btn pill-tonal" style="height:38px; flex:1 1 auto;" onclick="closeModal('trial-expired-modal'); switchSection('libraries');">
+              <span>Free Libraries (246)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- UNIFIED IN-SITE BUY ME A COFFEE SUPPORT WIDGET & INNER CIRCLE MEMBERSHIP MODAL -->
   <div id="bmc-hub-modal" class="mi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bmc-modal-title" onclick="if(event.target===this) closeModal('bmc-hub-modal')">
     <div class="install-sheet bmc-modal-sheet">
@@ -3276,7 +3397,10 @@
     const TRIAL_PASSCODE = 'TRIAL1';
     const TRIAL_SESSION_KEY = 'mi_trial_session_v1';
     const TRIAL_LEAD_STORAGE_KEY = 'mi_trial_lead_v1';
-    // Deployed Cloudflare Worker relay (keeps Discord Webhook URL hidden in Cloudflare Secrets)
+    const TRIAL_DEVICE_ID_KEY = 'mi_trial_device_id_v1';
+    const TRIAL_IDB_DEVICE_KEY = 'device_id';
+    const TRIAL_IDB_LOCK_KEY = 'trial_lock';
+    // Deployed Cloudflare Worker relay (keeps Discord Webhook & Resend keys hidden in Cloudflare Secrets)
     const TRIAL_LEAD_ENDPOINT = 'https://mi-trial-leads.igmuslims.workers.dev';
     const TAB_SESSION_KEY = 'mi_vault_tab_session_v1';
     const VAULT_PERSIST_KEY = 'mi_vault_persist_v2';
@@ -3285,6 +3409,12 @@
     const SVG_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
 
     let pendingTrialRemember = false;
+    let pendingTrialOtpData = null; // { ig, email, igSource, maskedEmail }
+    let trialOtpCooldownTimer = null;
+    let trialOtpCooldownUntil = 0;
+    let trialOtpVerifying = false;
+    let trialCountdownTimer = null;
+    let cachedTrialDeviceId = '';
     const trialSessionOpenedGuides = {};
 
     let activeSection = 'home';
@@ -3654,7 +3784,7 @@
       lastFocusedBeforeModal = null;
     }
 
-    const ALL_MODAL_IDS = ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal', 'bmc-hub-modal'];
+    const ALL_MODAL_IDS = ['install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal', 'trial-expired-modal', 'bmc-hub-modal'];
 
     const BMC_SUPPORT_WIDGET_URL = 'https://buymeacoffee.com/widget/page/Muslims.invite?description=Support%20the%20Dawah%20Studio!&color=%23182642';
     let bmcIframeLoaded = false;
@@ -3907,6 +4037,7 @@
       if (!link) return 'Upgrade CTA';
       const id = link.id || '';
       if (id === 'trial-modal-bmac-cta') return 'Locked Playbook Modal';
+      if (id === 'trial-expired-bmac-cta') return 'Trial Expired Modal';
       if (id === 'trial-banner-cta') return 'Top Trial Banner';
       if (id === 'btn-sample-unlock') return 'Reader Top Bar';
       if (id === 'bmc-membership-checkout-btn') return 'Support Modal IC Tab';
@@ -4065,9 +4196,13 @@
         ig: p.ig,
         email: p.email,
         igSource: p.igSource === 'manychat' ? 'manychat' : 'manual',
+        emailVerified: Boolean(p.emailVerified),
         activatedAt: p.activatedAt || new Date().toISOString(),
+        expiresAt: typeof p.expiresAt === 'number' ? p.expiresAt : 0,
         lastActiveAt: p.lastActiveAt || p.activatedAt || new Date().toISOString(),
         discordMessageId: typeof p.discordMessageId === 'string' ? p.discordMessageId : '',
+        trialToken: typeof p.trialToken === 'string' ? p.trialToken : '',
+        expiredNotified: Boolean(p.expiredNotified),
         openedSamples: (p.openedSamples && typeof p.openedSamples === 'object' && !Array.isArray(p.openedSamples)) ? p.openedSamples : {},
         clickedLocked: lockedMap,
         bookmarkedLocked: Array.isArray(p.bookmarkedLocked) ? p.bookmarkedLocked : [],
@@ -4078,6 +4213,226 @@
         returnVisits: Number(p.returnVisits) || 0,
         recentEvents: Array.isArray(p.recentEvents) ? p.recentEvents : []
       };
+    }
+
+    async function idbPutRecord(recordKey, val) {
+      try {
+        const db = await openVaultKeyDb();
+        await new Promise(function(resolve, reject) {
+          const tx = db.transaction(VAULT_IDB_STORE, 'readwrite');
+          tx.objectStore(VAULT_IDB_STORE).put(val, recordKey);
+          tx.oncomplete = function() { db.close(); resolve(); };
+          tx.onerror = function() { db.close(); reject(tx.error); };
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function getOrCreateTrialDeviceId() {
+      if (cachedTrialDeviceId) return cachedTrialDeviceId;
+      let id = '';
+      try { id = String(localStorage.getItem(TRIAL_DEVICE_ID_KEY) || '').trim(); } catch (e) {}
+      if (!id || id.length < 12) {
+        const idbRec = await idbLoadVaultKey(TRIAL_IDB_DEVICE_KEY);
+        if (idbRec && typeof idbRec.id === 'string' && idbRec.id.length >= 12) {
+          id = idbRec.id;
+        }
+      }
+      if (!id || id.length < 12) {
+        id = 'dev_' + createTabSessionId().replace(/[^a-zA-Z0-9_-]/g, '');
+      }
+      cachedTrialDeviceId = id;
+      try { localStorage.setItem(TRIAL_DEVICE_ID_KEY, id); } catch (e) {}
+      await idbPutRecord(TRIAL_IDB_DEVICE_KEY, { id: id, updatedAt: Date.now() });
+      return id;
+    }
+
+    async function savePersistentTrialLock(lead) {
+      if (!lead) return;
+      saveStoredTrialLead(lead);
+      await idbPutRecord(TRIAL_IDB_LOCK_KEY, {
+        ig: lead.ig,
+        email: lead.email,
+        emailVerified: Boolean(lead.emailVerified),
+        activatedAt: lead.activatedAt,
+        expiresAt: Number(lead.expiresAt) || 0,
+        discordMessageId: lead.discordMessageId || '',
+        trialToken: lead.trialToken || '',
+        expiredNotified: Boolean(lead.expiredNotified)
+      });
+    }
+
+    async function loadPersistentTrialLock() {
+      const lsLead = getStoredTrialLead();
+      const idbLock = await idbLoadVaultKey(TRIAL_IDB_LOCK_KEY);
+      if (lsLead && lsLead.emailVerified && lsLead.expiresAt > 0) {
+        if (idbLock && typeof idbLock.expiresAt === 'number' && idbLock.expiresAt > 0 && idbLock.expiresAt < lsLead.expiresAt) {
+          lsLead.expiresAt = idbLock.expiresAt;
+        }
+        return lsLead;
+      }
+      if (idbLock && idbLock.emailVerified && typeof idbLock.expiresAt === 'number' && idbLock.expiresAt > 0) {
+        const restored = normalizeLeadRecord(idbLock);
+        if (restored) saveStoredTrialLead(restored);
+        return restored;
+      }
+      return lsLead;
+    }
+
+    function formatTrialTimeRemaining(expiresAt) {
+      const diff = (Number(expiresAt) || 0) - Date.now();
+      if (diff <= 0) return { expired: true, urgent: true, shortText: 'Trial Ended', longText: 'Trial Ended' };
+      const totalMins = Math.max(1, Math.ceil(diff / 60000));
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      const urgent = diff <= (48 * 60 * 60 * 1000);
+      let label = '';
+      if (days >= 1) label = days + 'd ' + hours + 'h left';
+      else if (hours >= 1) label = hours + 'h ' + mins + 'm left';
+      else label = mins + 'm left';
+      return {
+        expired: false,
+        urgent: urgent,
+        shortText: label,
+        longText: urgent ? ('Final 48h \u00B7 ' + label) : ('7-Day Trial \u00B7 ' + label)
+      };
+    }
+
+    function updateTrialCountdownUI() {
+      const pill = document.getElementById('trial-banner-countdown');
+      if (vaultMode !== 'trial') {
+        if (pill) pill.hidden = true;
+        return;
+      }
+      const lead = getStoredTrialLead();
+      const expiresAt = lead && lead.expiresAt ? lead.expiresAt : 0;
+      if (!expiresAt) {
+        if (pill) pill.hidden = true;
+        return;
+      }
+      const info = formatTrialTimeRemaining(expiresAt);
+      if (info.expired) {
+        showTrialExpiredScreen(expiresAt);
+        return;
+      }
+      if (pill) {
+        pill.textContent = '\u23F3 ' + info.longText;
+        pill.classList.toggle('is-urgent', info.urgent);
+        pill.hidden = false;
+      }
+      const readerPill = document.getElementById('reader-mode-pill');
+      if (readerPill && readerIsOpen && activeReaderContext && activeReaderContext.scope === 'vault') {
+        readerPill.textContent = 'Trial \u00B7 ' + info.shortText;
+      }
+    }
+
+    function stopTrialCountdownTicker() {
+      if (trialCountdownTimer) {
+        clearInterval(trialCountdownTimer);
+        trialCountdownTimer = null;
+      }
+      const pill = document.getElementById('trial-banner-countdown');
+      if (pill) pill.hidden = true;
+    }
+
+    function startTrialCountdownTicker() {
+      stopTrialCountdownTicker();
+      updateTrialCountdownUI();
+      trialCountdownTimer = setInterval(updateTrialCountdownUI, 60000);
+    }
+
+    async function showTrialExpiredScreen(expiresAt, opts) {
+      const options = opts || {};
+      stopTrialCountdownTicker();
+      closeTrialLeadBar();
+      const lead = await loadPersistentTrialLock();
+      if (lead) {
+        if (expiresAt && (!lead.expiresAt || expiresAt < lead.expiresAt)) {
+          lead.expiresAt = expiresAt;
+        }
+        if (!lead.expiredNotified) {
+          lead.expiredNotified = true;
+          pushLeadTimeline(lead, '7-Day Trial Pass expired');
+          await savePersistentTrialLock(lead);
+          syncTrialLeadCard('trial_expired', 'expired');
+        } else {
+          await savePersistentTrialLock(lead);
+        }
+      }
+      try {
+        localStorage.removeItem(TRIAL_SESSION_KEY);
+        const rawTab = sessionStorage.getItem(TAB_SESSION_KEY);
+        if (rawTab && JSON.parse(rawTab).mode === 'trial') {
+          sessionStorage.removeItem(TAB_SESSION_KEY);
+        }
+      } catch (e) {}
+
+      if (vaultMode === 'trial') {
+        if (readerIsOpen) closeReader(true);
+        lockVault('', { broadcast: false });
+      }
+
+      const total = getCatalog().length || 40;
+      const expBtnLbl = document.getElementById('trial-expired-bmac-label');
+      if (expBtnLbl) expBtnLbl.textContent = 'Unlock All ' + total + ' Playbooks (Join Inner Circle)';
+      if (!options.silent) {
+        openModal('trial-expired-modal');
+      }
+    }
+
+    async function checkTrialStatusWithServer() {
+      if (vaultMode !== 'trial') return;
+      const endpoint = getLeadEndpointUrl();
+      const lead = await loadPersistentTrialLock();
+      if (!endpoint || !lead) return;
+      if (lead.expiresAt && Date.now() >= lead.expiresAt) {
+        showTrialExpiredScreen(lead.expiresAt);
+        return;
+      }
+      try {
+        const deviceId = await getOrCreateTrialDeviceId();
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_status',
+            igHandle: lead.ig,
+            email: lead.email,
+            deviceId: deviceId,
+            trialToken: lead.trialToken || '',
+            leadState: {
+              igSource: lead.igSource,
+              emailVerified: lead.emailVerified,
+              activatedAt: lead.activatedAt,
+              expiresAt: lead.expiresAt,
+              lastActiveAt: lead.lastActiveAt,
+              openedSamples: lead.openedSamples,
+              clickedLocked: lead.clickedLocked,
+              bookmarkedLocked: lead.bookmarkedLocked,
+              reelsWatched: lead.reelsWatched,
+              upgradeClicks: lead.upgradeClicks,
+              returnVisits: lead.returnVisits,
+              recentEvents: lead.recentEvents
+            }
+          }),
+          mode: 'cors'
+        });
+        if (!res || !res.ok) return;
+        const data = await res.json().catch(function() { return null; });
+        if (!data) return;
+        if (data.status === 'expired') {
+          showTrialExpiredScreen(data.expiresAt || Date.now());
+        } else if (data.status === 'active' && typeof data.expiresAt === 'number' && data.expiresAt > Date.now()) {
+          if (lead.expiresAt !== data.expiresAt) {
+            lead.expiresAt = data.expiresAt;
+            await savePersistentTrialLock(lead);
+            updateTrialCountdownUI();
+          }
+        }
+      } catch (e) {}
     }
 
     function getStoredTrialLead() {
@@ -4122,16 +4477,21 @@
         const latest = getStoredTrialLead();
         if (!latest) return;
         const hpEl = document.getElementById('trial-lead-hp');
+        const deviceId = await getOrCreateTrialDeviceId();
         const payload = {
           event: eventType,
           igHandle: latest.ig,
           email: latest.email,
+          deviceId: deviceId,
+          trialToken: latest.trialToken || '',
           website: hpEl ? String(hpEl.value || '') : '',
           messageId: latest.discordMessageId || '',
           timestamp: new Date().toISOString(),
           leadState: {
             igSource: latest.igSource,
+            emailVerified: Boolean(latest.emailVerified),
             activatedAt: latest.activatedAt,
+            expiresAt: latest.expiresAt || 0,
             lastActiveAt: latest.lastActiveAt,
             openedSamples: latest.openedSamples,
             clickedLocked: latest.clickedLocked,
@@ -4156,8 +4516,11 @@
               const fresh = getStoredTrialLead();
               if (fresh && fresh.discordMessageId !== data.messageId) {
                 fresh.discordMessageId = data.messageId;
-                saveStoredTrialLead(fresh);
+                await savePersistentTrialLock(fresh);
               }
+            }
+            if (data && data.expired && vaultMode === 'trial') {
+              showTrialExpiredScreen(Date.now());
             }
           }
         } catch (e) {}
@@ -4234,16 +4597,88 @@
       syncTrialLeadCard('trial_returned', String(lead.returnVisits));
     }
 
-    function openTrialLeadBar(rememberFlag) {
+    function setTrialGateError(msg) {
+      const errEl = document.getElementById('trial-lead-err');
+      if (!errEl) return;
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.style.display = 'block';
+      } else {
+        errEl.textContent = '';
+        errEl.style.display = 'none';
+      }
+    }
+
+    function clearOtpResendTimer() {
+      if (trialOtpCooldownTimer) {
+        clearInterval(trialOtpCooldownTimer);
+        trialOtpCooldownTimer = null;
+      }
+    }
+
+    function startOtpResendCooldown(seconds) {
+      clearOtpResendTimer();
+      const sec = Math.max(1, Number(seconds) || 60);
+      trialOtpCooldownUntil = Date.now() + sec * 1000;
+      const btn = document.getElementById('trial-otp-resend-btn');
+      function tick() {
+        if (!btn) return;
+        const left = Math.ceil((trialOtpCooldownUntil - Date.now()) / 1000);
+        if (left <= 0) {
+          clearOtpResendTimer();
+          btn.disabled = false;
+          btn.textContent = 'Resend code';
+        } else {
+          btn.disabled = true;
+          btn.textContent = 'Resend in ' + left + 's';
+        }
+      }
+      tick();
+      trialOtpCooldownTimer = setInterval(tick, 1000);
+    }
+
+    function setTrialGateStep(step, maskedEmail) {
+      const contactStep = document.getElementById('trial-step-contact');
+      const otpStep = document.getElementById('trial-step-otp');
+      const kicker = document.getElementById('trial-lead-kicker');
+      const maskedEl = document.getElementById('trial-otp-masked-email');
+      const otpInp = document.getElementById('trial-otp-input');
+      setTrialGateError('');
+      if (step === 'otp') {
+        if (contactStep) contactStep.hidden = true;
+        if (otpStep) otpStep.hidden = false;
+        if (kicker) kicker.innerHTML = '<span class="sec-live-dot" aria-hidden="true"></span><span>Step 2 of 2 &middot; Verify Email</span>';
+        if (maskedEl && maskedEmail) maskedEl.textContent = maskedEmail;
+        if (otpInp) {
+          otpInp.value = '';
+          setTimeout(function() { try { otpInp.focus(); } catch (e) {} }, 60);
+        }
+      } else {
+        if (contactStep) contactStep.hidden = false;
+        if (otpStep) otpStep.hidden = true;
+        if (kicker) kicker.innerHTML = '<span class="sec-live-dot" aria-hidden="true"></span><span>TRIAL1 Verified &middot; Step 1 of 2</span>';
+      }
+    }
+
+    function backToTrialContactStep() {
+      pendingTrialOtpData = null;
+      clearOtpResendTimer();
+      setTrialGateStep('contact');
+      const emailInp = document.getElementById('trial-lead-email');
+      if (emailInp) { try { emailInp.focus(); } catch (e) {} }
+    }
+
+    function openTrialLeadBar(rememberFlag, prefillIgOverride) {
       pendingTrialRemember = Boolean(rememberFlag);
+      pendingTrialOtpData = null;
+      clearOtpResendTimer();
+      setTrialGateStep('contact');
       const bar = document.getElementById('trial-lead-bar');
       const igInp = document.getElementById('trial-lead-ig');
-      const errEl = document.getElementById('trial-lead-err');
       if (!bar) return;
-      if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
       try {
         const params = new URLSearchParams(window.location.search);
-        const preIg = params.get('ig') || params.get('instagram') || '';
+        const preIg = prefillIgOverride || params.get('ig') || params.get('instagram') || '';
         if (preIg && igInp && !igInp.value) {
           const norm = normalizeIgHandle(preIg);
           igInp.value = norm;
@@ -4261,14 +4696,23 @@
     }
 
     function closeTrialLeadBar() {
+      pendingTrialOtpData = null;
+      clearOtpResendTimer();
       const bar = document.getElementById('trial-lead-bar');
       if (bar) bar.hidden = true;
     }
 
-    async function completeTrialUnlock(rememberFlag) {
+    async function completeTrialUnlock(rememberFlag, expiresAtOverride) {
       const catalog = getCatalog();
       const input = document.getElementById('vault-pass');
       const btn = document.getElementById('unlock-btn');
+      const lead = getStoredTrialLead();
+      const expiresAt = Number(expiresAtOverride) || (lead && lead.expiresAt) || (Date.now() + VAULT_KEY_TTL_MS);
+      if (expiresAt <= Date.now()) {
+        await showTrialExpiredScreen(expiresAt);
+        return;
+      }
+
       failedUnlockAttempts = 0;
       unlockCooldownUntil = 0;
       activeVaultKey = null;
@@ -4284,13 +4728,13 @@
           sessionStorage.removeItem(TAB_SESSION_KEY);
           localStorage.setItem(TRIAL_SESSION_KEY, JSON.stringify({
             mode: 'trial',
-            expiresAt: Date.now() + VAULT_KEY_TTL_MS
+            expiresAt: expiresAt
           }));
         } else {
           localStorage.removeItem(TRIAL_SESSION_KEY);
           sessionStorage.setItem(TAB_SESSION_KEY, JSON.stringify({
             mode: 'trial',
-            expiresAt: Date.now() + IDLE_LOCK_MS
+            expiresAt: Math.min(expiresAt, Date.now() + IDLE_LOCK_MS)
           }));
         }
       } catch (err) {}
@@ -4307,15 +4751,186 @@
 
       openHub(true, 'trial');
       const tCount = getTrialUnlockedGuides().length || 2;
-      showToast('Trial Pass active \u2014 ' + tCount + ' of ' + catalog.length + ' playbooks unlocked');
+      showToast('7-Day Trial active \u2014 ' + tCount + ' of ' + catalog.length + ' playbooks unlocked');
       if (!rememberFlag) resetIdleLockTimer();
+    }
+
+    async function requestTrialOtpCode(ig, email, igSource) {
+      const submitBtn = document.getElementById('trial-lead-submit-btn');
+      const submitLbl = document.getElementById('trial-lead-submit-label');
+      const endpoint = getLeadEndpointUrl();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLbl) submitLbl.textContent = 'Sending code...';
+      setTrialGateError('');
+
+      try {
+        const deviceId = await getOrCreateTrialDeviceId();
+        const hpEl = document.getElementById('trial-lead-hp');
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'request_otp',
+            igHandle: ig,
+            email: email,
+            igSource: igSource,
+            deviceId: deviceId,
+            website: hpEl ? String(hpEl.value || '') : ''
+          }),
+          mode: 'cors'
+        });
+        const data = await res.json().catch(function() { return null; });
+        if (data && data.code === 'TRIAL_EXPIRED') {
+          const expiredRec = normalizeLeadRecord({
+            ig: ig,
+            email: email,
+            emailVerified: true,
+            activatedAt: data.activatedAt ? new Date(data.activatedAt).toISOString() : new Date().toISOString(),
+            expiresAt: data.expiresAt || Date.now(),
+            expiredNotified: true
+          });
+          if (expiredRec) await savePersistentTrialLock(expiredRec);
+          await showTrialExpiredScreen(data.expiresAt || Date.now());
+          return;
+        }
+        if (data && data.ok && data.mode === 'otp_sent') {
+          pendingTrialOtpData = {
+            ig: ig,
+            email: email,
+            igSource: igSource,
+            maskedEmail: data.maskedEmail || email
+          };
+          setTrialGateStep('otp', data.maskedEmail || email);
+          startOtpResendCooldown(data.cooldownSec || 60);
+          showToast('6-digit code sent to ' + (data.maskedEmail || email));
+          return;
+        }
+        if (data && data.code === 'OTP_COOLDOWN') {
+          pendingTrialOtpData = pendingTrialOtpData || { ig: ig, email: email, igSource: igSource, maskedEmail: email };
+          setTrialGateStep('otp', pendingTrialOtpData.maskedEmail);
+          startOtpResendCooldown(data.retryAfterSec || 60);
+          setTrialGateError(data.error || 'Please wait before requesting another code.');
+          return;
+        }
+        setTrialGateError((data && data.error) || 'Could not send verification code. Please check your email and try again.');
+      } catch (err) {
+        setTrialGateError('Network error while sending code. Please check your connection and try again.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLbl) submitLbl.textContent = 'Send 6-Digit Code';
+      }
+    }
+
+    async function resendTrialOtpCode() {
+      if (!pendingTrialOtpData) {
+        backToTrialContactStep();
+        return;
+      }
+      if (Date.now() < trialOtpCooldownUntil) return;
+      await requestTrialOtpCode(pendingTrialOtpData.ig, pendingTrialOtpData.email, pendingTrialOtpData.igSource);
+    }
+
+    function handleTrialOtpInput(inp) {
+      if (!inp) return;
+      const digits = String(inp.value || '').replace(/\D+/g, '').slice(0, 6);
+      if (inp.value !== digits) inp.value = digits;
+      setTrialGateError('');
+      if (digits.length === 6 && !trialOtpVerifying) {
+        verifyTrialOtpCode();
+      }
+    }
+
+    async function verifyTrialOtpCode() {
+      if (trialOtpVerifying || !pendingTrialOtpData) return;
+      const otpInp = document.getElementById('trial-otp-input');
+      const verifyBtn = document.getElementById('trial-otp-verify-btn');
+      const verifyLbl = document.getElementById('trial-otp-verify-label');
+      const code = otpInp ? String(otpInp.value || '').replace(/\D+/g, '').slice(0, 6) : '';
+      if (!/^\d{6}$/.test(code)) {
+        setTrialGateError('Enter all 6 digits from your verification email.');
+        if (otpInp) otpInp.focus();
+        return;
+      }
+
+      trialOtpVerifying = true;
+      if (verifyBtn) verifyBtn.disabled = true;
+      if (verifyLbl) verifyLbl.textContent = 'Verifying...';
+      setTrialGateError('');
+
+      try {
+        const endpoint = getLeadEndpointUrl();
+        const deviceId = await getOrCreateTrialDeviceId();
+        const hpEl = document.getElementById('trial-lead-hp');
+        const existingLead = getStoredTrialLead();
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'verify_otp',
+            igHandle: pendingTrialOtpData.ig,
+            email: pendingTrialOtpData.email,
+            otp: code,
+            deviceId: deviceId,
+            messageId: (existingLead && existingLead.discordMessageId) || '',
+            website: hpEl ? String(hpEl.value || '') : ''
+          }),
+          mode: 'cors'
+        });
+        const data = await res.json().catch(function() { return null; });
+        if (data && data.code === 'TRIAL_EXPIRED') {
+          const expRec = normalizeLeadRecord({
+            ig: pendingTrialOtpData.ig,
+            email: pendingTrialOtpData.email,
+            emailVerified: true,
+            activatedAt: data.activatedAt ? new Date(data.activatedAt).toISOString() : new Date().toISOString(),
+            expiresAt: data.expiresAt || Date.now(),
+            expiredNotified: true
+          });
+          if (expRec) await savePersistentTrialLock(expRec);
+          await showTrialExpiredScreen(data.expiresAt || Date.now());
+          return;
+        }
+        if (data && data.ok && data.mode === 'verified') {
+          const nowIso = new Date().toISOString();
+          const activatedIso = data.activatedAt ? new Date(data.activatedAt).toISOString() : nowIso;
+          const expiresAt = Number(data.expiresAt) || (Date.now() + VAULT_KEY_TTL_MS);
+          const lead = normalizeLeadRecord({
+            ig: pendingTrialOtpData.ig,
+            email: pendingTrialOtpData.email,
+            igSource: pendingTrialOtpData.igSource,
+            emailVerified: true,
+            activatedAt: activatedIso,
+            expiresAt: expiresAt,
+            lastActiveAt: nowIso,
+            discordMessageId: data.messageId || (existingLead && existingLead.discordMessageId) || '',
+            trialToken: data.trialToken || '',
+            expiredNotified: false,
+            recentEvents: [{ at: nowIso, label: data.resumed ? 'Resumed 7-Day Trial' : 'Verified email & activated 7-Day Trial' }]
+          });
+          await savePersistentTrialLock(lead);
+          await completeTrialUnlock(pendingTrialRemember, expiresAt);
+          return;
+        }
+        setTrialGateError((data && data.error) || 'Incorrect verification code. Please check your inbox and try again.');
+        if (otpInp) { otpInp.focus(); otpInp.select(); }
+      } catch (err) {
+        setTrialGateError('Network error while verifying code. Please try again.');
+      } finally {
+        trialOtpVerifying = false;
+        if (verifyBtn) verifyBtn.disabled = false;
+        if (verifyLbl) verifyLbl.textContent = 'Verify & Unlock';
+      }
     }
 
     async function handleTrialLeadSubmit(e) {
       e.preventDefault();
+      const otpStep = document.getElementById('trial-step-otp');
+      if (otpStep && !otpStep.hidden) {
+        await verifyTrialOtpCode();
+        return;
+      }
       const igInp = document.getElementById('trial-lead-ig');
       const emailInp = document.getElementById('trial-lead-email');
-      const submitBtn = document.getElementById('trial-lead-submit-btn');
 
       const checkRes = validateTrialLeadFields(true);
       if (!checkRes.igRes.ok) {
@@ -4327,25 +4942,16 @@
         return;
       }
 
-      if (submitBtn) submitBtn.disabled = true;
+      const existingLock = await loadPersistentTrialLock();
+      if (existingLock && existingLock.emailVerified && existingLock.expiresAt > 0 && Date.now() >= existingLock.expiresAt) {
+        await showTrialExpiredScreen(existingLock.expiresAt);
+        return;
+      }
 
       const ig = checkRes.igRes.normalized;
       const email = checkRes.emRes.email;
-      const nowIso = new Date().toISOString();
-      const lead = normalizeLeadRecord({
-        ig: ig,
-        email: email,
-        igSource: (trialPrefilledFromManyChat && trialPrefilledFromManyChat === ig) ? 'manychat' : 'manual',
-        activatedAt: nowIso,
-        lastActiveAt: nowIso,
-        discordMessageId: '',
-        recentEvents: [{ at: nowIso, label: 'Activated 7-Day Trial Pass' }]
-      });
-      saveStoredTrialLead(lead);
-      syncTrialLeadCard('trial_activated', ig);
-
-      await completeTrialUnlock(pendingTrialRemember);
-      if (submitBtn) submitBtn.disabled = false;
+      const igSource = (trialPrefilledFromManyChat && trialPrefilledFromManyChat === ig) ? 'manychat' : 'manual';
+      await requestTrialOtpCode(ig, email, igSource);
     }
 
     function getOpenModal() {
@@ -7904,17 +8510,24 @@
       btn.disabled = true;
       btn.textContent = 'Unlocking...';
 
-      // Dual-Mode Passcode: TRIAL1 requires IG @handle + Email once to activate 7-day Trial Pass
+      // Dual-Mode Passcode: TRIAL1 requires Verified 6-Digit Email OTP + enforces personal 7-day lockout
       if (password.toUpperCase() === TRIAL_PASSCODE) {
-        const existingLead = getStoredTrialLead();
-        if (!existingLead) {
-          btn.disabled = false;
-          btn.innerHTML = '<span>Unlock</span>';
-          openTrialLeadBar(remember);
+        const existingLock = await loadPersistentTrialLock();
+        if (existingLock && existingLock.emailVerified && existingLock.expiresAt > 0) {
+          if (Date.now() >= existingLock.expiresAt) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Unlock</span>';
+            await showTrialExpiredScreen(existingLock.expiresAt);
+            return;
+          }
+          recordTrialReturn();
+          await completeTrialUnlock(remember, existingLock.expiresAt);
+          checkTrialStatusWithServer();
           return;
         }
-        recordTrialReturn();
-        await completeTrialUnlock(remember);
+        btn.disabled = false;
+        btn.innerHTML = '<span>Unlock</span>';
+        openTrialLeadBar(remember);
         return;
       }
       closeTrialLeadBar();
@@ -8013,8 +8626,10 @@
 
       if (vaultMode === 'full') {
         startVaultHeartbeat();
+        stopTrialCountdownTicker();
       } else {
         stopVaultHeartbeat();
+        startTrialCountdownTicker();
       }
 
       const lockScreen = document.getElementById('lock-screen');
@@ -8112,6 +8727,7 @@
       vaultSubFilter = 'all';
       clearIdleLockTimer();
       stopVaultHeartbeat();
+      stopTrialCountdownTicker();
       idbClearVaultKey(VAULT_KEY_RECORD_ID);
       if (activeTabSessionId) {
         idbClearVaultKey('tab:' + activeTabSessionId);
@@ -8518,12 +9134,16 @@
           const total = getCatalog().length || 40;
           const tCount = getTrialUnlockedGuides().length || 2;
           const fullTitle = '#' + guide.number + ' \u00B7 ' + guide.title;
+          const activeLead = getStoredTrialLead();
+          const trialPillTxt = (activeLead && activeLead.expiresAt)
+            ? ('Trial \u00B7 ' + formatTrialTimeRemaining(activeLead.expiresAt).shortText)
+            : ('Trial Pass (' + tCount + '/' + total + ')');
           openInReader(
             trialDocHtml,
             guide.id,
             fullTitle + ' (Trial Pass)',
             fullTitle,
-            'Trial Pass (' + tCount + '/' + total + ')',
+            trialPillTxt,
             null,
             { scope: 'vault', id: guide.id, label: fullTitle, reelUrl: guide.reelUrl || '' },
             true
@@ -8686,24 +9306,40 @@
             } else {
               try { sessionStorage.removeItem(TAB_SESSION_KEY); } catch (e) {}
             }
-          } else if (tabSess && tabSess.mode === 'trial' && typeof tabSess.expiresAt === 'number' && tabSess.expiresAt > Date.now()) {
-            vaultMode = 'trial';
-            vaultSessionPersistent = false;
-            openHub(false, 'trial');
-            resetIdleLockTimer();
+          } else if (tabSess && tabSess.mode === 'trial') {
+            const trialLock = await loadPersistentTrialLock();
+            const effExp = (trialLock && trialLock.expiresAt) ? Math.min(tabSess.expiresAt || trialLock.expiresAt, trialLock.expiresAt) : (tabSess.expiresAt || 0);
+            if (trialLock && trialLock.emailVerified && effExp > Date.now()) {
+              vaultMode = 'trial';
+              vaultSessionPersistent = false;
+              openHub(false, 'trial');
+              resetIdleLockTimer();
+              checkTrialStatusWithServer();
+            } else {
+              try { sessionStorage.removeItem(TAB_SESSION_KEY); } catch (e) {}
+              if (trialLock && trialLock.expiresAt && trialLock.expiresAt <= Date.now()) {
+                await showTrialExpiredScreen(trialLock.expiresAt);
+              }
+            }
           } else {
             try { sessionStorage.removeItem(TAB_SESSION_KEY); } catch (e) {}
-            // Restore persistent 7-day TRIAL1 session if active
+            // Restore persistent 7-day Verified TRIAL1 session if active (never exceeds personal expiresAt!)
             try {
               const rawTrial = localStorage.getItem(TRIAL_SESSION_KEY);
               if (rawTrial) {
                 const parsedTrial = JSON.parse(rawTrial);
-                if (parsedTrial && parsedTrial.mode === 'trial' && typeof parsedTrial.expiresAt === 'number' && parsedTrial.expiresAt > Date.now()) {
+                const trialLock = await loadPersistentTrialLock();
+                const effExp = (trialLock && trialLock.expiresAt) ? Math.min(parsedTrial.expiresAt || trialLock.expiresAt, trialLock.expiresAt) : (parsedTrial && parsedTrial.expiresAt ? parsedTrial.expiresAt : 0);
+                if (parsedTrial && parsedTrial.mode === 'trial' && trialLock && trialLock.emailVerified && effExp > Date.now()) {
                   vaultMode = 'trial';
                   vaultSessionPersistent = true;
                   openHub(false, 'trial');
+                  checkTrialStatusWithServer();
                 } else {
                   localStorage.removeItem(TRIAL_SESSION_KEY);
+                  if (trialLock && trialLock.expiresAt && trialLock.expiresAt <= Date.now()) {
+                    await showTrialExpiredScreen(trialLock.expiresAt);
+                  }
                 }
               }
             } catch (e) {}
@@ -8730,6 +9366,9 @@
       const urlCollection = params.get('collection');
       const urlSample = params.get('sample');
       const urlReport = params.get('report');
+      const urlTrial = params.get('trial');
+      const urlPass = (params.get('pass') || '').trim().toUpperCase();
+      const urlIgPre = params.get('ig') || params.get('instagram') || '';
 
       let initialSec = 'home';
       if (urlSurah && isSurahLive(urlSurah)) {
@@ -8784,8 +9423,26 @@
         openReportModal(urlReport);
       }
 
+      // ManyChat 1-Tap Trial Pre-Fill: https://muslimsinvite.com/?trial=1&ig={{username}}
+      if ((urlTrial === '1' || urlPass === TRIAL_PASSCODE) && vaultMode === 'locked') {
+        const mcLock = await loadPersistentTrialLock();
+        if (mcLock && mcLock.emailVerified && mcLock.expiresAt > 0) {
+          if (Date.now() >= mcLock.expiresAt) {
+            await showTrialExpiredScreen(mcLock.expiresAt);
+          } else {
+            recordTrialReturn();
+            await completeTrialUnlock(true, mcLock.expiresAt);
+            checkTrialStatusWithServer();
+          }
+        } else {
+          openTrialLeadBar(true, urlIgPre);
+        }
+      }
+
       let paramsMutated = false;
-      if (params.has('source')) { params.delete('source'); paramsMutated = true; }
+      ['source', 'trial', 'pass', 'ig', 'instagram'].forEach(function(k) {
+        if (params.has(k)) { params.delete(k); paramsMutated = true; }
+      });
       ['surah', 'book', 'chapter', 'dr', 'intro', 'story'].forEach(function(k) {
         if (params.has(k) && !String(params.get(k) || '').trim()) {
           params.delete(k);
