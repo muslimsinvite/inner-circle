@@ -76,7 +76,7 @@
         }
         // Prevent 50ms lock-screen flash on slow mobile connections for returning & same-tab refreshed Vault sessions
         var qs = window.location.search || '';
-        if (qs.indexOf('section=') === -1 && qs.indexOf('surah=') === -1 && qs.indexOf('book=') === -1 && qs.indexOf('chapter=') === -1 && qs.indexOf('dr=') === -1 && qs.indexOf('story=') === -1 && qs.indexOf('intro=') === -1) {
+        if (qs.indexOf('section=') === -1 && qs.indexOf('surah=') === -1 && qs.indexOf('book=') === -1 && qs.indexOf('chapter=') === -1 && qs.indexOf('dr=') === -1 && qs.indexOf('story=') === -1 && qs.indexOf('intro=') === -1 && qs.indexOf('trial=') === -1 && qs.indexOf('pass=') === -1) {
           var bootMode = '';
           if (localStorage.getItem('mi_vault_boot_hint_v1') === 'full') {
             bootMode = 'full';
@@ -1362,15 +1362,15 @@
       font-size: 0.84rem; color: var(--ink-secondary); max-width: 58ch;
     }
     .vault-bridge-link {
-      background: none; border: none; padding: 0; font: inherit; font-weight: 700;
+      background: none; border: none; padding: 0.35rem 0; font: inherit; font-weight: 700;
       color: var(--accent-blue); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
-      display: inline-flex; align-items: center; gap: 0.2rem;
+      display: inline-flex; align-items: center; gap: 0.2rem; line-height: 1.35;
     }
     .vault-bridge-link:hover { color: var(--ink); }
 
     /* ---------- FLOATING IN-SITE PICTURE-IN-PICTURE (PiP) REEL PLAYER ---------- */
     #mi-pip-player {
-      position: fixed; right: 1.15rem; bottom: 1.15rem; z-index: 10050;
+      position: fixed; right: 1.15rem; bottom: 1.15rem; z-index: 10010;
       width: 354px; max-width: calc(100vw - 1.5rem);
       background: var(--surface); border: 1.5px solid var(--border-strong);
       border-radius: 18px; overflow: hidden;
@@ -1378,6 +1378,7 @@
       display: flex; flex-direction: column;
       transition: width 180ms ease, box-shadow 180ms ease;
     }
+    #mi-pip-player.is-dragging iframe { pointer-events: none; }
     #mi-pip-player[hidden] { display: none !important; }
     #mi-pip-player.is-compact { width: 268px; }
     #mi-pip-player.is-minimized { width: 280px; }
@@ -1451,7 +1452,7 @@
     }
 
     .site-footer {
-      max-width: 1320px; width: 100%; margin: 2rem auto 0; padding: 1.5rem;
+      max-width: 1320px; width: 100%; margin: 2rem auto 0; padding: 1.5rem 1.5rem 4.75rem;
       border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 1rem; font-size: 0.84rem; color: var(--ink-muted);
@@ -1494,7 +1495,10 @@
       font-family: var(--font-display); font-size: 0.84rem; font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(35, 31, 32, 0.14);
-      transition: transform 200ms var(--ease-kinetic), box-shadow 200ms ease, border-color 180ms ease, background 180ms ease;
+      transition: opacity 200ms var(--ease-kinetic), transform 200ms var(--ease-kinetic), box-shadow 200ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    #bmc-floating-fab.is-auto-hidden {
+      opacity: 0; transform: translateY(12px); pointer-events: none;
     }
     #bmc-floating-fab:hover {
       transform: translateY(-2px);
@@ -3850,11 +3854,30 @@
     }
 
     function copyTruthForIgDm() {
+      function fallbackCopy() {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = 'TRUTH';
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, 5);
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {}
+      }
       try {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText('TRUTH').catch(function() {});
+          navigator.clipboard.writeText('TRUTH').catch(fallbackCopy);
+        } else {
+          fallbackCopy();
         }
-      } catch (e) {}
+      } catch (e) {
+        fallbackCopy();
+      }
       showToast('"TRUTH" copied — paste & send in our IG DM!');
     }
 
@@ -3940,6 +3963,7 @@
         panel.style.top = rect.top + 'px';
         panel.style.right = 'auto';
         panel.style.bottom = 'auto';
+        panel.classList.add('is-dragging');
         try { handle.setPointerCapture(e.pointerId); } catch (err) {}
       });
       handle.addEventListener('pointermove', function(e) {
@@ -3954,20 +3978,29 @@
       function stopDrag(e) {
         if (!dragging) return;
         dragging = false;
+        panel.classList.remove('is-dragging');
         try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
       }
       handle.addEventListener('pointerup', stopDrag);
       handle.addEventListener('pointercancel', stopDrag);
+      window.addEventListener('resize', function() {
+        if (panel.hidden || !panel.style.left) return;
+        const rect = panel.getBoundingClientRect();
+        const maxX = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
+        const maxY = Math.max(8, window.innerHeight - panel.offsetHeight - 8);
+        panel.style.left = Math.min(maxX, Math.max(8, rect.left)) + 'px';
+        panel.style.top = Math.min(maxY, Math.max(8, rect.top)) + 'px';
+      }, { passive: true });
     })();
 
-    // Capture-phase handler: opens in-site Floating PiP Reel player + tracks 100% of Trial Upgrade & Reel clicks
+    // Capture-phase handler: opens in-site Floating PiP Reel player + tracks 100% of Trial & Post-Trial Upgrade & Reel clicks
     function handleTrialOutboundTrack(e) {
       if (e.type === 'auxclick' && e.button !== 1) return;
       if (e.type === 'click' && e.button !== 0) return;
       const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!link) return;
       const href = (link.getAttribute('href') || '').trim().toLowerCase().replace(/\/+$/, '');
-      if (vaultMode === 'trial' && href === 'https://buymeacoffee.com/muslims.invite/membership') {
+      if (href === 'https://buymeacoffee.com/muslims.invite/membership' && (vaultMode === 'trial' || (vaultMode === 'locked' && Boolean(getStoredTrialLead())))) {
         recordTrialUpgradeClick(resolveTrialUpgradeSource(link));
         return;
       }
@@ -4140,24 +4173,31 @@
       else setTrialFieldVisual('trial-lead-email-wrap', 'trial-lead-email-status', 'idle');
 
       if (typoEl) {
-        typoEl.textContent = '';
         if (emRes.typoSuggestion) {
           const suggested = emRes.typoSuggestion;
-          const span = document.createElement('span');
-          span.appendChild(document.createTextNode('Did you mean '));
-          const strong = document.createElement('strong');
-          strong.textContent = suggested;
-          span.appendChild(strong);
-          span.appendChild(document.createTextNode('?'));
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'trial-lead-typo-btn';
-          btn.textContent = 'Fix Email';
-          btn.addEventListener('click', function() { applyEmailTypoFix(suggested); });
-          typoEl.appendChild(span);
-          typoEl.appendChild(btn);
-          typoEl.hidden = false;
+          if (typoEl.dataset.suggested !== suggested || typoEl.hidden) {
+            typoEl.textContent = '';
+            typoEl.dataset.suggested = suggested;
+            const span = document.createElement('span');
+            span.appendChild(document.createTextNode('Did you mean '));
+            const strong = document.createElement('strong');
+            strong.textContent = suggested;
+            span.appendChild(strong);
+            span.appendChild(document.createTextNode('?'));
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'trial-lead-typo-btn';
+            btn.textContent = 'Fix Email';
+            // Prevent email input onblur from rebuilding/swallowing click while focused
+            btn.addEventListener('mousedown', function(e) { e.preventDefault(); });
+            btn.addEventListener('click', function() { applyEmailTypoFix(suggested); });
+            typoEl.appendChild(span);
+            typoEl.appendChild(btn);
+            typoEl.hidden = false;
+          }
         } else {
+          typoEl.dataset.suggested = '';
+          typoEl.textContent = '';
           typoEl.hidden = true;
         }
       }
@@ -5332,6 +5372,7 @@
         try { history.pushState({ section: targetSec }, '', nextUrl); } catch (e) {}
       }
       setTimeout(syncNavRailFade, 260);
+      setTimeout(syncFloatingSupportFab, 100);
 
       const animateSwitch = targetSec !== prevSection;
       if (animateSwitch) {
@@ -5648,7 +5689,7 @@
     /* ---------- KINETIC SCROLL REVEAL & HEADER GLASS ELEVATION ---------- */
     function initKineticReveals(rootEl) {
       const scope = rootEl || document;
-      const targets = scope.querySelectorAll('.overview-card, .home-quran-strip, .roadmap-card, .hub-support-banner');
+      const targets = scope.querySelectorAll('.overview-card, .home-quran-strip, .roadmap-card');
       if (!targets.length) return;
 
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5733,13 +5774,46 @@
       scrollTopAnimId = requestAnimationFrame(step);
     }
 
+    function syncFloatingSupportFab() {
+      const fab = document.getElementById('bmc-floating-fab');
+      if (!fab) return;
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 800;
+      const isMobile = window.innerWidth <= 640;
+      let hide = isMobile && y < 220;
+      if (!hide) {
+        const footer = document.querySelector('.site-footer');
+        if (footer && footer.getBoundingClientRect().top < vh - 12) {
+          hide = true;
+        }
+      }
+      if (!hide) {
+        const banners = document.querySelectorAll('.hub-support-banner');
+        for (let i = 0; i < banners.length; i++) {
+          const b = banners[i];
+          if (b.offsetParent === null) continue;
+          const r = b.getBoundingClientRect();
+          if (r.top < vh - 12 && r.bottom > 80) {
+            hide = true;
+            break;
+          }
+        }
+      }
+      fab.classList.toggle('is-auto-hidden', hide);
+    }
+
     window.addEventListener('scroll', function() {
       const y = window.scrollY || 0;
       const hdr = document.getElementById('site-header');
       if (hdr) hdr.classList.toggle('is-scrolled', y > 10);
       const btn = document.getElementById('back-to-top');
       if (btn) btn.classList.toggle('is-shown', y > 420);
+      syncFloatingSupportFab();
     }, { passive: true });
+    window.addEventListener('resize', syncFloatingSupportFab, { passive: true });
+    window.addEventListener('DOMContentLoaded', function() {
+      setTimeout(syncFloatingSupportFab, 120);
+    });
 
     /* ---------- SHARED READER BRIDGE SHIM & ANIMATIONS3 THEME PROPAGATION ---------- */
     function buildBridgeShim(guideId) {
@@ -6614,8 +6688,11 @@
         return;
       }
       if (e.key === 'Escape') {
+        const pipEl = document.getElementById('mi-pip-player');
         if (openModalEl) {
           closeAllModals();
+        } else if (pipEl && !pipEl.hidden) {
+          closeReelPip();
         } else if (readerIsOpen) {
           closeReader();
         }
