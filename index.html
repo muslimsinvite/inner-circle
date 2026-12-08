@@ -239,14 +239,14 @@
       transition: background 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
     }
     .site-header.is-scrolled {
-      background: rgba(246, 239, 228, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 6px 24px rgba(35, 31, 32, 0.06);
+      background: rgba(246, 239, 228, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 6px 24px rgba(35, 31, 32, 0.07);
     }
     html[data-theme="dark"] .site-header.is-scrolled {
-      background: rgba(24, 36, 66, 0.86);
-      box-shadow: 0 8px 28px rgba(6, 11, 24, 0.42);
+      background: rgba(24, 36, 66, 0.96);
+      box-shadow: 0 8px 28px rgba(6, 11, 24, 0.44);
     }
     .top-nav {
       height: 58px; max-width: 1320px; margin: 0 auto; padding: 0 1.5rem;
@@ -291,16 +291,16 @@
     }
     .section-nav-bar::-webkit-scrollbar { display: none; }
     .section-nav-bar.fade-right {
-      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
-      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 44px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 44px), transparent 100%);
     }
     .section-nav-bar.fade-left {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34px, #000 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 34px, #000 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 100%);
     }
     .section-nav-bar.fade-both {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
     }
 
     .sec-tab {
@@ -1744,7 +1744,8 @@
       .trial-hub-actions .pill-btn { flex: 1 1 100%; width: 100%; }
       .velvet-rope-bar { padding: 1rem 1.05rem; }
       .velvet-rope-actions { width: 100%; }
-      .velvet-rope-actions .pill-btn { flex: 1 1 auto; }
+      .velvet-rope-actions .pill-btn { flex: 1 1 auto; min-height: 44px; height: auto !important; }
+      .hero-kicker { font-size: 0.68rem; letter-spacing: 0.055em; padding: 0.28rem 0.72rem; white-space: nowrap; max-width: 100%; }
       .collection-shelf-pill { height: 32px; padding: 0 0.75rem; font-size: 0.78rem; }
       .stories-group-head { margin: 0 0 0.7rem; padding-bottom: 0.55rem; }
       .stories-group-head h2 { font-size: 1.32rem; }
@@ -4104,7 +4105,7 @@
       if (body.startsWith('.') || body.endsWith('.')) return { ok: false, normalized: normalized, reason: 'Instagram usernames cannot start or end with a dot.' };
       if (body.indexOf('..') !== -1) return { ok: false, normalized: normalized, reason: 'Instagram usernames cannot contain consecutive dots (..).' };
       if (body === 'trial' || body === 'trial1' || body === 'hikmah2026') {
-        return { ok: false, normalized: normalized, reason: 'Enter your real Instagram username — not the passcode TRIAL1.' };
+        return { ok: false, normalized: normalized, reason: 'Enter your real Instagram username — not a placeholder handle.' };
       }
       if (IG_DUMMY_BLOCKLIST.has(body) || /^(.)\1{3,}$/.test(body)) {
         return { ok: false, normalized: normalized, reason: 'Please enter your real Instagram @handle so we can reach you if you need help.' };
@@ -8377,6 +8378,8 @@
         showLockNotice('This account’s Vault access has been suspended. Contact an admin inside Discord if you believe this is a mistake.', false);
       } else if (code === 'CANCELLED') {
         showLockNotice('Discord sign-in was cancelled. Tap "Continue with Discord" whenever you are ready.', true);
+      } else if (code === 'RATE_LIMITED') {
+        showLockNotice('Too many Discord sign-in attempts in a short time. Please wait a few minutes and try again.', true);
       } else if (code === 'UNCONFIGURED') {
         showLockNotice('Discord Role OAuth is finishing setup on the server. Please try again in a moment.', true);
       } else {
@@ -9260,6 +9263,13 @@
       window.addEventListener('hashchange', function() {
         handleDiscordOAuthHashCallback();
       });
+      // Reset Discord button if browser restores lock screen via Back-Forward Cache (BFCache)
+      window.addEventListener('pageshow', function() {
+        const dBtn = document.getElementById('discord-signin-btn');
+        const dLbl = document.getElementById('discord-signin-label');
+        if (dBtn) dBtn.disabled = false;
+        if (dLbl) dLbl.textContent = 'Continue with Discord';
+      });
 
       const ua = navigator.userAgent || '';
       const isInApp = /Instagram|FBAN|FBAV|TikTok|Snapchat|musical_ly|BytedanceWebview/i.test(ua);
@@ -9298,6 +9308,10 @@
         navRail.addEventListener('scroll', syncNavRailFade, { passive: true });
       }
       window.addEventListener('resize', syncNavRailFade, { passive: true });
+      window.addEventListener('load', syncNavRailFade);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncNavRailFade).catch(function() {});
+      }
       syncNavRailFade();
 
       // 1. Handle Discord OAuth2 callback (#discord_ticket=... or #discord_err=...) FIRST
