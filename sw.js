@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v34';
+const CACHE_NAME = 'muslims-invite-pwa-v35';
 const CORE_ASSETS = [
   '/',
   '/library.html',
@@ -55,8 +55,8 @@ self.addEventListener('fetch', function(event) {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache encrypted Inner Circle vault files or wrapped key envelopes in SW cache
-  if (url.pathname.startsWith('/guides/') && (url.pathname.endsWith('.enc') || url.pathname.endsWith('vault-key.json'))) {
+  // Never cache private/sample Inner Circle guide files in SW cache
+  if (url.pathname.startsWith('/guides/')) {
     return;
   }
 
