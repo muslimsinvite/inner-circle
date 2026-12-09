@@ -598,6 +598,15 @@
     html[data-theme="dark"] .trial-lead-bar {
       box-shadow: 0 14px 36px rgba(6, 11, 24, 0.45);
     }
+    .trial-lead-bar.is-vip-invite {
+      border-color: var(--accent-green);
+      background: color-mix(in srgb, var(--accent-green-soft) 32%, var(--surface));
+      box-shadow: 0 14px 36px color-mix(in srgb, var(--accent-green) 16%, transparent);
+    }
+    html[data-theme="dark"] .trial-lead-bar.is-vip-invite {
+      background: color-mix(in srgb, var(--accent-green-soft) 42%, var(--surface));
+      box-shadow: 0 14px 38px rgba(6, 11, 24, 0.55);
+    }
     .trial-lead-head {
       display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
       margin-bottom: 0.45rem;
@@ -3426,6 +3435,8 @@
     let trialCountdownTimer = null;
     let cachedTrialDeviceId = '';
     const trialSessionOpenedGuides = {};
+    let trialOpenedViaVipInvite = false;
+    const memberActivitySentSet = {};
 
     let activeSection = 'home';
     let vaultMode = 'locked'; // 'locked' | 'trial' | 'full'
@@ -3657,6 +3668,12 @@
       if (scope === 'stories') renderStories();
       if (scope === 'intro') renderIntro();
       if (scope === 'vault' && vaultUnlocked) {
+        if (vaultMode === 'full' && added) {
+          const mBmGuide = getCatalog().find(function(g) { return g.id === id; });
+          if (mBmGuide) {
+            reportMemberActivity('playbook_bookmarked', { guideId: mBmGuide.id, title: mBmGuide.title, track: mBmGuide.track, number: mBmGuide.number });
+          }
+        }
         if (vaultMode === 'trial' && added) {
           const bmGuide = getCatalog().find(function(g) { return g.id === id; });
           if (bmGuide && !isGuideUnlockedInCurrentMode(bmGuide)) {
@@ -4035,6 +4052,9 @@
       if (link.classList.contains('nb-reel-pill') || link.id === 'btn-sample-reel') {
         const gid = link.getAttribute('data-guide-id') || '';
         const reelGuide = getCatalog().find(function(g) { return g.id === gid; });
+        if (vaultMode === 'full' && reelGuide) {
+          reportMemberActivity('reel_watched', { guideId: reelGuide.id, title: reelGuide.title, track: reelGuide.track, number: reelGuide.number });
+        }
         if (vaultMode === 'trial' && reelGuide) {
           recordTrialReelWatch(reelGuide);
         }
@@ -4263,7 +4283,7 @@
       return {
         ig: p.ig,
         email: p.email,
-        igSource: p.igSource === 'manychat' ? 'manychat' : 'manual',
+        igSource: (p.igSource === 'manychat' || p.igSource === 'ig_dm') ? p.igSource : 'manual',
         emailVerified: Boolean(p.emailVerified),
         activatedAt: p.activatedAt || new Date().toISOString(),
         expiresAt: typeof p.expiresAt === 'number' ? p.expiresAt : 0,
@@ -4729,7 +4749,9 @@
       if (step === 'otp') {
         if (contactStep) contactStep.hidden = true;
         if (otpStep) otpStep.hidden = false;
-        if (kicker) kicker.innerHTML = '<span class="sec-live-dot" aria-hidden="true"></span><span>Step 2 of 2 &middot; Verify Email</span>';
+        if (kicker) kicker.innerHTML = trialOpenedViaVipInvite
+          ? '<span class="sec-live-dot" aria-hidden="true"></span><span>Private Instagram Invite &middot; Step 2 of 2</span>'
+          : '<span class="sec-live-dot" aria-hidden="true"></span><span>Step 2 of 2 &middot; Verify Email</span>';
         if (maskedEl && maskedEmail) maskedEl.textContent = maskedEmail;
         if (otpInp) {
           otpInp.value = '';
@@ -4738,7 +4760,9 @@
       } else {
         if (contactStep) contactStep.hidden = false;
         if (otpStep) otpStep.hidden = true;
-        if (kicker) kicker.innerHTML = '<span class="sec-live-dot" aria-hidden="true"></span><span>7-Day Free Trial &middot; Step 1 of 2</span>';
+        if (kicker) kicker.innerHTML = trialOpenedViaVipInvite
+          ? '<span class="sec-live-dot" aria-hidden="true"></span><span>Private Instagram Invite Unlocked &middot; Step 1 of 2</span>'
+          : '<span class="sec-live-dot" aria-hidden="true"></span><span>7-Day Free Trial &middot; Step 1 of 2</span>';
       }
     }
 
@@ -4750,7 +4774,8 @@
       if (emailInp) { try { emailInp.focus(); } catch (e) {} }
     }
 
-    function openTrialLeadBar(rememberFlag, prefillIgOverride) {
+    function openTrialLeadBar(rememberFlag, prefillIgOverride, vipInviteCode) {
+      trialOpenedViaVipInvite = Boolean(vipInviteCode);
       pendingTrialRemember = Boolean(rememberFlag);
       pendingTrialOtpData = null;
       clearOtpResendTimer();
@@ -4769,6 +4794,18 @@
       } catch (e) {}
       bar.hidden = false;
       validateTrialLeadFields(false);
+      bar.classList.toggle('is-vip-invite', trialOpenedViaVipInvite);
+      const promptEl = document.getElementById('trial-lead-prompt');
+      if (promptEl) {
+        if (trialOpenedViaVipInvite) {
+          const safePre = (igInp && igInp.value) ? String(igInp.value).replace(/[^a-zA-Z0-9._@]/g, '') : '';
+          promptEl.innerHTML = safePre
+            ? ('Welcome <strong>' + safePre + '</strong> &mdash; your private 7-day Trial Pass from <strong>@muslims.invite</strong> is unlocked. Enter your email to get your 6-digit verification code.')
+            : 'Your private 7-day Trial Pass from <strong>@muslims.invite</strong> is unlocked. Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> to receive your 6-digit verification code.';
+        } else {
+          promptEl.innerHTML = 'Enter your <strong>Instagram @handle</strong> and <strong>Email</strong> &mdash; we&rsquo;ll send a quick 6-digit code to activate your 7-day Trial Pass.';
+        }
+      }
       try { bar.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
       setTimeout(function() {
         const emailInp = document.getElementById('trial-lead-email');
@@ -4778,6 +4815,9 @@
     }
 
     function closeTrialLeadBar() {
+      trialOpenedViaVipInvite = false;
+      const vipBar = document.getElementById('trial-lead-bar');
+      if (vipBar) vipBar.classList.remove('is-vip-invite');
       pendingTrialOtpData = null;
       clearOtpResendTimer();
       const bar = document.getElementById('trial-lead-bar');
@@ -5020,7 +5060,7 @@
 
       const ig = checkRes.igRes.normalized;
       const email = checkRes.emRes.email;
-      const igSource = (trialPrefilledFromManyChat && trialPrefilledFromManyChat === ig) ? 'manychat' : 'manual';
+      const igSource = (trialPrefilledFromManyChat && trialPrefilledFromManyChat === ig) ? 'manychat' : (trialOpenedViaVipInvite ? 'ig_dm' : 'manual');
       await requestTrialOtpCode(ig, email, igSource);
     }
 
@@ -5382,6 +5422,9 @@
       setTimeout(syncFloatingSupportFab, 100);
 
       const animateSwitch = targetSec !== prevSection;
+      if (animateSwitch && vaultMode === 'full' && (targetSec === 'intro' || targetSec === 'quran' || targetSec === 'riyad' || targetSec === 'stories' || targetSec === 'seerah' || targetSec === 'divine')) {
+        reportMemberActivity('library_explored', { section: targetSec });
+      }
       if (animateSwitch) {
         const heavyStageMap = {
           quran: 'quran-stage',
@@ -8120,6 +8163,40 @@
       return vaultCheckInFlight;
     }
 
+    async function reportMemberActivity(eventType, detail) {
+      try {
+        if (vaultMode !== 'full') return;
+        const sess = getStoredDiscordMemberSession();
+        if (!sess || !sess.memberToken) return;
+        const info = detail || {};
+        const dedupKey = eventType + ':' + (info.guideId || info.section || '');
+        if (memberActivitySentSet[dedupKey]) return;
+        memberActivitySentSet[dedupKey] = Date.now();
+        const deviceId = await getOrCreateTrialDeviceId();
+        const endpoint = getLeadEndpointUrl().replace(/\/+$/, '');
+        fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + sess.memberToken,
+            'X-Device-Id': deviceId
+          },
+          body: JSON.stringify({
+            action: 'member_activity',
+            event: eventType,
+            guideId: info.guideId || '',
+            title: info.title || '',
+            track: info.track || '',
+            number: info.number || 0,
+            section: info.section || '',
+            deviceId: deviceId
+          }),
+          keepalive: true,
+          mode: 'cors'
+        }).catch(function() {});
+      } catch (e) {}
+    }
+
     async function fetchPaidGuideFromKv(guide) {
       if (decryptedCache[guide.id]) return decryptedCache[guide.id];
       const sess = getStoredDiscordMemberSession();
@@ -8127,7 +8204,8 @@
 
       const deviceId = await getOrCreateTrialDeviceId();
       const endpoint = getLeadEndpointUrl().replace(/\/+$/, '');
-      const res = await fetch(endpoint + '/api/playbook/' + encodeURIComponent(guide.id), {
+      const titleParam = guide && guide.title ? ('?t=' + encodeURIComponent(String(guide.title).slice(0, 90))) : '';
+      const res = await fetch(endpoint + '/api/playbook/' + encodeURIComponent(guide.id) + titleParam, {
         method: 'GET',
         headers: {
           'Authorization': 'Bearer ' + sess.memberToken,
@@ -8895,6 +8973,7 @@
       const urlSample = params.get('sample');
       const urlReport = params.get('report');
       const urlTrial = params.get('trial');
+      const urlInvite = (params.get('invite') || params.get('dm') || '').trim();
       const urlPass = (params.get('pass') || '').trim().toUpperCase();
       const urlIgPre = params.get('ig') || params.get('instagram') || '';
 
@@ -8938,7 +9017,8 @@
           launchGuide('invite-01');
         } else {
           showLockNotice('Activate your free 7-day Trial Pass below to unlock Playbook #01 & Refute #02 instantly, or sign in with Discord.', true);
-          openTrialLeadBar(true, urlIgPre);
+          const vipCode = urlInvite || (urlIgPre ? 'TRUTH' : (urlTrial === '1' ? 'DM' : ''));
+          openTrialLeadBar(true, urlIgPre, vipCode);
         }
       } else if (urlSection) {
         initialSec = normalizeSection(urlSection);
@@ -8953,7 +9033,7 @@
       }
 
       // ManyChat 1-Tap Trial Pre-Fill: https://muslimsinvite.com/?trial=1&ig={{username}}
-      if ((urlTrial === '1' || urlPass === TRIAL_PASSCODE) && vaultMode === 'locked') {
+      if ((urlInvite || urlTrial === '1' || urlPass === TRIAL_PASSCODE) && vaultMode === 'locked') {
         const mcLock = await loadPersistentTrialLock();
         if (mcLock && mcLock.emailVerified && mcLock.expiresAt > 0) {
           if (Date.now() >= mcLock.expiresAt) {
@@ -8964,12 +9044,13 @@
             checkTrialStatusWithServer();
           }
         } else {
-          openTrialLeadBar(true, urlIgPre);
+          const vipCode = urlInvite || (urlIgPre ? 'TRUTH' : (urlTrial === '1' ? 'DM' : ''));
+          openTrialLeadBar(true, urlIgPre, vipCode);
         }
       }
 
       let paramsMutated = false;
-      ['source', 'trial', 'pass', 'ig', 'instagram'].forEach(function(k) {
+      ['source', 'trial', 'invite', 'dm', 'pass', 'ig', 'instagram'].forEach(function(k) {
         if (params.has(k)) { params.delete(k); paramsMutated = true; }
       });
       ['surah', 'book', 'chapter', 'dr', 'intro', 'story'].forEach(function(k) {
