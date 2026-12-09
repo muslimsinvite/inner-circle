@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <meta name="theme-color" content="#F6EFE4" id="meta-theme-color">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,11 @@
     (function() {
       try {
         var t = localStorage.getItem('mi_vault_theme_v1');
-        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', '#182442');
+        }
       } catch (e) {}
     })();
   </script>
@@ -31,6 +36,7 @@
       --ink-muted: #62584D;
       --border: #DFCEB4;
       --border-strong: #C5B08F;
+      --border-control: #8E795B;
       --btn-dark-bg: #182642;
       --btn-dark-ink: #FAF5EC;
       --btn-dark-hover: #24365B;
@@ -54,6 +60,7 @@
       --ink-muted: #BAC5DC;
       --border: #34456E;
       --border-strong: #4C5E8C;
+      --border-control: #7386B5;
       --btn-dark-bg: #F0C165;
       --btn-dark-ink: #142038;
       --btn-dark-hover: #F6D27F;
@@ -162,7 +169,7 @@
     .pill-primary:hover { background: var(--btn-dark-hover); }
     .pill-tonal { background: var(--surface-variant); color: var(--ink); }
     .pill-tonal:hover { background: var(--surface-hover); }
-    .pill-outline { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+    .pill-outline { background: transparent; color: var(--ink); border-color: var(--border-control); }
     .pill-outline:hover { background: var(--surface-variant); }
     .nav-right {
       display: inline-flex; align-items: center; gap: 0.45rem;
@@ -185,11 +192,19 @@
     .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
     @media (max-width: 640px) {
       html { font-size: 91%; }
-      .top-nav { padding: 0 0.85rem; gap: 0.5rem; height: 54px; }
+      .top-nav { padding: 0 0.85rem; gap: 0.45rem; height: 54px; }
       .brand-badge { display: none; }
-      .brand-link { white-space: nowrap; }
+      .brand-link { white-space: nowrap; min-width: 0; }
       .brand-logo-img { height: 22px; }
-      .nav-quran-btn { white-space: nowrap; height: 34px !important; padding: 0 0.85rem !important; font-size: 0.82rem !important; }
+      .icon-circle-btn { width: 40px; height: 40px; }
+      .nav-quran-btn { white-space: nowrap; height: 38px !important; padding: 0 0.85rem !important; font-size: 0.82rem !important; }
+    }
+    @media (max-width: 390px) {
+      .top-nav { padding: 0 0.6rem; gap: 0.35rem; }
+      .brand-logo-img { height: 18px; }
+      .nav-right { gap: 0.25rem; }
+      .icon-circle-btn { width: 36px; height: 36px; }
+      .nav-quran-btn { height: 36px !important; padding: 0 0.65rem !important; font-size: 0.75rem !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -206,8 +221,8 @@
       </a>
       <div class="nav-right">
         <button type="button" class="icon-circle-btn" id="btn-404-theme" onclick="toggle404Theme()" aria-label="Toggle Light or Dark Mode" title="Switch Theme">
-          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a href="/?section=quran" class="pill-btn pill-tonal nav-quran-btn" style="height:36px; padding:0 1rem; font-size:0.83rem;">Free Quran Library</a>
       </div>
@@ -265,6 +280,8 @@
     function toggle404Theme() {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
+      var m = document.getElementById('meta-theme-color');
+      if (m) m.setAttribute('content', next === 'dark' ? '#182442' : '#F6EFE4');
       try { localStorage.setItem('mi_vault_theme_v1', next); } catch (e) {}
       sync404ThemeIcons();
     }
