@@ -1,5 +1,5 @@
-﻿// ============================================================
-// MUSLIMS INVITE â€” INNER CIRCLE INTERACTIVE VAULT CATALOG
+// ============================================================
+// MUSLIMS INVITE — INNER CIRCLE INTERACTIVE VAULT CATALOG
 // To add a new guide, copy one block below and paste it inside.
 // Fields: topic (specific pillar tag), readTime (e.g. "8 min"),
 // and isNew: true on every guide in your latest uploaded batch
@@ -37,7 +37,7 @@ window.VAULT_CATALOG = [
     topic: "Biblical Prophecy",
     readTime: "8 min",
     title: 'The "False Prophet" Troll',
-    subtitle: "Reversing the Matthew 7:15 bait-and-switch using Jesus' own Fruit Test (vv. 16â€“20) & Al-Amin.",
+    subtitle: "Reversing the Matthew 7:15 bait-and-switch using Jesus' own Fruit Test (vv. 16–20) & Al-Amin.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DaX3SP7z1DR/"
   },
   {
@@ -47,7 +47,7 @@ window.VAULT_CATALOG = [
     topic: "Quranic Exegesis",
     readTime: "7 min",
     title: 'The "Worst of Creatures" Debunk',
-    subtitle: "How polemicists isolate Surah Al-Bayyinah (98:6) to manufacture a charge of bigotryâ€”and how restoring verse 7 exposes a universal moral scale.",
+    subtitle: "How polemicists isolate Surah Al-Bayyinah (98:6) to manufacture a charge of bigotry—and how restoring verse 7 exposes a universal moral scale.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DaYZERBzwLG/"
   },
   {
@@ -57,7 +57,7 @@ window.VAULT_CATALOG = [
     topic: "Prophetic History",
     readTime: "8 min",
     title: 'The "Jesus vs. Muhammad" Fallacy',
-    subtitle: "Why pitting a stateless spiritual teacher against a defending head of state creates a false equivalenceâ€”dismantling the warlord narrative.",
+    subtitle: "Why pitting a stateless spiritual teacher against a defending head of state creates a false equivalence—dismantling the warlord narrative.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Daal_aRT_9K/"
   },
   {
@@ -67,7 +67,7 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "7 min",
     title: 'The "Arab Neighbors" Fallacy',
-    subtitle: "Why demanding neighboring states absorb displaced Palestinians masks permanent expulsion as humanitarian concernâ€”and how to flip the premise.",
+    subtitle: "Why demanding neighboring states absorb displaced Palestinians masks permanent expulsion as humanitarian concern—and how to flip the premise.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DadLqTOTS24/"
   },
   {
@@ -97,7 +97,7 @@ window.VAULT_CATALOG = [
     topic: "Women & Modesty",
     readTime: "7 min",
     title: 'The "Self-Control vs. Hijab" Fallacy',
-    subtitle: "Why pitting male gaze discipline against female modesty is a false dichotomyâ€”and how the Quranic sequence places accountability on men first.",
+    subtitle: "Why pitting male gaze discipline against female modesty is a false dichotomy—and how the Quranic sequence places accountability on men first.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Dak7VZST8hv/"
   },
   {
@@ -107,7 +107,7 @@ window.VAULT_CATALOG = [
     topic: "Hadith & Fiqh",
     readTime: "9 min",
     title: 'The "Apostasy Hadith" Fallacy',
-    subtitle: "Why isolated literalism confuses private conscience with 7th-century wartime high treasonâ€”and how to dismantle the argument calmly in real life.",
+    subtitle: "Why isolated literalism confuses private conscience with 7th-century wartime high treason—and how to dismantle the argument calmly in real life.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Das8oC9TPdC/"
   },
   {
@@ -117,7 +117,7 @@ window.VAULT_CATALOG = [
     topic: "Quranic Spirituality",
     readTime: "7 min",
     title: 'The "Comfortless Quran" Fallacy',
-    subtitle: "Answering the claim that the Quran lacks spiritual comfortâ€”showing Allah's intimate mercy, nearness, and healing for broken hearts.",
+    subtitle: "Answering the claim that the Quran lacks spiritual comfort—showing Allah's intimate mercy, nearness, and healing for broken hearts.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DavoFoAThxz/"
   },
   {
@@ -127,7 +127,7 @@ window.VAULT_CATALOG = [
     topic: "Civic Justice",
     readTime: "8 min",
     title: 'The "Unequal Categories" Bigotry',
-    subtitle: "How majoritarian supremacists disguise minority disenfranchisement as anti-woke realismâ€”and how to dismantle it with Islamic universal justice.",
+    subtitle: "How majoritarian supremacists disguise minority disenfranchisement as anti-woke realism—and how to dismantle it with Islamic universal justice.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DayEkBZTEgp/"
   },
   {
@@ -138,7 +138,7 @@ window.VAULT_CATALOG = [
     readTime: "8 min",
     isNew: true,
     title: 'The "Islamic Terrorism" Oxymoron',
-    subtitle: "How loaded linguistic framing sets a six-second soundbite trapâ€”and the four-step conversational playbook to condemn violence unmistakably while dismantling guilt-by-association.",
+    subtitle: "How loaded linguistic framing sets a six-second soundbite trap—and the four-step conversational playbook to condemn violence unmistakably while dismantling guilt-by-association.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da0OimiziOc/"
   },
   {
@@ -160,7 +160,7 @@ window.VAULT_CATALOG = [
     readTime: "9 min",
     isNew: true,
     title: 'The "Jewish Wedding Analogy" Fallacy',
-    subtitle: "Why redefining â€œknowâ€ as â€œannounceâ€â€”or splitting Jesus into two mindsâ€”cannot rescue omniscience in Mark 13:32, and how pure Islamic monotheism restores clarity.",
+    subtitle: "Why redefining “know” as “announce”—or splitting Jesus into two minds—cannot rescue omniscience in Mark 13:32, and how pure Islamic monotheism restores clarity.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da8bWhtTaUN/"
   },
   {
@@ -182,7 +182,7 @@ window.VAULT_CATALOG = [
     readTime: "8 min",
     isNew: true,
     title: 'The "Trojan Horse" Conspiracy',
-    subtitle: "How to calmly expose demographic fear-mongering and prove from Islamic jurisprudence that a Muslim's visa or citizenship is a binding covenantâ€”never an â€œinfiltration pass.â€",
+    subtitle: "How to calmly expose demographic fear-mongering and prove from Islamic jurisprudence that a Muslim's visa or citizenship is a binding covenant—never an “infiltration pass.”",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Da_DdwqT2al/"
   },
   {
@@ -193,7 +193,7 @@ window.VAULT_CATALOG = [
     readTime: "9 min",
     isNew: true,
     title: 'The "Dead vs. Alive" Polemic',
-    subtitle: "How a viral stage-theatric punchline â€” and the inflated \"84 wars\" claim â€” collapses under Islamic monotheism, Biblical precedent, and historical scrutiny.",
+    subtitle: "How a viral stage-theatric punchline — and the inflated \"84 wars\" claim — collapses under Islamic monotheism, Biblical precedent, and historical scrutiny.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbD7i-oTPCL/"
   },
   {
@@ -215,7 +215,7 @@ window.VAULT_CATALOG = [
     readTime: "8 min",
     isNew: true,
     title: "The \"Why Don't Men Cover Their Faces Too?\" Fallacy",
-    subtitle: "Exposing the secular talk-show Equality-as-Sameness trap and mastering the four-step Islamic Equity (â€˜Adl) defense across classrooms, workplaces, and live debates.",
+    subtitle: "Exposing the secular talk-show Equality-as-Sameness trap and mastering the four-step Islamic Equity (‘Adl) defense across classrooms, workplaces, and live debates.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbQr092zWqQ/"
   },
 
@@ -227,7 +227,7 @@ window.VAULT_CATALOG = [
     topic: "Revelation & Wahy",
     readTime: "8 min",
     title: "The 600-Year Timeline Trap",
-    subtitle: "Exposing the Shame Heuristic, Moses & Genesis parallels, and Galatians 1:11â€“12 in live dialogue.",
+    subtitle: "Exposing the Shame Heuristic, Moses & Genesis parallels, and Galatians 1:11–12 in live dialogue.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DeHDI_RvB9r/"
   },
   {
@@ -249,7 +249,7 @@ window.VAULT_CATALOG = [
     topic: "Biblical Prophecy",
     readTime: "8 min",
     title: 'The "False Prophet" Meme & Fruit Test',
-    subtitle: "Tactical breakdown & branching roleplay featuring the Matthew 12:26 checkmate and Galatians 5:22â€“23 Fruit Test audit.",
+    subtitle: "Tactical breakdown & branching roleplay featuring the Matthew 12:26 checkmate and Galatians 5:22–23 Fruit Test audit.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DePK3QZSMA0/"
   },
   {
@@ -269,7 +269,7 @@ window.VAULT_CATALOG = [
     topic: "Prophetic History",
     readTime: "9 min",
     title: 'The "Warlord" Fallacy',
-    subtitle: "How to dismantle the â€œJesus vs. Muhammadâ€ comparison in real life â€” without apologizing, losing your composure, or surrendering the moral frame.",
+    subtitle: "How to dismantle the “Jesus vs. Muhammad” comparison in real life — without apologizing, losing your composure, or surrendering the moral frame.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DeU0ucktVBm/"
   },
   {
@@ -279,7 +279,7 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "7 min",
     title: 'The "Burglar\'s Fallacy"',
-    subtitle: "How to dismantle the \"Why don't Arab countries take them?\" argument in real lifeâ€”with Socratic clarity, verified receipts, and composure.",
+    subtitle: "How to dismantle the \"Why don't Arab countries take them?\" argument in real life—with Socratic clarity, verified receipts, and composure.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/Dehll-1PH2u/"
   },
   {
@@ -289,7 +289,7 @@ window.VAULT_CATALOG = [
     topic: "Seerah & History",
     readTime: "10 min",
     title: 'The "6 and 9" Street Ambush',
-    subtitle: "How to dismantle the Aisha (RA) accusation, expose presentist double standards, and win the â€œmoral role model for all timeâ€ follow-up trap.",
+    subtitle: "How to dismantle the Aisha (RA) accusation, expose presentist double standards, and win the “moral role model for all time” follow-up trap.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DekLd6_PlpN/"
   },
   {
@@ -309,7 +309,7 @@ window.VAULT_CATALOG = [
     topic: "Women & Modesty",
     readTime: "8 min",
     title: 'The "Adultery of the Eyes" Strawman',
-    subtitle: "How to dismantle modesty double standards, flip Matthew 5:28 in thirty seconds, and close the â€œ1 Corinthians 11â€ escape hatch on the spot.",
+    subtitle: "How to dismantle modesty double standards, flip Matthew 5:28 in thirty seconds, and close the “1 Corinthians 11” escape hatch on the spot.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DesBlaHykcO/"
   },
   {
@@ -329,7 +329,7 @@ window.VAULT_CATALOG = [
     topic: "Quranic Spirituality",
     readTime: "7 min",
     title: 'The "Cold Quran" Myth',
-    subtitle: "A forensic and pastoral field guide for answering the evangelical â€œno comfort / distant Godâ€ trap using formal logic and Socratic clarity.",
+    subtitle: "A forensic and pastoral field guide for answering the evangelical “no comfort / distant God” trap using formal logic and Socratic clarity.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/Dez4cyWTJ3q/"
   },
   {
@@ -339,7 +339,7 @@ window.VAULT_CATALOG = [
     topic: "Civic Justice",
     readTime: "8 min",
     title: 'The "Anti-Woke" Trojan Horse',
-    subtitle: "How to dismantle ethno-nationalist supremacy and the â€œJizya / Dhimmiâ€ counter-attack in real life.",
+    subtitle: "How to dismantle ethno-nationalist supremacy and the “Jizya / Dhimmi” counter-attack in real life.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De4hY5FPWws/"
   },
   {
@@ -350,7 +350,7 @@ window.VAULT_CATALOG = [
     readTime: "9 min",
     isNew: true,
     title: 'The Loaded Question & "No True Scotsman" Trap',
-    subtitle: "Rehearsal workspace for the â€œCondemn First, Sever Secondâ€ verbal shield, Socratic consistency checks, primary source receipts, and live ambush drills.",
+    subtitle: "Rehearsal workspace for the “Condemn First, Sever Second” verbal shield, Socratic consistency checks, primary source receipts, and live ambush drills.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De7S66XP_vz/"
   },
   {
@@ -361,7 +361,7 @@ window.VAULT_CATALOG = [
     readTime: "9 min",
     isNew: true,
     title: 'The "Islamic Colonization" Projection',
-    subtitle: "How to dismantle the â€œ57 countriesâ€ buzzword, expose false moral equivalence, and neutralize Egypt, North Africa, Spain, and language-erasure follow-ups.",
+    subtitle: "How to dismantle the “57 countries” buzzword, expose false moral equivalence, and neutralize Egypt, North Africa, Spain, and language-erasure follow-ups.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/De9xxcDvzno/"
   },
   {
@@ -394,7 +394,7 @@ window.VAULT_CATALOG = [
     readTime: "8 min",
     isNew: true,
     title: 'The "Infiltrate, Populate, Dominate" Script',
-    subtitle: "How to disarm demographic conspiracy scripts calmlyâ€”dismantling â€œinfiltrationâ€ rhetoric with Socratic clarity, Islamic covenant law (Al-â€˜Ahd), and composure.",
+    subtitle: "How to disarm demographic conspiracy scripts calmly—dismantling “infiltration” rhetoric with Socratic clarity, Islamic covenant law (Al-‘Ahd), and composure.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNyGjuzPP3/"
   },
   {
@@ -416,7 +416,7 @@ window.VAULT_CATALOG = [
     readTime: "10 min",
     isNew: true,
     title: "The Sunnah.com Screenshot Ambush",
-    subtitle: "A tactical simulator for dismantling selective Hadith screenshotting, refuting the Quran 2:282 â€œhalf-brainâ€ claim, and answering the â€œMajority of Hellfireâ€ follow-up.",
+    subtitle: "A tactical simulator for dismantling selective Hadith screenshotting, refuting the Quran 2:282 “half-brain” claim, and answering the “Majority of Hellfire” follow-up.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfNz-5yS-4G/"
   },
   {
@@ -427,7 +427,7 @@ window.VAULT_CATALOG = [
     readTime: "9 min",
     isNew: true,
     title: "The Identicality Trap & Whole-System Equity Balance",
-    subtitle: "Dismantling the â€œWhy donâ€™t Muslim men cover too?â€ argumentâ€”and mastering the Whole-System Islamic Equity Balance in real-life dialogue.",
+    subtitle: "Dismantling the “Why don’t Muslim men cover too?” argument—and mastering the Whole-System Islamic Equity Balance in real-life dialogue.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfN1CdASKfT/"
   }
 ];
