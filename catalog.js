@@ -217,6 +217,7 @@ window.VAULT_CATALOG = [
     topic: "Prophetic History",
     readTime: "7 min",
     title: "The \"Tag-Team Ambush\" (Universal Sin + Aisha RA)",
+    isNew: true,
     subtitle: "How a rehearsed seven-second campus double-strike weaponizes theological projection and shock pivots—and the four-step conversational protocol that restores pace, refutes both claims, and turns the table.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbTcNFVzmvZ/"
   },
@@ -227,6 +228,7 @@ window.VAULT_CATALOG = [
     topic: "Women & Equity",
     readTime: "5 min",
     title: "The “Adam & Eve vs. Polygamy” Fallacy",
+    isNew: true,
     subtitle: "Elevating the debate from a comedic jab at male desire to a decisive contrast between unrealistic idealism and compassionate, regulated reality.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbV1xzlTqoZ/"
   },
@@ -237,6 +239,7 @@ window.VAULT_CATALOG = [
     topic: "Jurisprudence & Covenants",
     readTime: "7 min",
     title: "The “Islam or Death” Binary: The Reality of Dhimma",
+    isNew: true,
     subtitle: "How street interviewers ambush unprepared Muslims into validating Western history’s oldest anti-Islamic myth—and the four-step legal, historical, and prophetic playbook to dismantle it in real life.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbdrBh9TuRj/"
   },
@@ -247,6 +250,7 @@ window.VAULT_CATALOG = [
     topic: "Quranic Exegesis",
     readTime: "7 min",
     title: "The “Abrogation (Naskh) & Stealth Jihad” Fallacy",
+    isNew: true,
     subtitle: "How pseudo-academic critics weaponize classical Islamic terminology to claim peaceful Quranic verses were permanently deleted—and the four-step scriptural method that refutes the theory on the spot.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbgXuTMThUL/"
   },
@@ -257,6 +261,7 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "5 min",
     title: "Weaponizing \"Allahu Akbar\" & Everyday Muslim Life",
+    isNew: true,
     subtitle: "A strategic briefing for disarming casual \"boom\" jokes, defending neighborhood mosques, and turning Pavlovian media conditioning into real-world curiosity and hospitality.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Dbi9l5YT_70/"
   },
@@ -267,6 +272,7 @@ window.VAULT_CATALOG = [
     topic: "Comparative Scripture",
     readTime: "6 min",
     title: "The \"Psalm 22\" Boomerang Defense",
+    isNew: true,
     subtitle: "Turning a viral \"mind-blown\" apologetics argument back on itself: why reading past verse 1 shifts the chapter from abandonment to answered rescue—harmonizing directly with Surah An-Nisa (4:157).",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DboKIgyTtaO/"
   },
@@ -277,6 +283,7 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "8 min",
     title: "The \"Lebanon & Great Replacement\" Myth",
+    isNew: true,
     subtitle: "A calm, evidence-backed training dossier for Muslim communities: how viral anti-Muslim propaganda erases Lebanese colonial history, conflates ordinary families with extremists, and collapses under verifiable constitutional facts and Quranic wisdom.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbyJpmPz6rk/"
   },
@@ -287,6 +294,7 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "7 min",
     title: "The \"Be Like Poland! (Zero Muslims)\" Fallacy",
+    isNew: true,
     subtitle: "Exposing selective compassion and religious collective punishment with 1,400-year-old Islamic asylum law and Poland's own forgotten Muslim history.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db1EI8lzY0J/"
   },
@@ -297,6 +305,7 @@ window.VAULT_CATALOG = [
     topic: "Quran & Science",
     readTime: "7 min",
     title: "The “Backbone & Ribs” Scientific Error Myth",
+    isNew: true,
     subtitle: "Dismantling the internet’s most copy-pasted Quran objection through exact Arabic linguistics, human embryology, neurovascular anatomy, and classical Tafsir.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db53I3TTJTs/"
   },
@@ -307,6 +316,7 @@ window.VAULT_CATALOG = [
     topic: "Dawah Ethics & Adab",
     readTime: "5 min",
     title: "The Power of Adab: Breaking the Cycle of Vulgarity",
+    isNew: true,
     subtitle: "Why internet “roast culture” backfires into self-inflicted disrespect—and how Prophetic dignity neutralizes hostility without stepping into the mud.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db8cpnmzyGi/"
   },
@@ -599,7 +609,7 @@ window.VAULT_CATALOG = [
     readTime: "6 min",
     isNew: true,
     title: "The \"Be Like Poland!\" Boast & the 135,000-Visa Scandal",
-    subtitle: "A field-ready conversational defense trainer built to retire viral anti-refugee \"sigma-edits\" using four verified historical and governmental receipts: 1795 Ottoman loyalty, 1942 Polish refugees in Muslim nations, 2003 Polish combat troops in Iraq, 600+ years of Lipka Tatars, and Poland's 366,000+ work permits issued…",
+    subtitle: "A field-ready conversational defense trainer built to retire viral anti-refugee \"sigma-edits\" using verified receipts: 1795 Ottoman loyalty, 1942 Polish refugees in Muslim nations, Lipka Tatars, and Poland's 366,000+ work permits.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfnCDLyPStR/"
   },
   {
