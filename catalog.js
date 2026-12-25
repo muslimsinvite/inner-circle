@@ -217,7 +217,6 @@ window.VAULT_CATALOG = [
     topic: "Prophetic History",
     readTime: "7 min",
     title: "The \"Tag-Team Ambush\" (Universal Sin + Aisha RA)",
-    isNew: true,
     subtitle: "How a rehearsed seven-second campus double-strike weaponizes theological projection and shock pivots—and the four-step conversational protocol that restores pace, refutes both claims, and turns the table.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbTcNFVzmvZ/"
   },
@@ -228,7 +227,6 @@ window.VAULT_CATALOG = [
     topic: "Women & Equity",
     readTime: "5 min",
     title: "The “Adam & Eve vs. Polygamy” Fallacy",
-    isNew: true,
     subtitle: "Elevating the debate from a comedic jab at male desire to a decisive contrast between unrealistic idealism and compassionate, regulated reality.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbV1xzlTqoZ/"
   },
@@ -239,7 +237,6 @@ window.VAULT_CATALOG = [
     topic: "Jurisprudence & Covenants",
     readTime: "7 min",
     title: "The “Islam or Death” Binary: The Reality of Dhimma",
-    isNew: true,
     subtitle: "How street interviewers ambush unprepared Muslims into validating Western history’s oldest anti-Islamic myth—and the four-step legal, historical, and prophetic playbook to dismantle it in real life.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbdrBh9TuRj/"
   },
@@ -250,7 +247,6 @@ window.VAULT_CATALOG = [
     topic: "Quranic Exegesis",
     readTime: "7 min",
     title: "The “Abrogation (Naskh) & Stealth Jihad” Fallacy",
-    isNew: true,
     subtitle: "How pseudo-academic critics weaponize classical Islamic terminology to claim peaceful Quranic verses were permanently deleted—and the four-step scriptural method that refutes the theory on the spot.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbgXuTMThUL/"
   },
@@ -261,7 +257,6 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "5 min",
     title: "Weaponizing \"Allahu Akbar\" & Everyday Muslim Life",
-    isNew: true,
     subtitle: "A strategic briefing for disarming casual \"boom\" jokes, defending neighborhood mosques, and turning Pavlovian media conditioning into real-world curiosity and hospitality.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Dbi9l5YT_70/"
   },
@@ -272,7 +267,6 @@ window.VAULT_CATALOG = [
     topic: "Comparative Scripture",
     readTime: "6 min",
     title: "The \"Psalm 22\" Boomerang Defense",
-    isNew: true,
     subtitle: "Turning a viral \"mind-blown\" apologetics argument back on itself: why reading past verse 1 shifts the chapter from abandonment to answered rescue—harmonizing directly with Surah An-Nisa (4:157).",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DboKIgyTtaO/"
   },
@@ -283,7 +277,6 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "8 min",
     title: "The \"Lebanon & Great Replacement\" Myth",
-    isNew: true,
     subtitle: "A calm, evidence-backed training dossier for Muslim communities: how viral anti-Muslim propaganda erases Lebanese colonial history, conflates ordinary families with extremists, and collapses under verifiable constitutional facts and Quranic wisdom.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/DbyJpmPz6rk/"
   },
@@ -294,7 +287,6 @@ window.VAULT_CATALOG = [
     topic: "Geopolitics & Media",
     readTime: "7 min",
     title: "The \"Be Like Poland! (Zero Muslims)\" Fallacy",
-    isNew: true,
     subtitle: "Exposing selective compassion and religious collective punishment with 1,400-year-old Islamic asylum law and Poland's own forgotten Muslim history.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db1EI8lzY0J/"
   },
@@ -305,7 +297,6 @@ window.VAULT_CATALOG = [
     topic: "Quran & Science",
     readTime: "7 min",
     title: "The “Backbone & Ribs” Scientific Error Myth",
-    isNew: true,
     subtitle: "Dismantling the internet’s most copy-pasted Quran objection through exact Arabic linguistics, human embryology, neurovascular anatomy, and classical Tafsir.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db53I3TTJTs/"
   },
@@ -316,9 +307,118 @@ window.VAULT_CATALOG = [
     topic: "Dawah Ethics & Adab",
     readTime: "5 min",
     title: "The Power of Adab: Breaking the Cycle of Vulgarity",
-    isNew: true,
     subtitle: "Why internet “roast culture” backfires into self-inflicted disrespect—and how Prophetic dignity neutralizes hostility without stepping into the mud.",
     reelUrl: "https://www.instagram.com/muslims.invite/reel/Db8cpnmzyGi/"
+  },
+  {
+    id: "invite-31",
+    number: "31",
+    track: "invite",
+    topic: "Dawah & Apologetics",
+    readTime: "6 min",
+    isNew: true,
+    title: "The \"Everyone Is Born Muslim?\" Misunderstanding: Fitrah & Original Purity",
+    subtitle: "How to translate Islamic insider shorthand into universal human truth—turning a skeptical scoff into genuine reflection on the uncorrupted nature of the human soul.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Db_GJZ9zFOr/"
+  },
+  {
+    id: "invite-32",
+    number: "32",
+    track: "invite",
+    topic: "Hadith & Sunnah",
+    readTime: "8 min",
+    isNew: true,
+    title: "The “Who Started Jihad?” Street Ambush",
+    subtitle: "How aggressive street debaters erase 13 years of Meccan persecution to frame defensive Medina battles as unprovoked conquest—and the exact verse-by-verse response to shut it down in ten seconds flat.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcB7uEoT88b/"
+  },
+  {
+    id: "invite-33",
+    number: "33",
+    track: "invite",
+    topic: "Jurisprudence & Covenants",
+    readTime: "7 min",
+    isNew: true,
+    title: "The \"Remove the Cross from the Flag\" Rage-Bait",
+    subtitle: "How a single casual fiqh remark was repackaged into a nationalist loyalty trap—and how orthodox Islamic law equips Muslims to respond with calm poise, clear logic, and authentic sources.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcEKPblzF2x/"
+  },
+  {
+    id: "invite-34",
+    number: "34",
+    track: "invite",
+    topic: "Prophetic History",
+    readTime: "7 min",
+    isNew: true,
+    title: "The \"Quran 4:34 (Domestic Abuse)\" Misrepresentation",
+    subtitle: "How to navigate one of the most sensitive street-interview and workplace questions calmly, with scholarly accuracy, and with uncompromising opposition to domestic abuse.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcL46RMTnJK/"
+  },
+  {
+    id: "invite-35",
+    number: "35",
+    track: "invite",
+    topic: "Dawah & Apologetics",
+    readTime: "6 min",
+    isNew: true,
+    title: "The \"Allah Is a Different God\" Fallacy",
+    subtitle: "How to dismantle phonetic pedantry and collapse the \"brand-new deity\" claim in under two minutes using Semitic roots, the Arabic Bible, and four calm conversational steps.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcO0OXvzXOK/"
+  },
+  {
+    id: "invite-36",
+    number: "36",
+    track: "invite",
+    topic: "Prophetic History",
+    readTime: "7 min",
+    isNew: true,
+    title: "The “Shoplifting in Abayas” Viral Smear",
+    subtitle: "How to dismantle the “Uniform Guilt” fallacy in seconds—shifting from awkward defensiveness to the Prophetic standard of absolute justice.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcWcmo8TrZ2/"
+  },
+  {
+    id: "invite-37",
+    number: "37",
+    track: "invite",
+    topic: "Quranic Proofs",
+    readTime: "7 min",
+    isNew: true,
+    title: "The “Dawkins Glass of Water” Fallacy",
+    subtitle: "How a five-second television soundbite confuses kitchen chemistry with physical oceanography—and how the Arabic precision of Barzakh and La Yabghiyan turns the exchange into an unmistakable demonstration of Quranic accuracy.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcZCiP1TEnQ/"
+  },
+  {
+    id: "invite-38",
+    number: "38",
+    track: "invite",
+    topic: "Dawah & Apologetics",
+    readTime: "5 min",
+    isNew: true,
+    title: "Words Have Meaning: Hudud, Fasad fil-Ardh, and the \"Islamic Terrorism\" Contradiction",
+    subtitle: "Why rejecting the phrase \"Islamic terrorism\" is an insistence on legal precision—not denial of real-world crimes—and how to dismantle viral \"deadpan mockery\" in four calm steps.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DcbyrL4T8f4/"
+  },
+  {
+    id: "invite-39",
+    number: "39",
+    track: "invite",
+    topic: "Geopolitics & Media",
+    readTime: "7 min",
+    isNew: true,
+    title: "The “Sleeper Cell” Comedy Trope & Dehumanization",
+    subtitle: "How casual animalistic jokes smuggle deep paranoia past moral guardrails—and how to dismantle the stereotype cleanly using Socratic inquiry, Prophetic trust ethics, and universal human dignity.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/DceV9EcTmxi/"
+  },
+  {
+    id: "invite-40",
+    number: "40",
+    track: "invite",
+    topic: "Prophetic History",
+    readTime: "7 min",
+    isNew: true,
+    title: "The \"Muslims in Local Government = Replacement\" Trap",
+    subtitle: "How horror-movie audio turns an ordinary London borough council photo into an imaginary invasion—and how calm civic logic, the Integration Catch-22, and the Islamic ethic of Amanah turn fear into shared neighborhood pride.",
+    reelUrl: "https://www.instagram.com/muslims.invite/reel/Dcy4cSVTcw5/"
   },
 
   // ---------- @MUSLIMS.REFUTE GUIDES ----------
@@ -530,7 +630,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Prophetic History",
     readTime: "7 min",
-    isNew: true,
     title: "The Campus \"Two-Step Trap\"",
     subtitle: "How to defend prophetic purity ('Ismah), reverse the burden onto Biblical slanders, and dismantle the Quran 47:19 & Bukhari 3431 follow-up ambush in real time.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfQh2p4PWcz/"
@@ -541,7 +640,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Comparative Scripture",
     readTime: "5 min",
-    isNew: true,
     title: "The Polygamy Double Standard",
     subtitle: "How to dismantle the “Recording vs. Approving” excuse, invert the Eden origin fallacy, and execute the New Testament 1 Timothy 3:2 checkmate in real-life debates.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfS1mxdzmX9/"
@@ -552,7 +650,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Hadith & Sunnah",
     readTime: "10 min",
-    isNew: true,
     title: "The “Citation Bluff” Audit: Expose Fake Reference Lists & Beat the “Safe Haven” Street Trap",
     subtitle: "How polemicists weaponize walls of rapid-fire Hadith numbers to intimidate passersby—and how to dismantle their citations on the spot, answer Sahih Muslim 22 with elementary Arabic grammar, and separate spiritual peace from civic state protection.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfXlZtHvc_O/"
@@ -563,7 +660,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Quranic Exegesis",
     readTime: "5 min",
-    isNew: true,
     title: "Crushing the Abrogation (نسخ / Naskh) Myth",
     subtitle: "How to dismantle the \"Surah 9:5 canceled peace\" conversation-killer, refute the \"124 Verses\" screenshot trap, contextualize Surah 9:29, and answer \"Does God change His mind?\" in real-life dialogue.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/Dfad7HQzhur/"
@@ -574,7 +670,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Geopolitics & Media",
     readTime: "5 min",
-    isNew: true,
     title: "Breaking Hollywood’s Pavlovian Conditioning",
     subtitle: "How to dismantle the “Allahu Akbar = boom” reflex and “It’s just dark humor!” deflection in classrooms, locker rooms, and offices with calm, deadpan curiosity.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/Dfc5w0Yt0K8/"
@@ -585,7 +680,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Comparative Scripture",
     readTime: "8 min",
-    isNew: true,
     title: "The Psalm 22 Boomerang",
     subtitle: "How to dismantle the \"Forsaken on the Cross\" hyperlink defense, audit the Masoretic Hebrew of Psalm 22:16 (Ka'ari), and pair Hebrews 5:7 with Quran 4:157–158 in real-life debates.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfiIWZpy8u4/"
@@ -596,7 +690,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Geopolitics & Media",
     readTime: "5 min",
-    isNew: true,
     title: "The “Look What Happened to Lebanon!” Great Replacement Myth",
     subtitle: "A surgical refutation of the claim that a “100% Christian paradise” took Muslim immigrants in and was destroyed—arming you with the 1,300-year survival paradox, the 1920 French border annexation, and calm answers to every political follow-up.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfklDZ2SX_t/"
@@ -607,7 +700,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Geopolitics & Media",
     readTime: "6 min",
-    isNew: true,
     title: "The \"Be Like Poland!\" Boast & the 135,000-Visa Scandal",
     subtitle: "A field-ready conversational defense trainer built to retire viral anti-refugee \"sigma-edits\" using verified receipts: 1795 Ottoman loyalty, 1942 Polish refugees in Muslim nations, Lipka Tatars, and Poland's 366,000+ work permits.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfnCDLyPStR/"
@@ -618,7 +710,6 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Quran & Science",
     readTime: "8 min",
-    isNew: true,
     title: "The Backbone & Ribs Strawman",
     subtitle: "A complete field guide for refuting the most common alleged scientific error raised against Surah At-Tariq (86:5–7) by both Christian apologists and ex-Muslim atheists—combining Arabic syntax, Semitic idioms, 7th-century Arabian castration testimony, and modern lumbar gonadal embryology.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfpvclJSS0-/"
@@ -629,9 +720,118 @@ window.VAULT_CATALOG = [
     track: "refute",
     topic: "Dawah Ethics & Adab",
     readTime: "6 min",
-    isNew: true,
     title: "Surviving the \"Omegle Clip-Farming\" Trap",
     subtitle: "Mastering Adab (Quran 6:108), holding our own side accountable first, refuting gutter slurs with primary sources, and deploying Bilal's Emotional Armor under live provocation.",
     reelUrl: "https://www.instagram.com/muslims.refute/reel/DfvDBUMyQh9/"
+  },
+  {
+    id: "refute-31",
+    number: "31",
+    track: "refute",
+    topic: "Atonement & Salvation",
+    readTime: "7 min",
+    isNew: true,
+    title: "The \"Born Muslim\" (Al-Fitrah) Trap",
+    subtitle: "How to shut down smug podcaster ambushes, dismantle atheist \"evolutionary glitch\" excuses, and contrast Islam's Original Purity with Original Sin in real-world conversations.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/Df0TOBOTFqA/"
+  },
+  {
+    id: "refute-32",
+    number: "32",
+    track: "refute",
+    topic: "Hadith & Sunnah",
+    readTime: "5 min",
+    isNew: true,
+    title: "Breaking the \"Prosecutor's Bluff\"",
+    subtitle: "How to dismantle aggressive street interrogation, prove 13 years of Meccan persecution with primary citations, and define Jihad vs. Qital under live camera pressure.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/Df5SDUszDhj/"
+  },
+  {
+    id: "refute-33",
+    number: "33",
+    track: "refute",
+    topic: "Jurisprudence & Covenants",
+    readTime: "5 min",
+    isNew: true,
+    title: "Exposing Cropped Rage-Bait Hoaxes",
+    subtitle: "How to dismantle the “Muslims Want to Ban Our Flag!” lie and the “Go Back to a Muslim Country!” follow-up in real life.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/Df7sAP1vc8J/"
+  },
+  {
+    id: "refute-34",
+    number: "34",
+    track: "refute",
+    topic: "Prophetic History",
+    readTime: "8 min",
+    isNew: true,
+    title: "Surviving the \"Quran 4:34 Phone-Screen Ambush\"",
+    subtitle: "Mastering Supreme Prophetic Precedent, Nushūz, and Classical Fiqh in Real Life",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgDo6aySyu5/"
+  },
+  {
+    id: "refute-35",
+    number: "35",
+    track: "refute",
+    topic: "Comparative Scripture",
+    readTime: "6 min",
+    isNew: true,
+    title: "Exposing Fake Semitic Linguistics",
+    subtitle: "How to dismantle the street-debate claim that “Allah is a brand-new name,” flip the Zero-Yahweh New Testament checkmate, bury the 1994 Moon-God hoax, and answer the Trinity pivot with the Jewish Litmus Test.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgI5Y6fTmsj/"
+  },
+  {
+    id: "refute-36",
+    number: "36",
+    track: "refute",
+    topic: "Jurisprudence & Covenants",
+    readTime: "8 min",
+    isNew: true,
+    title: "Dismantling \"Collective Guilt\" Viral Clips",
+    subtitle: "Refuting the \"stealing from non-Muslims is Halal (Ghanimah)\" lie, exposing algorithmic framing, and explaining Islamic theft jurisprudence under real-world pressure.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgLVflyTO7H/"
+  },
+  {
+    id: "refute-37",
+    number: "37",
+    track: "refute",
+    topic: "Dawah & Apologetics",
+    readTime: "7 min",
+    isNew: true,
+    title: "Dismantling the “Two Cups” Strawman",
+    subtitle: "Masterclass #37 · Physical Oceanography, Arabic Lexicon & Socratic Defense",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgNx7MyyMr1/"
+  },
+  {
+    id: "refute-38",
+    number: "38",
+    track: "refute",
+    topic: "Dawah & Apologetics",
+    readTime: "10 min",
+    isNew: true,
+    title: "Mastering Hard FBI & GSU Data and Islamic Anti-Terrorism Law",
+    subtitle: "Why a single sentence—“Islamic terrorism does not exist”—triggers outrage, how peer-reviewed media psychology exposes a 357% coverage warp, and why classical Sharia criminal law classifies civilian terrorism as its severest capital offense.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgQVBeGvzCN/"
+  },
+  {
+    id: "refute-39",
+    number: "39",
+    track: "refute",
+    topic: "Jurisprudence & Covenants",
+    readTime: "8 min",
+    isNew: true,
+    title: "Breaking the \"Sleeper Cell\" Kafka Trap",
+    subtitle: "Mastering Karl Popper's Falsifiability Test, the Prophetic prohibition of Al-Fatk (Sunan Abi Dawud 2769), and the \"Taqiyya\" counter-attack in real life.",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgTJEhpzgmn/"
+  },
+  {
+    id: "refute-40",
+    number: "40",
+    track: "refute",
+    topic: "Women & Equity",
+    readTime: "10 min",
+    isNew: true,
+    title: "Exposing the \"Modern London Replacement\" Hoax",
+    subtitle: "Mastering Colonial History, Civic Amanah (Sahih Muslim 1829), and the \"British Empire\" Follow-Up in Real Life",
+    reelUrl: "https://www.instagram.com/muslims.refute/reel/DgTK9sSTXqd/"
   }
 ];
