@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#F6EFE4">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>Quranic Duas of Rabbi — 26 Supplications Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-reading-well: #fcf8f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9f3e1d;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-arabic: 'Amiri', Georgia, serif;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(2.15rem, 1.5rem + 2.2vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --arabic-size: clamp(1.45rem, 1.25rem + 0.65vw, 1.85rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero {
+      padding-bottom: var(--space-sm);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .source-note-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg) var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.1vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .arch-card.is-featured .kpi-value {
+      color: var(--on-primary-container);
+    }
+
+    .kpi-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Collection Insights Band */
+    .insights-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .panel-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .panel-sub {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .theme-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .theme-bar-btn {
+      width: 100%;
+      background: var(--surface-reading-well);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-bar-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .theme-bar-btn.is-active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .theme-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+      font-weight: 600;
+    }
+
+    .theme-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .bar-fill-1 { background-color: var(--data-1); }
+    .bar-fill-2 { background-color: var(--data-2); }
+    .bar-fill-3 { background-color: var(--data-3); }
+    .bar-fill-4 { background-color: var(--data-4); }
+
+    /* Surah Quick Chips */
+    .surah-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .surah-chip {
+      background: var(--surface-reading-well);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .surah-chip:hover {
+      background: var(--surface-container);
+    }
+
+    .surah-chip.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .surah-chip-count {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.8;
+    }
+
+    /* Controls Toolbar */
+    .controls-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .text-input,
+    .select-input,
+    .notes-textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-reading-well);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input.has-icon {
+      padding-left: 2.35rem;
+    }
+
+    .select-input {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .notes-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .toolbar-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .results-status {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .results-status strong {
+      color: var(--on-surface);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-reading-well);
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Focused Study Panel (Inline) */
+    .focus-panel {
+      background: var(--surface-reading-well);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .focus-panel[hidden] {
+      display: none;
+    }
+
+    .focus-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .focus-verses-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .focus-verse-pair {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .focus-notes-box {
+      display: grid;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .notes-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .inline-status-msg {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      min-height: 1.2em;
+    }
+
+    /* Cards Grid */
+    .dua-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .dua-card {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .dua-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .dua-card.is-bookmarked {
+      box-shadow: inset 3px 0 0 var(--primary), var(--soft-shadow);
+    }
+
+    .dua-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dua-order-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dua-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .dua-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .arabic-well {
+      background: var(--surface-reading-well);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-size);
+      line-height: 2.05;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: right;
+      margin: 0;
+      word-spacing: 0.08em;
+    }
+
+    body[data-arabic-size="lg"] .arabic-text {
+      font-size: clamp(1.7rem, 1.45rem + 0.8vw, 2.2rem);
+    }
+
+    body[data-arabic-size="xl"] .arabic-text {
+      font-size: clamp(2rem, 1.7rem + 1vw, 2.55rem);
+    }
+
+    .english-verses {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .english-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      max-width: 65ch;
+    }
+
+    .dua-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .icon-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-reading-well);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .icon-btn.is-bookmarked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .icon-btn.is-practiced {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Compact Index Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .index-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      white-space: nowrap;
+    }
+
+    .index-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+
+    .index-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .index-table tbody tr:hover {
+      background: var(--surface-reading-well);
+    }
+
+    .table-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      width: 3.5rem;
+    }
+
+    .table-arabic-preview {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      text-align: right;
+      min-width: 180px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+
+    .empty-state p {
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .insights-panel {
+        grid-template-columns: 1fr;
+      }
+      .controls-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .dua-grid {
+        grid-template-columns: 1fr;
+      }
+      .focus-panel {
+        padding: var(--space-md);
+      }
+      .arabic-well {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<!-- mi-seo-start -->
+  <meta name="description" content="Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbi) (Rabbi · 26 Du‘as): Complete interactive explorer of 26 Qur’anic “Rabbi” (My Lord) supplications organized by spiritual theme and Surah, with full Arabic text, translation, bookmarking, and recitation tracking.">
+  <link rel="canonical" href="https://muslimsinvite.com/hisn/4.html">
+  <meta property="og:title" content="Hisn al-Muslim Guide 4: Quranic Dua (Rabbi) | Muslims Invite">
+  <meta property="og:description" content="Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbi) (Rabbi · 26 Du‘as): Complete interactive explorer of 26 Qur’anic “Rabbi” (My Lord) supplications organized by spiritual theme and Surah, with full Arabic text, translation, bookmarking, and recitation tracking.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muslimsinvite.com/hisn/4.html">
+  <meta property="og:image" content="https://muslimsinvite.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://muslimsinvite.com/og-image.png">
+  <meta property="og:site_name" content="Muslims Invite">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="Hisn al-Muslim Guide 4: Quranic Dua (Rabbi) | Muslims Invite">
+  <meta name="twitter:description" content="Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbi) (Rabbi · 26 Du‘as): Complete interactive explorer of 26 Qur’anic “Rabbi” (My Lord) supplications organized by spiritual theme and Surah, with full Arabic text, translation, bookmarking, and recitation tracking.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hisn al-Muslim Guide 4 — Quranic Dua (Rabbi)","description":"Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbi) (Rabbi · 26 Du‘as): Complete interactive explorer of 26 Qur’anic “Rabbi” (My Lord) supplications organized by spiritual theme and Surah, with full Arabic text, translation, bookmarking, and recitation tracking.","url":"https://muslimsinvite.com/hisn/4.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Daily Islamic remembrance (Adhkar), authentic supplications (Du‘a), and memorization","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Muslims Invite","item":"https://muslimsinvite.com/"},{"@type":"ListItem","position":2,"name":"Hisn al-Muslim","item":"https://muslimsinvite.com/?section=hisn"},{"@type":"ListItem","position":3,"name":"Guide 4 — Quranic Dua (Rabbi)","item":"https://muslimsinvite.com/hisn/4.html"}]}]}</script>
+  <link rel="stylesheet" href="/quran-editorial.css?v=47">
+  <script src="/chapter-runtime.js?v=47"></script>
+<!-- mi-seo-end -->
+</head>
+<body data-arabic-size="md">
+<!-- mi-bar-start -->
+<nav class="mi-standalone-bar" aria-label="Guide navigation">
+  <div class="mi-sb-left">
+    <a class="mi-sb-btn" href="/?section=hisn">&#8592; All 5 Guides</a>
+    <span class="mi-sb-brand">Muslims Invite &middot; Hisn al-Muslim (Guide 4)</span>
+  </div>
+  <div class="mi-sb-right">
+    <a class="mi-sb-btn" href="3.html" title="Previous Guide">&#8592; Guide 3</a>
+    <a class="mi-sb-btn" href="5.html" title="Next Guide">Guide 5 &#8594;</a>
+    <button type="button" class="mi-sb-btn mi-sb-theme-btn" onclick="miToggleStandaloneTheme()" aria-label="Toggle Light or Dark Mode" title="Toggle theme">&#9681;</button>
+  </div>
+</nav>
+<!-- mi-bar-end -->
+  <div class="page-grid">
+    <header class="hero">
+      <div class="hero-kicker-row">
+        <span class="kicker">26 Quranic Supplications · Arabic &amp; English</span>
+        <span class="source-note-pill">Ordered 1–26 · Source: Quranic Dua (Rabbi)</span>
+      </div>
+      <h1 class="title">Quranic Duas of <em>Rabbi</em></h1>
+      <p class="hero-lede">
+        Every &ldquo;My Lord&rdquo; supplication from the saved collection in its original order, paired with full Arabic text, English translation, Surah reference, and personal recitation tracking.
+      </p>
+      <div class="ornament-rule" aria-hidden="true">◆ Collection Overview ◆</div>
+    </header>
+
+    <!-- Summary KPI Row -->
+    <section class="kpi-grid" aria-label="Collection summary metrics">
+      <div class="arch-card is-featured">
+        <span class="kpi-label">Total Duas</span>
+        <span class="kpi-value">26</span>
+        <span class="kpi-caption">In original saved order</span>
+      </div>
+      <div class="arch-card">
+        <span class="kpi-label">Surahs &amp; Verses</span>
+        <span class="kpi-value">15 / 36</span>
+        <span class="kpi-caption">Surahs / Quranic verses</span>
+      </div>
+      <div class="arch-card">
+        <span class="kpi-label">Bookmarked</span>
+        <span class="kpi-value" id="kpi-bookmarked">0</span>
+        <span class="kpi-caption" id="kpi-bookmarked-cap">Saved for recitation</span>
+      </div>
+      <div class="arch-card">
+        <span class="kpi-label">Practiced</span>
+        <span class="kpi-value" id="kpi-practiced">0</span>
+        <span class="kpi-caption" id="kpi-practiced-cap">0% reviewed</span>
+      </div>
+    </section>
+
+    <!-- Thematic & Surah Cross-Filter Insights -->
+    <section class="insights-panel" aria-label="Thematic and Surah breakdown">
+      <div>
+        <h2 class="panel-heading">Explore by Spiritual Theme</h2>
+        <p class="panel-sub">Select any theme bar to filter the supplications below; click again to clear.</p>
+        <div class="theme-bars" id="theme-bars"></div>
+      </div>
+      <div>
+        <h2 class="panel-heading">Filter by Surah</h2>
+        <p class="panel-sub">Al-Mu&rsquo;minoon contributes five supplications; click a Surah to focus on its verses.</p>
+        <div class="surah-chip-grid" id="surah-chips"></div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & View Controls -->
+    <section class="controls-band" aria-label="Search and filter controls">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Search text, Surah, or Arabic</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true"><i data-lucide="search" style="width:16px;height:16px;"></i></span>
+            <input type="search" id="search-input" class="text-input has-icon" placeholder="e.g., knowledge, forgive, 28:24, Yusuf…" oninput="handleSearchInput(this.value)">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="surah-select">Surah</label>
+          <select id="surah-select" class="select-input" onchange="handleSurahSelect(this.value)">
+            <option value="all">All 15 Surahs (26)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="status-select">Personal Status</label>
+          <select id="status-select" class="select-input" onchange="handleStatusSelect(this.value)">
+            <option value="all">All Supplications</option>
+            <option value="bookmarked">Bookmarked Only</option>
+            <option value="practiced">Practiced Only</option>
+            <option value="unreviewed">Not Yet Practiced</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="arabic-size-select">Arabic Script Size</label>
+          <select id="arabic-size-select" class="select-input" onchange="handleArabicSizeChange(this.value)">
+            <option value="md">Standard</option>
+            <option value="lg">Large</option>
+            <option value="xl">Extra Large</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-actions-row">
+        <div class="results-status" id="results-status" aria-live="polite">
+          Showing <strong>26</strong> of 26 supplications
+        </div>
+
+        <div class="btn-group">
+          <div class="segmented" role="group" aria-label="Display mode">
+            <button type="button" class="seg-btn is-active" id="btn-view-cards" onclick="setViewMode('cards')">
+              <i data-lucide="layout-grid" style="width:14px;height:14px;"></i> Cards
+            </button>
+            <button type="button" class="seg-btn" id="btn-view-index" onclick="setViewMode('index')">
+              <i data-lucide="list" style="width:14px;height:14px;"></i> Index
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btn-open-focus" onclick="openFocusReader(null)">
+            <i data-lucide="book-open" style="width:15px;height:15px;"></i> Focus Reader
+          </button>
+
+          <button type="button" class="btn btn-secondary" onclick="exportSavedDuas()">
+            <i data-lucide="download" style="width:15px;height:15px;"></i> Export
+          </button>
+
+          <button type="button" class="btn btn-ghost" id="btn-clear-filters" onclick="resetFilters()" hidden>
+            <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Clear Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline Focused Study & Recitation Panel -->
+    <section class="focus-panel" id="focus-panel" hidden aria-label="Focused dua reader">
+      <div class="focus-top-bar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="focus-prev-btn" onclick="stepFocus(-1)">
+            <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Previous
+          </button>
+          <button type="button" class="btn btn-secondary" id="focus-next-btn" onclick="stepFocus(1)">
+            Next <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+        <span class="dua-order-pill" id="focus-counter">DUA 01 OF 26</span>
+        <button type="button" class="btn btn-ghost" onclick="closeFocusReader()">
+          <i data-lucide="x" style="width:16px;height:16px;"></i> Close Reader
+        </button>
+      </div>
+
+      <div>
+        <div class="dua-card-header" style="margin-bottom: var(--space-xs);">
+          <span class="dua-ref" id="focus-ref"></span>
+          <span class="badge-emerald" id="focus-theme"></span>
+        </div>
+        <h2 class="dua-title" id="focus-title" style="font-size: var(--headline-size);"></h2>
+      </div>
+
+      <div class="focus-verses-list" id="focus-verses-list"></div>
+
+      <div class="dua-card-footer">
+        <div class="card-actions" id="focus-actions"></div>
+        <span class="inline-status-msg" id="focus-feedback" aria-live="polite"></span>
+      </div>
+
+      <div class="focus-notes-box">
+        <label class="field-label" for="focus-note-input">Personal Reflection or Memorization Note (auto-saved)</label>
+        <textarea id="focus-note-input" class="notes-textarea" placeholder="Write a reflection, context note, or memorization cue for this supplication…" oninput="handleNoteInput(this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- Main Supplications View -->
+    <main id="collection-container" aria-label="Quranic supplications list"></main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <span>Source: <em>Quranic Dua (Rabbi)</em> collection — 26 Arabic supplications with English translations, ordered as saved.</span>
+      <div class="btn-group">
+        <span class="inline-status-msg" id="global-status-msg" aria-live="polite"></span>
+        <button type="button" class="btn btn-ghost" id="btn-reset-progress" onclick="resetProgress(this)">
+          <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset Progress
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DUAS = [
+      {
+        id: 1,
+        title: `Surah Ash-Shu'araa — 26:83–89`,
+        surah: `Ash-Shu'araa`,
+        ref: `26:83–89`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ`,
+            en: `My Lord, grant me authority and join me with the righteous.`
+          },
+          {
+            ar: `وَاجْعَل لِّي لِسَانَ صِدْقٍ فِي الْآخِرِينَ`,
+            en: `And grant me a reputation of honor among later generations.`
+          },
+          {
+            ar: `وَاجْعَلْنِي مِن وَرَثَةِ جَنَّةِ النَّعِيمِ`,
+            en: `And place me among the inheritors of the Garden of Pleasure.`
+          },
+          {
+            ar: `وَاغْفِرْ لِأَبِي إِنَّهُ كَانَ مِنَ الضَّالِّينَ`,
+            en: `And forgive my father. Indeed, he has been of those astray.`
+          },
+          {
+            ar: `وَلَا تُخْزِنِي يَوْمَ يُبْعَثُونَ`,
+            en: `And do not disgrace me on the Day they are [all] resurrected -`
+          },
+          {
+            ar: `يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ`,
+            en: `The Day when there will not benefit [anyone] wealth or children`
+          },
+          {
+            ar: `إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ`,
+            en: `But only one who comes to Allah with a sound heart.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `Seeking whatever good Allah can bestow`,
+        surah: `Al-Qasas`,
+        ref: `28:24`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ`,
+            en: `My Lord, indeed I am, for whatever good You would send down to me, in need.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `Seeking protection from wrongdoing people`,
+        surah: `Al-Qasas`,
+        ref: `28:21`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ`,
+            en: `My Lord, save me from the wrongdoing people.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `Surah Al-Qasas — 28:16–17`,
+        surah: `Al-Qasas`,
+        ref: `28:16–17`,
+        theme: `Forgiveness & Mercy`,
+        verses: [
+          {
+            ar: `رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَغَفَرَ لَهُ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ`,
+            en: `My Lord, indeed I have wronged myself, so forgive me," and He forgave him. Indeed, He is the Forgiving, the Merciful.`
+          },
+          {
+            ar: `قَالَ رَبِّ بِمَا أَنْعَمْتَ عَلَيَّ فَلَنْ أَكُونَ ظَهِيرًا لِّلْمُجْرِمِينَ`,
+            en: `Say: "My Lord, for the favor You bestowed upon me, I will never be an assistant to the criminals."`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `Surah Nooh — 71:26`,
+        surah: `Nooh`,
+        ref: `71:26`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ لَا تَذَرْ عَلَى الْأَرْضِ مِنَ الْكَافِرِينَ دَيَّارًا`,
+            en: `My Lord, do not leave upon the earth from among the disbelievers an inhabitant.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `Surah Nooh — 71:28`,
+        surah: `Nooh`,
+        ref: `71:28`,
+        theme: `Forgiveness & Mercy`,
+        verses: [
+          {
+            ar: `رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَلَا تَزِدِ الظَّالِمِينَ إِلَّا تَبَارًا`,
+            en: `My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women. And do not increase the wrongdoers except in destruction.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `Asking help against corrupt people`,
+        surah: `Al-'Ankaboot`,
+        ref: `29:30`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ انصُرْنِي عَلَى الْقَوْمِ الْمُفْسِدِينَ`,
+            en: `My Lord, support me against the corrupting people.`
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: `Surah Ash-Shu'araa — 26:169`,
+        surah: `Ash-Shu'araa`,
+        ref: `26:169`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ`,
+            en: `My Lord, save me and my family from [the consequence of] what they do.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: `Seeking forgiveness and mercy`,
+        surah: `Al-Mu'minoon`,
+        ref: `23:118`,
+        theme: `Forgiveness & Mercy`,
+        verses: [
+          {
+            ar: `رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ`,
+            en: `My Lord, forgive and have mercy, and You are the best of the merciful.`
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: `Seeking gratefulness to Allah, approved deeds and righteous child`,
+        surah: `Al-Ahqaf`,
+        ref: `46:15`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ`,
+            en: `My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to work righteousness of which You will approve and make righteous for me my offspring. Indeed, I have repented to You, and indeed, I am of the Muslims.`
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: `Seeking a righteous child`,
+        surah: `As-Saaffaat`,
+        ref: `37:100`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ`,
+            en: `My Lord, grant me [a child] from among the righteous.`
+          }
+        ]
+      },
+      {
+        id: 12,
+        title: `Seeking gratefulness to Allah and approved deeds`,
+        surah: `An-Naml`,
+        ref: `27:19`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ`,
+            en: `My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to do righteousness of which You approve. And admit me by Your mercy into [the ranks of] Your righteous servants.`
+          }
+        ]
+      },
+      {
+        id: 13,
+        title: `For not placing among wrongdoers`,
+        surah: `Al-Mu'minoon`,
+        ref: `23:94`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ فَلَا تَجْعَلْنِي فِي الْقَوْمِ الظَّالِمِينَ`,
+            en: `My Lord, then do not place me among the wrongdoing people.`
+          }
+        ]
+      },
+      {
+        id: 14,
+        title: `Surah Ibraheem — 14:40–41`,
+        surah: `Ibraheem`,
+        ref: `14:40–41`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ`,
+            en: `My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication.`
+          },
+          {
+            ar: `رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ`,
+            en: `Our Lord, forgive me and my parents and the believers the Day the account is established.`
+          }
+        ]
+      },
+      {
+        id: 15,
+        title: `Surah Al-Anbiya — 21:89`,
+        surah: `Al-Anbiya`,
+        ref: `21:89`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ`,
+            en: `My Lord, do not leave me alone [with no heir], while you are the best of inheritors.`
+          }
+        ]
+      },
+      {
+        id: 16,
+        title: `Seeking refuge in Allah from devils`,
+        surah: `Al-Mu'minoon`,
+        ref: `23:97–98`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ`,
+            en: `My Lord, I seek refuge in You from the incitements of the devils`
+          },
+          {
+            ar: `وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ`,
+            en: `And I seek refuge in You, my Lord, lest they be present with me.`
+          }
+        ]
+      },
+      {
+        id: 17,
+        title: `Surah Al-Isra — 17:80`,
+        surah: `Al-Isra`,
+        ref: `17:80`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سُلْطَانًا نَّصِيرًا`,
+            en: `My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.`
+          }
+        ]
+      },
+      {
+        id: 18,
+        title: `Surah Al-Mu'minoon — 23:26, 39`,
+        surah: `Al-Mu'minoon`,
+        ref: `23:26, 39`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ انصُرْنِي بِمَا كَذَّبُونِ`,
+            en: `My Lord, support me because they have denied me.`
+          }
+        ]
+      },
+      {
+        id: 19,
+        title: `Seeking forgiveness and mercy`,
+        surah: `Al-A'raf`,
+        ref: `7:151`,
+        theme: `Forgiveness & Mercy`,
+        verses: [
+          {
+            ar: `رَبِّ اغْفِرْ لِي وَلِأَخِي وَأَدْخِلْنَا فِي رَحْمَتِكَ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ`,
+            en: `My Lord, forgive me and my brother and admit us into Your mercy, for You are the most merciful of the merciful.`
+          }
+        ]
+      },
+      {
+        id: 20,
+        title: `Surah Hud — 11:47`,
+        surah: `Hud`,
+        ref: `11:47`,
+        theme: `Forgiveness & Mercy`,
+        verses: [
+          {
+            ar: `رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُن مِّنَ الْخَاسِرِينَ`,
+            en: `My Lord, I seek refuge in You from asking that of which I have no knowledge. And unless You forgive me and have mercy upon me, I will be among the losers.`
+          }
+        ]
+      },
+      {
+        id: 21,
+        title: `Asking for increase in knowledge`,
+        surah: `Ta'ha`,
+        ref: `20:114`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ زِدْنِي عِلْمًا`,
+            en: `My Lord, increase me in knowledge.`
+          }
+        ]
+      },
+      {
+        id: 22,
+        title: `Surah Al-Anbiya — 21:112`,
+        surah: `Al-Anbiya`,
+        ref: `21:112`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ احْكُم بِالْحَقِّ وَرَبُّنَا الرَّحْمَٰنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ`,
+            en: `My Lord, judge [between us] in truth. And our Lord is the Most Merciful, the one whose help is sought against that which you describe.`
+          }
+        ]
+      },
+      {
+        id: 23,
+        title: `Surah Ibraheem — 14:35`,
+        surah: `Ibraheem`,
+        ref: `14:35`,
+        theme: `Righteous Family & Legacy`,
+        verses: [
+          {
+            ar: `رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَن نَّعْبُدَ الْأَصْنَامَ`,
+            en: `My Lord, make this city [Makkah] secure and keep me and my sons away from worshipping idols.`
+          }
+        ]
+      },
+      {
+        id: 24,
+        title: `Seeking death among the righteous muslims`,
+        surah: `Yusuf`,
+        ref: `12:101`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ قَدْ آتَيْتَنِي مِنَ الْمُلْكِ وَعَلَّمْتَنِي مِن تَأْوِيلِ الْأَحَادِيثِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ أَنتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ`,
+            en: `My Lord, You have given me [something] of sovereignty and taught me of the interpretation of dreams. Creator of the heavens and earth, You are my protector in this world and in the Hereafter. Cause me to die a Muslim and join me with the righteous.`
+          }
+        ]
+      },
+      {
+        id: 25,
+        title: `Surah Yusuf — 12:33`,
+        surah: `Yusuf`,
+        ref: `12:33`,
+        theme: `Protection & Deliverance`,
+        verses: [
+          {
+            ar: `رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ مِمَّا يَدْعُونَنِي إِلَيْهِ وَإِلَّا تَصْرِفْ عَنِّي كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ وَأَكُن مِّنَ الْجَاهِلِينَ`,
+            en: `My Lord, prison is more to my liking than that to which they invite me. And if You do not avert from me their plan, I might incline toward them and [thus] be of the ignorant.`
+          }
+        ]
+      },
+      {
+        id: 26,
+        title: `Surah Al-Mu'minoon — 23:29`,
+        surah: `Al-Mu'minoon`,
+        ref: `23:29`,
+        theme: `Provision, Gratitude & Guidance`,
+        verses: [
+          {
+            ar: `رَبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ`,
+            en: `My Lord, let me land at a blessed landing place, and You are the best to accommodate [us].`
+          }
+        ]
+      }
+    ];
+
+    const THEME_ORDER = [
+      { name: `Protection & Deliverance`, colorClass: `bar-fill-1` },
+      { name: `Provision, Gratitude & Guidance`, colorClass: `bar-fill-2` },
+      { name: `Righteous Family & Legacy`, colorClass: `bar-fill-3` },
+      { name: `Forgiveness & Mercy`, colorClass: `bar-fill-4` }
+    ];
+
+    const appState = {
+      search: ``,
+      theme: `all`,
+      surah: `all`,
+      status: `all`,
+      viewMode: `cards`,
+      arabicSize: `md`,
+      focusId: null,
+      bookmarks: [],
+      practiced: [],
+      notes: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function padTwo(n) {
+      return n < 10 ? `0` + n : String(n);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          bookmarks: appState.bookmarks,
+          practiced: appState.practiced,
+          notes: appState.notes,
+          arabicSize: appState.arabicSize,
+          viewMode: appState.viewMode
+        });
+      } catch (err) {
+        // Ignore transient storage errors silently
+      }
+    }
+
+    function getFilteredDuas() {
+      const q = appState.search.trim().toLowerCase();
+      return DUAS.filter(function(dua) {
+        if (appState.theme !== `all` && dua.theme !== appState.theme) return false;
+        if (appState.surah !== `all` && dua.surah !== appState.surah) return false;
+        if (appState.status === `bookmarked` && appState.bookmarks.indexOf(dua.id) === -1) return false;
+        if (appState.status === `practiced` && appState.practiced.indexOf(dua.id) === -1) return false;
+        if (appState.status === `unreviewed` && appState.practiced.indexOf(dua.id) !== -1) return false;
+
+        if (q) {
+          const allArabic = dua.verses.map(function(v) { return v.ar; }).join(` `);
+          const allEnglish = dua.verses.map(function(v) { return v.en; }).join(` `).toLowerCase();
+          const haystack = [
+            String(dua.id),
+            dua.title.toLowerCase(),
+            dua.surah.toLowerCase(),
+            dua.ref.toLowerCase(),
+            dua.theme.toLowerCase(),
+            allEnglish,
+            allArabic
+          ].join(` `);
+          if (haystack.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateSurahDropdown() {
+      const select = document.getElementById(`surah-select`);
+      if (!select) return;
+      const counts = {};
+      DUAS.forEach(function(d) {
+        counts[d.surah] = (counts[d.surah] || 0) + 1;
+      });
+      const surahs = Object.keys(counts).sort(function(a, b) {
+        if (counts[b] !== counts[a]) return counts[b] - counts[a];
+        return a.localeCompare(b);
+      });
+      let html = `<option value="all">All 15 Surahs (26)</option>`;
+      surahs.forEach(function(name) {
+        html += `<option value="${escapeHtml(name)}">${escapeHtml(name)} (${counts[name]})</option>`;
+      });
+      select.innerHTML = html;
+      select.value = appState.surah;
+    }
+
+    function renderThemeBars() {
+      const container = document.getElementById(`theme-bars`);
+      if (!container) return;
+      const counts = {};
+      DUAS.forEach(function(d) {
+        counts[d.theme] = (counts[d.theme] || 0) + 1;
+      });
+
+      let html = ``;
+      THEME_ORDER.forEach(function(item) {
+        const count = counts[item.name] || 0;
+        const pct = Math.round((count / DUAS.length) * 100);
+        const activeClass = appState.theme === item.name ? ` is-active` : ``;
+        html += `
+          <button type="button" class="theme-bar-btn${activeClass}" onclick="toggleThemeFilter('${escapeHtml(item.name).replace(/'/g, `\\'`)}')">
+            <div class="theme-bar-meta">
+              <span>${escapeHtml(item.name)}</span>
+              <span class="theme-count">${count} duas (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${item.colorClass}" style="width: ${pct}%;"></div>
+            </div>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderSurahChips() {
+      const container = document.getElementById(`surah-chips`);
+      if (!container) return;
+      const counts = {};
+      DUAS.forEach(function(d) {
+        counts[d.surah] = (counts[d.surah] || 0) + 1;
+      });
+      const sorted = Object.keys(counts).sort(function(a, b) {
+        if (counts[b] !== counts[a]) return counts[b] - counts[a];
+        return a.localeCompare(b);
+      });
+
+      let html = `<button type="button" class="surah-chip${appState.surah === `all` ? ` is-active` : ``}" onclick="handleSurahSelect('all')">All Surahs <span class="surah-chip-count">26</span></button>`;
+      sorted.forEach(function(name) {
+        const active = appState.surah === name ? ` is-active` : ``;
+        const safeName = escapeHtml(name).replace(/'/g, `\\'`);
+        html += `<button type="button" class="surah-chip${active}" onclick="toggleSurahChip('${safeName}')">${escapeHtml(name)} <span class="surah-chip-count">${counts[name]}</span></button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderKpis() {
+      const bmEl = document.getElementById(`kpi-bookmarked`);
+      const bmCap = document.getElementById(`kpi-bookmarked-cap`);
+      const prEl = document.getElementById(`kpi-practiced`);
+      const prCap = document.getElementById(`kpi-practiced-cap`);
+      const bmCount = appState.bookmarks.length;
+      const prCount = appState.practiced.length;
+      const prPct = Math.round((prCount / DUAS.length) * 100);
+
+      if (bmEl) bmEl.textContent = String(bmCount);
+      if (bmCap) bmCap.textContent = bmCount === 0 ? `Tap Bookmark on any dua` : `${bmCount} saved for recitation`;
+      if (prEl) prEl.textContent = String(prCount);
+      if (prCap) prCap.textContent = `${prPct}% of collection`;
+    }
+
+    function renderCollection() {
+      const container = document.getElementById(`collection-container`);
+      const statusEl = document.getElementById(`results-status`);
+      const clearBtn = document.getElementById(`btn-clear-filters`);
+      if (!container) return;
+
+      const filtered = getFilteredDuas();
+      const hasActiveFilter = appState.search.trim() !== `` || appState.theme !== `all` || appState.surah !== `all` || appState.status !== `all`;
+
+      if (clearBtn) {
+        clearBtn.hidden = !hasActiveFilter;
+      }
+
+      if (statusEl) {
+        const parts = [];
+        if (appState.theme !== `all`) parts.push(appState.theme);
+        if (appState.surah !== `all`) parts.push(`Surah ` + appState.surah);
+        if (appState.status !== `all`) parts.push(appState.status);
+        const suffix = parts.length ? ` · Filtered by ` + parts.join(`, `) : ``;
+        statusEl.innerHTML = `Showing <strong>${filtered.length}</strong> of 26 supplications${escapeHtml(suffix)}`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>No supplications match your current filters</h3>
+            <p>Try clearing your search query or switching back to all themes and Surahs to view the complete collection of 26 duas.</p>
+            <button type="button" class="btn btn-primary" onclick="resetFilters()">Show All 26 Duas</button>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      if (appState.viewMode === `index`) {
+        let rows = ``;
+        filtered.forEach(function(dua) {
+          const isBm = appState.bookmarks.indexOf(dua.id) !== -1;
+          const isPr = appState.practiced.indexOf(dua.id) !== -1;
+          const arPreview = dua.verses[0].ar;
+          const statusTags = [];
+          if (isBm) statusTags.push(`Bookmarked`);
+          if (isPr) statusTags.push(`Practiced`);
+          const statusText = statusTags.length ? statusTags.join(` · `) : `—`;
+          rows += `
+            <tr>
+              <td class="table-num">${padTwo(dua.id)}</td>
+              <td>
+                <div style="font-weight: 600; color: var(--on-surface);">${escapeHtml(dua.title)}</div>
+                <div style="font-size: var(--label-size); color: var(--on-surface-variant);">${escapeHtml(dua.theme)}</div>
+              </td>
+              <td style="white-space: nowrap; font-weight: 600; color: var(--primary);">Surah ${escapeHtml(dua.surah)} · ${escapeHtml(dua.ref)}</td>
+              <td class="table-arabic-preview" dir="rtl" lang="ar">${escapeHtml(arPreview)}</td>
+              <td style="font-size: var(--label-size); color: var(--tertiary); font-weight: 600;">${escapeHtml(statusText)}</td>
+              <td>
+                <button type="button" class="icon-btn" onclick="openFocusReader(${dua.id})">
+                  <i data-lucide="book-open" style="width:14px;height:14px;"></i> Study
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="index-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Supplication &amp; Theme</th>
+                  <th>Surah &amp; Verse</th>
+                  <th style="text-align: right;">Arabic Opening</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      let cardsHtml = `<div class="dua-grid">`;
+      filtered.forEach(function(dua) {
+        const isBm = appState.bookmarks.indexOf(dua.id) !== -1;
+        const isPr = appState.practiced.indexOf(dua.id) !== -1;
+        const hasNote = Boolean(appState.notes[dua.id] && appState.notes[dua.id].trim());
+
+        let arabicBlocks = ``;
+        let englishBlocks = ``;
+        dua.verses.forEach(function(v) {
+          arabicBlocks += `<p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(v.ar)}</p>`;
+          englishBlocks += `<p class="english-text">${escapeHtml(v.en)}</p>`;
+        });
+
+        cardsHtml += `
+          <article class="dua-card${isBm ? ` is-bookmarked` : ``}" id="dua-card-${dua.id}">
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="dua-card-header">
+                <span class="dua-order-pill">Dua ${padTwo(dua.id)} of 26</span>
+                <span class="badge-emerald">${escapeHtml(dua.theme)}</span>
+              </div>
+              <div>
+                <h3 class="dua-title">${escapeHtml(dua.title)}</h3>
+                <div class="dua-ref">Surah ${escapeHtml(dua.surah)} · ${escapeHtml(dua.ref)}${hasNote ? ` · Note saved` : ``}</div>
+              </div>
+              <div class="arabic-well">
+                ${arabicBlocks}
+              </div>
+              <div class="english-verses">
+                ${englishBlocks}
+              </div>
+            </div>
+
+            <div class="dua-card-footer">
+              <div class="card-actions">
+                <button type="button" class="icon-btn${isBm ? ` is-bookmarked` : ``}" onclick="toggleBookmark(${dua.id})" aria-pressed="${isBm}">
+                  <i data-lucide="bookmark" style="width:14px;height:14px;"></i> ${isBm ? `Bookmarked` : `Bookmark`}
+                </button>
+                <button type="button" class="icon-btn${isPr ? ` is-practiced` : ``}" onclick="togglePracticed(${dua.id})" aria-pressed="${isPr}">
+                  <i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> ${isPr ? `Practiced` : `Mark Practiced`}
+                </button>
+                <button type="button" class="icon-btn" id="copy-btn-${dua.id}" onclick="copyDua(${dua.id})">
+                  <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy
+                </button>
+              </div>
+              <button type="button" class="btn btn-secondary" style="min-height:44px;" onclick="openFocusReader(${dua.id})">
+                <i data-lucide="book-open" style="width:14px;height:14px;"></i> Focus
+              </button>
+            </div>
+          </article>
+        `;
+      });
+      cardsHtml += `</div>`;
+      container.innerHTML = cardsHtml;
+      refreshIcons();
+    }
+
+    function renderFocusPanel() {
+      const panel = document.getElementById(`focus-panel`);
+      if (!panel) return;
+
+      if (appState.focusId === null) {
+        panel.hidden = true;
+        return;
+      }
+
+      const dua = DUAS.find(function(d) { return d.id === appState.focusId; });
+      if (!dua) {
+        panel.hidden = true;
+        return;
+      }
+
+      panel.hidden = false;
+      const counterEl = document.getElementById(`focus-counter`);
+      const refEl = document.getElementById(`focus-ref`);
+      const themeEl = document.getElementById(`focus-theme`);
+      const titleEl = document.getElementById(`focus-title`);
+      const versesEl = document.getElementById(`focus-verses-list`);
+      const actionsEl = document.getElementById(`focus-actions`);
+      const noteInput = document.getElementById(`focus-note-input`);
+      const prevBtn = document.getElementById(`focus-prev-btn`);
+      const nextBtn = document.getElementById(`focus-next-btn`);
+
+      if (counterEl) counterEl.textContent = `DUA ${padTwo(dua.id)} OF 26`;
+      if (refEl) refEl.textContent = `Surah ${dua.surah} · ${dua.ref}`;
+      if (themeEl) themeEl.textContent = dua.theme;
+      if (titleEl) titleEl.textContent = dua.title;
+      if (prevBtn) prevBtn.disabled = dua.id <= 1;
+      if (nextBtn) nextBtn.disabled = dua.id >= DUAS.length;
+
+      if (versesEl) {
+        let html = ``;
+        dua.verses.forEach(function(v) {
+          html += `
+            <div class="focus-verse-pair">
+              <p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(v.ar)}</p>
+              <p class="english-text">${escapeHtml(v.en)}</p>
+            </div>
+          `;
+        });
+        versesEl.innerHTML = html;
+      }
+
+      if (actionsEl) {
+        const isBm = appState.bookmarks.indexOf(dua.id) !== -1;
+        const isPr = appState.practiced.indexOf(dua.id) !== -1;
+        actionsEl.innerHTML = `
+          <button type="button" class="icon-btn${isBm ? ` is-bookmarked` : ``}" onclick="toggleBookmark(${dua.id})" aria-pressed="${isBm}">
+            <i data-lucide="bookmark" style="width:14px;height:14px;"></i> ${isBm ? `Bookmarked` : `Bookmark`}
+          </button>
+          <button type="button" class="icon-btn${isPr ? ` is-practiced` : ``}" onclick="togglePracticed(${dua.id})" aria-pressed="${isPr}">
+            <i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> ${isPr ? `Practiced` : `Mark Practiced`}
+          </button>
+          <button type="button" class="icon-btn" onclick="copyDua(${dua.id}, true)">
+            <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy Arabic &amp; English
+          </button>
+        `;
+      }
+
+      if (noteInput) {
+        noteInput.value = appState.notes[dua.id] || ``;
+      }
+
+      refreshIcons();
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderThemeBars();
+      renderSurahChips();
+      renderFocusPanel();
+      renderCollection();
+    }
+
+    /* Event Handlers (hoisted function declarations) */
+    function handleSearchInput(val) {
+      appState.search = val;
+      renderCollection();
+    }
+
+    function handleSurahSelect(val) {
+      appState.surah = val;
+      const select = document.getElementById(`surah-select`);
+      if (select) select.value = val;
+      renderSurahChips();
+      renderCollection();
+    }
+
+    function toggleSurahChip(name) {
+      const next = appState.surah === name ? `all` : name;
+      handleSurahSelect(next);
+    }
+
+    function toggleThemeFilter(themeName) {
+      appState.theme = appState.theme === themeName ? `all` : themeName;
+      renderThemeBars();
+      renderCollection();
+    }
+
+    function handleStatusSelect(val) {
+      appState.status = val;
+      renderCollection();
+    }
+
+    function handleArabicSizeChange(size) {
+      appState.arabicSize = size;
+      document.body.setAttribute(`data-arabic-size`, size);
+      persistState();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const cardsBtn = document.getElementById(`btn-view-cards`);
+      const indexBtn = document.getElementById(`btn-view-index`);
+      if (cardsBtn) cardsBtn.classList.toggle(`is-active`, mode === `cards`);
+      if (indexBtn) indexBtn.classList.toggle(`is-active`, mode === `index`);
+      renderCollection();
+      persistState();
+    }
+
+    function resetFilters() {
+      appState.search = ``;
+      appState.theme = `all`;
+      appState.surah = `all`;
+      appState.status = `all`;
+
+      const searchEl = document.getElementById(`search-input`);
+      const surahEl = document.getElementById(`surah-select`);
+      const statusEl = document.getElementById(`status-select`);
+      if (searchEl) searchEl.value = ``;
+      if (surahEl) surahEl.value = `all`;
+      if (statusEl) statusEl.value = `all`;
+
+      renderThemeBars();
+      renderSurahChips();
+      renderCollection();
+    }
+
+    function toggleBookmark(id) {
+      const idx = appState.bookmarks.indexOf(id);
+      if (idx === -1) {
+        appState.bookmarks.push(id);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function togglePracticed(id) {
+      const idx = appState.practiced.indexOf(id);
+      if (idx === -1) {
+        appState.practiced.push(id);
+      } else {
+        appState.practiced.splice(idx, 1);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function copyDua(id, fromFocus) {
+      const dua = DUAS.find(function(d) { return d.id === id; });
+      if (!dua) return;
+      const lines = [
+        `Dua ${dua.id} of 26 — ${dua.title} (Surah ${dua.surah} ${dua.ref})`,
+        ``
+      ];
+      dua.verses.forEach(function(v) {
+        lines.push(v.ar);
+        lines.push(v.en);
+        lines.push(``);
+      });
+      const text = lines.join(`\n`).trim();
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+
+      if (fromFocus) {
+        const fb = document.getElementById(`focus-feedback`);
+        if (fb) {
+          fb.textContent = `Copied Arabic and English to clipboard.`;
+          setTimeout(function() { fb.textContent = ``; }, 2200);
+        }
+      } else {
+        const btn = document.getElementById(`copy-btn-` + id);
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="check" style="width:14px;height:14px;"></i> Copied`;
+          refreshIcons();
+          setTimeout(function() {
+            const target = document.getElementById(`copy-btn-` + id);
+            if (target) {
+              target.innerHTML = `<i data-lucide="copy" style="width:14px;height:14px;"></i> Copy`;
+              refreshIcons();
+            }
+          }, 1800);
+        }
+      }
+    }
+
+    function openFocusReader(id) {
+      if (id === null || id === undefined) {
+        const filtered = getFilteredDuas();
+        appState.focusId = filtered.length > 0 ? filtered[0].id : 1;
+      } else {
+        appState.focusId = id;
+      }
+      renderFocusPanel();
+      const panel = document.getElementById(`focus-panel`);
+      if (panel) {
+        panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function closeFocusReader() {
+      appState.focusId = null;
+      renderFocusPanel();
+    }
+
+    function stepFocus(delta) {
+      if (appState.focusId === null) return;
+      const next = appState.focusId + delta;
+      if (next >= 1 && next <= DUAS.length) {
+        appState.focusId = next;
+        renderFocusPanel();
+      }
+    }
+
+    function handleNoteInput(val) {
+      if (appState.focusId === null) return;
+      appState.notes[appState.focusId] = val;
+      const fb = document.getElementById(`focus-feedback`);
+      if (fb) fb.textContent = `Note saved.`;
+      persistState();
+      renderCollection();
+    }
+
+    function exportSavedDuas() {
+      const targetDuas = appState.bookmarks.length > 0
+        ? DUAS.filter(function(d) { return appState.bookmarks.indexOf(d.id) !== -1; })
+        : DUAS;
+
+      const header = appState.bookmarks.length > 0
+        ? `QURANIC DUA (RABBI) — BOOKMARKED SUPPLICATIONS (${targetDuas.length})`
+        : `QURANIC DUA (RABBI) — COMPLETE COLLECTION (26)`;
+
+      const lines = [header, `============================================================`, ``];
+      targetDuas.forEach(function(d) {
+        lines.push(`DUA ${d.id} OF 26 — ${d.title}`);
+        lines.push(`Surah ${d.surah} (${d.ref}) | Theme: ${d.theme}`);
+        lines.push(``);
+        d.verses.forEach(function(v) {
+          lines.push(v.ar);
+          lines.push(v.en);
+          lines.push(``);
+        });
+        if (appState.notes[d.id] && appState.notes[d.id].trim()) {
+          lines.push(`Personal Note: ${appState.notes[d.id].trim()}`);
+          lines.push(``);
+        }
+        lines.push(`------------------------------------------------------------`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      const filename = appState.bookmarks.length > 0 ? `quranic-duas-bookmarked.txt` : `quranic-duas-rabbi-all.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      }
+
+      const msgEl = document.getElementById(`global-status-msg`);
+      if (msgEl) {
+        msgEl.textContent = `Exported ${targetDuas.length} supplication${targetDuas.length === 1 ? `` : `s`}.`;
+        setTimeout(function() { msgEl.textContent = ``; }, 2600);
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear all progress`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset Progress`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset Progress`;
+      appState.bookmarks = [];
+      appState.practiced = [];
+      appState.notes = {};
+      renderAll();
+      persistState();
+
+      const msgEl = document.getElementById(`global-status-msg`);
+      if (msgEl) {
+        msgEl.textContent = `Bookmarks, practice marks, and notes cleared.`;
+        setTimeout(function() { msgEl.textContent = ``; }, 2600);
+      }
+    }
+
+    async function initApp() {
+      populateSurahDropdown();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (Array.isArray(saved.practiced)) appState.practiced = saved.practiced;
+            if (saved.notes && typeof saved.notes === `object`) appState.notes = saved.notes;
+            if (saved.arabicSize === `md` || saved.arabicSize === `lg` || saved.arabicSize === `xl`) {
+              appState.arabicSize = saved.arabicSize;
+              document.body.setAttribute(`data-arabic-size`, saved.arabicSize);
+              const sizeSel = document.getElementById(`arabic-size-select`);
+              if (sizeSel) sizeSel.value = saved.arabicSize;
+            }
+            if (saved.viewMode === `cards` || saved.viewMode === `index`) {
+              appState.viewMode = saved.viewMode;
+              const cardsBtn = document.getElementById(`btn-view-cards`);
+              const indexBtn = document.getElementById(`btn-view-index`);
+              if (cardsBtn) cardsBtn.classList.toggle(`is-active`, saved.viewMode === `cards`);
+              if (indexBtn) indexBtn.classList.toggle(`is-active`, saved.viewMode === `index`);
+            }
+          }
+        } catch (err) {
+          // Proceed with clean defaults if state retrieval fails
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

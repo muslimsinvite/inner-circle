@@ -29,6 +29,7 @@
     if ((m = p.match(/\/seerah\/(\d+)\.html$/i))) return { key: 'seerah-' + m[1], section: 'seerah', url: '/seerah/' + m[1] + '.html' };
     if ((m = p.match(/\/divine\/(\d+)\.html$/i))) return { key: 'divine-' + m[1], section: 'divine', url: '/divine/' + m[1] + '.html' };
     if ((m = p.match(/\/intro\/(\d+)\.html$/i))) return { key: 'intro-' + m[1], section: 'intro', url: '/intro/' + m[1] + '.html' };
+    if ((m = p.match(/\/hisn\/(\d+)\.html$/i))) return { key: 'hisn-' + m[1], section: 'hisn', url: '/hisn/' + m[1] + '.html' };
     if ((m = p.match(/\/stories\/prophets\/(\d+)\.html$/i))) return { key: 'stories-p' + m[1], section: 'stories', url: '/stories/prophets/' + m[1] + '.html' };
     if ((m = p.match(/\/stories\/quran\/(\d+)\.html$/i))) return { key: 'stories-q' + m[1], section: 'stories', url: '/stories/quran/' + m[1] + '.html' };
     if ((m = p.match(/\/guides\/sample-([a-z0-9-]+)\.html$/i))) return { key: m[1].toLowerCase(), section: 'vault', url: '/guides/sample-' + m[1].toLowerCase() + '.html' };

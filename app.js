@@ -64,6 +64,8 @@
     let storiesView = 'grid';
     let introFilter = 'all';
     let introView = 'grid';
+    let hisnFilter = 'all';
+    let hisnView = 'grid';
     let readerIsOpen = false;
     let activeSurahNum = null;
     let activeRiyadNum = null;
@@ -71,14 +73,15 @@
     let activeDivineNum = null;
     let activeStoryId = null;
     let activeIntroNum = null;
-    let activeReaderContext = null; // { scope: 'quran'|'riyad'|'seerah'|'divine'|'stories'|'intro'|'vault', id: number|string, label: string }
+    let activeHisnNum = null;
+    let activeReaderContext = null; // { scope: 'quran'|'riyad'|'seerah'|'divine'|'stories'|'intro'|'hisn'|'vault', id: number|string, label: string }
     let deferredInstallPrompt = null;
     let toastTimer = null;
 
     const decryptedCache = {};
     const publicHtmlCache = {};
     const MAX_PUBLIC_HTML_CACHE = 15;
-    const APP_ASSET_VER = 'v46';
+    const APP_ASSET_VER = 'v47';
     let activeReaderLaunchId = 0;
     let activeReaderStorageKey = '';
     let activeReaderAbortCtrl = null;
@@ -124,8 +127,9 @@
     const BASE_SITE_TITLE = 'Muslims Invite \u2014 Interactive Islamic Knowledge & Dawah Hub';
     const SECTION_TITLES = {
       home: BASE_SITE_TITLE,
-      libraries: 'All 6 Free Islamic Libraries (246 Chapters) \u2014 Muslims Invite',
+      libraries: 'All 7 Free Islamic Libraries (251 Chapters) \u2014 Muslims Invite',
       intro: 'Introduction to Islam (5 Chapters) \u2014 Muslims Invite',
+      hisn: 'Hisn al-Muslim: Fortress of the Muslim (5 Guides) \u2014 Muslims Invite',
       quran: 'The Noble Quran (114 Interactive Surahs) \u2014 Muslims Invite',
       riyad: 'Hadith: Riyad as-Salihin (20 Books) \u2014 Muslims Invite',
       stories: 'Stories of the Prophets & the Quran (47) \u2014 Muslims Invite',
@@ -156,15 +160,6 @@
         items: [
           { head: 'Dual Authentic Scripts', desc: 'Switch effortlessly between classic 15-line Indo-Pak (Nastaliq-style) and Madani Uthmani codex typography.' },
           { head: 'Juz, Hizb & Last-Read Sync', desc: 'Resume your exact Ayah or page instantly across Light Parchment and Dark Midnight reading modes.' }
-        ]
-      },
-      'hisnul-muslim': {
-        badge: 'Up Next',
-        title: 'Hisn al-Muslim (Fortress of the Muslim)',
-        subtitle: 'Complete interactive sanctuary of authentic Prophetic supplications and daily Adhkar compiled by Shaykh Sa‘id ibn Wahf al-Qahtani.',
-        items: [
-          { head: 'Morning, Evening & Daily Du‘as', desc: 'Organized by occasion—waking, prayer, travel, anxiety, protection, and forgiveness—with verified Hadith gradings.' },
-          { head: 'Vocalized Arabic & Recall Mode', desc: 'Tap-to-hide transliteration counters, tasbih trackers, and favorite du‘a bookmarking saved on your device.' }
         ]
       },
       'more-books': {
@@ -233,10 +228,11 @@
           divine: Array.isArray(parsed.divine) ? parsed.divine : [],
           stories: Array.isArray(parsed.stories) ? parsed.stories : [],
           intro: Array.isArray(parsed.intro) ? parsed.intro : [],
+          hisn: Array.isArray(parsed.hisn) ? parsed.hisn : [],
           vault: Array.isArray(parsed.vault) ? parsed.vault : []
         };
       } catch (e) {
-        return { quran: [], riyad: [], seerah: [], divine: [], stories: [], intro: [], vault: [] };
+        return { quran: [], riyad: [], seerah: [], divine: [], stories: [], intro: [], hisn: [], vault: [] };
       }
     }
 
@@ -267,6 +263,7 @@
       if (scope === 'divine') renderDivine();
       if (scope === 'stories') renderStories();
       if (scope === 'intro') renderIntro();
+      if (scope === 'hisn') renderHisn();
       if (scope === 'vault' && vaultUnlocked) {
         if (vaultMode === 'full' && added) {
           const mBmGuide = getCatalog().find(function(g) { return g.id === id; });
@@ -1874,6 +1871,7 @@
           else if (activeSection === 'divine') renderDivine();
           else if (activeSection === 'stories') renderStories();
           else if (activeSection === 'intro') renderIntro();
+          else if (activeSection === 'hisn') renderHisn();
           if (vaultUnlocked) renderGuides();
           if (st) st.textContent = 'Restored ' + restored + ' saved entries onto this device.';
           showToast('Progress restored (' + restored + ' items)');
@@ -1925,6 +1923,7 @@
       if (sec === 'divine' || sec === 'books' || sec === 'divine-reality') return 'divine';
       if (sec === 'stories' || sec === 'prophets' || sec === 'quran-stories' || sec === 'qasas') return 'stories';
       if (sec === 'intro' || sec === 'introduction' || sec === 'beginner' || sec === 'foundations') return 'intro';
+      if (sec === 'hisn' || sec === 'hisn-al-muslim' || sec === 'hisnul-muslim' || sec === 'adhkar' || sec === 'duas' || sec === 'dua') return 'hisn';
       if (sec === 'libraries' || sec === 'free-libraries' || sec === 'free') return 'libraries';
       if (sec === 'roadmap' || UPCOMING_SECTIONS[sec]) return 'roadmap';
       return 'home';
@@ -1991,6 +1990,7 @@
       const vDivine = document.getElementById('view-divine');
       const vStories = document.getElementById('view-stories');
       const vIntro = document.getElementById('view-intro');
+      const vHisn = document.getElementById('view-hisn');
       const vLibs = document.getElementById('view-libraries');
       const vRoad = document.getElementById('view-upcoming');
       vHome.classList.toggle('is-visible', targetSec === 'home');
@@ -2017,6 +2017,10 @@
         vIntro.classList.toggle('is-visible', targetSec === 'intro');
         vIntro.hidden = targetSec !== 'intro';
       }
+      if (vHisn) {
+        vHisn.classList.toggle('is-visible', targetSec === 'hisn');
+        vHisn.hidden = targetSec !== 'hisn';
+      }
       if (vLibs) {
         vLibs.classList.toggle('is-visible', targetSec === 'libraries');
         vLibs.hidden = targetSec !== 'libraries';
@@ -2042,7 +2046,8 @@
           seerah: 'seerah-stage',
           divine: 'divine-stage',
           stories: 'stories-stage',
-          intro: 'intro-stage'
+          intro: 'intro-stage',
+          hisn: 'hisn-stage'
         };
         if (heavyStageMap[prevSection]) {
           const oldStage = document.getElementById(heavyStageMap[prevSection]);
@@ -2067,6 +2072,9 @@
       } else if (targetSec === 'intro') {
         renderIntro(animateSwitch);
         initKineticReveals(vIntro);
+      } else if (targetSec === 'hisn') {
+        renderHisn(animateSwitch);
+        initKineticReveals(vHisn);
       } else if (targetSec === 'libraries') {
         initKineticReveals(vLibs);
       } else if (targetSec === 'roadmap') {
@@ -2087,6 +2095,8 @@
       const urlDr = hasUrlDr ? parseInt(params.get('dr'), 10) : NaN;
       const hasUrlIntro = params.has('intro');
       const urlIntro = hasUrlIntro ? parseInt(params.get('intro'), 10) : NaN;
+      const hasUrlHisn = params.has('hisn');
+      const urlHisn = hasUrlHisn ? parseInt(params.get('hisn'), 10) : NaN;
       const hasUrlChapter = params.has('chapter');
       const urlChapter = hasUrlChapter ? parseInt(params.get('chapter'), 10) : NaN;
       const urlStoryParam = resolveStoryIdFromParams(params);
@@ -2122,6 +2132,16 @@
       if (normalizeSection(urlSection) === 'intro' && !Number.isNaN(urlChapter) && isIntroLive(urlChapter)) {
         switchSection('intro', true);
         launchIntroChapter(urlChapter, null, true);
+        return;
+      }
+      if (!Number.isNaN(urlHisn) && isHisnLive(urlHisn)) {
+        switchSection('hisn', true);
+        launchHisnGuide(urlHisn, null, true);
+        return;
+      }
+      if (normalizeSection(urlSection) === 'hisn' && !Number.isNaN(urlChapter) && isHisnLive(urlChapter)) {
+        switchSection('hisn', true);
+        launchHisnGuide(urlChapter, null, true);
         return;
       }
       if (urlStoryParam) {
@@ -2278,7 +2298,7 @@
           '<div>' +
             '<span class="upcoming-pill is-live">' +
               '<span class="sec-live-dot"></span>' +
-              '<span>Just Launched &middot; All 5 Chapters Free</span>' +
+              '<span>Live &middot; All 5 Chapters Free</span>' +
             '</span>' +
             '<h2>Introduction to Islam</h2>' +
             '<p>A structured five-chapter beginner course for curious seekers, non-Muslim guests, and new Muslims—exploring the foundations of Islamic belief, worship, and purpose.</p>' +
@@ -2289,6 +2309,25 @@
           '</div>' +
           '<div>' +
             '<button type="button" class="pill-btn pill-primary" style="height:38px;" onclick="switchSection(\'intro\')"><span>Open Introduction to Islam</span>' + SVG_ARROW + '</button>' +
+          '</div>' +
+        '</article>';
+
+      const liveHisnCard =
+        '<article class="roadmap-card" id="roadmap-hisnul-muslim">' +
+          '<div>' +
+            '<span class="upcoming-pill is-live">' +
+              '<span class="sec-live-dot"></span>' +
+              '<span>Just Launched &middot; 5 Guides (83 Du‘as) Free</span>' +
+            '</span>' +
+            '<h2>Hisn al-Muslim (Fortress of the Muslim)</h2>' +
+            '<p>Complete interactive sanctuary of daily Adhkar and authentic Qur’anic supplications with full Arabic script, translations, Hadith virtues, and built-in counters.</p>' +
+            '<ul class="roadmap-bullets">' +
+              '<li><strong>Daily Adhkar (2 Guides):</strong> Fajr &amp; Asr/Maghrib Adhkar (16) and Everyday Duas (14).</li>' +
+              '<li><strong>Qur’anic Du‘as (3 Guides):</strong> Rabbana (18), Rabbi (26), and Quranic Dua 2 (9) with recall tools.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="pill-btn pill-primary" style="height:38px;" onclick="switchSection(\'hisn\')"><span>Open Hisn al-Muslim</span>' + SVG_ARROW + '</button>' +
           '</div>' +
         '</article>';
 
@@ -2313,21 +2352,22 @@
 
       stage.innerHTML =
         '<div class="hub-welcome">' +
-          '<div class="hero-kicker" style="margin-bottom:0.85rem;"><span>Knowledge Hub Roadmap &middot; 3 Upcoming Drops</span></div>' +
+          '<div class="hero-kicker" style="margin-bottom:0.85rem;"><span>Knowledge Hub Roadmap &middot; 2 Upcoming Drops</span></div>' +
           '<h1 class="hub-title">What&rsquo;s Coming Next &amp; Live Libraries</h1>' +
-          '<p class="hub-subtitle">All six flagship libraries (246 free chapters) and ' + getCatalog().length + ' Inner Circle playbooks are live today. Here is what we are building next—help prioritize upcoming drops inside <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> on Discord.</p>' +
+          '<p class="hub-subtitle">All seven flagship libraries (251 free chapters) and ' + getCatalog().length + ' Inner Circle playbooks are live today. Here is what we are building next—help prioritize upcoming drops inside <a href="https://discord.gg/7QAtZQb4Vq" target="_blank" rel="noopener" class="code-link" title="Open #feedback on Discord"><code>#feedback</code></a> on Discord.</p>' +
         '</div>' +
         '<h2 class="roadmap-section-label"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Coming Next &middot; In Production</span></h2>' +
         '<div class="roadmap-grid">' + cardsHtml + suggestCard + '</div>' +
-        '<h2 class="roadmap-section-label is-live-group"><span class="sec-live-dot"></span><span>Live Today &middot; All 6 Published Libraries</span></h2>' +
-        '<div class="roadmap-grid">' + liveIntroCard + liveQuranCard + liveRiyadCard + liveStoriesCard + liveSeerahCard + liveDivineCard + '</div>' +
+        '<h2 class="roadmap-section-label is-live-group"><span class="sec-live-dot"></span><span>Live Today &middot; All 7 Published Libraries</span></h2>' +
+        '<div class="roadmap-grid">' + liveHisnCard + liveIntroCard + liveQuranCard + liveRiyadCard + liveStoriesCard + liveSeerahCard + liveDivineCard + '</div>' +
         '<div class="hub-support-banner">' +
           '<div class="hub-support-text">' +
             '<h3>Explore All Live Libraries</h3>' +
             '<p>Jump straight into any free interactive library below—or join Discord to suggest future Hadith collections, biographies, stories, and books.</p>' +
           '</div>' +
           '<div style="display:flex; flex-wrap:wrap; gap:0.65rem;">' +
-            '<button type="button" class="pill-btn pill-primary" style="height:42px;" onclick="switchSection(\'intro\')"><span>Introduction to Islam (5)</span>' + SVG_ARROW + '</button>' +
+            '<button type="button" class="pill-btn pill-primary" style="height:42px;" onclick="switchSection(\'hisn\')"><span>Hisn al-Muslim (5)</span>' + SVG_ARROW + '</button>' +
+            '<button type="button" class="pill-btn pill-tonal" style="height:42px;" onclick="switchSection(\'intro\')"><span>Introduction to Islam (5)</span>' + SVG_ARROW + '</button>' +
             '<button type="button" class="pill-btn pill-tonal" style="height:42px;" onclick="switchSection(\'quran\')"><span>Quran (114)</span>' + SVG_ARROW + '</button>' +
             '<button type="button" class="pill-btn pill-tonal" style="height:42px;" onclick="switchSection(\'riyad\')"><span>Hadith (20)</span>' + SVG_ARROW + '</button>' +
             '<button type="button" class="pill-btn pill-tonal" style="height:42px;" onclick="openStoriesCollection(\'all\')"><span>Stories (47)</span>' + SVG_ARROW + '</button>' +
@@ -2654,6 +2694,7 @@
       activeDivineNum = (readerCtx && readerCtx.scope === 'divine') ? surahNumOrNull : null;
       activeStoryId = (readerCtx && readerCtx.scope === 'stories') ? readerCtx.id : null;
       activeIntroNum = (readerCtx && readerCtx.scope === 'intro') ? surahNumOrNull : null;
+      activeHisnNum = (readerCtx && readerCtx.scope === 'hisn') ? surahNumOrNull : null;
       activeReaderContext = readerCtx || null;
       activeReaderStorageKey = String(storageKeyId || '').replace(/[^a-z0-9_-]/gi, '');
       syncReaderBookmarkButton();
@@ -2683,6 +2724,10 @@
         surahCtrl.style.display = 'inline-flex';
         document.getElementById('btn-prev-surah').disabled = !isIntroLive(activeIntroNum - 1);
         document.getElementById('btn-next-surah').disabled = !isIntroLive(activeIntroNum + 1);
+      } else if (activeHisnNum !== null) {
+        surahCtrl.style.display = 'inline-flex';
+        document.getElementById('btn-prev-surah').disabled = !isHisnLive(activeHisnNum - 1);
+        document.getElementById('btn-next-surah').disabled = !isHisnLive(activeHisnNum + 1);
       } else {
         surahCtrl.style.display = 'none';
       }
@@ -2757,6 +2802,7 @@
       activeDivineNum = null;
       activeStoryId = null;
       activeIntroNum = null;
+      activeHisnNum = null;
       activeReaderContext = null;
       activeReaderStorageKey = '';
 
@@ -2776,6 +2822,7 @@
       if (activeSection === 'divine') renderDivine();
       if (activeSection === 'stories') renderStories();
       if (activeSection === 'intro') renderIntro();
+      if (activeSection === 'hisn') renderHisn();
       updatePageTitle();
       renderHomeResumeStrip();
       if (lastFocusedBeforeReader && typeof lastFocusedBeforeReader.focus === 'function' && document.contains(lastFocusedBeforeReader)) {
@@ -2813,6 +2860,11 @@
       if (activeIntroNum !== null) {
         const nextIntro = activeIntroNum + delta;
         if (isIntroLive(nextIntro)) launchIntroChapter(nextIntro);
+        return;
+      }
+      if (activeHisnNum !== null) {
+        const nextHisn = activeHisnNum + delta;
+        if (isHisnLive(nextHisn)) launchHisnGuide(nextHisn);
       }
     }
 
@@ -2844,6 +2896,10 @@
         const ic = getIntroChapters().find(function(c) { return c[0] === activeIntroNum; });
         shareUrl = 'https://muslimsinvite.com/intro/' + activeIntroNum + '.html';
         shareTitle = ic ? ('Introduction to Islam Ch. ' + ic[0] + ': ' + ic[1] + ' — Interactive Course') : 'Muslims Invite — Introduction to Islam';
+      } else if (activeHisnNum !== null) {
+        const hg = getHisnGuides().find(function(g) { return g[0] === activeHisnNum; });
+        shareUrl = 'https://muslimsinvite.com/hisn/' + activeHisnNum + '.html';
+        shareTitle = hg ? ('Hisn al-Muslim Guide ' + hg[0] + ': ' + hg[1] + ' — Interactive Du‘a Companion') : 'Muslims Invite — Hisn al-Muslim';
       } else {
         return;
       }
@@ -4411,6 +4467,220 @@
       }
     }
 
+    /* ---------- PUBLIC HISN AL-MUSLIM (FORTRESS OF THE MUSLIM) ENGINE ---------- */
+    function isHisnLive(num) {
+      if (typeof num !== 'number' || Number.isNaN(num) || num < 1 || num > 5) return false;
+      const maxLive = typeof window.HISN_LIVE_MAX === 'number' ? window.HISN_LIVE_MAX : 0;
+      const extra = Array.isArray(window.HISN_EXTRA_LIVE) ? window.HISN_EXTRA_LIVE : [];
+      return num <= maxLive || extra.indexOf(num) !== -1;
+    }
+
+    function getHisnGuides() {
+      return Array.isArray(window.HISN_GUIDES) ? window.HISN_GUIDES : [];
+    }
+
+    function setHisnFilter(filter, skipAnimate) {
+      hisnFilter = filter;
+      const tabMap = [
+        ['all', 'htab-all'],
+        ['Daily Adhkar', 'htab-adhkar'],
+        ['Quranic Du‘as', 'htab-quranic'],
+        ['bookmarked', 'htab-bookmarked'],
+        ['saved', 'htab-saved']
+      ];
+      tabMap.forEach(function(pair) {
+        const el = document.getElementById(pair[1]);
+        if (el) {
+          const act = pair[0] === filter;
+          el.classList.toggle('active', act);
+          el.setAttribute('aria-pressed', act ? 'true' : 'false');
+        }
+      });
+      renderHisn(!skipAnimate);
+    }
+
+    function setHisnViewMode(mode) {
+      hisnView = mode === 'list' ? 'list' : 'grid';
+      const gb = document.getElementById('hview-grid-btn');
+      const lb = document.getElementById('hview-list-btn');
+      if (gb && lb) {
+        gb.classList.toggle('active', hisnView === 'grid');
+        lb.classList.toggle('active', hisnView === 'list');
+        gb.setAttribute('aria-pressed', hisnView === 'grid' ? 'true' : 'false');
+        lb.setAttribute('aria-pressed', hisnView === 'list' ? 'true' : 'false');
+      }
+      renderHisn(true);
+    }
+
+    function renderHisn(animateStage) {
+      const stage = document.getElementById('hisn-stage');
+      if (!stage) return;
+
+      const guides = getHisnGuides();
+      const bmList = loadBookmarks().hisn;
+      const liveTotal = guides.filter(function(g) { return isHisnLive(g[0]); }).length;
+      const totalDuas = guides.reduce(function(sum, g) { return sum + (Number(g[5]) || 0); }, 0);
+      const bookmarkedTotal = guides.filter(function(g) { return bmList.indexOf(g[0]) !== -1; }).length;
+      const savedTotal = guides.filter(function(g) { return hasSavedProgress('hisn-' + g[0]); }).length;
+      const adhkarTotal = guides.filter(function(g) { return g[3] === 'Daily Adhkar'; }).length;
+      const quranicTotal = guides.filter(function(g) { return g[3] === 'Quranic Du‘as'; }).length;
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('hcount-bookmarked', bookmarkedTotal);
+      setTxt('hcount-saved', savedTotal);
+      setTxt('hcount-adhkar', adhkarTotal);
+      setTxt('hcount-quranic', quranicTotal);
+      setTxt('hisn-live-meta', liveTotal >= 5
+        ? 'All 5 Interactive Guides Live · ' + totalDuas + ' Supplications · Free for Everyone'
+        : liveTotal + ' of 5 Interactive Guides Live · Free for Everyone');
+
+      const searchEl = document.getElementById('hisn-search');
+      const query = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+      const normQuery = normalizeSearchText(query);
+
+      const filtered = guides.filter(function(g) {
+        const num = g[0], title = g[1], focus = g[2], theme = g[3], summary = g[4] || '';
+        if (hisnFilter === 'bookmarked' && bmList.indexOf(num) === -1) return false;
+        if (hisnFilter === 'saved' && !hasSavedProgress('hisn-' + num)) return false;
+        if (hisnFilter !== 'all' && hisnFilter !== 'bookmarked' && hisnFilter !== 'saved' && theme !== hisnFilter) return false;
+
+        if (query) {
+          const hay = ('hisn guide ' + num + ' ' + title + ' ' + focus + ' ' + theme + ' ' + summary + ' adhkar dua duas supplication').toLowerCase();
+          const nameKey = num + ' ' + title + ' ' + focus + ' ' + theme;
+          if (hay.indexOf(query) === -1 && (!normQuery || normalizeSearchText(nameKey).indexOf(normQuery) === -1)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        if (hisnFilter === 'bookmarked' || hisnFilter === 'saved') {
+          const isBm = hisnFilter === 'bookmarked';
+          stage.innerHTML =
+            '<div class="empty-search-box">' +
+              '<div>' +
+                '<strong style="display:block; margin-bottom:0.2rem;">' + (isBm ? 'No bookmarked guides yet' : 'No guides in progress yet') + '</strong>' +
+                '<span style="color:var(--ink-muted); font-size:0.9rem;">' + (isBm ? 'Tap the bookmark icon on any guide card or reader header to pin favorites here.' : 'Open any guide and track a recitation, counter, or favorite du‘a—your progress appears here automatically.') + '</span>' +
+              '</div>' +
+              '<button type="button" class="pill-btn pill-primary" onclick="setHisnFilter(\'all\')"><span>Browse All 5 Guides</span>' + SVG_ARROW + '</button>' +
+            '</div>';
+        } else {
+          stage.innerHTML = '<p style="color:var(--ink-muted); padding:2rem 0;">No Hisn al-Muslim guides match that search.</p>';
+        }
+        return;
+      }
+
+      if (hisnView === 'list') {
+        const rows = filtered.map(function(g, idx) {
+          const num = g[0], title = g[1], focus = g[2], summary = g[4] || '';
+          const tintCls = 'tint-' + (idx % 4);
+          const started = hasSavedProgress('hisn-' + num);
+          const bookmarked = bmList.indexOf(num) !== -1;
+
+          return (
+            '<tr class="clickable-row" onclick="launchHisnGuide(' + num + ')">' +
+              '<td>' +
+                '<div class="list-title-cell">' +
+                  '<span class="list-icon-dot ' + tintCls + '">' + String(num).padStart(2, '0') + '</span>' +
+                  '<div>' +
+                    '<span class="list-title-main">Guide ' + num + ': ' + title + '</span>' +
+                    '<span class="list-title-sub">' + summary + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td style="white-space:nowrap; color:var(--ink-muted); font-size:0.84rem;">' + focus + '</td>' +
+              '<td style="white-space:nowrap;">' +
+                (started
+                  ? '<span class="nb-saved-pill">' + SVG_CHECK + '<span>In Progress</span></span>'
+                  : '<span style="color:var(--accent-green); font-size:0.82rem; font-weight:500;">Live Free</span>') +
+              '</td>' +
+              '<td style="white-space:nowrap; text-align:right;">' +
+                '<button type="button" class="nb-bookmark-btn" style="margin-right:0.45rem; vertical-align:middle;" aria-label="Bookmark Guide ' + num + ': ' + title.replace(/"/g, '&quot;') + '" aria-pressed="' + (bookmarked ? 'true' : 'false') + '" onclick="toggleBookmark(\'hisn\', ' + num + ', event)">' + (bookmarked ? SVG_BM_ON : SVG_BM_OFF) + '</button>' +
+                '<button type="button" class="pill-btn pill-primary" style="height:38px; padding:0 0.95rem; font-size:0.82rem;" onclick="event.stopPropagation(); launchHisnGuide(' + num + ', this)"><span>Open</span></button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        stage.innerHTML =
+          '<div class="notebook-list-wrap' + (animateStage ? ' mi-stage-in' : '') + '">' +
+            '<table class="notebook-table">' +
+              '<thead><tr><th>Guide</th><th>Focus</th><th>Status</th><th style="text-align:right;">Action</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>';
+        return;
+      }
+
+      const cards = filtered.map(function(g, idx) {
+        const num = g[0], title = g[1], focus = g[2], theme = g[3], summary = g[4] || '';
+        const started = hasSavedProgress('hisn-' + num);
+        const bookmarked = bmList.indexOf(num) !== -1;
+        const tintCls = 'tint-' + (idx % 4);
+
+        return (
+          '<article class="notebook-card ' + tintCls + '">' +
+            '<div>' +
+              '<div class="nb-card-top">' +
+                '<span class="nb-icon-circle">' + String(num).padStart(2, '0') + '</span>' +
+                '<div class="nb-top-right">' +
+                  '<span class="nb-period-pill">' + focus + '</span>' +
+                  '<button type="button" class="nb-bookmark-btn" aria-label="Bookmark Guide ' + num + ': ' + title.replace(/"/g, '&quot;') + '" aria-pressed="' + (bookmarked ? 'true' : 'false') + '" onclick="toggleBookmark(\'hisn\', ' + num + ', event)">' + (bookmarked ? SVG_BM_ON : SVG_BM_OFF) + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<h3 class="nb-title"><a href="/hisn/' + num + '.html" class="nb-title-trigger" data-prefetch="hisn/' + num + '.html" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&event.button===0){event.preventDefault();launchHisnGuide(' + num + ');}">' + title + '</a></h3>' +
+              '<p class="nb-meaning-line">' + theme + '</p>' +
+              '<p class="nb-desc">' + summary + '</p>' +
+            '</div>' +
+            '<div class="nb-footer">' +
+              '<div class="nb-meta-left">' +
+                '<span>Guide ' + String(num).padStart(2, '0') + '</span>' +
+                (started ? '<span>&middot;</span><span class="nb-saved-pill">' + SVG_CHECK + '<span>In Progress</span></span>' : '') +
+              '</div>' +
+              '<span class="nb-open-text" aria-hidden="true"><span>Open</span>' + SVG_ARROW + '</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      stage.innerHTML = '<div class="notebook-grid' + (animateStage ? ' mi-stage-in' : '') + '">' + cards + '</div>';
+    }
+
+    async function launchHisnGuide(num, btnEl, skipHistoryPush) {
+      const g = getHisnGuides().find(function(it) { return it[0] === num; });
+      if (!g || !isHisnLive(num)) return;
+
+      const launchId = ++activeReaderLaunchId;
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Opening...'; }
+
+      try {
+        const rawHtml = await fetchChapterHtml('hisn/' + num + '.html', launchId);
+        if (!rawHtml || launchId !== activeReaderLaunchId) return;
+        const desktopTitle = 'Guide ' + num + ' · ' + g[1] + ' (Hisn al-Muslim)';
+        const mobileTitle = g[1];
+        if (!skipHistoryPush && window.history) {
+          const nextUrl = window.location.pathname + '?section=hisn&hisn=' + num;
+          try {
+            if (readerIsOpen && history.replaceState) history.replaceState({ section: 'hisn', hisn: num }, '', nextUrl);
+            else if (history.pushState) history.pushState({ section: 'hisn', hisn: num }, '', nextUrl);
+          } catch (e) {}
+        }
+        openInReader(rawHtml, 'hisn-' + num, desktopTitle, mobileTitle, 'Hisn al-Muslim', num, {
+          scope: 'hisn',
+          id: num,
+          label: desktopTitle
+        }, false);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast(err && err.message ? err.message : 'Could not load Hisn al-Muslim guide');
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
+      }
+    }
+
     /* ---------- ENCRYPTED INNER CIRCLE VAULT ENGINE ---------- */
 
     function getCatalog() {
@@ -5628,7 +5898,7 @@
         if (featInv) featInv.textContent = invCnt + ' Muslims Invite';
         const featRef = document.getElementById('ic-feature-refute-count');
         if (featRef) featRef.textContent = refCnt + ' Muslims Refute';
-        const omniTotal = getIntroChapters().length + getSurahs().length + getRiyadBooks().length + getAllStories().length + getSeerahChapters().length + getDivineChapters().length;
+        const omniTotal = getIntroChapters().length + getSurahs().length + getRiyadBooks().length + getAllStories().length + getSeerahChapters().length + getDivineChapters().length + getHisnGuides().length;
         const omniBtn = document.getElementById('btn-omnibox-open');
         if (omniBtn) omniBtn.setAttribute('aria-label', 'Search all ' + omniTotal + ' chapters and ' + catalog.length + ' playbooks');
         const omniLbl = document.getElementById('omnibox-label');
@@ -5727,6 +5997,8 @@
       const urlDr = hasUrlDr ? parseInt(params.get('dr'), 10) : NaN;
       const hasUrlIntro = params.has('intro');
       const urlIntro = hasUrlIntro ? parseInt(params.get('intro'), 10) : NaN;
+      const hasUrlHisn = params.has('hisn');
+      const urlHisn = hasUrlHisn ? parseInt(params.get('hisn'), 10) : NaN;
       const hasUrlChapter = params.has('chapter');
       const urlChapter = hasUrlChapter ? parseInt(params.get('chapter'), 10) : NaN;
       const urlStoryParam = resolveStoryIdFromParams(params);
@@ -5763,6 +6035,14 @@
         initialSec = 'intro';
         switchSection('intro', true);
         launchIntroChapter(urlChapter, null, true);
+      } else if (!Number.isNaN(urlHisn) && isHisnLive(urlHisn)) {
+        initialSec = 'hisn';
+        switchSection('hisn', true);
+        launchHisnGuide(urlHisn, null, true);
+      } else if (urlSection && normalizeSection(urlSection) === 'hisn' && !Number.isNaN(urlChapter) && isHisnLive(urlChapter)) {
+        initialSec = 'hisn';
+        switchSection('hisn', true);
+        launchHisnGuide(urlChapter, null, true);
       } else if (urlStoryParam) {
         initialSec = 'stories';
         switchSection('stories', true);
@@ -5814,7 +6094,7 @@
       ['source', 'trial', 'invite', 'dm', 'pass', 'ig', 'instagram', 'sample', 'report'].forEach(function(k) {
         if (params.has(k)) { params.delete(k); paramsMutated = true; }
       });
-      ['surah', 'book', 'chapter', 'dr', 'intro', 'story'].forEach(function(k) {
+      ['surah', 'book', 'chapter', 'dr', 'intro', 'hisn', 'story'].forEach(function(k) {
         if (params.has(k) && !String(params.get(k) || '').trim()) {
           params.delete(k);
           paramsMutated = true;
@@ -5893,6 +6173,7 @@
       else if (ctx.scope === 'seerah' && isSeerahLive(ctx.id + 1)) nextPath = 'seerah/' + (ctx.id + 1) + '.html';
       else if (ctx.scope === 'divine' && isDivineLive(ctx.id + 1)) nextPath = 'divine/' + (ctx.id + 1) + '.html';
       else if (ctx.scope === 'intro' && isIntroLive(ctx.id + 1)) nextPath = 'intro/' + (ctx.id + 1) + '.html';
+      else if (ctx.scope === 'hisn' && isHisnLive(ctx.id + 1)) nextPath = 'hisn/' + (ctx.id + 1) + '.html';
       else if (ctx.scope === 'stories') {
         const nextId = getAdjacentStoryId(ctx.id, 1);
         const st = nextId ? findStoryById(nextId) : null;
@@ -5910,6 +6191,7 @@
       else if (ctx.scope === 'seerah') url = '/seerah/' + ctx.id + '.html';
       else if (ctx.scope === 'divine') url = '/divine/' + ctx.id + '.html';
       else if (ctx.scope === 'intro') url = '/intro/' + ctx.id + '.html';
+      else if (ctx.scope === 'hisn') url = '/hisn/' + ctx.id + '.html';
       else if (ctx.scope === 'stories') {
         const st = findStoryById(ctx.id);
         if (st) url = '/stories/' + st[2] + '/' + st[1] + '.html';
@@ -5942,7 +6224,7 @@
 
     function launchFromLastRead(last) {
       if (!last) return;
-      const m = String(last.url || '').match(/^\/(quran|riyad|seerah|divine|intro)\/(\d+)\.html$/i);
+      const m = String(last.url || '').match(/^\/(quran|riyad|seerah|divine|intro|hisn)\/(\d+)\.html$/i);
       if (m) {
         const sc = m[1].toLowerCase(), n = Number(m[2]);
         switchSection(sc);
@@ -5951,6 +6233,7 @@
         else if (sc === 'seerah') launchSeerahChapter(n);
         else if (sc === 'divine') launchDivineChapter(n);
         else if (sc === 'intro') launchIntroChapter(n);
+        else if (sc === 'hisn') launchHisnGuide(n);
         return;
       }
       const sm = String(last.url || '').match(/^\/stories\/(prophets|quran)\/(\d+)\.html$/i);
@@ -5976,7 +6259,8 @@
         { sec: 'riyad', label: 'Hadith', done: countSavedByPrefix('riyad-'), total: 20 },
         { sec: 'stories', label: 'Stories', done: countSavedByPrefix('stories-'), total: 47 },
         { sec: 'seerah', label: 'Seerah', done: countSavedByPrefix('seerah-'), total: 44 },
-        { sec: 'divine', label: 'Books', done: countSavedByPrefix('divine-'), total: 16 }
+        { sec: 'divine', label: 'Books', done: countSavedByPrefix('divine-'), total: 16 },
+        { sec: 'hisn', label: 'Hisn', done: countSavedByPrefix('hisn-'), total: 5 }
       ];
       const totalSaved = counts.reduce(function(a, x) { return a + x.done; }, 0);
       if (!last && totalSaved === 0) {
@@ -6101,6 +6385,9 @@
       getDivineChapters().forEach(function(d) {
         items.push({ scope: 'divine', id: d[0], tag: 'Divine Reality', title: 'Ch. ' + d[0] + ' · ' + d[1], sub: d[2] + ' · ' + d[3], hay: (d[0] + ' divine reality ' + d[1] + ' ' + d[2] + ' ' + d[3] + ' ' + (d[4] || '')).toLowerCase() });
       });
+      getHisnGuides().forEach(function(h) {
+        items.push({ scope: 'hisn', id: h[0], tag: 'Hisn al-Muslim', title: 'Guide ' + h[0] + ' · ' + h[1], sub: h[2] + ' · ' + (h[4] || ''), hay: (h[0] + ' hisn muslim fortress adhkar dua duas supplication ' + h[1] + ' ' + h[2] + ' ' + h[3] + ' ' + (h[4] || '')).toLowerCase() });
+      });
       getCatalog().forEach(function(g) {
         items.push({ scope: 'vault', id: g.id, tag: g.track === 'refute' ? 'Refute Vault' : 'Invite Vault', title: '#' + g.number + ' · ' + g.title, sub: (g.topic || '') + ' · ' + (g.subtitle || ''), hay: (g.number + ' ' + g.track + ' ' + g.title + ' ' + (g.topic || '') + ' ' + (g.subtitle || '')).toLowerCase() });
       });
@@ -6131,6 +6418,7 @@
       else if (item.scope === 'stories') { switchSection('stories'); launchStory(item.id); }
       else if (item.scope === 'seerah') { switchSection('seerah'); launchSeerahChapter(item.id); }
       else if (item.scope === 'divine') { switchSection('divine'); launchDivineChapter(item.id); }
+      else if (item.scope === 'hisn') { switchSection('hisn'); launchHisnGuide(item.id); }
       else if (item.scope === 'vault') {
         switchSection('home');
         if (vaultUnlocked) {
@@ -6161,6 +6449,7 @@
           all.find(function(x) { return x.scope === 'stories' && x.id === 'p1'; }),
           all.find(function(x) { return x.scope === 'seerah' && x.id === 1; }),
           all.find(function(x) { return x.scope === 'divine' && x.id === 5; }),
+          all.find(function(x) { return x.scope === 'hisn' && x.id === 1; }),
           all.find(function(x) { return x.scope === 'vault' && x.id === 'invite-01'; })
         ].filter(Boolean);
       } else {

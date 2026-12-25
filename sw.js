@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v46';
+const CACHE_NAME = 'muslims-invite-pwa-v47';
 const CHAPTER_CACHE = CACHE_NAME + '-chapters';
 const VENDOR_CACHE = 'muslims-invite-vendor-v1';
 const MAX_CHAPTER_CACHE_ENTRIES = 40;
@@ -28,10 +28,11 @@ const OPTIONAL_CORE_ASSETS = [
   '/seerah-catalog.js',
   '/divine-catalog.js',
   '/stories-catalog.js',
-  '/intro-catalog.js'
+  '/intro-catalog.js',
+  '/hisn-catalog.js'
 ];
 
-const CHAPTER_PATH_RE = /^\/(?:intro|quran|riyad|stories|seerah|divine)\/.+\.html$/i;
+const CHAPTER_PATH_RE = /^\/(?:intro|quran|riyad|stories|seerah|divine|hisn)\/.+\.html$/i;
 
 // Strip volatile cache-busting & marketing query params so cached URLs stay canonical and bounded
 function normalizeCacheUrl(requestUrl) {
