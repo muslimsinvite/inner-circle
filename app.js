@@ -78,7 +78,7 @@
     const decryptedCache = {};
     const publicHtmlCache = {};
     const MAX_PUBLIC_HTML_CACHE = 15;
-    const APP_ASSET_VER = 'v43';
+    const APP_ASSET_VER = 'v46';
     let activeReaderLaunchId = 0;
     let activeReaderStorageKey = '';
     let activeReaderAbortCtrl = null;
@@ -456,7 +456,7 @@
       const panMem = document.getElementById('bmc-panel-membership');
       const titleEl = document.getElementById('bmc-modal-title');
       const catalog = getCatalog();
-      const total = catalog.length || 40;
+      const total = catalog.length || 80;
       const inviteCount = catalog.filter(function(g) { return g.track === 'invite'; }).length;
       const refuteCount = catalog.filter(function(g) { return g.track === 'refute'; }).length;
 
@@ -1081,7 +1081,7 @@
         lockVault('', { broadcast: false });
       }
 
-      const total = getCatalog().length || 60;
+      const total = getCatalog().length || 80;
       const expBtnLbl = document.getElementById('trial-expired-bmac-label');
       if (expBtnLbl) expBtnLbl.textContent = 'Unlock All ' + total + ' Playbooks (Join Inner Circle)';
       document.querySelectorAll('[data-mi-total-playbooks]').forEach(function(el) { el.textContent = String(total); });
@@ -1700,7 +1700,7 @@
 
     function openTrialUpgradeModal(guideId) {
       const catalog = getCatalog();
-      const total = catalog.length || 40;
+      const total = catalog.length || 80;
       const inviteCount = catalog.filter(function(g) { return g.track === 'invite'; }).length;
       const refuteCount = catalog.filter(function(g) { return g.track === 'refute'; }).length;
       const trialUnlocked = getTrialUnlockedGuides();
@@ -4643,7 +4643,7 @@
         );
       } else if (code === 'ROLE_REMOVED') {
         showLockNotice(
-          'Your Inner Circle Discord role is no longer active. Renew your membership on Buy Me a Coffee to restore instant access to all ' + (getCatalog().length || 40) + ' playbooks.',
+          'Your Inner Circle Discord role is no longer active. Renew your membership on Buy Me a Coffee to restore instant access to all ' + (getCatalog().length || 80) + ' playbooks.',
           true,
           [
             { label: 'Renew Inner Circle \u2197', href: 'https://buymeacoffee.com/muslims.invite/membership', primary: true },
@@ -4830,8 +4830,8 @@
         openHub(true, 'full');
         if (!data.remember) resetIdleLockTimer();
         const greet = (data.user && (data.user.displayName || data.user.username))
-          ? ('Welcome, ' + (data.user.displayName || ('@' + data.user.username)) + ' — all ' + (getCatalog().length || 40) + ' playbooks unlocked!')
-          : ('Inner Circle unlocked — all ' + (getCatalog().length || 40) + ' playbooks ready!');
+          ? ('Welcome, ' + (data.user.displayName || ('@' + data.user.username)) + ' — all ' + (getCatalog().length || 80) + ' playbooks unlocked!')
+          : ('Inner Circle unlocked — all ' + (getCatalog().length || 80) + ' playbooks ready!');
         showToast(greet);
         return true;
       } catch (e) {
@@ -5014,7 +5014,7 @@
       const hubSub = document.getElementById('vault-hub-subtitle');
 
       const catalog = getCatalog();
-      const total = catalog.length || 40;
+      const total = catalog.length || 80;
       const trialCount = getTrialUnlockedGuides().length || 2;
       const lockedTotal = Math.max(0, total - trialCount);
 
@@ -5429,7 +5429,7 @@
 
     function buildTrialEndCtaHtml(guide) {
       const catalog = getCatalog();
-      const total = catalog.length || 40;
+      const total = catalog.length || 80;
       const lockedTotal = Math.max(0, total - (getTrialUnlockedGuides().length || 2));
       const other = getTrialUnlockedGuides().find(function(g) { return g.id !== guide.id; });
       const otherTrackLabel = other ? (other.track === 'refute' ? 'Muslims Refute' : 'Muslims Invite') : '';
@@ -5497,7 +5497,7 @@
             reelBtn.setAttribute('data-guide-id', guide.id);
             reelBtn.setAttribute('aria-label', 'Watch ' + guide.title + ' Instagram Reel');
           }
-          const total = getCatalog().length || 40;
+          const total = getCatalog().length || 80;
           const tCount = getTrialUnlockedGuides().length || 2;
           const fullTitle = '#' + guide.number + ' \u00B7 ' + guide.title;
           const activeLead = getStoredTrialLead();
@@ -5628,6 +5628,13 @@
         if (featInv) featInv.textContent = invCnt + ' Muslims Invite';
         const featRef = document.getElementById('ic-feature-refute-count');
         if (featRef) featRef.textContent = refCnt + ' Muslims Refute';
+        const omniTotal = getIntroChapters().length + getSurahs().length + getRiyadBooks().length + getAllStories().length + getSeerahChapters().length + getDivineChapters().length;
+        const omniBtn = document.getElementById('btn-omnibox-open');
+        if (omniBtn) omniBtn.setAttribute('aria-label', 'Search all ' + omniTotal + ' chapters and ' + catalog.length + ' playbooks');
+        const omniLbl = document.getElementById('omnibox-label');
+        if (omniLbl) omniLbl.textContent = 'Search all ' + omniTotal + ' chapters and ' + catalog.length + ' playbooks';
+        const omniInp = document.getElementById('mi-omnibox-input');
+        if (omniInp) omniInp.setAttribute('placeholder', 'Search all ' + omniTotal + ' free chapters & ' + catalog.length + ' playbooks (e.g. Kahf, Fitrah, Badr, Trinity)...');
       }
 
       // Lazy DOM rendering: set initial Quran filter state without building ~5,000 hidden cards at boot
@@ -6067,7 +6074,7 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
-    // Global Cmd+K Omnibox Search across all 246 free chapters + 60 playbooks
+    // Global Cmd+K Omnibox Search across all free chapters + dynamic Inner Circle playbooks
     let omniboxIndexCache = null;
     let omniboxFiltered = [];
     let omniboxSelectedIdx = 0;
@@ -6201,7 +6208,7 @@
         });
       }
       if (cnt) {
-        cnt.textContent = q ? (matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' across 306 items') : ('306 interactive items indexed · Quick jumps');
+        cnt.textContent = q ? (matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' across ' + all.length + ' items') : (all.length + ' interactive items indexed · Quick jumps');
       }
     }
 

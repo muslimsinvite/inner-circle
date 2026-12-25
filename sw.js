@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslims-invite-pwa-v45';
+const CACHE_NAME = 'muslims-invite-pwa-v46';
 const CHAPTER_CACHE = CACHE_NAME + '-chapters';
 const VENDOR_CACHE = 'muslims-invite-vendor-v1';
 const MAX_CHAPTER_CACHE_ENTRIES = 40;
