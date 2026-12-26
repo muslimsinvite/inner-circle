@@ -340,22 +340,25 @@
       display: grid;
       grid-template-columns: 3fr 3fr 2fr 1fr;
       gap: var(--space-xs);
-      height: 14px;
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-      background: var(--surface-container);
+      height: 44px;
+      align-items: stretch;
     }
     .motif-seg {
       border: none;
-      padding: 0;
+      padding: 15px 0;
+      background-clip: content-box;
+      background-color: transparent;
       cursor: pointer;
+      min-height: 44px;
       transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
+    .motif-seg:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .motif-seg:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
     .motif-seg:hover { opacity: 0.85; }
-    .motif-seg[data-motif="trust"] { background-color: var(--data-1); }
-    .motif-seg[data-motif="refuge"] { background-color: var(--data-2); }
-    .motif-seg[data-motif="help"] { background-color: var(--data-3); }
-    .motif-seg[data-motif="gratitude"] { background-color: var(--data-4); }
+    .motif-seg[data-motif="trust"] { background-image: linear-gradient(var(--data-1), var(--data-1)); background-origin: content-box; background-repeat: no-repeat; }
+    .motif-seg[data-motif="refuge"] { background-image: linear-gradient(var(--data-2), var(--data-2)); background-origin: content-box; background-repeat: no-repeat; }
+    .motif-seg[data-motif="help"] { background-image: linear-gradient(var(--data-3), var(--data-3)); background-origin: content-box; background-repeat: no-repeat; }
+    .motif-seg[data-motif="gratitude"] { background-image: linear-gradient(var(--data-4), var(--data-4)); background-origin: content-box; background-repeat: no-repeat; }
 
     .motif-legend {
       display: grid;
@@ -630,6 +633,7 @@
     .dua-card.is-highlighted {
       box-shadow: 0 0 0 3px var(--primary), var(--soft-shadow-raised);
     }
+    [hidden] { display: none !important; }
     .dua-card.is-hidden {
       display: none;
     }
@@ -907,8 +911,8 @@
   <meta name="twitter:description" content="Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua 2 (Prophetic &amp; Trust · 9 Du‘as): Nine curated Qur’anic supplications across four core motifs—including Surah Ghafir 40:44—with full Arabic script, English translation, recall tools, and memorization practice.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hisn al-Muslim Guide 5 — Quranic Dua 2","description":"Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua 2 (Prophetic & Trust · 9 Du‘as): Nine curated Qur’anic supplications across four core motifs—including Surah Ghafir 40:44—with full Arabic script, English translation, recall tools, and memorization practice.","url":"https://muslimsinvite.com/hisn/5.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Daily Islamic remembrance (Adhkar), authentic supplications (Du‘a), and memorization","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Muslims Invite","item":"https://muslimsinvite.com/"},{"@type":"ListItem","position":2,"name":"Hisn al-Muslim","item":"https://muslimsinvite.com/?section=hisn"},{"@type":"ListItem","position":3,"name":"Guide 5 — Quranic Dua 2","item":"https://muslimsinvite.com/hisn/5.html"}]}]}</script>
-  <link rel="stylesheet" href="/quran-editorial.css?v=47">
-  <script src="/chapter-runtime.js?v=47"></script>
+  <link rel="stylesheet" href="/quran-editorial.css?v=48">
+  <script src="/chapter-runtime.js?v=48"></script>
 <!-- mi-seo-end -->
 </head>
 <body>
@@ -1025,7 +1029,6 @@
               <th scope="col">#</th>
               <th scope="col">Title &amp; Reference</th>
               <th scope="col">Motif</th>
-              <th scope="col">Source Page</th>
               <th scope="col">Status</th>
             </tr>
           </thead>
@@ -1223,8 +1226,8 @@
       },
       {
         id: 8,
-        title: `Surah Qamar — 54:10`,
-        contentsTitle: `Surah Qamar 54:10`,
+        title: `Surah Al-Qamar — 54:10`,
+        contentsTitle: `Surah Al-Qamar 54:10`,
         reference: `Surah Al-Qamar · 54:10`,
         page: 10,
         motif: `help`,
@@ -1320,7 +1323,6 @@
               </button>
             </td>
             <td><span class="badge-emerald">${escapeHtml(dua.motifLabel)}</span></td>
-            <td class="page-num-cell">p. ${dua.page}</td>
             <td>
               <span class="status-dot ${isDone ? 'is-done' : ''}">
                 ${isDone ? 'Practiced' : 'Unread'}
@@ -1367,9 +1369,9 @@
             <article class="dua-card ${isPracticed ? 'is-practiced' : ''} ${matches ? '' : 'is-hidden'}" id="dua-${dua.id}" aria-labelledby="dua-heading-${dua.id}">
               <div class="dua-header">
                 <div class="dua-title-block">
-                  <span class="dua-order-kicker">Dua ${dua.id} of ${DUAS.length} · Saved Order #${dua.id}</span>
+                  <span class="dua-order-kicker">Dua ${dua.id} of ${DUAS.length}</span>
                   <h3 class="dua-title" id="dua-heading-${dua.id}">${escapeHtml(dua.title)}</h3>
-                  <p class="dua-meta-sub">${escapeHtml(dua.reference)} · Source p. ${dua.page}</p>
+                  <p class="dua-meta-sub">${escapeHtml(dua.reference)}</p>
                 </div>
                 <div class="dua-badges">
                   <span class="badge-emerald">${escapeHtml(dua.motifLabel)}</span>
@@ -1509,13 +1511,13 @@
       if (!btn) return;
       if (btn.dataset.armed !== 'true') {
         btn.dataset.armed = 'true';
-        btn.classList.add('is-armed');
+        btn.classList.add('is-armed', 'btn-danger-armed');
         const labelSpan = btn.querySelector('span');
         if (labelSpan) labelSpan.textContent = 'Click Again to Reset';
         setTimeout(function () {
           if (btn.dataset.armed === 'true') {
             btn.dataset.armed = 'false';
-            btn.classList.remove('is-armed');
+            btn.classList.remove('is-armed', 'btn-danger-armed');
             const sp = btn.querySelector('span');
             if (sp) sp.textContent = 'Reset Progress';
           }
@@ -1524,7 +1526,7 @@
       }
 
       btn.dataset.armed = 'false';
-      btn.classList.remove('is-armed');
+      btn.classList.remove('is-armed', 'btn-danger-armed');
       const sp = btn.querySelector('span');
       if (sp) sp.textContent = 'Reset Progress';
       appState.practicedIds = [];
@@ -1552,31 +1554,42 @@
           setTimeout(function () { feedbackEl.textContent = ''; }, 1800);
         }
       }
+      function showCopyFail() {
+        if (feedbackEl) {
+          feedbackEl.textContent = `Copy unavailable`;
+          setTimeout(function () { feedbackEl.textContent = ''; }, 2400);
+        }
+      }
 
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(showCopied).catch(function () {
-          fallbackCopy(text, showCopied);
+          fallbackCopy(text, showCopied, showCopyFail);
         });
       } else {
-        fallbackCopy(text, showCopied);
+        fallbackCopy(text, showCopied, showCopyFail);
       }
     }
 
-    function fallbackCopy(text, done) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function fallbackCopy(text, done, fail) {
+      let ta;
       try {
-        document.execCommand('copy');
-        if (typeof done === 'function') done();
+        ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        if (ok) {
+          if (typeof done === 'function') done();
+        } else if (typeof fail === 'function') {
+          fail();
+        }
       } catch (err) {
-        /* Clipboard unavailable in strict sandbox */
+        if (typeof fail === 'function') fail();
+      } finally {
+        if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
       }
-      document.body.removeChild(ta);
     }
 
     function exportCollection() {

@@ -81,7 +81,7 @@
     const decryptedCache = {};
     const publicHtmlCache = {};
     const MAX_PUBLIC_HTML_CACHE = 15;
-    const APP_ASSET_VER = 'v47';
+    const APP_ASSET_VER = 'v48';
     let activeReaderLaunchId = 0;
     let activeReaderStorageKey = '';
     let activeReaderAbortCtrl = null;

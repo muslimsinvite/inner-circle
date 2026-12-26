@@ -845,6 +845,7 @@
       color: var(--tertiary);
       min-height: 1.25rem;
     }
+    [hidden] { display: none !important; }
     .hidden { display: none !important; }
 
     /* Footer */
@@ -925,8 +926,8 @@
   <meta name="twitter:description" content="Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbana) (Rabbana · 18 Du‘as): Interactive explorer of 18 Qur’anic “Rabbana” (Our Lord) supplications with Arabic script, English translation, thematic filters, Surah distribution, focus mode, and practice tracking.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hisn al-Muslim Guide 3 — Quranic Dua (Rabbana)","description":"Hisn al-Muslim (Fortress of the Muslim) — Quranic Dua (Rabbana) (Rabbana · 18 Du‘as): Interactive explorer of 18 Qur’anic “Rabbana” (Our Lord) supplications with Arabic script, English translation, thematic filters, Surah distribution, focus mode, and practice tracking.","url":"https://muslimsinvite.com/hisn/3.html","inLanguage":["en","ar"],"isAccessibleForFree":true,"educationalUse":"Daily Islamic remembrance (Adhkar), authentic supplications (Du‘a), and memorization","isPartOf":{"@type":"WebSite","name":"Muslims Invite","url":"https://muslimsinvite.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Muslims Invite","item":"https://muslimsinvite.com/"},{"@type":"ListItem","position":2,"name":"Hisn al-Muslim","item":"https://muslimsinvite.com/?section=hisn"},{"@type":"ListItem","position":3,"name":"Guide 3 — Quranic Dua (Rabbana)","item":"https://muslimsinvite.com/hisn/3.html"}]}]}</script>
-  <link rel="stylesheet" href="/quran-editorial.css?v=47">
-  <script src="/chapter-runtime.js?v=47"></script>
+  <link rel="stylesheet" href="/quran-editorial.css?v=48">
+  <script src="/chapter-runtime.js?v=48"></script>
 <!-- mi-seo-end -->
 </head>
 <body>
@@ -1102,7 +1103,7 @@
     const DUAS = [
       {
         id: 1,
-        title: `Surah Ghafir - 40:7-9`,
+        title: `Angels’ prayer for repentance, Jannah & protection`,
         surah: `Surah Ghafir`,
         surahOrder: 40,
         reference: `40:7–9`,
@@ -1142,7 +1143,7 @@
       },
       {
         id: 3,
-        title: `Surah Al-Mumtahina - 60:4`,
+        title: `Relying upon Allah & returning to Him`,
         surah: `Surah Al-Mumtahina`,
         surahOrder: 60,
         reference: `60:4`,
@@ -1157,7 +1158,7 @@
       },
       {
         id: 4,
-        title: `Surah Al-Hashr - 59:10`,
+        title: `Forgiveness for believers & hearts free of resentment`,
         surah: `Surah Al-Hashr`,
         surahOrder: 59,
         reference: `59:10`,
@@ -1172,7 +1173,7 @@
       },
       {
         id: 5,
-        title: `Surah At-Tahreem - 66:8`,
+        title: `Perfecting our light & seeking forgiveness`,
         surah: `Surah At-Tahreem`,
         surahOrder: 66,
         reference: `66:8`,
@@ -1202,7 +1203,7 @@
       },
       {
         id: 7,
-        title: `Surah Al-Imran - 3:191-194`,
+        title: `Reflecting on creation, forgiveness & fulfilled promise`,
         surah: `Surah Al-Imran`,
         surahOrder: 3,
         reference: `3:191–194`,
@@ -1357,7 +1358,7 @@
       },
       {
         id: 16,
-        title: `Surah Al-Ma'ida - 5:83-84`,
+        title: `Believing & entering among the righteous witnesses`,
         surah: `Surah Al-Ma'ida`,
         surahOrder: 5,
         reference: `5:83–84`,
@@ -1377,7 +1378,7 @@
       },
       {
         id: 17,
-        title: `Surah Al-Baqarah 2:286`,
+        title: `Mercy, pardon & no burden beyond our capacity`,
         surah: `Surah Al-Baqarah`,
         surahOrder: 2,
         reference: `2:286`,
@@ -1581,7 +1582,8 @@
             <button
               type="button"
               class="bar-btn ${isActive}"
-              onclick="toggleThemeFilter('${escapeHtml(theme)}')"
+              data-theme="${escapeHtml(theme)}"
+              onclick="toggleThemeFilter(this.dataset.theme)"
               aria-pressed="${appState.selectedTheme === theme}"
             >
               <span class="bar-name">${escapeHtml(theme)}</span>
@@ -1610,7 +1612,8 @@
             <button
               type="button"
               class="surah-chip ${activeCls}"
-              onclick="toggleSurahFilter('${escapeHtml(s.surah)}')"
+              data-surah="${escapeHtml(s.surah)}"
+              onclick="toggleSurahFilter(this.dataset.surah)"
               aria-pressed="${appState.selectedSurah === s.surah}"
             >
               <span>${escapeHtml(s.surah)}</span>
@@ -1625,7 +1628,8 @@
       const isPracticed = appState.practicedIds.includes(dua.id);
       const isBookmarked = appState.bookmarkedIds.includes(dua.id);
       const noteText = appState.notes[dua.id] || ``;
-      const isNoteOpen = isFocus || appState.openNotesIds.includes(dua.id) || noteText.trim().length > 0;
+      const isNoteOpen = isFocus || appState.openNotesIds.includes(dua.id);
+      const hasSavedNote = noteText.trim().length > 0;
       const maskCls = isFocus && appState.hideEnglishInFocus ? `is-masked` : ``;
 
       const versesHtml = dua.verses.map((v) => `
@@ -1648,6 +1652,7 @@
                 <span class="dua-num">Dua ${dua.id} of ${DUAS.length}</span>
                 ${isPracticed ? `<span class="badge-emerald">Practiced</span>` : ``}
                 ${dua.verses.length > 1 ? `<span class="badge-emerald">${dua.verses.length} Verses</span>` : ``}
+                ${hasSavedNote && !isNoteOpen ? `<span class="badge-emerald">Note saved</span>` : ``}
               </div>
               <h3 class="dua-title">${escapeHtml(dua.title)}</h3>
               <p class="dua-surah-ref">${escapeHtml(dua.surah)} · ${escapeHtml(dua.reference)}</p>
@@ -1924,8 +1929,39 @@
       renderKpis();
       window.clearTimeout(updateDuaNote._timer);
       updateDuaNote._timer = window.setTimeout(() => {
+        updateDuaNote._pending = false;
         persistState();
       }, 350);
+      updateDuaNote._pending = true;
+    }
+
+    function flushPendingNoteSave() {
+      if (updateDuaNote._pending) {
+        window.clearTimeout(updateDuaNote._timer);
+        updateDuaNote._pending = false;
+        persistState();
+      }
+    }
+    window.addEventListener(`pagehide`, flushPendingNoteSave);
+    window.addEventListener(`beforeunload`, flushPendingNoteSave);
+
+    function fallbackCopyText(text, onOk, onFail) {
+      let ta;
+      try {
+        ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.cssText = `position:fixed;left:-9999px;top:0;opacity:0;`;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        if (ok) { if (typeof onOk === `function`) onOk(); }
+        else if (typeof onFail === `function`) onFail();
+      } catch (err) {
+        if (typeof onFail === `function`) onFail();
+      } finally {
+        if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      }
     }
 
     function copyDua(id) {
@@ -1937,14 +1973,20 @@
         ...dua.verses.map((v) => `[${v.ref}]\n${v.arabic}\n${v.english}`)
       ].join(`\n\n`);
 
+      function tryFallback() {
+        fallbackCopyText(
+          text,
+          () => showFeedback(`Copied Dua ${id} to clipboard.`),
+          () => showFeedback(`Copy unavailable — please select text manually.`)
+        );
+      }
+
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
         navigator.clipboard.writeText(text).then(() => {
           showFeedback(`Copied Dua ${id} to clipboard.`);
-        }).catch(() => {
-          showFeedback(`Copy unavailable in this browser view.`);
-        });
+        }).catch(tryFallback);
       } else {
-        showFeedback(`Copy unavailable in this browser view.`);
+        tryFallback();
       }
     }
 
@@ -2003,7 +2045,16 @@
         });
         showFeedback(`Exported study log CSV.`);
       } else {
-        showFeedback(`Export is available in the Notebook host.`);
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `rabbana-duas-study-log.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showFeedback(`Exported study log CSV.`);
       }
     }
 
@@ -2011,15 +2062,18 @@
       if (!btn) return;
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
         btn.textContent = `Click again to confirm reset`;
         window.clearTimeout(resetStudyProgress._timer);
         resetStudyProgress._timer = window.setTimeout(() => {
           btn.dataset.armed = `false`;
+          btn.classList.remove(`btn-danger-armed`);
           btn.textContent = `Reset Progress`;
         }, 4000);
         return;
       }
       btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
       btn.textContent = `Reset Progress`;
       appState.practicedIds = [];
       appState.bookmarkedIds = [];
