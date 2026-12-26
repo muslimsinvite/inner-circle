@@ -22,6 +22,12 @@
     const TAB_SESSION_KEY = 'mi_vault_tab_session_v1';
     const VAULT_PERSIST_KEY = 'mi_vault_persist_v2';
     const VAULT_BOOT_HINT_KEY = 'mi_vault_boot_hint_v1';
+    const STREAK_CACHE_KEY = 'mi_streak_cache_v1';
+    const STREAK_GOAL_SEC = 420; // 7 minutes per local calendar day
+    const STREAK_SYNC_INTERVAL_SEC = 120; // Flush to Cloudflare KV every 2 min of active reading
+    const STREAK_IDLE_PAUSE_MS = 90000; // Pause timer after 90s with zero scroll/tap/key activity
+    const STREAK_NAV_CIRCUMFERENCE = 59.69;
+    const STREAK_MODAL_CIRCUMFERENCE = 257.61;
     const SVG_LOCK = '<svg class="icon-sm" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
     const SVG_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
 
@@ -45,6 +51,13 @@
     let lastVaultCheckAt = 0;
     let vaultCheckInFlight = null;
     let vaultHeartbeatTimer = null;
+    let streakTickTimer = null;
+    let streakSyncInFlight = false;
+    let streakLastInteractionAt = 0;
+    let streakLastTickDayKey = '';
+    let streakLastLocalSaveAt = 0;
+    let streakCelebratedDayKey = '';
+    let streakActiveState = null; // { discordId, server, unsentByDay, lastSyncedAt }
     let vaultChannel = null;
     let kineticObserver = null;
     let vaultUnlocked = false;
@@ -440,7 +453,7 @@
       lastFocusedBeforeModal = null;
     }
 
-    const ALL_MODAL_IDS = ['mi-omnibox-modal', 'install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal', 'trial-expired-modal', 'bmc-hub-modal'];
+    const ALL_MODAL_IDS = ['mi-omnibox-modal', 'mi-streak-modal', 'install-modal', 'backup-modal', 'about-modal', 'privacy-modal', 'report-modal', 'trial-upgrade-modal', 'trial-expired-modal', 'bmc-hub-modal'];
 
     const BMC_SUPPORT_WIDGET_URL = 'https://buymeacoffee.com/widget/page/Muslims.invite?description=Support%20the%20Dawah%20Studio!&color=%23182642';
     let bmcIframeLoaded = false;
@@ -2765,6 +2778,8 @@
       syncReaderTocFromHtml(rawHtml);
       recordHubLastRead(readerCtx, storageKeyId, desktopTitle);
       scheduleNextChapterPrefetch(readerCtx);
+      markStreakInteraction();
+      updateStreakUi();
       try {
         const savedScale = Number(localStorage.getItem('mi_font_scale_v1')) || 100;
         if (savedScale !== 100) {
@@ -2782,6 +2797,7 @@
       const tocBtn = document.getElementById('btn-reader-toc');
       if (tocBtn) tocBtn.setAttribute('aria-expanded', 'false');
       if (!readerIsOpen) return;
+      flushStreakSync('reader_close', false);
       activeReaderLaunchId++;
       if (activeReaderAbortCtrl) {
         try { activeReaderAbortCtrl.abort(); } catch (e) {}
@@ -2829,6 +2845,7 @@
         try { lastFocusedBeforeReader.focus({ preventScroll: true }); } catch (e) {}
       }
       lastFocusedBeforeReader = null;
+      updateStreakUi();
     }
 
     function stepReaderItem(delta) {
@@ -2949,6 +2966,7 @@
       if (!activeFrame || e.source !== activeFrame.contentWindow) return;
       const t = e.data.type;
       if (t === 'mi-scroll-progress') {
+        markStreakInteraction();
         const fill = document.getElementById('reader-progress-fill');
         if (fill) {
           const pct = Math.min(1, Math.max(0, Number(e.data.pct) || 0));
@@ -2971,6 +2989,7 @@
         });
       } else if (t === 'mi-activity') {
         resetIdleLockTimer();
+        markStreakInteraction();
       } else if (t === 'mi-escape') {
         if (readerIsOpen) closeReader();
       } else if (t === 'mi-open-report') {
@@ -4992,6 +5011,478 @@
       return null;
     }
 
+    // =========================================================================
+    // DAILY 7-MINUTE READING STREAK (Synced Across Devices via Worker v5.5)
+    // =========================================================================
+    function getClientTzOffsetMin() {
+      return -new Date().getTimezoneOffset();
+    }
+
+    function formatLocalDayKey(ms) {
+      const dt = new Date(ms);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function addDaysToLocalKey(dayKey, deltaDays) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dayKey || ''));
+      if (!m) return formatLocalDayKey(Date.now());
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + Number(deltaDays || 0));
+      return formatLocalDayKey(dt.getTime());
+    }
+
+    function getActiveStreakDiscordId() {
+      if (vaultMode !== 'full' || !activeMemberSession || !activeMemberSession.user || !activeMemberSession.user.id) return '';
+      return String(activeMemberSession.user.id);
+    }
+
+    function createEmptyStreakSnapshot() {
+      const todayKey = formatLocalDayKey(Date.now());
+      const weekDays = [];
+      for (let i = 6; i >= 0; i--) {
+        weekDays.push({ day: addDaysToLocalKey(todayKey, -i), sec: 0, met: false, isToday: i === 0 });
+      }
+      return {
+        goalSec: STREAK_GOAL_SEC,
+        current: 0,
+        longest: 0,
+        todayKey: todayKey,
+        todaySec: 0,
+        todayGoalMet: false,
+        lastCompletedDay: '',
+        totalReadingSec: 0,
+        totalDaysMet: 0,
+        weekDays: weekDays,
+        tzOffsetMin: getClientTzOffsetMin(),
+        updatedAt: 0
+      };
+    }
+
+    function loadStreakCacheForUser(discordId) {
+      if (!discordId) return null;
+      try {
+        const raw = localStorage.getItem(STREAK_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && String(parsed.discordId || '') === String(discordId)) {
+            return {
+              discordId: String(discordId),
+              server: (parsed.server && typeof parsed.server === 'object') ? parsed.server : createEmptyStreakSnapshot(),
+              unsentByDay: (parsed.unsentByDay && typeof parsed.unsentByDay === 'object' && !Array.isArray(parsed.unsentByDay)) ? parsed.unsentByDay : {},
+              lastSyncedAt: Number(parsed.lastSyncedAt) || 0
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        discordId: String(discordId),
+        server: createEmptyStreakSnapshot(),
+        unsentByDay: {},
+        lastSyncedAt: 0
+      };
+    }
+
+    function saveStreakCache() {
+      if (!streakActiveState || !streakActiveState.discordId) return;
+      try {
+        localStorage.setItem(STREAK_CACHE_KEY, JSON.stringify({
+          discordId: streakActiveState.discordId,
+          server: streakActiveState.server,
+          unsentByDay: streakActiveState.unsentByDay,
+          lastSyncedAt: streakActiveState.lastSyncedAt || 0
+        }));
+      } catch (e) {}
+    }
+
+    function ensureStreakStateForCurrentUser() {
+      const did = getActiveStreakDiscordId();
+      if (!did) {
+        streakActiveState = null;
+        return null;
+      }
+      if (!streakActiveState || streakActiveState.discordId !== did) {
+        streakActiveState = loadStreakCacheForUser(did);
+      }
+      return streakActiveState;
+    }
+
+    function getTotalUnsentStreakSecs(state) {
+      const st = state || streakActiveState;
+      if (!st || !st.unsentByDay) return 0;
+      let total = 0;
+      Object.keys(st.unsentByDay).forEach(function(k) {
+        total += Math.max(0, Math.round(Number(st.unsentByDay[k]) || 0));
+      });
+      return total;
+    }
+
+    function computeDisplayStreak(state) {
+      const todayKey = formatLocalDayKey(Date.now());
+      const yesterdayKey = addDaysToLocalKey(todayKey, -1);
+      const st = state || ensureStreakStateForCurrentUser();
+      const srv = (st && st.server) ? st.server : createEmptyStreakSnapshot();
+      const unsentMap = (st && st.unsentByDay) ? st.unsentByDay : {};
+      const unsentToday = Math.max(0, Math.round(Number(unsentMap[todayKey]) || 0));
+
+      const baseTodaySec = (srv.todayKey === todayKey) ? Math.max(0, Number(srv.todaySec) || 0) : 0;
+      const todaySec = baseTodaySec + unsentToday;
+      const todayGoalMet = todaySec >= STREAK_GOAL_SEC;
+
+      let baseCurrent = 0;
+      if (srv.lastCompletedDay === todayKey || srv.lastCompletedDay === yesterdayKey) {
+        baseCurrent = Math.max(1, Number(srv.current) || 1);
+      }
+      let current = baseCurrent;
+      if (todayGoalMet && srv.lastCompletedDay !== todayKey) {
+        current = (srv.lastCompletedDay === yesterdayKey) ? (baseCurrent + 1) : 1;
+      }
+      const longest = Math.max(Number(srv.longest) || 0, current);
+      const totalDaysMet = (Number(srv.totalDaysMet) || 0) + ((todayGoalMet && srv.lastCompletedDay !== todayKey) ? 1 : 0);
+      const totalReadingSec = (Number(srv.totalReadingSec) || 0) + getTotalUnsentStreakSecs(st);
+
+      const srvDayMap = {};
+      if (Array.isArray(srv.weekDays)) {
+        srv.weekDays.forEach(function(item) {
+          if (item && item.day) srvDayMap[item.day] = Math.max(0, Number(item.sec) || 0);
+        });
+      }
+      const weekDays = [];
+      for (let i = 6; i >= 0; i--) {
+        const dk = addDaysToLocalKey(todayKey, -i);
+        const sec = (srvDayMap[dk] || 0) + Math.max(0, Math.round(Number(unsentMap[dk]) || 0));
+        weekDays.push({
+          day: dk,
+          sec: sec,
+          met: sec >= STREAK_GOAL_SEC,
+          isToday: i === 0
+        });
+      }
+
+      return {
+        goalSec: STREAK_GOAL_SEC,
+        current: current,
+        longest: longest,
+        todayKey: todayKey,
+        todaySec: todaySec,
+        todayGoalMet: todayGoalMet,
+        totalDaysMet: totalDaysMet,
+        totalReadingSec: totalReadingSec,
+        weekDays: weekDays,
+        lastSyncedAt: st ? (st.lastSyncedAt || 0) : 0
+      };
+    }
+
+    function applyServerStreakSnapshot(serverStreak) {
+      if (!serverStreak || typeof serverStreak !== 'object') return;
+      const st = ensureStreakStateForCurrentUser();
+      if (!st) return;
+      st.server = serverStreak;
+      st.lastSyncedAt = Date.now();
+      saveStreakCache();
+      updateStreakUi();
+    }
+
+    function formatMinSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return m + ':' + String(rem).padStart(2, '0');
+    }
+
+    function formatTotalReadDuration(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      if (s < 60) return s + 's';
+      const mins = Math.floor(s / 60);
+      if (mins < 60) return mins + 'm';
+      const hrs = Math.floor(mins / 60);
+      const remM = mins % 60;
+      return remM > 0 ? (hrs + 'h ' + remM + 'm') : (hrs + 'h');
+    }
+
+    function markStreakInteraction() {
+      streakLastInteractionAt = Date.now();
+      const rChip = document.getElementById('reader-streak-chip');
+      if (rChip) rChip.classList.remove('is-paused');
+    }
+
+    function updateStreakUi() {
+      const navPill = document.getElementById('nav-streak-pill');
+      const navCount = document.getElementById('nav-streak-count');
+      const navRing = document.getElementById('nav-streak-ring');
+      const rChip = document.getElementById('reader-streak-chip');
+      const rText = document.getElementById('reader-streak-text');
+      const rRing = document.getElementById('reader-streak-ring');
+
+      const did = getActiveStreakDiscordId();
+      if (!did || !vaultUnlocked) {
+        if (navPill) navPill.style.display = 'none';
+        if (rChip) rChip.style.display = 'none';
+        return;
+      }
+
+      const d = computeDisplayStreak();
+      const pct = Math.min(1, Math.max(0, d.todaySec / STREAK_GOAL_SEC));
+      const navOffset = (STREAK_NAV_CIRCUMFERENCE * (1 - pct)).toFixed(2);
+      const remainSec = Math.max(0, STREAK_GOAL_SEC - d.todaySec);
+
+      if (navPill) {
+        navPill.style.display = 'inline-flex';
+        navPill.classList.toggle('is-met', d.todayGoalMet);
+        const navTip = d.todayGoalMet
+          ? (d.current + '-day reading streak — today’s 7-minute goal complete!')
+          : (d.current + '-day streak — ' + formatMinSec(remainSec) + ' left today (' + formatMinSec(d.todaySec) + ' / 7:00)');
+        navPill.setAttribute('title', navTip);
+        navPill.setAttribute('aria-label', navTip);
+      }
+      if (navCount) navCount.textContent = String(d.current);
+      if (navRing) navRing.setAttribute('stroke-dashoffset', navOffset);
+
+      if (rChip) {
+        rChip.style.display = readerIsOpen ? 'inline-flex' : 'none';
+        rChip.classList.toggle('is-met', d.todayGoalMet);
+        const isIdle = readerIsOpen && streakLastInteractionAt > 0 && (Date.now() - streakLastInteractionAt) >= STREAK_IDLE_PAUSE_MS;
+        rChip.classList.toggle('is-paused', isIdle && !d.todayGoalMet);
+      }
+      if (rText) {
+        if (d.todayGoalMet) {
+          rText.textContent = window.innerWidth <= 420 ? (d.current + 'd ✓') : (d.current + 'd goal ✓');
+        } else {
+          rText.textContent = window.innerWidth <= 420 ? formatMinSec(d.todaySec) : (formatMinSec(d.todaySec) + ' / 7m');
+        }
+      }
+      if (rRing) rRing.setAttribute('stroke-dashoffset', navOffset);
+
+      const modal = document.getElementById('mi-streak-modal');
+      if (modal && modal.style.display === 'flex') {
+        renderStreakModal(d);
+      }
+    }
+
+    function renderStreakModal(dOverride) {
+      const d = dOverride || computeDisplayStreak();
+      const hero = document.getElementById('streak-modal-hero');
+      const ring = document.getElementById('streak-modal-ring');
+      const countEl = document.getElementById('streak-modal-count');
+      const kickerEl = document.getElementById('streak-modal-kicker');
+      const headEl = document.getElementById('streak-modal-headline');
+      const subEl = document.getElementById('streak-modal-sub');
+      const todayEl = document.getElementById('streak-modal-today-time');
+      const weekEl = document.getElementById('streak-modal-week');
+      const bestEl = document.getElementById('streak-stat-best');
+      const daysEl = document.getElementById('streak-stat-days');
+      const totalEl = document.getElementById('streak-stat-total');
+      const syncEl = document.getElementById('streak-modal-sync-status');
+
+      const pct = Math.min(1, Math.max(0, d.todaySec / STREAK_GOAL_SEC));
+      if (hero) hero.classList.toggle('is-met', d.todayGoalMet);
+      if (ring) ring.setAttribute('stroke-dashoffset', (STREAK_MODAL_CIRCUMFERENCE * (1 - pct)).toFixed(2));
+      if (countEl) countEl.textContent = String(d.current);
+      if (kickerEl) kickerEl.textContent = d.todayGoalMet ? 'GOAL COMPLETE TODAY' : '7-MINUTE DAILY GOAL';
+
+      const remainSec = Math.max(0, STREAK_GOAL_SEC - d.todaySec);
+      if (headEl) {
+        headEl.textContent = d.current > 0
+          ? (d.current + '-day reading streak')
+          : 'Start your streak today';
+      }
+      if (subEl) {
+        if (d.todayGoalMet) {
+          subEl.textContent = 'MashaAllah — today’s 7 minutes are locked in and synced to your account.';
+        } else if (d.current > 0) {
+          subEl.textContent = 'Read ' + formatMinSec(remainSec) + ' more today across any library or playbook to reach Day ' + (d.current + 1) + '.';
+        } else {
+          subEl.textContent = 'Read any Surah, Hadith book, story, guide, or playbook for 7 minutes a day. Time pauses if idle.';
+        }
+      }
+      if (todayEl) todayEl.textContent = formatMinSec(d.todaySec);
+      if (bestEl) bestEl.textContent = d.longest + (d.longest === 1 ? ' day' : ' days');
+      if (daysEl) daysEl.textContent = String(d.totalDaysMet);
+      if (totalEl) totalEl.textContent = formatTotalReadDuration(d.totalReadingSec);
+
+      if (weekEl) {
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        weekEl.textContent = '';
+        d.weekDays.forEach(function(item) {
+          const cell = document.createElement('div');
+          cell.className = 'streak-day-cell' + (item.isToday ? ' is-today' : '') + (item.met ? ' is-met' : (item.sec > 0 ? ' is-partial' : ''));
+          const lbl = document.createElement('span');
+          lbl.className = 'streak-day-lbl';
+          const parts = item.day.split('-');
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          lbl.textContent = item.isToday ? 'Today' : dayNames[dt.getDay()];
+          const dot = document.createElement('span');
+          dot.className = 'streak-day-dot';
+          dot.textContent = item.met ? '✓' : (item.sec >= 60 ? (Math.floor(item.sec / 60) + 'm') : '');
+          dot.setAttribute('title', item.day + ': ' + formatMinSec(item.sec) + ' read');
+          cell.appendChild(lbl);
+          cell.appendChild(dot);
+          weekEl.appendChild(cell);
+        });
+      }
+
+      if (syncEl) {
+        const span = syncEl.querySelector('span:last-child');
+        const uname = activeMemberSession && activeMemberSession.user && activeMemberSession.user.username
+          ? ('@' + activeMemberSession.user.username)
+          : 'your account';
+        if (span) {
+          const unsent = getTotalUnsentStreakSecs();
+          if (unsent >= 5) {
+            span.textContent = 'Syncing ' + formatMinSec(unsent) + ' to ' + uname + '...';
+          } else if (d.lastSyncedAt > 0) {
+            span.textContent = 'Synced to ' + uname + ' across all devices';
+          } else {
+            span.textContent = 'Ready to sync across all devices';
+          }
+        }
+      }
+    }
+
+    function openStreakModal() {
+      if (!getActiveStreakDiscordId()) return;
+      ensureStreakStateForCurrentUser();
+      renderStreakModal();
+      openModal('mi-streak-modal');
+      flushStreakSync('modal_open', true);
+    }
+
+    async function manualSyncStreakNow() {
+      const btn = document.getElementById('streak-sync-now-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Syncing...'; }
+      try {
+        await flushStreakSync('manual', true, true);
+        renderStreakModal();
+        showToast('Streak synced across devices');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sync now'; }
+      }
+    }
+
+    async function flushStreakSync(reason, allowSmallDelta, forceReadIfZero, tokenOverride) {
+      const st = ensureStreakStateForCurrentUser();
+      const token = tokenOverride || (activeMemberSession && activeMemberSession.memberToken) || '';
+      if (!st || !token) return false;
+      if (streakSyncInFlight && !tokenOverride) return false;
+
+      // Pick oldest pending day first (so a midnight rollover drains yesterday cleanly!)
+      const pendingKeys = Object.keys(st.unsentByDay || {})
+        .filter(function(k) { return Math.round(Number(st.unsentByDay[k]) || 0) > 0; })
+        .sort();
+      const targetDay = pendingKeys.length ? pendingKeys[0] : formatLocalDayKey(Date.now());
+      const sendDelta = pendingKeys.length ? Math.min(600, Math.round(Number(st.unsentByDay[targetDay]) || 0)) : 0;
+
+      if (sendDelta === 0 && !forceReadIfZero) return false;
+      if (sendDelta > 0 && sendDelta < (allowSmallDelta ? 1 : 10) && !forceReadIfZero) return false;
+
+      const reqId = 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      const isUnload = reason === 'hidden' || reason === 'pagehide' || reason === 'logout';
+      if (!tokenOverride) streakSyncInFlight = true;
+
+      try {
+        const deviceId = await getOrCreateTrialDeviceId();
+        const res = await fetch(getLeadEndpointUrl(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token,
+            'X-Device-Id': deviceId
+          },
+          body: JSON.stringify({
+            action: 'streak_sync',
+            dayKey: targetDay,
+            deltaSec: sendDelta,
+            tzOffsetMin: getClientTzOffsetMin(),
+            reqId: reqId,
+            deviceId: deviceId
+          }),
+          keepalive: isUnload,
+          mode: 'cors'
+        });
+        const data = await res.json().catch(function() { return null; });
+        if (res.ok && data && data.ok && data.streak) {
+          if (streakActiveState && streakActiveState.discordId === st.discordId) {
+            if (sendDelta > 0) {
+              const cur = Math.max(0, Math.round(Number(streakActiveState.unsentByDay[targetDay]) || 0));
+              const nextRem = Math.max(0, cur - sendDelta);
+              if (nextRem > 0) streakActiveState.unsentByDay[targetDay] = nextRem;
+              else delete streakActiveState.unsentByDay[targetDay];
+            }
+            streakActiveState.server = data.streak;
+            streakActiveState.lastSyncedAt = Date.now();
+            saveStreakCache();
+            updateStreakUi();
+          }
+          return true;
+        }
+        return false;
+      } catch (e) {
+        return false;
+      } finally {
+        if (!tokenOverride) streakSyncInFlight = false;
+      }
+    }
+
+    function stopStreakTracker() {
+      if (streakTickTimer) {
+        clearInterval(streakTickTimer);
+        streakTickTimer = null;
+      }
+    }
+
+    function startStreakTracker() {
+      stopStreakTracker();
+      ensureStreakStateForCurrentUser();
+      streakLastTickDayKey = formatLocalDayKey(Date.now());
+      updateStreakUi();
+      streakTickTimer = setInterval(function() {
+        if (!vaultUnlocked || vaultMode !== 'full' || !getActiveStreakDiscordId()) return;
+        const st = ensureStreakStateForCurrentUser();
+        if (!st) return;
+
+        const nowMs = Date.now();
+        const todayKey = formatLocalDayKey(nowMs);
+        if (streakLastTickDayKey && streakLastTickDayKey !== todayKey) {
+          streakLastTickDayKey = todayKey;
+          flushStreakSync('midnight_roll', true);
+          updateStreakUi();
+        }
+
+        if (!readerIsOpen || document.visibilityState !== 'visible') return;
+        if (streakLastInteractionAt <= 0 || (nowMs - streakLastInteractionAt) >= STREAK_IDLE_PAUSE_MS) {
+          updateStreakUi();
+          return;
+        }
+
+        const before = computeDisplayStreak(st);
+        const prevUnsent = Math.max(0, Math.round(Number(st.unsentByDay[todayKey]) || 0));
+        st.unsentByDay[todayKey] = prevUnsent + 1;
+        const after = computeDisplayStreak(st);
+
+        // Persist locally every 15s so offline/abrupt closes never lose reading seconds
+        if ((nowMs - streakLastLocalSaveAt) >= 15000) {
+          streakLastLocalSaveAt = nowMs;
+          saveStreakCache();
+        }
+
+        updateStreakUi();
+
+        if (!before.todayGoalMet && after.todayGoalMet && streakCelebratedDayKey !== todayKey) {
+          streakCelebratedDayKey = todayKey;
+          saveStreakCache();
+          showToast('Daily 7-minute goal complete! ' + after.current + '-day streak!');
+          flushStreakSync('goal_met', true);
+          return;
+        }
+
+        if (getTotalUnsentStreakSecs(st) >= STREAK_SYNC_INTERVAL_SEC) {
+          saveStreakCache();
+          flushStreakSync('interval', false);
+        }
+      }, 1000);
+    }
+
     function updateNavMemberPill() {
       const pill = document.getElementById('nav-member-pill');
       const nameEl = document.getElementById('nav-member-name');
@@ -5082,7 +5573,8 @@
           body: JSON.stringify({
             action: 'discord_claim_ticket',
             ticket: ticket,
-            deviceId: deviceId
+            deviceId: deviceId,
+            tzOffsetMin: getClientTzOffsetMin()
           }),
           mode: 'cors'
         });
@@ -5096,6 +5588,7 @@
           expiresAt: data.expiresAt || (Date.now() + 30 * 24 * 60 * 60 * 1000),
           user: data.user || null
         }, Boolean(data.remember));
+        if (data.streak) applyServerStreakSnapshot(data.streak);
 
         openHub(true, 'full');
         if (!data.remember) resetIdleLockTimer();
@@ -5131,7 +5624,8 @@
             },
             body: JSON.stringify({
               action: 'discord_status',
-              deviceId: deviceId
+              deviceId: deviceId,
+              tzOffsetMin: getClientTzOffsetMin()
             }),
             mode: 'cors'
           });
@@ -5156,7 +5650,9 @@
               changed = true;
             }
             if (changed) saveDiscordMemberSession(activeMemberSession, vaultSessionPersistent);
+            if (data.streak) applyServerStreakSnapshot(data.streak);
             updateNavMemberPill();
+            if (getTotalUnsentStreakSecs() >= 10) flushStreakSync('reconnect', false);
             return true;
           }
           const failCode = (data && data.code) || 'SESSION_EXPIRED';
@@ -5262,9 +5758,11 @@
 
       if (vaultMode === 'full') {
         startVaultHeartbeat();
+        startStreakTracker();
         stopTrialCountdownTicker();
       } else {
         stopVaultHeartbeat();
+        stopStreakTracker();
         startTrialCountdownTicker();
       }
 
@@ -5336,6 +5834,7 @@
         if (hubSub) hubSub.textContent = 'Select a category below to launch private Inner Circle Dawah playbooks, practice live sparring simulators, and verify primary sources. Progress saves automatically on your device.';
       }
       updateNavMemberPill();
+      updateStreakUi();
       document.documentElement.removeAttribute('data-vault-boot');
 
       document.getElementById('tab-lock-closed').style.display = 'none';
@@ -5359,6 +5858,17 @@
       const prevMemberToken = (activeMemberSession && activeMemberSession.memberToken) || '';
 
       if (!options.skipRemoteLogout && vaultMode === 'full' && prevMemberToken) {
+        let logoutStreak = null;
+        if (streakActiveState && streakActiveState.unsentByDay) {
+          const lKeys = Object.keys(streakActiveState.unsentByDay).filter(function(k) { return Math.round(Number(streakActiveState.unsentByDay[k]) || 0) >= 5; }).sort();
+          if (lKeys.length) {
+            const dk = lKeys[lKeys.length - 1];
+            const dSec = Math.min(600, Math.round(Number(streakActiveState.unsentByDay[dk]) || 0));
+            logoutStreak = { dayKey: dk, deltaSec: dSec, tzOffsetMin: getClientTzOffsetMin(), reqId: 'lo_' + Date.now().toString(36) };
+            delete streakActiveState.unsentByDay[dk];
+            saveStreakCache();
+          }
+        }
         try {
           fetch(getLeadEndpointUrl(), {
             method: 'POST',
@@ -5366,7 +5876,7 @@
               'Content-Type': 'application/json',
               'Authorization': 'Bearer ' + prevMemberToken
             },
-            body: JSON.stringify({ action: 'discord_logout' }),
+            body: JSON.stringify({ action: 'discord_logout', streak: logoutStreak || undefined }),
             keepalive: true,
             mode: 'cors'
           }).catch(function() {});
@@ -5380,6 +5890,9 @@
       vaultSubFilter = 'all';
       clearIdleLockTimer();
       stopVaultHeartbeat();
+      stopStreakTracker();
+      streakActiveState = null;
+      streakCelebratedDayKey = '';
       stopTrialCountdownTicker();
       try {
         sessionStorage.removeItem(TAB_SESSION_KEY);
@@ -5420,7 +5933,9 @@
         showLockNotice(options.lockNotice, true);
       }
 
+      closeModal('mi-streak-modal');
       updateNavMemberPill();
+      updateStreakUi();
       const lockBtn = document.getElementById('nav-lock-btn');
       const lockBtnLabel = lockBtn ? lockBtn.querySelector('span') : null;
       if (lockBtnLabel) lockBtnLabel.textContent = 'Sign Out';
@@ -5842,12 +6357,28 @@
       } catch (e) {}
 
       ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
-        window.addEventListener(ev, resetIdleLockTimer, { passive: true });
+        window.addEventListener(ev, function() {
+          resetIdleLockTimer();
+          if (readerIsOpen) markStreakInteraction();
+        }, { passive: true });
       });
 
       document.addEventListener('visibilitychange', function() {
-        if (document.visibilityState === 'visible' && vaultUnlocked && vaultMode === 'full') {
+        if (document.visibilityState === 'hidden') {
+          saveStreakCache();
+          flushStreakSync('hidden', false);
+        } else if (document.visibilityState === 'visible' && vaultUnlocked && vaultMode === 'full') {
           verifyActiveVaultSession(false);
+          updateStreakUi();
+        }
+      });
+      window.addEventListener('pagehide', function() {
+        saveStreakCache();
+        flushStreakSync('pagehide', false);
+      });
+      window.addEventListener('online', function() {
+        if (vaultUnlocked && vaultMode === 'full' && getTotalUnsentStreakSecs() >= 1) {
+          flushStreakSync('online', true);
         }
       });
       window.addEventListener('focus', function() {
